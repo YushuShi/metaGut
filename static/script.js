@@ -1,0 +1,2103 @@
+
+let currentStudies = [];
+let allStudies = []; // Store full dataset
+let currentSort = { field: 'Quality Score', direction: 'asc' };
+let useDownstream = false;
+let lastHeadlineData = null; // Store original RR results for transformation
+let lastHeadlineStudyCount = null;
+let lastAnalysisContext = null;
+let lastUpdatedValue = null;
+let lastPlotLocale = 'en';
+let pendingLocalePlotRefresh = false;
+
+function uiText(source, variables = {}) {
+    if (window.MetaGutI18n) return window.MetaGutI18n.t(source, variables);
+    return String(source).replace(/\{([a-zA-Z0-9_]+)\}/g, (match, key) => (
+        Object.prototype.hasOwnProperty.call(variables, key) ? String(variables[key]) : match
+    ));
+}
+
+function uiLocale() {
+    if (window.MetaGutI18n) return window.MetaGutI18n.getLanguage();
+    return document.documentElement.lang || 'en';
+}
+
+function uiNumber(value) {
+    return Number(value).toLocaleString(uiLocale());
+}
+
+function cacheBustedAssetUrl(value) {
+    const raw = String(value || '').replace(/^\/+/, '');
+    const separator = raw.includes('?') ? '&' : '?';
+    return `/${raw}${separator}ui_t=${Date.now()}`;
+}
+
+// Global Error Handler for Debugging
+window.onerror = function (msg, url, line, col, error) {
+    console.error("Global Error:", msg, "at", url, ":", line);
+    const errorMsg = document.getElementById('error-message');
+    if (errorMsg) {
+        errorMsg.textContent = uiText('JavaScript Error: {message} (at line {line})', { message: msg, line });
+        errorMsg.classList.remove('hidden');
+    }
+};
+
+document.addEventListener('DOMContentLoaded', async () => {
+    console.log("MetaGut JS Loaded - v1.6");
+
+    // Elements
+    const elements = {
+        outcome: document.getElementById('outcome'),
+        stageFilterContainer: document.getElementById('stage-filter-container'),
+        exposure: document.getElementById('exposure'),
+        exposureOptions: document.getElementById('exposure-options'),
+        disease: document.getElementById('disease'),
+        diseaseTree: document.getElementById('disease-tree'),
+        diseaseTrigger: document.getElementById('disease-trigger'),
+        diseaseTriggerLabel: document.getElementById('disease-trigger-label'),
+        diseaseMenu: document.getElementById('disease-menu'),
+        analyzeBtn: document.getElementById('analyze-btn'),
+        updateBtn: document.getElementById('update-btn'),
+        loading: document.getElementById('loading'),
+        results: document.getElementById('results'),
+        errorMsg: document.getElementById('error-message'),
+        filterTiming: document.getElementById('filter-timing'),
+        filterMinCases: document.getElementById('filter-min-cases'),
+        filterStage: document.getElementById('filter-stage'),
+        filterQuality: document.getElementById('filter-quality'),
+        filterMeasure: document.getElementById('filter-measure'),
+        filterExposureType: document.getElementById('filter-exposure-type'),
+        selectAllCheckbox: document.getElementById('select-all-checkbox'),
+        selectAllBtn: document.getElementById('select-all-btn'),
+        exportStudiesBtn: document.getElementById('export-studies-btn'),
+        deselectAllBtn: document.getElementById('deselect-all-btn'),
+        studiesTbody: document.querySelector('#studies-table tbody'),
+        forestPlot: document.getElementById('forest-plot'),
+        funnelPlot: document.getElementById('funnel-plot'),
+        headlineResult: document.getElementById('headline-result'),
+        pooledEs: document.getElementById('pooled-es'),
+        pooledCi: document.getElementById('pooled-ci'),
+        interpretation: document.getElementById('interpretation'),
+        lastUpdated: document.getElementById('last-updated'),
+        heterogeneityStats: document.getElementById('heterogeneity-stats'),
+        valI2: document.getElementById('val-i2'),
+        valTau2: document.getElementById('val-tau2'),
+        valEggers: document.getElementById('val-eggers'),
+        funnelInterpretation: document.getElementById('funnel-interpretation'),
+        resultsInterpretation: document.getElementById('results-interpretation'),
+        influenceSection: document.getElementById('influence-section'),
+        baujatPlot: document.getElementById('baujat-plot'),
+        looTbody: document.getElementById('loo-tbody'),
+        synonymsBox: document.getElementById('synonyms-box'),
+        synonymsPills: document.getElementById('synonyms-pills'),
+        displayMeasure: document.getElementById('display-measure'),
+        pooledLabel: document.getElementById('pooled-label'),
+        pooledPowerAnalysis: document.getElementById('pooled-power-analysis'),
+        pooledIncidence: document.getElementById('pooled-incidence'),
+        pooledPowerEsText: document.getElementById('pooled-power-es-text'),
+        pooledPowerNTotal: document.getElementById('pooled-power-n-total'),
+        pooledPowerCases: document.getElementById('pooled-power-cases'),
+        powerAlpha: document.getElementById('power-alpha'),
+        powerValue: document.getElementById('power-value'),
+        powerSides: document.getElementById('power-sides'),
+        powerEffect: document.getElementById('power-effect'),
+        powerArms: document.getElementById('power-arms'),
+        powerTextDisplay: document.getElementById('power-text-display'),
+        alphaTextDisplay: document.getElementById('alpha-text-display'),
+        sidesTextDisplay: document.getElementById('sides-text-display'),
+        piContainer: document.getElementById('pi-container'),
+        pooledPi: document.getElementById('pooled-pi'),
+        pooledPowerPerGroup: document.getElementById('pooled-power-per-group')
+    };
+
+    function hasSelectedStudyRows() {
+        return Array.from(document.querySelectorAll('.study-checkbox')).some((checkbox) => checkbox.checked);
+    }
+
+    function clearAnalysisPlots() {
+        [elements.forestPlot, elements.funnelPlot, elements.baujatPlot].forEach((plot) => {
+            if (!plot) return;
+            plot.removeAttribute('src');
+            plot.style.display = 'none';
+        });
+        if (elements.influenceSection) elements.influenceSection.classList.add('hidden');
+        if (elements.looTbody) elements.looTbody.innerHTML = '';
+        lastPlotLocale = null;
+    }
+
+    let exposures = [];
+    let diseaseScopes = [];
+
+    function selectedExposureValue() {
+        if (!elements.exposure) return '';
+        const stored = elements.exposure.dataset.canonicalExposure;
+        if (stored) return stored;
+        const visibleValue = elements.exposure.value.trim();
+        const resolved = exposures.find((exposure) => (
+            exposure.toLowerCase() === visibleValue.toLowerCase()
+            || uiText(exposure).toLowerCase() === visibleValue.toLowerCase()
+        ));
+        return resolved || visibleValue;
+    }
+
+    function setSelectedExposure(canonicalExposure) {
+        if (!elements.exposure) return;
+        const canonical = String(canonicalExposure || '').trim();
+        if (!canonical) {
+            delete elements.exposure.dataset.canonicalExposure;
+            elements.exposure.value = '';
+            return;
+        }
+        elements.exposure.dataset.canonicalExposure = canonical;
+        elements.exposure.value = uiText(canonical);
+    }
+
+    function selectedDiseaseValue() {
+        return elements.disease ? elements.disease.value : '';
+    }
+
+    function localizedAnalysisLabel(value) {
+        const raw = String(value || '').trim();
+        if (!raw) return raw;
+        const normalized = raw.replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
+        const exposureMatch = exposures.find((exposure) => (
+            exposure.toLowerCase() === normalized.toLowerCase()
+        ));
+        if (exposureMatch) return uiText(exposureMatch);
+        const candidates = [raw, normalized];
+        if (normalized) {
+            candidates.push(normalized.charAt(0).toUpperCase() + normalized.slice(1).toLowerCase());
+        }
+        for (const candidate of candidates) {
+            const translated = uiText(candidate);
+            if (translated !== candidate) return translated;
+        }
+        return normalized;
+    }
+
+    function localizedList(sourceLabels) {
+        const labels = sourceLabels.map(label => uiText(label));
+        try {
+            return new Intl.ListFormat(uiLocale(), {
+                style: 'long',
+                type: 'conjunction'
+            }).format(labels);
+        } catch (error) {
+            return labels.join(', ');
+        }
+    }
+
+    function localizedComparisonValue(raw) {
+        const normalized = raw.toLowerCase().replace(/[_-]+/g, ' ').replace(/\s+/g, ' ');
+        const hasContrast = /\b(?:versus|vs\.?|compared (?:with|to))\b/.test(normalized);
+
+        if (/\bhighest\b.*\blowest\b|\blowest\b.*\bhighest\b/.test(normalized)) {
+            if (/\bquintile\b/.test(normalized)) return uiText('Highest versus lowest quintile');
+            if (/\bquartile\b/.test(normalized)) return uiText('Highest versus lowest quartile');
+            if (/\btertile\b/.test(normalized)) return uiText('Highest versus lowest tertile');
+            return uiText('Highest versus lowest exposure');
+        }
+        if (/\b(?:higher|high)\b.*\b(?:lower|low)\b|\b(?:lower|low)\b.*\b(?:higher|high)\b/.test(normalized)) {
+            return uiText('Higher versus lower exposure');
+        }
+        if (/\bever\b.*\bnever\b|\bnever\b.*\bever\b/.test(normalized)) {
+            return uiText('Ever versus never exposed');
+        }
+        if (/\byes\b.*\bno\b|\bno\b.*\byes\b/.test(normalized)) {
+            return uiText('Yes versus no');
+        }
+        if (
+            hasContrast
+            && /\b(?:use|users?|intake|consumption|drinkers?|supplementation|exposure)\b/.test(normalized)
+            && /\b(?:no|none|non ?users?|non ?use|nondrinkers?|abstainers?|unexposed)\b/.test(normalized)
+        ) {
+            return uiText('Exposure versus no exposure');
+        }
+        if (/\b(?:continuous|per)\b|\b(?:increment|increase|decrease|standard deviation|sd)\b/.test(normalized)) {
+            return uiText('Per-unit increase in exposure');
+        }
+        if (hasContrast && /\d/.test(normalized)) return uiText('Quantitative exposure contrast');
+        return uiText('Other reported exposure contrast');
+    }
+
+    function localizedDesignValue(raw) {
+        const normalized = raw.toLowerCase().replace(/[_-]+/g, ' ').replace(/\s+/g, ' ');
+        if (/\b(?:randomi[sz]ed|rct)\b/.test(normalized)) return uiText('Randomized controlled trial');
+        if (/\bclinical trial\b/.test(normalized)) return uiText('Clinical trial');
+        if (/\becological\b.*\bcross sectional\b/.test(normalized)) return uiText('Ecological cross-sectional study');
+        if (/\bcross sectional\b/.test(normalized)) return uiText('Cross-sectional study');
+        if (/\bprospective\b.*\bcase cohort\b/.test(normalized)) return uiText('Prospective case-cohort study');
+        if (/\bcase cohort\b/.test(normalized)) return uiText('Case-cohort study');
+        if (/\bnested\b.*\bcase control\b/.test(normalized)) return uiText('Nested case-control study');
+        if (/\bpopulation based\b.*\bcase control\b/.test(normalized)) return uiText('Population-based case-control study');
+        if (/\bhospital based\b.*\bcase control\b/.test(normalized)) return uiText('Hospital-based case-control study');
+        if (/\bmatched\b.*\bcase control\b/.test(normalized)) return uiText('Matched case-control study');
+        if (/\bcase control\b/.test(normalized)) return uiText('Case-control study');
+        if (/\bregistry based\b.*\bcohort\b/.test(normalized)) return uiText('Registry-based cohort study');
+        if (/\bretrospective\b.*\bcohort\b/.test(normalized)) return uiText('Retrospective cohort study');
+        if (/\bprospective\b.*\bcohort\b/.test(normalized)) return uiText('Prospective cohort study');
+        if (/\bcohort\b/.test(normalized)) return uiText('Cohort study');
+        if (/\bpooled\b|\bconsortium\b|\bmeta analysis\b/.test(normalized)) return uiText('Pooled observational analysis');
+        return uiText('Other study design');
+    }
+
+    function localizedTimingValue(raw) {
+        const normalized = raw.toLowerCase().replace(/[_-]+/g, ' ').replace(/\s+/g, ' ');
+        if (/\b(?:not reported|unknown|unclear|not specified)\b/.test(normalized)) return uiText('Not reported');
+        if (/\b(?:retrospective|recalled|after diagnosis|postdiagnos)\b/.test(normalized)) {
+            return uiText('Retrospective assessment');
+        }
+        if (/\b(?:at diagnosis|newly diagnosed|pathological diagnosis|at interview after diagnosis)\b/.test(normalized)) {
+            return uiText('Assessment at diagnosis');
+        }
+        if (/\b(?:prediagnostic|baseline|before diagnosis|prior to diagnosis|before incident|before cancer)\b/.test(normalized)) {
+            return uiText('Prediagnostic / baseline assessment');
+        }
+        if (/\b(?:follow up|followup|enrollment|recruitment|incident cancer|prospective)\b/.test(normalized)) {
+            return uiText('Assessment during follow-up');
+        }
+        if (/\b(?:19|20)\d{2}\b|\b(?:january|february|march|april|may|june|july|august|september|october|november|december)\b/.test(normalized)) {
+            return uiText('Study-period assessment');
+        }
+        return uiText('Timing reported in source study');
+    }
+
+    function localizedContinentValue(raw) {
+        const regionPatterns = [
+            ['Western Australia', /\bwestern australia\b/i],
+            ['Latin America', /\blatin america\b/i],
+            ['North America', /\bnorth america\b/i],
+            ['South America', /\bsouth america\b/i],
+            ['Middle East', /\bmiddle east\b/i],
+            ['Europe', /\beurope\b/i],
+            ['Africa', /\bafrica\b/i],
+            ['Asia', /\basia\b/i],
+            ['Australia', /\baustralia\b/i],
+            ['Oceania', /\boceania\b/i]
+        ];
+        const regions = regionPatterns
+            .filter(([, pattern]) => pattern.test(raw))
+            .map(([label]) => label)
+            .filter((label, index, labels) => (
+                labels.indexOf(label) === index
+                && !(label === 'Australia' && labels.includes('Western Australia'))
+            ));
+        if (regions.length) return localizedList(regions);
+        if (/\binternational\b|\bmulti[- ]?continent\b/i.test(raw)) return uiText('International');
+        return uiText('International / other region');
+    }
+
+    function localizedEthnicityValue(raw) {
+        const ethnicityPatterns = [
+            ['Middle Eastern / North African', /\b(?:middle eastern|north african|mena)\b/i],
+            ['Hispanic / Latino', /\b(?:hispanic|latino|latina|latinx)\b/i],
+            ['Black / African ancestry', /\b(?:black|african(?: american)?|afro)\b/i],
+            ['White / Caucasian', /\b(?:white|caucasian|european ancestry)\b/i],
+            ['Asian', /\b(?:asian|east asian|south asian|southeast asian)\b/i],
+            ['Indigenous', /\b(?:indigenous|aboriginal|native american|first nations)\b/i]
+        ];
+        if (/\b(?:not reported|unknown|unclear|not specified)\b/i.test(raw)) return uiText('Not reported');
+        if (/\b(?:mixed|multiple|multiethnic|diverse)\b/i.test(raw)) return uiText('Mixed / multiple ethnicities');
+        const groups = ethnicityPatterns.filter(([, pattern]) => pattern.test(raw)).map(([label]) => label);
+        return groups.length ? localizedList(groups) : uiText('Other / unspecified ethnicity');
+    }
+
+    function localizedExposureMeasurementValue(raw) {
+        const normalized = raw.toLowerCase().replace(/[ _-]+/g, ' ').trim();
+        if (/\b(?:dietary|diet|food|beverage|supplement intake)\b/.test(normalized)) return uiText('Dietary intake');
+        if (/\b(?:biospecimen|biomarker|serum|plasma|blood|urine|tissue)\b/.test(normalized)) return uiText('Human biospecimen');
+        if (/\b(?:unclear|unknown|not reported|not specified)\b/.test(normalized)) return uiText('Unclear');
+        return uiText('Other exposure measurement');
+    }
+
+    function localizedStudyValue(value, field = '') {
+        const raw = String(value === undefined || value === null ? '-' : value).trim() || '-';
+        if (raw === '-' || uiLocale() === 'en') return raw;
+        const exact = uiText(raw);
+        if (exact !== raw) return exact;
+
+        const normalizedField = String(field).toLowerCase();
+        if (normalizedField === 'comparison_type' || normalizedField === 'comparison') return localizedComparisonValue(raw);
+        if (normalizedField === 'design') return localizedDesignValue(raw);
+        if (normalizedField === 'timing') return localizedTimingValue(raw);
+        if (normalizedField === 'continent' || normalizedField === 'location') return localizedContinentValue(raw);
+        if (normalizedField === 'ethnicity') return localizedEthnicityValue(raw);
+        if (normalizedField === 'exposure_measurement_type') return localizedExposureMeasurementValue(raw);
+        return uiText('Not reported');
+    }
+
+    function headlineDirection(measure, increased) {
+        if (measure === 'OR') return uiText(increased ? 'increased odds' : 'decreased odds');
+        if (measure === 'HR') return uiText(increased ? 'increased hazard' : 'decreased hazard');
+        return uiText(increased ? 'increased risk' : 'decreased risk');
+    }
+
+    function resultsDirection(measure, increased) {
+        if (measure === 'OR') return uiText(increased ? 'higher odds' : 'lower odds');
+        if (measure === 'HR') return uiText(increased ? 'higher hazard' : 'lower hazard');
+        return uiText(increased ? 'higher risk' : 'lower risk');
+    }
+
+    function heterogeneityInterpretation(i2, includeBetweenStudy) {
+        let level;
+        let implication;
+        if (i2 < 25) {
+            level = includeBetweenStudy ? 'low between-study heterogeneity' : 'low heterogeneity';
+            implication = 'indicating consistent findings across the included studies';
+        } else if (i2 < 50) {
+            level = includeBetweenStudy ? 'moderate between-study heterogeneity' : 'moderate heterogeneity';
+            implication = 'suggesting some variability in the results across studies';
+        } else if (i2 < 75) {
+            level = includeBetweenStudy ? 'substantial between-study heterogeneity' : 'substantial heterogeneity';
+            implication = 'reflecting considerable variability across studies';
+        } else {
+            level = includeBetweenStudy ? 'very high between-study heterogeneity' : 'very high heterogeneity';
+            implication = 'reflecting highly inconsistent results across studies';
+        }
+        return { level: uiText(level), implication: uiText(implication) };
+    }
+
+    function renderHeadlineInterpretation(measure, es) {
+        if (!elements.interpretation || !lastHeadlineData || !lastHeadlineData.interpretation) return;
+        const original = String(lastHeadlineData.interpretation);
+        if (/statistically significant/i.test(original)) {
+            const isSignificant = !/not statistically significant/i.test(original);
+            if (!isSignificant) {
+                elements.interpretation.textContent = uiText('Not statistically significant');
+                return;
+            }
+            const increased = /increased/i.test(original) || (!/decreased/i.test(original) && es > 1);
+            elements.interpretation.textContent = uiText('Statistically significant ({direction})', {
+                direction: headlineDirection(measure, increased)
+            });
+            return;
+        }
+        elements.interpretation.textContent = uiText(original);
+    }
+
+    function renderResultsInterpretation(measure, es, low, upp) {
+        if (!elements.resultsInterpretation || !lastHeadlineData) return;
+        const original = String(lastHeadlineData.results_interpretation || '');
+        elements.resultsInterpretation.style.display = original ? 'block' : 'none';
+        if (!original) {
+            elements.resultsInterpretation.textContent = '';
+            return;
+        }
+        if (!/^The pooled analysis of \d+ studies yielded/i.test(original)) {
+            elements.resultsInterpretation.textContent = uiText(original);
+            return;
+        }
+        const i2 = Number(lastHeadlineData.i2);
+        if (![es, low, upp, i2].every(Number.isFinite)) {
+            elements.resultsInterpretation.textContent = uiText(original);
+            return;
+        }
+        const countMatch = original.match(/^The pooled analysis of (\d+) studies/i);
+        const count = countMatch ? countMatch[1] : String(lastHeadlineStudyCount || '');
+        const isSignificant = !/indicating no statistically significant association/i.test(original);
+        const increased = es > 1;
+        const exposure = localizedAnalysisLabel(
+            lastAnalysisContext ? lastAnalysisContext.exposure : selectedExposureValue()
+        );
+        const disease = localizedAnalysisLabel(
+            lastAnalysisContext ? lastAnalysisContext.disease : selectedDiseaseValue()
+        );
+        const common = {
+            count,
+            estimate: es.toFixed(2),
+            low: low.toFixed(2),
+            high: upp.toFixed(2),
+            exposure,
+            disease,
+            i2: i2.toFixed(2)
+        };
+        if (isSignificant) {
+            const heterogeneity = heterogeneityInterpretation(i2, true);
+            common.direction = resultsDirection(measure, increased);
+            common.heterogeneity = heterogeneity.level;
+            common.implication = heterogeneity.implication;
+            const template = i2 >= 50
+                ? 'The pooled analysis of {count} studies yielded an overall effect size of {estimate} (95% CI: {low}–{high}), suggesting that {exposure} is associated with a {direction} of {disease}. However, this association should be interpreted with caution, as there was {heterogeneity} (I² = {i2}%), {implication}.'
+                : 'The pooled analysis of {count} studies yielded an overall effect size of {estimate} (95% CI: {low}–{high}), suggesting that {exposure} is associated with a {direction} of {disease}. These findings were supported by {heterogeneity} (I² = {i2}%), {implication}.';
+            elements.resultsInterpretation.textContent = uiText(template, common);
+            return;
+        }
+        const heterogeneity = heterogeneityInterpretation(i2, false);
+        common.relationship = uiText(increased ? 'positive' : 'inverse');
+        common.heterogeneity = heterogeneity.level;
+        common.implication = heterogeneity.implication;
+        elements.resultsInterpretation.textContent = uiText(
+            'The pooled analysis of {count} studies yielded an effect size of {estimate} (95% CI: {low}–{high}), indicating no statistically significant association between {exposure} and {disease}. Although the point estimate suggests a potential {relationship} relationship, the confidence interval includes the null. These findings were accompanied by {heterogeneity} (I² = {i2}%), {implication}.',
+            common
+        );
+    }
+
+    function renderFunnelInterpretation() {
+        if (!elements.funnelInterpretation || !lastHeadlineData) return;
+        const original = String(lastHeadlineData.funnel_interpretation || '');
+        if (!original || /^no interpretation available\.?$/i.test(original)) {
+            elements.funnelInterpretation.textContent = uiText('No interpretation available.');
+            return;
+        }
+        let match = original.match(
+            /^Egger's test indicates no significant funnel plot asymmetry \(p=([^)]*)\)\. The distribution of studies appears symmetric, suggesting a lower risk of publication bias\.$/i
+        );
+        if (match) {
+            elements.funnelInterpretation.textContent = uiText(
+                "Egger's test indicates no significant funnel plot asymmetry (p={p}). The distribution of studies appears symmetric, suggesting a lower risk of publication bias.",
+                { p: match[1] }
+            );
+            return;
+        }
+        match = original.match(
+            /^The significant funnel plot asymmetry \(Egger's p=([^)]*)\) indicates substantial publication bias in this meta-analysis on (.+) and (.+)\. This specific pattern suggests that smaller studies with smaller or null effects may be underrepresented, compromising the reliability of the pooled estimate and potentially leading to an overestimation of the true association\.$/i
+        );
+        if (match) {
+            elements.funnelInterpretation.textContent = uiText(
+                "The significant funnel plot asymmetry (Egger's p={p}) indicates substantial publication bias in this meta-analysis on {exposure} and {disease}. This specific pattern suggests that smaller studies with smaller or null effects may be underrepresented, compromising the reliability of the pooled estimate and potentially leading to an overestimation of the true association.",
+                {
+                    p: match[1],
+                    exposure: localizedAnalysisLabel(match[2]),
+                    disease: localizedAnalysisLabel(match[3])
+                }
+            );
+            return;
+        }
+        match = original.match(/^Egger's test p-value: (.+)\.$/i);
+        if (match) {
+            elements.funnelInterpretation.textContent = uiText("Egger's test p-value: {p}.", { p: match[1] });
+            return;
+        }
+        match = original.match(/^Formal Egger's testing requires at least (\d+) eligible studies\.$/i);
+        if (match) {
+            elements.funnelInterpretation.textContent = uiText(
+                "Formal Egger's testing requires at least {count} eligible studies.",
+                { count: match[1] }
+            );
+            return;
+        }
+        match = original.match(/^Egger’s test is generally not recommended when fewer than (\d+) studies are available\.$/i);
+        if (match) {
+            elements.funnelInterpretation.textContent = uiText(
+                'Egger’s test is generally not recommended when fewer than {count} studies are available.',
+                { count: match[1] }
+            );
+            return;
+        }
+        if (/^Insufficient studies to perform formal publication bias testing\.$/i.test(original)) {
+            elements.funnelInterpretation.textContent = uiText('Insufficient studies to perform formal publication bias testing.');
+            return;
+        }
+        if (/^Egger's test could not be estimated from the available studies\.$/i.test(original)) {
+            elements.funnelInterpretation.textContent = uiText("Egger's test could not be estimated from the available studies.");
+            return;
+        }
+        elements.funnelInterpretation.textContent = uiText(original);
+    }
+
+    window.addEventListener('metagut:languagechange', () => {
+        const renderedCheckboxes = Array.from(document.querySelectorAll('.study-checkbox'));
+        const selectedStudySnapshot = renderedCheckboxes.length
+            ? new Set(renderedCheckboxes.filter((checkbox) => checkbox.checked).map((checkbox) => (
+                currentStudies[Number(checkbox.dataset.index)]
+            )))
+            : null;
+        if (elements.exposure) {
+            const canonical = elements.exposure.dataset.canonicalExposure;
+            if (canonical) setSelectedExposure(canonical);
+            if (elements.exposureOptions) {
+                const optionsWereOpen = elements.exposureOptions.style.display === 'block';
+                elements.exposure.dispatchEvent(new Event('input'));
+                if (!optionsWereOpen) elements.exposureOptions.style.display = 'none';
+            }
+        }
+        if (diseaseScopes.length) initializeDiseaseScopeSelector({ scopes: diseaseScopes });
+        if (elements.updateBtn) {
+            elements.updateBtn.textContent = uiText(elements.updateBtn.disabled ? 'Updating...' : 'Update Analysis');
+        }
+        if (currentStudies.length) renderStudiesTable(selectedStudySnapshot);
+        applyResultMeasureTransformation();
+        renderFunnelInterpretation();
+        if (lastUpdatedValue !== null) updateLastUpdated(lastUpdatedValue);
+        const hasNoSelectedStudies = selectedStudySnapshot instanceof Set
+            && selectedStudySnapshot.size === 0;
+        if (hasNoSelectedStudies) {
+            pendingLocalePlotRefresh = false;
+            clearAnalysisPlots();
+        }
+        const hasVisibleAnalysis = Boolean(
+            lastHeadlineData
+            && selectedStudySnapshot
+            && selectedStudySnapshot.size > 0
+            && elements.results
+            && !elements.results.classList.contains('hidden')
+            && elements.updateBtn
+            && lastPlotLocale !== uiLocale()
+        );
+        if (hasVisibleAnalysis) {
+            if (elements.updateBtn.disabled) {
+                pendingLocalePlotRefresh = true;
+            } else {
+                window.setTimeout(() => elements.updateBtn.click(), 0);
+            }
+        }
+    });
+
+    // Verify critical elements
+    for (const [name, el] of Object.entries(elements)) {
+        if (!el && !['stageFilterContainer', 'funnelPlot'].includes(name)) {
+            console.warn(`Critical element missing: ${name}`);
+        }
+    }
+
+    // Initialize Last Updated - removed default call to avoid showing current time on load
+
+    // Toggle Stage Filter
+    function toggleStageFilter() {
+        if (!elements.outcome || !elements.stageFilterContainer) return;
+        const outcome = elements.outcome.value;
+        if (outcome === 'Incidence') {
+            elements.stageFilterContainer.classList.add('hidden');
+            elements.stageFilterContainer.style.display = 'none';
+        } else {
+            elements.stageFilterContainer.classList.remove('hidden');
+            elements.stageFilterContainer.style.display = 'block';
+        }
+    }
+
+    if (elements.outcome) {
+        elements.outcome.addEventListener('change', toggleStageFilter);
+        toggleStageFilter();
+    }
+
+    // Exposure Input Handling
+    if (elements.exposure) {
+        setSelectedExposure('Vitamin A');
+
+        let synonymsMap = {}; // { "soy": {core: "...", downstream: "..."}, ... }
+        let isReadOnly = false;
+        let cachedExposures = [];
+
+        function safePathComponent(val) {
+            return (val || '').toLowerCase()
+                .replace(/[^a-z0-9._-]/g, '_')
+                .replace(/_+/g, '_')
+                .replace(/(^_|_$)/g, '');
+        }
+
+        try {
+            const [expRes, synRes, configRes, diseaseRes] = await Promise.all([
+                fetch('/static/exposures.json'),
+                fetch('/api/synonyms'),
+                fetch('/api/config'),
+                fetch('/api/disease-scopes')
+            ]);
+            if (expRes.ok) exposures = await expRes.json();
+            if (synRes.ok) synonymsMap = await synRes.json();
+            if (diseaseRes.ok) {
+                const diseasePayload = await diseaseRes.json();
+                diseaseScopes = Array.isArray(diseasePayload.scopes) ? diseasePayload.scopes : [];
+                initializeDiseaseScopeSelector({ scopes: diseaseScopes });
+            } else if (elements.diseaseTriggerLabel) {
+                elements.diseaseTriggerLabel.textContent = uiText('Disease scopes unavailable');
+            }
+            if (configRes.ok) {
+                const configData = await configRes.json();
+                isReadOnly = configData.read_only;
+                cachedExposures = configData.cached_exposures;
+                if (configData.last_updated) {
+                    updateLastUpdated(configData.last_updated);
+                }
+            }
+        } catch (e) {
+            console.error("Error fetching application data:", e);
+            if (elements.diseaseTriggerLabel) {
+                elements.diseaseTriggerLabel.textContent = uiText('Esophagus cancer');
+            }
+        }
+
+        if (isReadOnly) {
+            // When results exist, limit the read-only picker to available evidence.
+            // During a clean rebuild, keep the catalog visible even though analysis is disabled.
+            if (cachedExposures.length > 0) {
+                exposures = exposures.filter(e => {
+                    const safeE = safePathComponent(e);
+                    return cachedExposures.some(cached => {
+                        const safeCached = safePathComponent(cached);
+                        return safeE === safeCached || safeCached.includes(safeE) || safeE.includes(safeCached);
+                    });
+                });
+            }
+
+            // Show Read-Only banner
+            const banner = document.getElementById('read-only-banner');
+            if (banner) banner.classList.remove('hidden');
+
+
+        }
+
+        // Show synonyms for current exposure value on load
+        setSelectedExposure(selectedExposureValue() || 'Vitamin A');
+        updateSynonymsBox(selectedExposureValue());
+
+        // Toggle listener
+        const downstreamToggle = document.getElementById('use-downstream-toggle');
+        if (downstreamToggle) {
+            downstreamToggle.addEventListener('change', () => {
+                useDownstream = downstreamToggle.checked;
+                updateSynonymsBox(selectedExposureValue());
+            });
+        }
+
+        function getSynEntry(val) {
+            const lc = (val || '').toLowerCase().trim();
+            // 1. Direct match with key
+            let matchKey = Object.keys(synonymsMap).find(k => k.toLowerCase() === lc);
+            
+            // 2. Resolve to canonical key if the value is listed inside any core synonym list
+            if (!matchKey) {
+                matchKey = Object.keys(synonymsMap).find(k => {
+                    const entry = synonymsMap[k];
+                    if (!entry || !entry.core) return false;
+                    const coreTerms = entry.core.split(',').map(t => t.trim().toLowerCase());
+                    return coreTerms.includes(lc);
+                });
+            }
+            
+            // 3. Fallback to substring matching
+            if (!matchKey) {
+                matchKey = Object.keys(synonymsMap).find(k => lc.includes(k.toLowerCase()) || k.toLowerCase().includes(lc));
+            }
+            
+            if (!matchKey) return null;
+            const entry = synonymsMap[matchKey];
+            // Handle both legacy flat string and new dict format
+            if (typeof entry === 'string') return { core: entry, downstream: '' };
+            return entry;
+        }
+
+        function cleanAndNormalizeTerms(terms, val) {
+            const seen = new Set();
+            const result = [];
+            
+            // Helper to clean apostrophes and trim
+            const clean = (s) => (s || '').replace(/[’â€™Ã¢â‚¬â„¢]/g, "'").trim().toLowerCase();
+            const valClean = clean(val);
+            
+            terms.forEach(term => {
+                const cleaned = clean(term);
+                if (!cleaned || cleaned === valClean || seen.has(cleaned)) {
+                    return;
+                }
+                seen.add(cleaned);
+                
+                // Capitalize the term nicely for display
+                let formatted = term.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+                
+                // Keep some special acronyms uppercase
+                if (formatted.toLowerCase() === '5-htp') formatted = '5-HTP';
+                else if (formatted.toLowerCase() === 'bcaas') formatted = 'BCAAs';
+                else if (formatted.toLowerCase() === 'cbd') formatted = 'CBD';
+                else if (formatted.toLowerCase() === 'hmb') formatted = 'HMB';
+                else if (formatted.toLowerCase() === 'msm') formatted = 'MSM';
+                else if (formatted.toLowerCase() === 'nac') formatted = 'NAC';
+                
+                result.push(formatted);
+            });
+            
+            return result;
+        }
+
+        function updateSynonymsBox(val) {
+            if (!elements.synonymsBox || !elements.synonymsPills) return;
+            const entry = getSynEntry(val);
+            if (!entry && !val) {
+                elements.synonymsBox.style.display = 'none';
+                return;
+            }
+            
+            const primaryVal = val.trim();
+            const rawSynonyms = entry && entry.core ? entry.core.split(',') : [];
+            const cleanedSynonyms = cleanAndNormalizeTerms(rawSynonyms, primaryVal);
+            const coreTerms = [primaryVal].concat(cleanedSynonyms);
+            
+            const rawDownstream = entry && entry.downstream ? entry.downstream.split(',') : [];
+            const downstreamTerms = cleanAndNormalizeTerms(rawDownstream, primaryVal);
+            const rawExcluded = entry && entry.excluded ? entry.excluded.split(',') : [];
+            const excludedTerms = cleanAndNormalizeTerms(rawExcluded, primaryVal);
+
+            const corePills = coreTerms.map((t, i) => `<span style="
+                display:inline-block; padding: 3px 10px; border-radius: 20px;
+                font-size: 0.8rem; font-weight: ${i === 0 ? 700 : 400};
+                background: rgba(var(--primary-rgb), ${i === 0 ? '0.15' : '0.06'});
+                border: 1px solid rgba(var(--primary-rgb), ${i === 0 ? '0.45' : '0.2'});
+                color: #333;
+            ">${t}</span>`).join('');
+
+            const downstreamPills = downstreamTerms.map(t => `<span style="
+                display:inline-block; padding: 3px 10px; border-radius: 20px;
+                font-size: 0.8rem; font-weight: 400;
+                background: ${useDownstream ? 'rgba(100,100,100,0.07)' : 'rgba(200,200,200,0.07)'};
+                border: 1px solid rgba(150,150,150,${useDownstream ? '0.35' : '0.15'});
+                color: ${useDownstream ? '#555' : '#aaa'};
+                text-decoration: ${useDownstream ? 'none' : 'line-through'};
+            ">${t}</span>`).join('');
+
+            const excludedPills = excludedTerms.map(t => `<span style="
+                display:inline-block; padding: 3px 10px; border-radius: 20px;
+                font-size:0.8rem; font-weight:400;
+                background:rgba(153,27,27,0.05); border:1px solid rgba(153,27,27,0.2);
+                color:#991b1b; text-decoration:line-through;
+            ">${t}</span>`).join('');
+
+            const groupLabel = (source) => `<span style="font-size:0.7rem;color:#777;align-self:center;padding:0 4px;">${uiText(source)}</span>`;
+            const relatedGroup = downstreamPills ? groupLabel('Related — screened separately:') + downstreamPills : '';
+            const excludedGroup = excludedPills ? groupLabel('Excluded:') + excludedPills : '';
+
+            elements.synonymsPills.innerHTML = [corePills, relatedGroup, excludedGroup].filter(Boolean).join('<span style="font-size:0.7rem;color:#999;align-self:center;padding:0 4px;">|</span>');
+            elements.synonymsBox.style.display = (coreTerms.length > 0 || downstreamTerms.length > 0 || excludedTerms.length > 0) ? 'block' : 'none';
+        }
+
+        function getDropdownMatches(val) {
+            if (!val) return exposures.map(e => ({ label: uiText(e), value: e, hint: null }));
+
+            const lc = val.toLowerCase();
+            const results = [];
+            const seen = new Set();
+
+            exposures.forEach(exp => {
+                if (exp.toLowerCase().includes(lc) || uiText(exp).toLowerCase().includes(lc)) {
+                    results.push({ label: uiText(exp), value: exp, hint: null });
+                    seen.add(exp.toLowerCase());
+                }
+            });
+
+            // Also match against synonyms
+            Object.entries(synonymsMap).forEach(([key, entry]) => {
+                if (!entry) return;
+                const synStr = typeof entry === 'string' ? entry : [entry.core, entry.downstream].filter(Boolean).join(',');
+                const syns = synStr.split(',').map(s => s.trim()).filter(Boolean);
+                const matchedSyn = syns.find(s => s.toLowerCase().includes(lc));
+                if (!matchedSyn) return;
+
+                // Find the canonical exposure name (case-insensitive key match)
+                const canonical = exposures.find(e => e.toLowerCase() === key.toLowerCase()) || key;
+                if (!seen.has(canonical.toLowerCase())) {
+                    results.push({ label: uiText(canonical), value: canonical, hint: matchedSyn });
+                    seen.add(canonical.toLowerCase());
+                }
+            });
+
+            return results;
+        }
+
+        elements.exposure.addEventListener('input', () => {
+            const val = elements.exposure.value;
+            const storedCanonical = elements.exposure.dataset.canonicalExposure;
+            if (storedCanonical && val !== uiText(storedCanonical)) {
+                delete elements.exposure.dataset.canonicalExposure;
+            }
+            updateSynonymsBox(selectedExposureValue());
+            const matches = getDropdownMatches(val.toLowerCase ? val : val);
+
+            if (elements.exposureOptions) {
+                elements.exposureOptions.innerHTML = '';
+                if (matches.length > 0) {
+                    matches.forEach(match => {
+                        const div = document.createElement('div');
+                        if (match.hint) {
+                            div.innerHTML = `${match.label} <span class="notranslate" translate="no" style="font-size:0.8em; opacity:0.65; font-style:italic;">— ${match.hint}</span>`;
+                        } else {
+                            div.textContent = match.label;
+                        }
+                        div.addEventListener('click', () => {
+                            setSelectedExposure(match.value);
+                            elements.exposureOptions.style.display = 'none';
+                            updateSynonymsBox(match.value);
+                        });
+                        elements.exposureOptions.appendChild(div);
+                    });
+                    elements.exposureOptions.style.display = 'block';
+                } else {
+                    elements.exposureOptions.style.display = 'none';
+                }
+            }
+        });
+
+        elements.exposure.addEventListener('focus', () => {
+            elements.exposure.dispatchEvent(new Event('input'));
+        });
+
+        document.addEventListener('click', (e) => {
+            if (elements.exposureOptions && !elements.exposure.contains(e.target) && !elements.exposureOptions.contains(e.target)) {
+                elements.exposureOptions.style.display = 'none';
+            }
+        });
+    }
+
+    // Select All Logic (Fixed Nesting)
+    if (elements.selectAllCheckbox) {
+        elements.selectAllCheckbox.addEventListener('change', (e) => {
+            const checkboxes = document.querySelectorAll('.study-checkbox');
+            checkboxes.forEach(cb => cb.checked = e.target.checked);
+            if (!e.target.checked) {
+                pendingLocalePlotRefresh = false;
+                clearAnalysisPlots();
+            }
+        });
+    }
+
+    // Delegated Change Listener for Study Checkboxes
+    document.addEventListener('change', (e) => {
+        if (e.target && e.target.classList.contains('study-checkbox')) {
+            if (elements.selectAllCheckbox) {
+                const checkboxes = document.querySelectorAll('.study-checkbox');
+                const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
+                elements.selectAllCheckbox.checked = checkedCount === checkboxes.length;
+                elements.selectAllCheckbox.indeterminate = checkedCount > 0 && checkedCount < checkboxes.length;
+            }
+            if (!hasSelectedStudyRows()) {
+                pendingLocalePlotRefresh = false;
+                clearAnalysisPlots();
+            }
+        }
+    });
+
+    function firstStudyValue(study, keys) {
+        for (const key of keys) {
+            const value = study[key];
+            if (value !== undefined && value !== null && String(value).trim()) {
+                return String(value).trim();
+            }
+        }
+        return '';
+    }
+
+    function studyIdentifier(study, type) {
+        const isPmcid = type === 'PMCID';
+        const direct = firstStudyValue(study, isPmcid
+            ? ['PMCID', 'pmcid', 'PMC ID', 'pmc_id']
+            : ['PMID', 'pmid']);
+        const searchable = [
+            direct,
+            study.Study,
+            study.Reference,
+            study.Link,
+            study.full_text_url,
+            study['Full Text Link']
+        ].filter(Boolean).join(' ');
+        if (isPmcid) {
+            const match = searchable.match(/\bPMC\s*:?\s*(\d+)\b/i);
+            if (match) return `PMC${match[1]}`;
+            return /^\d+$/.test(direct) ? `PMC${direct}` : '';
+        }
+        if (direct) {
+            const directMatch = direct.match(/\d+/);
+            if (directMatch) return directMatch[0];
+        }
+        const match = searchable.match(/(?:\bPMID\s*:?\s*|pubmed\.ncbi\.nlm\.nih\.gov\/)(\d+)\b/i);
+        return match ? match[1] : '';
+    }
+
+    function csvCell(value) {
+        let text = value === undefined || value === null ? '' : String(value);
+        if (/^[\s]*[=+@]/.test(text) || (/^[\s]*-/.test(text) && Number.isNaN(Number(text)))) {
+            text = `'${text}`;
+        }
+        return `"${text.replace(/"/g, '""')}"`;
+    }
+
+    function exportStudiesToCsv() {
+        if (!currentStudies.length) {
+            alert(uiText('No studies to export.'));
+            return;
+        }
+        const columns = [
+            'Row', 'Selected', 'Study', 'PMID', 'PMCID', 'Effect Type', 'Effect Size',
+            'Lower CI', 'Upper CI', 'Sample Size', 'Cases', 'Estimated Cases',
+            'Quality Score', 'Verified', 'Exclusion Flags', 'Article', 'Comparison',
+            'Design', 'Timing', 'Continent', 'Ethnicity', 'Exposure Measurement', 'Journal', 'Year', 'Link'
+        ].map(column => uiText(column));
+        const rows = currentStudies.map((study, index) => {
+            const checkbox = document.querySelector(`.study-checkbox[data-index="${index}"]`);
+            return [
+                index + 1,
+                uiText(checkbox && checkbox.checked ? 'Yes' : 'No'),
+                study.Study,
+                studyIdentifier(study, 'PMID'),
+                studyIdentifier(study, 'PMCID'),
+                study['Effect Type'],
+                study['Effect Size'],
+                study['Lower CI'],
+                study['Upper CI'],
+                study.Participants || study['Sample Size'],
+                study.Cases,
+                study['Estimated Cases'],
+                study['Quality Score'],
+                study.verifications || 0,
+                study.exclusion_flags || 0,
+                study.Reference,
+                localizedStudyValue(study.comparison_type, 'comparison_type'),
+                localizedStudyValue(study.Design, 'design'),
+                localizedStudyValue(study.Timing, 'timing'),
+                localizedStudyValue(study.Continent, 'continent'),
+                localizedStudyValue(study.Ethnicity || study.ethnicity || 'Not reported', 'ethnicity'),
+                localizedStudyValue(study.exposure_measurement_type || 'unclear', 'exposure_measurement_type'),
+                study.Journal,
+                study.Year,
+                study.Link
+            ];
+        });
+        const csv = [columns, ...rows].map(row => row.map(csvCell).join(',')).join('\r\n');
+        const blob = new Blob([`\uFEFF${csv}`], { type: 'text/csv;charset=utf-8' });
+        const scope = [selectedDiseaseValue(), selectedExposureValue()]
+            .filter(Boolean)
+            .join('_')
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '_')
+            .replace(/^_+|_+$/g, '');
+        const downloadUrl = URL.createObjectURL(blob);
+        const anchor = document.createElement('a');
+        anchor.href = downloadUrl;
+        anchor.download = `metagut_extracted_studies${scope ? `_${scope}` : ''}.csv`;
+        anchor.style.display = 'none';
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+        setTimeout(() => URL.revokeObjectURL(downloadUrl), 0);
+    }
+
+    // Select All / Export / Deselect All Buttons
+    if (elements.selectAllBtn) {
+        elements.selectAllBtn.addEventListener('click', () => {
+            const checkboxes = document.querySelectorAll('.study-checkbox');
+            checkboxes.forEach(cb => cb.checked = true);
+            if (elements.selectAllCheckbox) {
+                elements.selectAllCheckbox.checked = true;
+                elements.selectAllCheckbox.indeterminate = false;
+            }
+        });
+    }
+    if (elements.exportStudiesBtn) {
+        elements.exportStudiesBtn.addEventListener('click', exportStudiesToCsv);
+    }
+    if (elements.deselectAllBtn) {
+        elements.deselectAllBtn.addEventListener('click', () => {
+            const checkboxes = document.querySelectorAll('.study-checkbox');
+            checkboxes.forEach(cb => cb.checked = false);
+            if (elements.selectAllCheckbox) {
+                elements.selectAllCheckbox.checked = false;
+                elements.selectAllCheckbox.indeterminate = false;
+            }
+            pendingLocalePlotRefresh = false;
+            clearAnalysisPlots();
+        });
+    }
+
+    // Filtering
+    if (elements.filterTiming) elements.filterTiming.addEventListener('change', applyFilters);
+    if (elements.filterMinCases) elements.filterMinCases.addEventListener('input', renderStudiesTable);
+    if (elements.filterStage) elements.filterStage.addEventListener('change', applyFilters);
+    if (elements.filterQuality) elements.filterQuality.addEventListener('change', applyFilters);
+    if (elements.filterMeasure) elements.filterMeasure.addEventListener('change', applyFilters);
+    if (elements.filterExposureType) {
+        elements.filterExposureType.addEventListener('change', () => {
+            applyFilters();
+            if (elements.updateBtn) {
+                elements.updateBtn.click();
+            }
+        });
+    }
+
+    function applyFilters() {
+        const timing = elements.filterTiming ? elements.filterTiming.value : 'All';
+        const stage = elements.filterStage ? elements.filterStage.value : 'All';
+        const quality = elements.filterQuality ? elements.filterQuality.value : 'All';
+        const measure = elements.filterMeasure ? elements.filterMeasure.value : 'All';
+        const exposureType = elements.filterExposureType ? elements.filterExposureType.value : 'Anything';
+
+        currentStudies = allStudies.filter(study => {
+            if (timing !== 'All') {
+                if (timing === 'Clinical Trials') {
+                    if (study.Design !== 'Clinical Trials') return false;
+                } else if (study.Timing !== timing) {
+                    return false;
+                }
+            }
+            if (stage !== 'All' && study.Stage !== stage) return false;
+            if (quality === 'Moderate+') {
+                const score = (study['Quality Score'] || 'Fair');
+                if (score !== 'Good' && score !== 'Moderate') return false;
+            } else if (quality !== 'All' && quality !== 'Fair+' && (study['Quality Score'] || 'Fair') !== quality) return false;
+            if (measure !== 'All' && (study['Effect Type'] || '').toUpperCase() !== measure) return false;
+            
+            const studyExpType = study.exposure_measurement_type || 'unclear';
+            if (exposureType === 'Dietary intake only') {
+                if (studyExpType !== 'dietary_intake') return false;
+            } else if (exposureType === 'Human biospecimen only') {
+                if (studyExpType !== 'human_biospecimen') return false;
+            }
+            return true;
+        });
+
+        sortCurrentStudies();
+        renderStudiesTable();
+    }
+
+    function formatLifetimeIncidence(value) {
+        const numericValue = Number(value);
+        return Number.isFinite(numericValue) ? numericValue.toFixed(3) : '';
+    }
+
+    function setDiseaseMenuOpen(isOpen) {
+        if (!elements.diseaseMenu || !elements.diseaseTrigger) return;
+        elements.diseaseMenu.classList.toggle('hidden', !isOpen);
+        elements.diseaseTrigger.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    function selectDiseaseScope(scope, optionButton, closeAfterSelect = true) {
+        if (!scope || !elements.disease) return;
+        const incidence = Number(scope.incidence_percent);
+        elements.disease.value = scope.value;
+        elements.disease.dataset.incidencePercent = Number.isFinite(incidence) ? String(incidence) : '';
+        elements.disease.dataset.scopeLabel = scope.label;
+        elements.disease.dataset.scopeLevel = Array.isArray(scope.children) && scope.children.length > 0 ? 'category' : 'subtype';
+        if (elements.diseaseTriggerLabel) {
+            elements.diseaseTriggerLabel.removeAttribute('data-i18n');
+            elements.diseaseTriggerLabel.textContent = uiText(scope.label);
+        }
+
+        if (elements.diseaseMenu) {
+            elements.diseaseMenu.querySelectorAll('.disease-option').forEach(button => {
+                const isSelected = button === optionButton;
+                button.classList.toggle('is-selected', isSelected);
+                button.setAttribute('aria-selected', String(isSelected));
+            });
+        }
+
+        updateBaselineIncidence();
+        elements.disease.dispatchEvent(new Event('change', { bubbles: true }));
+        if (closeAfterSelect) setDiseaseMenuOpen(false);
+    }
+
+    function initializeDiseaseScopeSelector(payload) {
+        if (!elements.diseaseMenu || !elements.diseaseTrigger || !elements.diseaseTree) return;
+        const scopes = payload && Array.isArray(payload.scopes) ? payload.scopes : [];
+        elements.diseaseMenu.replaceChildren();
+
+        if (scopes.length === 0) {
+            if (elements.diseaseTriggerLabel) {
+                elements.diseaseTriggerLabel.textContent = uiText('No disease scopes available');
+            }
+            elements.diseaseTrigger.disabled = true;
+            return;
+        }
+
+        const optionButtons = [];
+        scopes.forEach((scope, siteIndex) => {
+            const siteContainer = document.createElement('div');
+            siteContainer.className = 'disease-site';
+
+            const categoryButton = document.createElement('button');
+            categoryButton.type = 'button';
+            categoryButton.className = 'disease-option disease-category';
+            categoryButton.setAttribute('role', 'treeitem');
+            categoryButton.setAttribute('aria-selected', 'false');
+            categoryButton.dataset.scopeValue = scope.value;
+
+            const children = Array.isArray(scope.children) ? scope.children : [];
+            const chevron = document.createElement('span');
+            chevron.className = 'disease-category-chevron';
+            chevron.setAttribute('aria-hidden', 'true');
+            chevron.textContent = children.length > 0 ? '▶' : '';
+
+            const categoryLabel = document.createElement('span');
+            categoryLabel.className = 'disease-option-label';
+            categoryLabel.textContent = uiText(scope.label);
+
+            const categoryRate = document.createElement('span');
+            categoryRate.className = 'disease-option-rate';
+            categoryRate.textContent = `${formatLifetimeIncidence(scope.incidence_percent)}%`;
+
+            categoryButton.append(chevron, categoryLabel, categoryRate);
+            siteContainer.appendChild(categoryButton);
+            optionButtons.push({ scope, button: categoryButton });
+
+            if (children.length > 0) {
+                const childrenId = `disease-children-${siteIndex}`;
+                const childrenContainer = document.createElement('div');
+                childrenContainer.id = childrenId;
+                childrenContainer.className = 'disease-children hidden';
+                childrenContainer.setAttribute('role', 'group');
+                categoryButton.setAttribute('aria-expanded', 'false');
+                categoryButton.setAttribute('aria-controls', childrenId);
+
+                children.forEach(child => {
+                    const childButton = document.createElement('button');
+                    childButton.type = 'button';
+                    childButton.className = 'disease-option disease-subtype';
+                    childButton.setAttribute('role', 'treeitem');
+                    childButton.setAttribute('aria-selected', 'false');
+                    childButton.dataset.scopeValue = child.value;
+
+                    const childLabel = document.createElement('span');
+                    childLabel.className = 'disease-option-label';
+                    childLabel.textContent = uiText(child.label);
+
+                    const childRate = document.createElement('span');
+                    childRate.className = 'disease-option-rate';
+                    childRate.textContent = `${formatLifetimeIncidence(child.incidence_percent)}%`;
+
+                    childButton.append(childLabel, childRate);
+                    childButton.addEventListener('click', event => {
+                        event.stopPropagation();
+                        selectDiseaseScope(child, childButton, true);
+                    });
+                    childrenContainer.appendChild(childButton);
+                    optionButtons.push({ scope: child, button: childButton });
+                });
+
+                categoryButton.addEventListener('click', event => {
+                    event.stopPropagation();
+                    const shouldExpand = childrenContainer.classList.contains('hidden');
+                    elements.diseaseMenu.querySelectorAll('.disease-category[aria-expanded]').forEach(button => {
+                        button.setAttribute('aria-expanded', 'false');
+                    });
+                    elements.diseaseMenu.querySelectorAll('.disease-children').forEach(group => {
+                        group.classList.add('hidden');
+                    });
+                    if (shouldExpand) {
+                        categoryButton.setAttribute('aria-expanded', 'true');
+                        childrenContainer.classList.remove('hidden');
+                    }
+                    selectDiseaseScope(scope, categoryButton, false);
+                });
+                siteContainer.appendChild(childrenContainer);
+            } else {
+                categoryButton.addEventListener('click', event => {
+                    event.stopPropagation();
+                    selectDiseaseScope(scope, categoryButton, true);
+                });
+            }
+
+            elements.diseaseMenu.appendChild(siteContainer);
+        });
+
+        const initialValue = elements.disease.value;
+        const initialOption = optionButtons.find(item => item.scope.value === initialValue) || optionButtons[0];
+        selectDiseaseScope(initialOption.scope, initialOption.button, false);
+
+        if (elements.diseaseTree.dataset.initialized !== 'true') {
+            elements.diseaseTrigger.addEventListener('click', event => {
+                event.stopPropagation();
+                const isOpen = !elements.diseaseMenu.classList.contains('hidden');
+                setDiseaseMenuOpen(!isOpen);
+            });
+            elements.diseaseTrigger.addEventListener('keydown', event => {
+                if (event.key === 'ArrowDown') {
+                    event.preventDefault();
+                    setDiseaseMenuOpen(true);
+                    elements.diseaseMenu.querySelector('.disease-category')?.focus();
+                }
+            });
+            elements.diseaseMenu.addEventListener('keydown', event => {
+                if (event.key === 'Escape') {
+                    event.preventDefault();
+                    setDiseaseMenuOpen(false);
+                    elements.diseaseTrigger.focus();
+                }
+            });
+            document.addEventListener('click', event => {
+                if (!elements.diseaseTree.contains(event.target)) {
+                    setDiseaseMenuOpen(false);
+                }
+            });
+            elements.diseaseTree.dataset.initialized = 'true';
+        }
+    }
+
+    function getBaselineRisk() {
+        if (!elements.pooledIncidence) return null;
+        const percent = parseFloat(elements.pooledIncidence.value);
+        if (!Number.isFinite(percent) || percent <= 0 || percent >= 100) return null;
+        return percent / 100;
+    }
+
+    function updateBaselineIncidence() {
+        if (!elements.pooledIncidence || !elements.disease) return;
+        const incidence = Number(elements.disease.dataset.incidencePercent);
+        elements.pooledIncidence.value = formatLifetimeIncidence(incidence);
+        applyResultMeasureTransformation();
+        updatePooledPowerAnalysis();
+    }
+
+    if (elements.disease) {
+        elements.disease.addEventListener('change', updateBaselineIncidence);
+        updateBaselineIncidence();
+    }
+
+    if (elements.analyzeBtn) {
+        elements.analyzeBtn.addEventListener('click', () => runAnalysis());
+    }
+
+    // Run Analysis Function
+    async function runAnalysis() {
+        const disease = selectedDiseaseValue();
+        const exposure = selectedExposureValue();
+        const outcome = elements.outcome.value;
+        const analysisLocale = uiLocale();
+
+        if (!disease || !exposure) {
+            alert(uiText('Please enter both disease and exposure.'));
+            return;
+        }
+
+        elements.loading.classList.remove('hidden');
+        elements.results.classList.add('hidden');
+        elements.errorMsg.classList.add('hidden');
+
+        try {
+            const response = await fetch('/analyze', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    disease,
+                    exposure,
+                    outcome,
+                    exclude_meta: true,
+                    use_downstream: useDownstream,
+                    force_refresh: false,
+                    locale: analysisLocale
+                })
+            });
+
+            let data;
+            try {
+                data = await response.json();
+            } catch (jsonErr) {
+                // Ignore json parse error if not JSON
+            }
+
+            if (!response.ok) {
+                const errMsg = (data && data.error)
+                    ? uiText(data.error)
+                    : uiText('Server returned {status}: {text}', {
+                        status: response.status,
+                        text: response.statusText
+                    });
+                throw new Error(errMsg);
+            }
+
+            if (data && data.error) {
+                elements.errorMsg.textContent = uiText(data.error);
+                elements.errorMsg.classList.remove('hidden');
+            } else {
+                allStudies = data.studies;
+                lastAnalysisContext = { disease, exposure };
+
+                currentStudies = [...data.studies];
+                sortCurrentStudies();
+                updateResultsUI(data, { disease, exposure }, currentStudies.length, analysisLocale);
+                renderStudiesTable();
+                elements.results.classList.remove('hidden');
+
+                // Auto-trigger Update Analysis so only selected studies are included
+                if (elements.updateBtn) {
+                    setTimeout(() => elements.updateBtn.click(), 500);
+                }
+            }
+        } catch (e) {
+            elements.errorMsg.textContent = uiText(
+                'Error: {message}. Please check your connection and server status.',
+                { message: e.message }
+            );
+            elements.errorMsg.classList.remove('hidden');
+            console.error("Analyze error:", e);
+        } finally {
+            elements.loading.classList.add('hidden');
+        }
+    }
+
+    // Update (Re-analyze) Logic
+    if (elements.updateBtn) {
+        elements.updateBtn.addEventListener('click', async () => {
+            const checkboxes = document.querySelectorAll('.study-checkbox');
+            const selectedStudies = [];
+
+            checkboxes.forEach((cb) => {
+                if (cb.checked) {
+                    const idx = cb.getAttribute('data-index');
+                    selectedStudies.push(currentStudies[idx]);
+                }
+            });
+
+            if (selectedStudies.length === 0) {
+                alert(uiText('Please select at least one study.'));
+                return;
+            }
+
+            elements.updateBtn.textContent = uiText('Updating...');
+            elements.updateBtn.disabled = true;
+            const requestLocale = uiLocale();
+
+            try {
+                const res = await fetch('/reanalyze', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        studies: selectedStudies,
+                        disease: selectedDiseaseValue(),
+                        exposure: selectedExposureValue(),
+                        outcome: elements.outcome ? elements.outcome.value : 'Incidence',
+                        exclude_meta: true,
+                        locale: requestLocale
+                    })
+                });
+
+                const data = await res.json();
+                if (data.error) alert(uiText(data.error));
+                else if (!hasSelectedStudyRows()) {
+                    pendingLocalePlotRefresh = false;
+                    clearAnalysisPlots();
+                } else if (requestLocale !== uiLocale()) {
+                    // Do not flash a just-completed prior-language plot while
+                    // the follow-up localized reanalysis is being scheduled.
+                    pendingLocalePlotRefresh = true;
+                } else {
+                    updateResultsUI(
+                        data,
+                        { disease: selectedDiseaseValue(), exposure: selectedExposureValue() },
+                        selectedStudies.length,
+                        requestLocale
+                    );
+                }
+            } catch (e) {
+                console.error("Update error:", e);
+                alert(uiText('Failed to update analysis.'));
+            } finally {
+                elements.updateBtn.textContent = uiText('Update Analysis');
+                elements.updateBtn.disabled = false;
+                const shouldRefreshLocalePlots = pendingLocalePlotRefresh || requestLocale !== uiLocale();
+                pendingLocalePlotRefresh = false;
+                if (shouldRefreshLocalePlots && hasSelectedStudyRows()) {
+                    window.setTimeout(() => elements.updateBtn.click(), 0);
+                } else if (!hasSelectedStudyRows()) {
+                    clearAnalysisPlots();
+                }
+            }
+        });
+    }
+
+    // Render Table
+    function renderStudiesTable(selectedStudySnapshot = null) {
+        if (!elements.studiesTbody) return;
+        elements.studiesTbody.innerHTML = '';
+
+        currentStudies.forEach((study, index) => {
+            const tr = document.createElement('tr');
+            const outcomeTerm = uiText(elements.outcome && elements.outcome.value === 'Survival' ? 'Events' : 'Cases');
+
+            if (study.verification_status === 'review_requested') tr.style.backgroundColor = '#fff8e1';
+
+
+            // Checkbox logic
+            const rawCases = String(study['Cases'] !== undefined && study['Cases'] !== null ? study['Cases'] : '').replace(/,/g, '');
+            const casesVal = parseInt(rawCases);
+            
+            let estCasesVal = parseInt(study['Estimated Cases']);
+            if (isNaN(estCasesVal)) {
+                const totalN = parseInt(String(study.Participants || study['Sample Size'] || '').replace(/,/g, ''));
+                if (!isNaN(totalN)) {
+                    const prev = getBaselineRisk();
+                    if (prev !== null) {
+                        estCasesVal = Math.round(totalN * prev);
+                        study['Estimated Cases'] = estCasesVal; // Cache it dynamically
+                    }
+                }
+            }
+            const finalCasesVal = !isNaN(casesVal) ? casesVal : (!isNaN(estCasesVal) ? estCasesVal : NaN);
+            const isARR = (study['Effect Type'] || '').toUpperCase() === 'ARR';
+            const minCases = elements.filterMinCases ? (parseInt(elements.filterMinCases.value) || 0) : 50;
+            const eligibleByDefault = !isARR && !isNaN(finalCasesVal) && finalCasesVal > minCases;
+            const isChecked = selectedStudySnapshot instanceof Set
+                ? (selectedStudySnapshot.has(study) ? 'checked' : '')
+                : (eligibleByDefault ? 'checked' : '');
+
+            // Build Exclusion Reason Title
+            let unselectedReason = "";
+            if (!isChecked) {
+                if (isARR) unselectedReason = uiText('Excluded: Effect type is ARR');
+                else if (isNaN(finalCasesVal)) unselectedReason = uiText('Excluded: Cases not specified or invalid');
+                else if (finalCasesVal <= minCases) {
+                    const isEst = isNaN(casesVal);
+                    unselectedReason = uiText('Excluded: Cases ≤ {minimum}{estimated}', {
+                        minimum: minCases,
+                        estimated: isEst ? uiText(' (estimated)') : ''
+                    });
+                }
+            }
+
+            // Build Quality Hover Details
+            let qualityDetails = uiText(study['Quality Score'] || 'Fair');
+            if (study.JBI && typeof study.JBI === 'object') {
+                const answers = Object.entries(study.JBI)
+                    .sort(([a], [b]) => {
+                        const numA = parseInt(a.replace(/[^0-9]/g, '')) || 0;
+                        const numB = parseInt(b.replace(/[^0-9]/g, '')) || 0;
+                        return numA - numB;
+                    })
+                    .map(([q, ans]) => `${q.toUpperCase()}: ${uiText(String(ans))}`)
+                    .join('\n');
+                qualityDetails += `\n\n${uiText('JBI Assessment:')}\n${answers}`;
+            }
+
+            tr.title = ""; // Removed whole-row tooltip
+            if (study.verification_status === 'review_requested') {
+                tr.style.backgroundColor = '#fff8e1';
+            } else if (!isChecked) {
+                tr.style.opacity = '0.6'; // Make initially excluded rows look slightly faded
+                tr.style.backgroundColor = 'rgba(200, 200, 200, 0.15)';
+            }
+
+            tr.innerHTML = `
+                <td style="text-align: center; padding: 0.75rem; vertical-align: middle;">
+                    <button class="expand-btn" data-index="${index}" style="background: none; border: none; color: var(--primary); padding: 0; cursor: pointer; font-size: 1.1rem; width: 100%; display: flex; align-items: center; justify-content: center; transition: transform 0.2s;" onclick="window.toggleStudyDetails(${index}, this)">▶</button>
+                </td>
+                <td><input type="checkbox" class="study-checkbox" data-index="${index}" ${isChecked}></td>
+                <td>${index + 1}</td>
+                <td title="${unselectedReason}">
+                    <a href="${study.Link}" target="_blank" class="notranslate" translate="no" style="color: var(--primary); text-decoration: none; font-weight: 800;">
+                        ${(() => {
+                            let parts = study.Study.split(' ');
+                            let first = parts[0].toLowerCase();
+                            if (first === 'van' || first === 'de' || first === 'la' || first === 'al') {
+                                let nameParts = [];
+                                for (let p of parts) {
+                                    if (p === 'et' || p.startsWith('(')) break;
+                                    nameParts.push(p);
+                                }
+                                if (nameParts.length > 1) nameParts.pop();
+                                return nameParts.join(' ') + ' et al.';
+                            }
+                            return parts[0] + ' et al.';
+                        })()}
+                    </a>
+                </td>
+                <td>
+                    <div style="display: flex; flex-direction: column; gap: 2px;">
+                        <div style="display: flex; align-items: center; gap: 2px;">
+                            <span class="notranslate" translate="no" style="font-size: 0.7em; min-width: 20px;">${study['Effect Type'] || 'OR'}</span>
+                            <input type="number" step="0.001" value="${parseFloat(study['Effect Size'] || 1).toFixed(3)}" 
+                                   style="width: 60px; font-size: 0.8em;"
+                                   onchange="currentStudies[${index}]['Effect Size'] = parseFloat(this.value)">
+                        </div>
+                        ${(() => {
+                            const es = parseFloat(study['Effect Size']);
+                            const type = (study['Effect Type'] || 'OR').toUpperCase();
+                            if (!isNaN(es)) {
+                                const p0 = getBaselineRisk();
+                                if (p0 === null) return '';
+                                const pctText = (p0 * 100).toFixed(1).replace('.0', '') + '%';
+                                if (type === 'OR' || type === 'ODDS RATIO') {
+                                    const rr = es / (1 - p0 + (p0 * es));
+                                    return `<div style="font-size: 0.65em; color: #777; padding-left: 2px;" title="${uiText('Estimated Relative Risk (assuming {risk} baseline risk)', { risk: pctText })}">${uiText('Est. RR:')} <span class="notranslate" translate="no">${rr.toFixed(3)}</span></div>`;
+                                } else if (type === 'HR' || type === 'HAZARD RATIO') {
+                                    const rr = (1 / p0) * (1 - Math.exp(es * Math.log(1 - p0)));
+                                    return `<div style="font-size: 0.65em; color: #777; padding-left: 2px;" title="${uiText('Estimated Relative Risk (assuming {risk} baseline risk)', { risk: pctText })}">${uiText('Est. RR:')} <span class="notranslate" translate="no">${rr.toFixed(3)}</span></div>`;
+                                }
+                            }
+                            return '';
+                        })()}
+                    </div>
+                </td>
+                <td>
+                    <div style="display: flex; gap: 2px;">
+                        <input type="number" step="0.001" value="${parseFloat(study['Lower CI'] || 0.5).toFixed(3)}" style="width: 50px; font-size: 0.8em;" onchange="currentStudies[${index}]['Lower CI'] = parseFloat(this.value)">
+                        <input type="number" step="0.001" value="${parseFloat(study['Upper CI'] || 1.5).toFixed(3)}" style="width: 50px; font-size: 0.8em;" onchange="currentStudies[${index}]['Upper CI'] = parseFloat(this.value)">
+                    </div>
+                </td>
+                <td>
+                    <div style="display:flex; flex-direction:column; gap:3px;">
+                        <div style="display:flex; align-items:center; gap:3px; font-size:0.75em;">
+                            <span style="opacity:0.65;">N:</span>
+                            <input type="number" step="1" value="${parseInt(String(study.Participants || study['Sample Size'] || '').replace(/,/g,'')||0) || ''}"
+                                   style="width:68px; font-size:0.95em;"
+                                   onchange="currentStudies[${index}]['Sample Size'] = parseInt(this.value); currentStudies[${index}]['Participants'] = parseInt(this.value);">
+                        </div>
+                        <div style="display:flex; align-items:center; gap:3px; font-size:0.75em;">
+                            <span style="opacity:0.65;">${outcomeTerm}:</span>
+                            <input type="number" step="1" 
+                                   value="${study.Cases !== undefined && study.Cases !== null ? parseInt(String(study.Cases).replace(/,/g,'')) : ''}"
+                                   placeholder="${study['Estimated Cases'] !== undefined && study['Estimated Cases'] !== null ? uiText('est. {count}', { count: study['Estimated Cases'] }) : ''}"
+                                   style="width:68px; font-size:0.95em;"
+                                   onchange="(function(inp, idx){
+                                        const v = parseInt(inp.value);
+                                        currentStudies[idx]['Cases'] = isNaN(v) ? inp.value : v;
+                                        const est = parseInt(currentStudies[idx]['Estimated Cases']);
+                                        const finalVal = !isNaN(v) ? v : (!isNaN(est) ? est : NaN);
+                                        const minC = document.getElementById('filter-min-cases') ? (parseInt(document.getElementById('filter-min-cases').value)||0) : 50;
+                                        const cb = document.querySelector('.study-checkbox[data-index=\''+idx+'\']');
+                                        const row = cb ? cb.closest('tr') : null;
+                                        if(cb){
+                                            const shouldCheck = !isNaN(finalVal) && finalVal > minC;
+                                            cb.checked = shouldCheck;
+                                            if(row){ row.style.opacity = shouldCheck ? '' : '0.6'; row.style.backgroundColor = shouldCheck ? '' : 'rgba(200,200,200,0.15)'; }
+                                        }
+                                    })(this, ${index})">
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    <div class="quality-badge quality-${(study['Quality Score'] || 'fair').toLowerCase()}" 
+                         title="${qualityDetails}"
+                         style="font-size: 0.7rem; padding: 2px 6px; border-radius: 12px; color: white; cursor: help;">
+                         ${uiText(study['Quality Score'] || 'Fair')}
+                    </div>
+                </td>
+                <td>
+                    <button onclick="window.verifyStudy('${study.PMID}', this)" style="cursor: pointer;">✓ ${study.verifications || 0}</button>
+                </td>
+                <td>
+                    <button onclick="window.excludeStudy('${study.PMID}', this)" 
+                            style="cursor: pointer; background: ${(study.exclusion_flags || 0) > 0 ? '#f57c00' : '#6c757d'}; color: white; border: none; padding: 2px 8px; border-radius: 4px;"
+                            title="${uiText('Flag for developer review (2 flags email developers; results do not change)')}">
+                        ⚑ ${study.exclusion_flags || 0}
+                    </button>
+                </td>
+                <td class="notranslate" translate="no" style="font-size: 0.75em;" title="${unselectedReason}">${study.Reference || '-'}</td>
+                <td style="font-size: 0.75em;" title="${unselectedReason}">
+                    <b>${uiText('Context:')}</b> ${localizedStudyValue(study.comparison_type, 'comparison_type')}<br>
+                    <b>${uiText('Design:')}</b> ${localizedStudyValue(study.Design, 'design')}<br>
+                    <b>${uiText('Timing:')}</b> ${localizedStudyValue(study.Timing, 'timing')}<br>
+                    <b>${uiText('Location:')}</b> ${localizedStudyValue(study.Continent, 'continent')}<br>
+                    <b>${uiText('Ethnicity:')}</b> ${localizedStudyValue(study.Ethnicity || study.ethnicity || 'Not reported', 'ethnicity')}<br>
+                    <b>${uiText('Exposure quantification:')}</b><br>
+                    <select onchange="currentStudies[${index}]['exposure_measurement_type'] = this.value; (function(selectEl) {
+                        const val = selectEl.value;
+                        if (val === 'dietary_intake') selectEl.style.color = '#2e7d32';
+                        else if (val === 'human_biospecimen') selectEl.style.color = 'var(--primary)';
+                        else selectEl.style.color = '#e65100';
+                    })(this)" style="font-weight: bold; border: 1px solid #ccc; border-radius: 4px; padding: 2px; font-size: 0.8em; max-width: 100%; box-sizing: border-box; color: ${
+                        (() => {
+                            const t = study.exposure_measurement_type || 'unclear';
+                            if (t === 'dietary_intake') return '#2e7d32';
+                            if (t === 'human_biospecimen') return 'var(--primary)';
+                            return '#e65100';
+                        })()
+                    }">
+                        <option value="unclear" ${(!study.exposure_measurement_type || study.exposure_measurement_type === 'unclear') ? 'selected' : ''}>${uiText('Unclear')}</option>
+                        <option value="dietary_intake" ${study.exposure_measurement_type === 'dietary_intake' ? 'selected' : ''}>${uiText('Dietary')}</option>
+                        <option value="human_biospecimen" ${study.exposure_measurement_type === 'human_biospecimen' ? 'selected' : ''}>${uiText('Biospecimen')}</option>
+                    </select>
+                </td>
+                <td class="notranslate" translate="no" style="font-size: 0.75em;" title="${unselectedReason}">${study.Journal || '-'}</td>
+                <td class="notranslate" translate="no" style="font-size: 0.75em;" title="${unselectedReason}">${study.Year || '-'}</td>
+            `;
+
+            // Build Details row
+            const detailsTr = document.createElement('tr');
+            detailsTr.className = 'details-row hidden';
+            detailsTr.id = `details-row-${index}`;
+            if (study.verification_status === 'review_requested') detailsTr.style.backgroundColor = '#fff8e1';
+            else if (!isChecked) detailsTr.style.backgroundColor = 'rgba(200, 200, 200, 0.15)';
+            else detailsTr.style.backgroundColor = '#fafafa';
+
+            // Get supporting text dictionary safely
+            const est = study.extraction_supporting_text || {
+                "sample_size": "",
+                "effect_size": "",
+                "effect_direction": "",
+                "p_value": "",
+                "confidence_interval": "",
+                "outcome_definition": "",
+                "exposure_definition": ""
+            };
+            const snippetValue = (value) => value
+                ? `<span class="notranslate" translate="no">"${value}"</span>`
+                : `<i>${uiText('Not available')}</i>`;
+
+            detailsTr.innerHTML = `
+                <td colspan="14" style="padding: 1.25rem 2rem; border-bottom: 1px solid var(--border);">
+                    <div class="snippets-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; border-left: 4px solid var(--primary); padding-left: 1.25rem; margin-left: 0.5rem;">
+                        <div class="snippet-item" style="display: flex; flex-direction: column; gap: 0.25rem;">
+                            <span style="font-weight: 700; color: #555; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em;">${uiText('Exposure Measurement Explanation')}</span>
+                            <span style="font-size: 0.88rem; font-style: italic; color: #111; line-height: 1.45;">${snippetValue(study.exposure_measurement_supporting_text)}</span>
+                        </div>
+                        <div class="snippet-item" style="display: flex; flex-direction: column; gap: 0.25rem;">
+                            <span style="font-weight: 700; color: #555; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em;">${uiText('Sample Size Quote')}</span>
+                            <span style="font-size: 0.88rem; font-style: italic; color: #111; line-height: 1.45;">${snippetValue(est.sample_size)}</span>
+                        </div>
+                        <div class="snippet-item" style="display: flex; flex-direction: column; gap: 0.25rem;">
+                            <span style="font-weight: 700; color: #555; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em;">${uiText('Effect Size Quote')}</span>
+                            <span style="font-size: 0.88rem; font-style: italic; color: #111; line-height: 1.45;">${snippetValue(est.effect_size)}</span>
+                        </div>
+                        <div class="snippet-item" style="display: flex; flex-direction: column; gap: 0.25rem;">
+                            <span style="font-weight: 700; color: #555; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em;">${uiText('Effect Direction Quote')}</span>
+                            <span style="font-size: 0.88rem; font-style: italic; color: #111; line-height: 1.45;">${snippetValue(est.effect_direction)}</span>
+                        </div>
+                        <div class="snippet-item" style="display: flex; flex-direction: column; gap: 0.25rem;">
+                            <span style="font-weight: 700; color: #555; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em;">${uiText('P-Value Quote')}</span>
+                            <span style="font-size: 0.88rem; font-style: italic; color: #111; line-height: 1.45;">${snippetValue(est.p_value)}</span>
+                        </div>
+                        <div class="snippet-item" style="display: flex; flex-direction: column; gap: 0.25rem;">
+                            <span style="font-weight: 700; color: #555; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em;">${uiText('Confidence Interval Quote')}</span>
+                            <span style="font-size: 0.88rem; font-style: italic; color: #111; line-height: 1.45;">${snippetValue(est.confidence_interval)}</span>
+                        </div>
+                        <div class="snippet-item" style="display: flex; flex-direction: column; gap: 0.25rem;">
+                            <span style="font-weight: 700; color: #555; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em;">${uiText('Outcome Definition Quote')}</span>
+                            <span style="font-size: 0.88rem; font-style: italic; color: #111; line-height: 1.45;">${snippetValue(est.outcome_definition)}</span>
+                        </div>
+                        <div class="snippet-item" style="display: flex; flex-direction: column; gap: 0.25rem;">
+                            <span style="font-weight: 700; color: #555; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em;">${uiText('Exposure Definition Quote')}</span>
+                            <span style="font-size: 0.88rem; font-style: italic; color: #111; line-height: 1.45;">${snippetValue(est.exposure_definition)}</span>
+                        </div>
+                    </div>
+                </td>
+            `;
+
+            elements.studiesTbody.appendChild(tr);
+            elements.studiesTbody.appendChild(detailsTr);
+        });
+        updateSortIcons();
+    }
+
+    // Toggle details row visibility
+    window.toggleStudyDetails = (index, btn) => {
+        const detailsRow = document.getElementById(`details-row-${index}`);
+        if (!detailsRow) return;
+        
+        if (detailsRow.classList.contains('hidden')) {
+            detailsRow.classList.remove('hidden');
+            btn.textContent = '▼';
+            btn.style.color = 'var(--primary-hover)';
+        } else {
+            detailsRow.classList.add('hidden');
+            btn.textContent = '▶';
+            btn.style.color = 'var(--primary)';
+        }
+    };
+
+    // Verify Study (attached to window for inline onclick)
+    window.verifyStudy = async (pmid, btn) => {
+        if (!pmid) return;
+        const study = currentStudies.find(s => String(s.PMID) === String(pmid));
+        const disease = selectedDiseaseValue();
+        const exposure = selectedExposureValue();
+        const outcome = elements.outcome.value;
+        
+        try {
+            const res = await fetch('/verify', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ pmid, study_data: study, disease, exposure, outcome })
+            });
+            if (res.ok) {
+                const data = await res.json();
+                btn.textContent = `✓ ${data.count}`;
+                if (study) study.verifications = data.count;
+                if (data.review_requested) {
+                    if (study) study.verification_status = 'review_requested';
+                    btn.style.background = '#f57c00';
+                    if (data.notification_sent) {
+                        alert(uiText('Two matching submissions were received. Developers have been emailed for review; results remain unchanged.'));
+                    } else if (!data.notification_already_sent) {
+                        alert(uiText('Developer review was requested, but the notification email could not be sent. Results remain unchanged.'));
+                    }
+                }
+            }
+        } catch (e) {
+            console.error("Verify error:", e);
+        }
+    };
+
+    window.excludeStudy = async (pmid, btn) => {
+        if (!pmid) return;
+        if (!confirm(uiText('Flag this study for developer review? Two flags will email developers but will not change the results.'))) return;
+
+        try {
+            const disease = selectedDiseaseValue();
+            const exposure = selectedExposureValue();
+            const outcome = elements.outcome.value;
+
+            const res = await fetch('/exclude', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ pmid, study_data: currentStudies.find(s => String(s.PMID) === String(pmid)), disease, exposure, outcome })
+            });
+            if (res.ok) {
+                const data = await res.json();
+                const study = currentStudies.find(s => String(s.PMID) === String(pmid));
+                if (study) study.exclusion_flags = data.exclusions;
+                btn.textContent = `⚑ ${data.exclusions}`;
+                btn.style.background = '#f57c00';
+                if (data.review_requested) {
+                    if (study) study.verification_status = 'review_requested';
+                    if (data.notification_sent) {
+                        alert(uiText('The review threshold was reached. Developers have been emailed; results remain unchanged.'));
+                    } else if (data.notification_already_sent) {
+                        alert(uiText('Developers were already notified about these flags. Results remain unchanged.'));
+                    } else {
+                        alert(uiText('Developer review was requested, but the notification email could not be sent. Results remain unchanged.'));
+                    }
+                }
+            }
+        } catch (e) {
+            console.error("Exclude error:", e);
+        }
+    };
+
+    // Sorting
+    function sortCurrentStudies() {
+        const field = currentSort.field;
+        const qualityOrder = { Good: 0, Moderate: 1, Fair: 2, Poor: 3 };
+
+        currentStudies.sort((a, b) => {
+            let valA = a[field], valB = b[field];
+            if (field === 'Effect Size') { valA = parseFloat(a[field]); valB = parseFloat(b[field]); }
+            if (field === 'Sample Size') {
+                valA = parseInt(String(a.Participants || a['Sample Size'] || '').replace(/,/g, ''), 10);
+                valB = parseInt(String(b.Participants || b['Sample Size'] || '').replace(/,/g, ''), 10);
+                if (Number.isNaN(valA)) valA = currentSort.direction === 'asc' ? Infinity : -Infinity;
+                if (Number.isNaN(valB)) valB = currentSort.direction === 'asc' ? Infinity : -Infinity;
+            }
+            if (field === 'Quality Score') {
+                valA = qualityOrder[a[field]] ?? qualityOrder.Fair;
+                valB = qualityOrder[b[field]] ?? qualityOrder.Fair;
+            }
+            if (valA < valB) return currentSort.direction === 'asc' ? -1 : 1;
+            if (valA > valB) return currentSort.direction === 'asc' ? 1 : -1;
+            return 0;
+        });
+    }
+
+    window.handleSort = (field) => {
+        if (currentSort.field === field) currentSort.direction = currentSort.direction === 'asc' ? 'desc' : 'asc';
+        else { currentSort.field = field; currentSort.direction = 'asc'; }
+
+        sortCurrentStudies();
+        renderStudiesTable();
+    };
+
+    function updateSortIcons() {
+        document.querySelectorAll('th.sortable').forEach(th => th.classList.remove('sort-asc', 'sort-desc'));
+        const map = { 'Study': 'th-study', 'Effect Size': 'th-es', 'Sample Size': 'th-n-cases', 'Quality Score': 'th-quality', 'Year': 'th-year', 'Journal': 'th-journal' };
+        const id = map[currentSort.field];
+        if (id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.add(currentSort.direction === 'asc' ? 'sort-asc' : 'sort-desc');
+        }
+    }
+
+    function updateLastUpdated(ts = null) {
+        if (!elements.lastUpdated) return;
+        if (ts !== null && ts !== undefined) lastUpdatedValue = ts;
+        let date;
+        if (ts) {
+            if (typeof ts === 'number' || !isNaN(Number(ts))) {
+                // It's a Unix timestamp (seconds since epoch)
+                date = new Date(Number(ts) * 1000);
+            } else if (typeof ts === 'string') {
+                // It's a string timestamp (e.g. YYYY-MM-DD HH:MM:SS)
+                // Split on non-digit characters to construct a local Date object
+                const parts = ts.split(/[- :T]/);
+                if (parts.length >= 6) {
+                    date = new Date(parts[0], parts[1] - 1, parts[2], parts[3], parts[4], parts[5]);
+                } else {
+                    const isoStr = ts.replace(' ', 'T');
+                    date = new Date(isoStr);
+                    if (isNaN(date.getTime())) {
+                        date = new Date(ts);
+                    }
+                }
+            }
+        } else {
+            return;
+        }
+        elements.lastUpdated.textContent = isNaN(date.getTime()) ? ts : date.toLocaleString(uiLocale());
+    }
+    function updateResultsUI(data, analysisContext = null, studyCount = null, plotLocale = null) {
+        if (elements.forestPlot) {
+            if (data.plot_url) {
+                elements.forestPlot.src = cacheBustedAssetUrl(data.plot_url);
+                elements.forestPlot.style.display = '';
+            } else {
+                elements.forestPlot.removeAttribute('src');
+                elements.forestPlot.style.display = 'none';
+            }
+        }
+        if (elements.funnelPlot) {
+            if (data.funnel_plot_url) {
+                elements.funnelPlot.src = cacheBustedAssetUrl(data.funnel_plot_url);
+                elements.funnelPlot.style.display = '';
+            } else {
+                elements.funnelPlot.removeAttribute('src');
+                elements.funnelPlot.style.display = 'none';
+            }
+        }
+        lastPlotLocale = data.plot_locale || plotLocale || lastPlotLocale;
+
+        if (data.headline && elements.headlineResult) {
+            if (analysisContext) lastAnalysisContext = { ...analysisContext };
+            lastHeadlineStudyCount = studyCount
+                || data.headline.study_count
+                || data.headline.k
+                || currentStudies.length;
+            elements.headlineResult.classList.remove('hidden');
+            elements.pooledEs.textContent = data.headline.pooled_es;
+            elements.pooledCi.textContent = `${data.headline.ci_low}, ${data.headline.ci_upp}`;
+            elements.interpretation.textContent = data.headline.interpretation;
+
+            // Estimated RR
+            // Since the pooled result is now explicitly calculated as an RR in the backend,
+            // we no longer need to show the estimated OR/HR conversions for the headline.
+            const rrContainer = document.getElementById('estimated-rr-container');
+            if (rrContainer) {
+                rrContainer.style.display = 'none';
+            }
+
+            // Save original data for measure transformation toggle
+            lastHeadlineData = JSON.parse(JSON.stringify(data.headline));
+            if (elements.displayMeasure) {
+                // Reset to RR whenever new data is loaded
+                elements.displayMeasure.value = 'RR';
+            }
+            applyResultMeasureTransformation();
+
+            // Heterogeneity & Egger's
+            if (elements.heterogeneityStats) {
+                elements.heterogeneityStats.classList.remove('hidden');
+                elements.valI2.textContent = data.headline.i2 !== null ? data.headline.i2 : '-';
+                elements.valTau2.textContent = data.headline.tau2 !== null ? data.headline.tau2 : '-';
+                elements.valEggers.textContent = (data.headline.eggers_p !== null && data.headline.eggers_p !== undefined) ? data.headline.eggers_p.toFixed(4) : '-';
+            }
+
+            // Pooled Power Analysis Update
+            updatePooledPowerAnalysis();
+            if (elements.pooledIncidence && !elements.pooledIncidence.hasListener) {
+                elements.pooledIncidence.addEventListener('input', updatePooledPowerAnalysis);
+                elements.pooledIncidence.hasListener = true;
+            }
+            if (elements.powerAlpha && !elements.powerAlpha.hasListener) {
+                elements.powerAlpha.addEventListener('input', updatePooledPowerAnalysis);
+                elements.powerAlpha.hasListener = true;
+            }
+            if (elements.powerValue && !elements.powerValue.hasListener) {
+                elements.powerValue.addEventListener('input', updatePooledPowerAnalysis);
+                elements.powerValue.hasListener = true;
+            }
+            if (elements.powerSides && !elements.powerSides.hasListener) {
+                elements.powerSides.addEventListener('change', updatePooledPowerAnalysis);
+                elements.powerSides.hasListener = true;
+            }
+            if (elements.powerEffect && !elements.powerEffect.hasListener) {
+                elements.powerEffect.addEventListener('change', updatePooledPowerAnalysis);
+                elements.powerEffect.hasListener = true;
+            }
+            if (elements.powerArms && !elements.powerArms.hasListener) {
+                elements.powerArms.addEventListener('change', updatePooledPowerAnalysis);
+                elements.powerArms.hasListener = true;
+            }
+
+            // Influence & Sensitivity
+            if (elements.influenceSection) {
+                if (data.baujat_plot_url || (data.headline.loo_results && data.headline.loo_results.length > 0)) {
+                    elements.influenceSection.classList.remove('hidden');
+                    if (elements.baujatPlot && data.baujat_plot_url) {
+                        elements.baujatPlot.src = cacheBustedAssetUrl(data.baujat_plot_url);
+                        elements.baujatPlot.style.display = '';
+                    } else if (elements.baujatPlot) {
+                        elements.baujatPlot.removeAttribute('src');
+                        elements.baujatPlot.style.display = 'none';
+                    }
+                    if (elements.looTbody && data.headline.loo_results) {
+                        elements.looTbody.innerHTML = '';
+                        data.headline.loo_results.forEach(res => {
+                            const tr = document.createElement('tr');
+                            tr.innerHTML = `
+                                <td class="notranslate" translate="no">${res.omitted}</td>
+                                <td style="color: ${res.is_significant ? 'var(--primary)' : '#666'}">
+                                    ${(res.pooled_es !== undefined && res.pooled_es !== null) ? res.pooled_es.toFixed(2) : '-'} (${(res.ci_low !== undefined && res.ci_low !== null) ? res.ci_low.toFixed(2) : '-'}, ${(res.ci_upp !== undefined && res.ci_upp !== null) ? res.ci_upp.toFixed(2) : '-'})
+                                </td>
+                            `;
+                            elements.looTbody.appendChild(tr);
+                        });
+                    }
+                } else {
+                    elements.influenceSection.classList.add('hidden');
+                }
+            }
+        }
+        updateLastUpdated(data.last_run);
+
+
+        // Update Table Head
+        const thCases = document.getElementById('th-n-cases');
+        if (thCases && elements.outcome) {
+            const term = uiText(elements.outcome.value === 'Survival' ? 'Events' : 'Cases');
+            thCases.innerHTML = `N<span class="sort-icon"></span> / ${term}`;
+        }
+    }
+
+    // Measure Transformation Logic
+    if (elements.displayMeasure) {
+        elements.displayMeasure.addEventListener('change', applyResultMeasureTransformation);
+    }
+
+    function applyResultMeasureTransformation() {
+        if (!lastHeadlineData || !elements.pooledEs || !elements.pooledCi) return;
+
+        let measure = elements.displayMeasure ? elements.displayMeasure.value : 'RR';
+        const p0 = getBaselineRisk();
+        if (measure !== 'RR' && p0 === null) {
+            measure = 'RR';
+            if (elements.displayMeasure) elements.displayMeasure.value = 'RR';
+        }
+        let es = parseFloat(lastHeadlineData.pooled_es);
+        let low = parseFloat(lastHeadlineData.ci_low);
+        let upp = parseFloat(lastHeadlineData.ci_upp);
+        let pi_low = lastHeadlineData.pi_low !== undefined && lastHeadlineData.pi_low !== null ? parseFloat(lastHeadlineData.pi_low) : null;
+        let pi_upp = lastHeadlineData.pi_upp !== undefined && lastHeadlineData.pi_upp !== null ? parseFloat(lastHeadlineData.pi_upp) : null;
+
+        let label = uiText('Pooled Relative Risk (RR)');
+
+        if (measure === 'OR') {
+            label = uiText('Pooled Odds Ratio (OR)');
+            es = (es * (1 - p0)) / (1 - es * p0);
+            low = (low * (1 - p0)) / (1 - low * p0);
+            upp = (upp * (1 - p0)) / (1 - upp * p0);
+            if (pi_low !== null) pi_low = (pi_low * (1 - p0)) / (1 - pi_low * p0);
+            if (pi_upp !== null) pi_upp = (pi_upp * (1 - p0)) / (1 - pi_upp * p0);
+        } else if (measure === 'HR') {
+            label = uiText('Pooled Hazard Ratio (HR)');
+            es = Math.log(1 - p0 * es) / Math.log(1 - p0);
+            low = Math.log(1 - p0 * low) / Math.log(1 - p0);
+            upp = Math.log(1 - p0 * upp) / Math.log(1 - p0);
+            if (pi_low !== null) pi_low = Math.log(1 - p0 * pi_low) / Math.log(1 - p0);
+            if (pi_upp !== null) pi_upp = Math.log(1 - p0 * pi_upp) / Math.log(1 - p0);
+        }
+
+        // Update UI
+        if (elements.pooledLabel) elements.pooledLabel.textContent = label;
+        elements.pooledEs.textContent = isNaN(es) ? uiText('N/A') : es.toFixed(2);
+        elements.pooledCi.textContent = `${isNaN(low) ? uiText('N/A') : low.toFixed(2)}, ${isNaN(upp) ? uiText('N/A') : upp.toFixed(2)}`;
+        if (elements.piContainer && elements.pooledPi) {
+            if (pi_low !== null && pi_upp !== null && !isNaN(pi_low) && !isNaN(pi_upp)) {
+                elements.pooledPi.textContent = `${pi_low.toFixed(2)}, ${pi_upp.toFixed(2)}`;
+                elements.piContainer.style.display = 'inline';
+            } else {
+                elements.piContainer.style.display = 'none';
+            }
+        }
+
+        renderHeadlineInterpretation(measure, es);
+        renderResultsInterpretation(measure, es, low, upp);
+        renderFunnelInterpretation();
+
+        // Keep pooled power analysis in sync
+        updatePooledPowerAnalysis();
+    }
+
+    function updatePooledPowerAnalysis() {
+        if (!lastHeadlineData || !elements.pooledPowerAnalysis) return;
+        
+        const p1 = parseFloat(elements.pooledIncidence.value) / 100.0;
+        
+        // Determine primaryRR based on user selection
+        const effectSelection = elements.powerEffect ? elements.powerEffect.value : 'pooled';
+        let primaryRR;
+        let effectSelectionText = "";
+        if (effectSelection === 'lower') {
+            primaryRR = parseFloat(lastHeadlineData.ci_low);
+            effectSelectionText = uiText(' (Lower 95% CI)');
+        } else if (effectSelection === 'upper') {
+            primaryRR = parseFloat(lastHeadlineData.ci_upp);
+            effectSelectionText = uiText(' (Upper 95% CI)');
+        } else if (effectSelection === 'pi_lower') {
+            primaryRR = parseFloat(lastHeadlineData.pi_low);
+            effectSelectionText = uiText(' (Lower 95% PI)');
+        } else if (effectSelection === 'pi_upper') {
+            primaryRR = parseFloat(lastHeadlineData.pi_upp);
+            effectSelectionText = uiText(' (Upper 95% PI)');
+        } else {
+            primaryRR = parseFloat(lastHeadlineData.pooled_es);
+        }
+        
+        if ((effectSelection === 'pi_lower' && lastHeadlineData.pi_low == null) || 
+            (effectSelection === 'pi_upper' && lastHeadlineData.pi_upp == null)) {
+            elements.pooledPowerAnalysis.classList.remove('hidden');
+            if (elements.pooledPowerEsText) elements.pooledPowerEsText.textContent = uiText('N/A') + effectSelectionText;
+            if (elements.pooledPowerNTotal) elements.pooledPowerNTotal.textContent = uiText('N/A (≥3 studies required)');
+            if (elements.pooledPowerPerGroup) elements.pooledPowerPerGroup.textContent = "";
+            if (elements.pooledPowerCases) elements.pooledPowerCases.textContent = "-";
+            return;
+        }
+
+        if (isNaN(primaryRR) || isNaN(p1) || p1 <= 0 || p1 >= 1) {
+            elements.pooledPowerAnalysis.classList.remove('hidden');
+            if (elements.pooledPowerEsText) {
+                elements.pooledPowerEsText.textContent = isNaN(primaryRR) ? uiText('N/A') : primaryRR.toFixed(2) + effectSelectionText;
+            }
+            if (elements.pooledPowerNTotal) elements.pooledPowerNTotal.textContent = uiText('Enter baseline incidence');
+            if (elements.pooledPowerPerGroup) elements.pooledPowerPerGroup.textContent = "";
+            if (elements.pooledPowerCases) elements.pooledPowerCases.textContent = "-";
+            return;
+        }
+
+        elements.pooledPowerAnalysis.classList.remove('hidden');
+        if (elements.pooledPowerEsText) elements.pooledPowerEsText.textContent = primaryRR.toFixed(2) + effectSelectionText;
+
+        // Alpha, Power, Sides
+        const alpha = elements.powerAlpha ? parseFloat(elements.powerAlpha.value) : 0.05;
+        const power = elements.powerValue ? parseFloat(elements.powerValue.value) : 0.80;
+        const sides = elements.powerSides ? parseInt(elements.powerSides.value) : 2;
+        
+        if (elements.alphaTextDisplay) elements.alphaTextDisplay.textContent = alpha;
+        if (elements.powerTextDisplay) elements.powerTextDisplay.textContent = uiText('{power}% power', { power: (power * 100).toFixed(0) });
+        if (elements.sidesTextDisplay) elements.sidesTextDisplay.textContent = uiText(sides === 1 ? 'one-sided' : 'two-sided');
+        
+        const p2 = p1 * primaryRR;
+        const zAlpha = getZ(1 - alpha / sides);
+        const zBeta = getZ(power);
+        const pBar = (p1 + p2) / 2.0;
+        const qBar = 1.0 - pBar;
+        const diff = p1 - p2;
+
+        if (Math.abs(diff) < 1e-8) {
+            elements.pooledPowerNTotal.textContent = uiText('N/A (RR=1.0)');
+            if (elements.pooledPowerPerGroup) elements.pooledPowerPerGroup.textContent = "";
+            elements.pooledPowerCases.textContent = "-";
+            return;
+        }
+
+        const arms = elements.powerArms ? parseInt(elements.powerArms.value) : 2;
+        let total_n, expected_cases, per_group_text = "";
+        
+        if (arms === 2) {
+            const n_per_group = Math.pow(zAlpha * Math.sqrt(2 * pBar * qBar) + zBeta * Math.sqrt(p1 * (1 - p1) + p2 * (1 - p2)), 2) / Math.pow(diff, 2);
+            total_n = Math.ceil(n_per_group) * 2;
+            expected_cases = Math.ceil(total_n * pBar);
+            per_group_text = uiText('({count} per group)', { count: uiNumber(Math.ceil(n_per_group)) });
+        } else {
+            // Single arm formula
+            const n_single = Math.pow(zAlpha * Math.sqrt(p1 * (1 - p1)) + zBeta * Math.sqrt(p2 * (1 - p2)), 2) / Math.pow(diff, 2);
+            total_n = Math.ceil(n_single);
+            expected_cases = Math.ceil(total_n * p2);
+            per_group_text = uiText('(single arm)');
+        }
+
+        if (elements.pooledPowerNTotal) elements.pooledPowerNTotal.textContent = uiNumber(total_n);
+        if (elements.pooledPowerPerGroup) elements.pooledPowerPerGroup.textContent = per_group_text;
+        if (elements.pooledPowerCases) elements.pooledPowerCases.textContent = uiNumber(expected_cases);
+    }
+
+    // --- Tab Switching Logic (Removed as only one tab remains) ---
+
+    // --- Power Calculator Logic (Helper for integrated results calculator) ---
+    function getZ(p) {
+        if (p < 0.5) return -getZ(1 - p);
+        const t = Math.sqrt(-2.0 * Math.log(1.0 - p));
+        const c0 = 2.515517, c1 = 0.802853, c2 = 0.010328;
+        const d1 = 1.432788, d2 = 0.189269, d3 = 0.001308;
+        return t - (c0 + c1 * t + c2 * t * t) / (1.0 + d1 * t + d2 * t * t + d3 * t * t * t);
+    }
+});
