@@ -9,6 +9,7 @@ from digestive_cancer_config import disease_scope_values
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG_PATH = ROOT / "static" / "i18n-translations.json"
 EXPOSURES_PATH = ROOT / "static" / "exposures.json"
+ADDITIONAL_V2_PATH = ROOT / "data" / "additionalExposureV2.json"
 EXPECTED_LOCALES = {"zh-CN", "es", "fr"}
 
 
@@ -19,6 +20,7 @@ class MultiLanguageCatalogTests(unittest.TestCase):
 
     def test_catalog_shape_is_complete_and_templates_preserve_variables(self):
         self.assertGreaterEqual(len(self.catalog), 650)
+        self.assertEqual(list(self.catalog), sorted(self.catalog))
 
         for source, translations in self.catalog.items():
             with self.subTest(source=source):
@@ -67,6 +69,8 @@ class MultiLanguageCatalogTests(unittest.TestCase):
 
         self.assertEqual(len(exposures), 232)
         self.assertEqual(len(exposures), len(set(exposures)))
+        self.assertNotIn("Diet pills", exposures)
+        self.assertNotIn("Diet pills", self.catalog)
         self.assertFalse([name for name in exposures if name not in self.catalog])
         for name in exposures:
             self.assertEqual(set(self.catalog[name]), EXPECTED_LOCALES)
@@ -74,6 +78,21 @@ class MultiLanguageCatalogTests(unittest.TestCase):
         self.assertEqual(self.catalog["Vitamin A"]["zh-CN"], "维生素 A")
         self.assertEqual(self.catalog["Green tea"]["es"], "Té verde")
         self.assertEqual(self.catalog["Yogurt"]["fr"], "Yaourt")
+
+    def test_additional_v2_exposures_have_native_translations(self):
+        additional_v2 = json.loads(
+            ADDITIONAL_V2_PATH.read_text(encoding="utf-8")
+        )
+
+        self.assertEqual(len(additional_v2), 29)
+        self.assertNotIn("Diet pills", additional_v2)
+        self.assertFalse([name for name in additional_v2 if name not in self.catalog])
+        for name in additional_v2:
+            self.assertEqual(set(self.catalog[name]), EXPECTED_LOCALES, name)
+            self.assertTrue(
+                all(value.strip() for value in self.catalog[name].values()),
+                name,
+            )
 
     def test_every_digestive_disease_scope_has_all_translations(self):
         scopes = disease_scope_values()

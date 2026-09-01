@@ -55,6 +55,7 @@ DATA_DIR = os.path.join(BASE_DIR, 'data')
 CURRENT_EXPOSURES_FILE = os.path.join(STATIC_DIR, 'exposures.json')
 SYNONYMS_FILE = os.path.join(DATA_DIR, 'synonyms_cache.json')
 ADDITIONAL_EXPOSURES_FILE = os.path.join(DATA_DIR, 'additionalExposure.json')
+ADDITIONAL_EXPOSURES_V2_FILE = os.path.join(DATA_DIR, 'additionalExposureV2.json')
 EXPOSURE_HIERARCHY_FILE = os.path.join(DATA_DIR, 'exposure_hierarchy.json')
 PLOT_DIR = os.path.join(BASE_DIR, 'Plot')
 SUMMARY_MANIFEST_FILE = os.path.join(PLOT_DIR, 'summary_manifest.json')
@@ -1149,7 +1150,7 @@ def get_ui_exposures():
     return jsonify(
         build_ui_exposure_catalog(
             CURRENT_EXPOSURES_FILE,
-            ADDITIONAL_EXPOSURES_FILE,
+            (ADDITIONAL_EXPOSURES_FILE, ADDITIONAL_EXPOSURES_V2_FILE),
             EXPOSURE_HIERARCHY_FILE,
         )
     )
@@ -1161,7 +1162,7 @@ def get_synonyms():
     synonyms = build_ui_synonym_catalog(
         SYNONYMS_FILE,
         CURRENT_EXPOSURES_FILE,
-        ADDITIONAL_EXPOSURES_FILE,
+        (ADDITIONAL_EXPOSURES_FILE, ADDITIONAL_EXPOSURES_V2_FILE),
         EXPOSURE_HIERARCHY_FILE,
     )
     return jsonify(synonyms)

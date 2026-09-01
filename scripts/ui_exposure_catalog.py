@@ -68,6 +68,31 @@ def _additional_entries(raw: Any) -> dict[str, Any]:
     }
 
 
+def _combined_additional_entries(
+    paths: str | Path | Iterable[str | Path],
+) -> dict[str, Any]:
+    """Load additional catalogs in order and fail on canonical collisions."""
+    catalog_paths = (
+        [Path(paths)]
+        if isinstance(paths, (str, Path))
+        else [Path(path) for path in paths]
+    )
+    result: dict[str, Any] = {}
+    canonical_by_key: dict[str, tuple[str, Path]] = {}
+    for path in catalog_paths:
+        for name, entry in _additional_entries(_load_json(path, {})).items():
+            key = _normal_key(name)
+            if key in canonical_by_key:
+                prior_name, prior_path = canonical_by_key[key]
+                raise ValueError(
+                    "Additional exposure catalogs duplicate canonical exposure "
+                    f"{name!r}: {prior_path} ({prior_name!r}) and {path}"
+                )
+            canonical_by_key[key] = (name, path)
+            result[name] = entry
+    return result
+
+
 def _hierarchy_parent_names(raw: Any) -> list[str]:
     parents: list[str] = []
     if isinstance(raw, dict) and isinstance(raw.get("edges"), list):
@@ -105,14 +130,14 @@ def _append_unique(
 
 def build_ui_exposure_catalog(
     current_path: str | Path,
-    additional_path: str | Path,
+    additional_paths: str | Path | Iterable[str | Path],
     hierarchy_path: str | Path,
 ) -> list[str]:
     """Return current + additional + hierarchy-parent names exactly once."""
     current = _load_json(current_path, [])
     if not isinstance(current, list):
         raise ValueError("The current exposure catalog must be a JSON array")
-    additional = _additional_entries(_load_json(additional_path, {}))
+    additional = _combined_additional_entries(additional_paths)
     parents = _hierarchy_parent_names(_load_json(hierarchy_path, {}))
 
     output: list[str] = []
@@ -146,7 +171,7 @@ def _ui_alias_entry(entry: Any) -> dict[str, str]:
 def build_ui_synonym_catalog(
     synonyms_path: str | Path,
     current_path: str | Path,
-    additional_path: str | Path,
+    additional_paths: str | Path | Iterable[str | Path],
     hierarchy_path: str | Path,
 ) -> dict[str, Any]:
     """Return display aliases without merging additional terms into collisions."""
@@ -156,7 +181,7 @@ def build_ui_synonym_catalog(
     output = dict(current_synonyms)
     existing = {_normal_key(name) for name in output}
 
-    additional = _additional_entries(_load_json(additional_path, {}))
+    additional = _combined_additional_entries(additional_paths)
     for name, entry in additional.items():
         key = _normal_key(name)
         if not key or key in existing:
@@ -166,7 +191,7 @@ def build_ui_synonym_catalog(
 
     for name in build_ui_exposure_catalog(
         current_path,
-        additional_path,
+        additional_paths,
         hierarchy_path,
     ):
         key = _normal_key(name)
@@ -175,4 +200,3 @@ def build_ui_synonym_catalog(
         output[name] = {"core": name, "downstream": "", "excluded": ""}
         existing.add(key)
     return output
-

@@ -258,6 +258,7 @@ class ExposureCatalogTests(unittest.TestCase):
 
     def test_new_exposures_are_in_catalog_and_synonym_cache(self):
         self.assertEqual(len(self.exposures), 232)
+        self.assertNotIn("Diet pills", self.exposures)
         self.assertEqual(set(self.exposures), set(self.synonyms))
         for exposure in (
             "Tomato", "Pepper (Capsicum)", "Ketogenic diet",

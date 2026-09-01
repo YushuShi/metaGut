@@ -27,6 +27,9 @@ class UiExposureCatalogTests(unittest.TestCase):
         self.additional = json.loads(
             (ROOT / "data" / "additionalExposure.json").read_text(encoding="utf-8")
         )
+        self.additional_v2 = json.loads(
+            (ROOT / "data" / "additionalExposureV2.json").read_text(encoding="utf-8")
+        )
         self.hierarchy = json.loads(
             (ROOT / "data" / "exposure_hierarchy.json").read_text(encoding="utf-8")
         )
@@ -45,11 +48,16 @@ class UiExposureCatalogTests(unittest.TestCase):
             {name.casefold() for name in self.additional}.issubset(set(normalized))
         )
         self.assertTrue(
+            {name.casefold() for name in self.additional_v2}.issubset(set(normalized))
+        )
+        self.assertTrue(
             {name.casefold() for name in hierarchy_parents(self.hierarchy)}.issubset(
                 set(normalized)
             )
         )
         self.assertIn("PQQ", catalog)
+        self.assertIn("DASH diet", catalog)
+        self.assertNotIn("Diet pills", catalog)
 
         script = (ROOT / "static" / "script.js").read_text(encoding="utf-8")
         self.assertIn("fetch('/api/exposures')", script)
@@ -61,13 +69,17 @@ class UiExposureCatalogTests(unittest.TestCase):
         synonyms = response.get_json()
         self.assertIsInstance(synonyms["PQQ"]["core"], str)
         self.assertIn("methoxatin", synonyms["PQQ"]["core"].casefold())
+        self.assertIn(
+            "dietary approaches to stop hypertension",
+            synonyms["DASH diet"]["core"].casefold(),
+        )
 
         current_synonyms = json.loads(
             (ROOT / "data" / "synonyms_cache.json").read_text(encoding="utf-8")
         )
         current_by_key = {name.casefold(): name for name in self.current}
         synonym_by_key = {name.casefold(): name for name in synonyms}
-        for additional_name in self.additional:
+        for additional_name in (*self.additional, *self.additional_v2):
             key = additional_name.casefold()
             if key not in current_by_key:
                 continue
@@ -84,4 +96,3 @@ class UiExposureCatalogTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

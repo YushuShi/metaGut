@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "event": "checkpoint_safe_ncbi_timeout_recovery",
+      "interrupted_at": "2026-09-01T23:09:00+08:00",
+      "stage": "discover",
+      "scientific_change": false,
+      "reason": "Three concurrent Entrez reads remained open without checkpoint progress beyond the repository's retry boundary because the underlying socket reads had no timeout.",
+      "interrupted_pid": 1646,
+      "checkpoint": "discovery_progress.json",
+      "checkpoint_sha256_before_interrupt": "cc0df0baceaa95dec1b6ed0332fd1ae650afd24a03df1023f14a8287d74ee637",
+      "checkpoint_sha256_after_interrupt": "cc0df0baceaa95dec1b6ed0332fd1ae650afd24a03df1023f14a8287d74ee637",
+      "validated_queries_preserved": 710,
+      "expected_queries": 713,
+      "pending_contexts": [
+        {
+          "exposure": "Clean eating",
+          "scope": "Liver hepatocellular carcinoma"
+        },
+        {
+          "exposure": "Western pattern diet",
+          "scope": "Small intestine adenocarcinoma"
+        },
+        {
+          "exposure": "Zone diet",
+          "scope": "Pancreatic neuroendocrine tumor (PanNET)"
+        }
+      ],
+      "recovery": {
+        "ncbi_socket_timeout_seconds": 120.0,
+        "timeout_environment_variable": "NCBI_REQUEST_TIMEOUT_SECONDS",
+        "allowed_timeout_range_seconds": [
+          10.0,
+          1800.0
+        ],
+        "resume_reuses_validated_checkpoint": true,
+        "completed_at": "2026-09-01T23:15:47.746679+08:00",
+        "queries_reused": 710,
+        "queries_executed": 3,
+        "queries_completed": 713,
+        "efetch_batches_completed": 8,
+        "efetch_missing_pmids": 0,
+        "candidate_sha256": "e79850f8d233d1bb767c3cbb32fecb1cd2ab49e22651501299112340fff7ab13",
+        "esearch_audit_sha256": "75a5731a7110daf9b51166926fa6e526b8cb1761390ea7c79d033b51cad3df9f"
+      }
+    }
+  ]
+}

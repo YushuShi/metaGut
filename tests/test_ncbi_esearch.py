@@ -36,6 +36,15 @@ class FakeHandle:
 
 
 class NcbiRateLimiterTests(unittest.TestCase):
+    def test_ncbi_socket_timeout_is_bounded_and_configurable(self):
+        with patch.dict(
+            monthly.os.environ, {"NCBI_REQUEST_TIMEOUT_SECONDS": "45"}
+        ), patch.object(monthly.socket, "setdefaulttimeout") as set_timeout:
+            configured = monthly.configure_ncbi_socket_timeout()
+
+        self.assertEqual(configured, 45.0)
+        set_timeout.assert_called_once_with(45.0)
+
     def test_keyed_and_public_spacing_share_request_history(self):
         clock = FakeClock()
         limiter = monthly.NcbiRateLimiter(

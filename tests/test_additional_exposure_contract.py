@@ -2,6 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from scripts import monthly_evidence_update as monthly
 
@@ -37,8 +38,13 @@ class AdditionalExposureContractTests(unittest.TestCase):
         self.assertNotIn("7-dimethylxanthine", terms["Theobromine"])
 
     def test_all_list_backed_catalog_search_terms_round_trip_losslessly(self):
-        raw = json.loads(monthly.ADDITIONAL_EXPOSURES_FILE.read_text(encoding="utf-8"))
-        catalog = monthly._normalise_additional_catalog(raw)
+        raw = {}
+        for path in (
+            monthly.ADDITIONAL_EXPOSURES_FILE,
+            monthly.ADDITIONAL_EXPOSURES_V2_FILE,
+        ):
+            raw.update(json.loads(path.read_text(encoding="utf-8")))
+        catalog = monthly.additional_exposure_catalog()
         terms = monthly.exposure_terms_from_catalog(catalog)
         excluded = monthly.exposure_excluded_terms_from_catalog(catalog)
         for exposure, entry in raw.items():
@@ -121,6 +127,25 @@ class AdditionalExposureContractTests(unittest.TestCase):
         self.assertIn("protein intake", terms["Dietary protein intake"])
         self.assertNotIn("NAD+", terms["NAD+"])
         self.assertNotIn("NAD", terms["NAD+"])
+        self.assertIn("DASH eating plan", terms["DASH diet"])
+
+    def test_additional_catalog_union_is_complete_and_collision_checked(self):
+        catalog = monthly.additional_exposure_catalog()
+        self.assertEqual(len(catalog), 215)
+        self.assertIn("DASH diet", catalog)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            first = root / "additionalExposure.json"
+            second = root / "additionalExposureV2.json"
+            first.write_text(json.dumps({"DASH diet": {}}), encoding="utf-8")
+            second.write_text(json.dumps({"dash DIET": {}}), encoding="utf-8")
+            with patch.object(
+                monthly, "ADDITIONAL_EXPOSURES_FILE", first
+            ), patch.object(
+                monthly, "ADDITIONAL_EXPOSURES_V2_FILE", second
+            ):
+                with self.assertRaisesRegex(ValueError, "duplicate canonical"):
+                    monthly.additional_exposure_catalog()
 
     def test_revision_manifest_selects_modified_current_sets(self):
         with tempfile.TemporaryDirectory() as temporary:

@@ -17,6 +17,7 @@ import math
 import os
 import re
 import shutil
+import socket
 import sys
 import threading
 import time
@@ -78,6 +79,7 @@ CACHE_DIR = REPO_ROOT / "Cached_results"
 EXPOSURES_FILE = REPO_ROOT / "static" / "exposures.json"
 SYNONYMS_FILE = DATA_DIR / "synonyms_cache.json"
 ADDITIONAL_EXPOSURES_FILE = DATA_DIR / "additionalExposure.json"
+ADDITIONAL_EXPOSURES_V2_FILE = DATA_DIR / "additionalExposureV2.json"
 EXPOSURE_REVISION_FILE = DATA_DIR / "exposure_revision_manifest.json"
 EXPOSURE_HIERARCHY_FILE = DATA_DIR / "exposure_hierarchy.json"
 ADDITIONAL_EXPOSURE_COST_FILE = REPO_ROOT / "additionalExposureCost.txt"
@@ -2013,11 +2015,27 @@ def _retryable_ncbi_request_failure(exc: BaseException) -> bool:
     return not any(marker in message for marker in deterministic_markers)
 
 
+def configure_ncbi_socket_timeout() -> float:
+    """Bound silent Entrez socket reads so checkpointed retries can progress."""
+    raw = os.getenv("NCBI_REQUEST_TIMEOUT_SECONDS", "120")
+    try:
+        timeout = float(raw)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("NCBI_REQUEST_TIMEOUT_SECONDS must be numeric") from exc
+    if not 10 <= timeout <= 1800:
+        raise ValueError(
+            "NCBI_REQUEST_TIMEOUT_SECONDS must be between 10 and 1800 seconds"
+        )
+    socket.setdefaulttimeout(timeout)
+    return timeout
+
+
 def configure_entrez(*, validate_api_key: bool = True) -> str:
     # A locally edited mykey.env should take precedence over stale variables in
     # a long-lived shell. GitHub Actions has no mykey.env, so repository secrets
     # remain authoritative there.
     load_runtime_environment()
+    configure_ncbi_socket_timeout()
     Entrez.email = os.getenv("NCBI_EMAIL") or os.getenv("PUBMED_EMAIL")
     Entrez.api_key = os.getenv("NCBI_API_KEY") or os.getenv("PUBMED_API_KEY")
     # Biopython otherwise retries inside _open without reacquiring our shared
@@ -2277,11 +2295,31 @@ def current_exposure_catalog() -> dict[str, dict[str, Any]]:
 
 
 def additional_exposure_catalog(
-    path: Path = ADDITIONAL_EXPOSURES_FILE,
+    path: Path | None = None,
 ) -> dict[str, dict[str, Any]]:
-    if not path.exists():
-        return {}
-    return _normalise_additional_catalog(load_json(path, {}))
+    """Load one explicit catalog or the collision-checked V1 + V2 union."""
+    paths = (
+        (path,)
+        if path is not None
+        else (ADDITIONAL_EXPOSURES_FILE, ADDITIONAL_EXPOSURES_V2_FILE)
+    )
+    result: dict[str, dict[str, Any]] = {}
+    canonical_by_key: dict[str, tuple[str, Path]] = {}
+    for catalog_path in paths:
+        if not catalog_path.exists():
+            continue
+        catalog = _normalise_additional_catalog(load_json(catalog_path, {}))
+        for name, entry in catalog.items():
+            key = name.casefold()
+            if key in canonical_by_key:
+                prior_name, prior_path = canonical_by_key[key]
+                raise ValueError(
+                    "Additional exposure catalogs duplicate canonical exposure "
+                    f"{name!r}: {prior_path} ({prior_name!r}) and {catalog_path}"
+                )
+            canonical_by_key[key] = (name, catalog_path)
+            result[name] = entry
+    return result
 
 
 def revision_scope_names(path: Path = EXPOSURE_REVISION_FILE) -> set[str]:
@@ -11001,7 +11039,8 @@ def write_run_cost_report(
         "======================================================",
         f"Window: {candidates.get('publication_date_start')} through {candidates.get('publication_date_end')}",
         "Models: gpt-5.6-luna -> gpt-5.6-sol -> conditional PMCID gpt-5.6-luna",
-        "Only exposures declared in data/additionalExposure.json are included.",
+        "Only exposures declared in the collision-checked data/additionalExposure.json "
+        "+ data/additionalExposureV2.json union are included.",
         "",
         "Exposure\tLuna calls\tLuna input\tLuna cached input\tLuna output\tLuna USD\t"
         "Sol calls\tSol input\tSol cached input\tSol output\tSol USD\tTotal USD",
@@ -11061,14 +11100,17 @@ def parse_args() -> argparse.Namespace:
         "--catalog",
         choices=("current", "additional", "combined"),
         default="current",
-        help="choose current, additionalExposure.json, or the collision-checked union",
+        help=(
+            "choose current, the collision-checked additionalExposure.json + "
+            "additionalExposureV2.json union, or all catalogs"
+        ),
     )
     parser.add_argument(
         "--revision-aware",
         action="store_true",
         help=(
             "search only modified current exposures named by the revision manifest "
-            "plus every additionalExposure.json entry"
+            "plus every V1/V2 additional-exposure entry"
         ),
     )
     parser.add_argument(
