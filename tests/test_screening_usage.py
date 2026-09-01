@@ -180,7 +180,7 @@ class ScreeningUsageTests(unittest.TestCase):
                 for values in [line.split("\t")]
                 if len(values) == 12 and values[0] != "Exposure"
             }
-            self.assertEqual(len(rows), 229)
+            self.assertEqual(len(rows), 232)
             self.assertEqual(rows["Tomato"][1], "1")
             self.assertEqual(rows["Tomato"][6], "1")
             self.assertEqual(rows["Ketogenic diet"][1], "0")
@@ -262,7 +262,7 @@ class ScreeningUsageTests(unittest.TestCase):
                 patch.object(monthly, "exposure_terms", return_value={"Tomato": ["tomato"]}),
                 patch.object(monthly, "exposure_excluded_terms", return_value={"Tomato": []}),
                 patch.object(monthly, "configure_entrez", return_value="not_configured"),
-                patch.object(monthly, "saved_pmids", return_value=set()),
+                patch.object(monthly, "saved_contexts", return_value=set()),
                 patch.object(
                     monthly,
                     "entrez_search",

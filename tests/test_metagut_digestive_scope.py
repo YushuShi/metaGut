@@ -2,6 +2,7 @@ import inspect
 import json
 import tempfile
 import unittest
+from collections import defaultdict
 from pathlib import Path
 
 import pandas as pd
@@ -256,15 +257,118 @@ class ExposureCatalogTests(unittest.TestCase):
         )
 
     def test_new_exposures_are_in_catalog_and_synonym_cache(self):
-        self.assertEqual(len(self.exposures), 229)
+        self.assertEqual(len(self.exposures), 232)
         self.assertEqual(set(self.exposures), set(self.synonyms))
-        for exposure in ("Tomato", "Pepper (Capsicum)", "Ketogenic diet"):
+        for exposure in (
+            "Tomato", "Pepper (Capsicum)", "Ketogenic diet",
+            "Vitamin K1", "Vitamin K2", "Vitamin K3",
+        ):
             self.assertIn(exposure, self.exposures)
+
+    def test_fish_oil_search_terms_require_explicit_fish_oil_wording(self):
+        core = {
+            term.strip().casefold()
+            for term in self.synonyms["Fish oil"]["core"].split(",")
+        }
+        self.assertEqual(
+            core,
+            {
+                "fish oil",
+                "fish oil intake",
+                "fish oil supplement",
+                "fish oil supplementation",
+                "fish-oil",
+                "fish-oil intake",
+                "fish-oil supplement",
+                "fish-oil supplementation",
+            },
+        )
+        for omega_term in (
+            "dha", "docosahexaenoic acid", "epa", "eicosapentaenoic acid",
+            "omega-3 index", "plasma dha", "plasma epa",
+        ):
+            self.assertNotIn(omega_term, core)
+
+    def test_vitamin_k_subtypes_have_separate_searches_and_post_screen_rollup(self):
+        self.assertEqual(
+            self.synonyms["Vitamin K"],
+            {"core": "Vitamin K, vitamin k", "downstream": ""},
+        )
+        k1_core = self.synonyms["Vitamin K1"]["core"].casefold()
+        for alias in ("phylloquinone", "phytomenadione", "phytonadione"):
+            self.assertIn(alias, k1_core)
+        k2_core = self.synonyms["Vitamin K2"]["core"].casefold()
+        for number in range(4, 15):
+            self.assertIn(f"menaquinone-{number}", k2_core)
+        k2_downstream = {
+            term.strip() for term in self.synonyms["Vitamin K2"]["downstream"].split(",")
+        }
+        self.assertEqual(k2_downstream, {f"MK-{number}" for number in range(4, 15)})
+        self.assertIn("menadione sodium bisulfite", self.synonyms["Vitamin K3"]["core"])
+        self.assertEqual(
+            self.synonyms["Vitamin K3"]["search_terms"],
+            ["2-methyl-1,4-naphthoquinone"],
+        )
+
+        selected = monthly_evidence_update.filter_exposure_terms(
+            monthly_evidence_update.exposure_terms(),
+            ["Vitamin K1", "Vitamin K2", "Vitamin K3"],
+        )
+        self.assertEqual(list(selected), ["Vitamin K1", "Vitamin K2", "Vitamin K3"])
+        self.assertIn("MK-7", selected["Vitamin K2"])
+        self.assertIn("2-methyl-1,4-naphthoquinone", selected["Vitamin K3"])
+        self.assertNotIn("2-methyl-1", selected["Vitamin K3"])
+        self.assertNotIn("4-naphthoquinone", selected["Vitamin K3"])
+        jobs = monthly_evidence_update.build_search_jobs(
+            selected, {"Colorectal cancer": '"colorectal cancer"[Title/Abstract]'}
+        )
+        self.assertEqual([job[0] for job in jobs], list(selected))
+
+        contexts = defaultdict(set)
+        known_contexts = set()
+        for exposure in selected:
+            monthly_evidence_update.add_candidate_context(
+                contexts,
+                known_contexts,
+                "123",
+                exposure,
+                "Colorectal cancer",
+                rollup_vitamin_k=True,
+            )
+        self.assertEqual(
+            contexts["123"],
+            {
+                ("Vitamin K1", "Colorectal cancer"),
+                ("Vitamin K2", "Colorectal cancer"),
+                ("Vitamin K3", "Colorectal cancer"),
+            },
+        )
+        self.assertEqual(
+            monthly_evidence_update.hierarchy_ancestors("Vitamin K1"),
+            ["Vitamin K"],
+        )
+
+        already_saved_parent = {
+            ("456", "vitamin_k", "colorectal_cancer")
+        }
+        monthly_evidence_update.add_candidate_context(
+            contexts,
+            already_saved_parent,
+            "456",
+            "Vitamin K1",
+            "Colorectal cancer",
+            rollup_vitamin_k=True,
+        )
+        self.assertEqual(contexts["456"], {("Vitamin K1", "Colorectal cancer")})
 
     def test_tomato_terms_keep_lycopene_separate(self):
         entry = self.synonyms["Tomato"]
         core = {term.strip().casefold() for term in entry["core"].split(",")}
-        related = {term.strip().casefold() for term in entry["downstream"].split(",")}
+        related = {
+            term.strip().casefold()
+            for term in entry["downstream"].split(",")
+            if term.strip()
+        }
         for term in (
             "solanum lycopersicum",
             "lycopersicon esculentum",
@@ -277,7 +381,7 @@ class ExposureCatalogTests(unittest.TestCase):
         ):
             self.assertIn(term, core)
         for term in ("lycopene", "13-cis-lycopene", "prolycopene", "lyc-o-mato"):
-            self.assertIn(term, related)
+            self.assertNotIn(term, related)
             self.assertNotIn(term, core)
 
     def test_pepper_terms_and_explicit_exclusions(self):
@@ -445,7 +549,7 @@ class MonthlyUpdateTests(unittest.TestCase):
             0.02,
             places=10,
         )
-        self.assertIsNotNone(
+        self.assertIsNone(
             monthly_evidence_update.wald_ratio_ci_from_effect_p(
                 0.70, "<0.02", "RR"
             )
@@ -468,6 +572,16 @@ class MonthlyUpdateTests(unittest.TestCase):
                 "ci_lower": 0.30,
                 "ci_upper": 0.80,
                 "p_value": None,
+                "ci_provenance": {
+                    "level": 95,
+                    "two_sided": True,
+                    "same_estimate": True,
+                    "same_model": True,
+                    "same_stratum": True,
+                    "method": "Wald",
+                    "kind": "confidence interval",
+                    "supporting_text": "The same model reported a 95% Wald CI.",
+                },
             },
         }
         first = {**base, "pmid": "1", "title": "First study"}

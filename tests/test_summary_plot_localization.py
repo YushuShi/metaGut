@@ -46,6 +46,14 @@ class SummaryPlotLocalizationTests(unittest.TestCase):
             self.assertTrue(disease_label("Colorectal cancer", locale))
             self.assertTrue(category_label("Other", locale))
             self.assertTrue(exposure_label(REPO_ROOT, "vitamin_d", locale))
+            self.assertTrue(exposure_label(REPO_ROOT, "vitamin_k1", locale))
+
+    def test_vitamin_k_children_share_the_parent_vitamin_summary_group(self):
+        for slug in ("vitamin_k", "vitamin_k1", "vitamin_k2", "vitamin_k3"):
+            self.assertEqual(
+                build_summary_plots.exposure_category(slug),
+                "Vitamins A, C, D, E, K",
+            )
 
     def test_heterogeneity_plot_uses_direct_colored_exposure_labels(self):
         source = inspect.getsource(build_summary_plots.heterogeneity_plot)

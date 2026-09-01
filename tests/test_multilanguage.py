@@ -65,7 +65,7 @@ class MultiLanguageCatalogTests(unittest.TestCase):
     def test_every_canonical_exposure_has_all_translations(self):
         exposures = json.loads(EXPOSURES_PATH.read_text(encoding="utf-8"))
 
-        self.assertEqual(len(exposures), 229)
+        self.assertEqual(len(exposures), 232)
         self.assertEqual(len(exposures), len(set(exposures)))
         self.assertFalse([name for name in exposures if name not in self.catalog])
         for name in exposures:

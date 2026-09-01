@@ -93,8 +93,151 @@ class NcbiRateLimiterTests(unittest.TestCase):
         self.assertEqual(configure.call_args_list, [call(keyed=True), call(keyed=False)])
         wait.assert_called_once_with()
 
+    def test_api_key_validation_retries_runtime_wrapped_502(self):
+        environment = {
+            "NCBI_EMAIL": "test@example.org",
+            "NCBI_API_KEY": "working-test-key",
+        }
+        backend_502 = RuntimeError(
+            "Search Backend failed: Pubmed 2.0 search API: "
+            "HTTP request returned 502 status."
+        )
+        with patch.object(monthly, "load_runtime_environment"), patch.dict(
+            os.environ, environment, clear=True
+        ), patch.object(monthly.Entrez, "email", None), patch.object(
+            monthly.Entrez, "api_key", None
+        ), patch.object(
+            monthly.Entrez, "max_tries", 3
+        ), patch.object(
+            monthly.NCBI_RATE_LIMITER, "configure"
+        ), patch.object(
+            monthly.NCBI_RATE_LIMITER, "wait"
+        ) as wait, patch.object(
+            monthly.Entrez,
+            "esearch",
+            side_effect=[backend_502, FakeHandle({"Count": "0", "IdList": []})],
+        ) as esearch, patch.object(
+            monthly.Entrez, "read", side_effect=lambda handle: handle.payload
+        ), patch.object(monthly.time, "sleep") as sleep:
+            status = monthly.configure_entrez()
+
+        self.assertEqual(status, "working")
+        self.assertEqual(esearch.call_count, 2)
+        self.assertEqual(wait.call_count, 2)
+        sleep.assert_called_once_with(1)
+
 
 class PubMedPaginationTests(unittest.TestCase):
+    def test_runtime_wrapped_502_retries_but_http_400_stops(self):
+        backend_502 = RuntimeError(
+            "Search Backend failed: Pubmed 2.0 search API: "
+            "HTTP request returned 502 status."
+        )
+        with patch.object(
+            monthly.NCBI_RATE_LIMITER, "wait"
+        ) as wait, patch.object(
+            monthly.Entrez,
+            "esearch",
+            side_effect=[
+                backend_502,
+                backend_502,
+                FakeHandle({"Count": "1", "IdList": ["123"]}),
+            ],
+        ) as esearch, patch.object(
+            monthly.Entrez, "read", side_effect=lambda handle: handle.payload
+        ), patch.object(monthly.time, "sleep") as sleep:
+            record, requests = monthly._entrez_search_page(
+                "query",
+                date(2026, 1, 1),
+                date(2026, 1, 1),
+                retstart=0,
+                retmax=monthly.ESEARCH_PAGE_SIZE,
+            )
+        self.assertEqual(record["IdList"], ["123"])
+        self.assertEqual(requests, 3)
+        self.assertEqual(esearch.call_count, 3)
+        self.assertEqual(wait.call_count, 3)
+        self.assertEqual(sleep.call_count, 2)
+
+        with patch.object(
+            monthly.NCBI_RATE_LIMITER, "wait"
+        ) as wait, patch.object(
+            monthly.Entrez,
+            "esearch",
+            side_effect=RuntimeError("HTTP request returned 400 status."),
+        ) as esearch, patch.object(monthly.time, "sleep") as sleep:
+            with self.assertRaisesRegex(RuntimeError, "after 1 request"):
+                monthly._entrez_search_page(
+                    "bad query",
+                    date(2026, 1, 1),
+                    date(2026, 1, 1),
+                    retstart=0,
+                    retmax=monthly.ESEARCH_PAGE_SIZE,
+                )
+        self.assertEqual(esearch.call_count, 1)
+        self.assertEqual(wait.call_count, 1)
+        sleep.assert_not_called()
+
+    def test_efetch_counts_failed_attempts_and_stops_on_http_400(self):
+        backend_502 = RuntimeError("HTTP request returned 502 status.")
+        payload = {"PubmedArticle": [], "PubmedBookArticle": []}
+        with patch.object(
+            monthly.NCBI_RATE_LIMITER, "wait"
+        ) as wait, patch.object(
+            monthly.Entrez,
+            "efetch",
+            side_effect=[backend_502, FakeHandle(payload)],
+        ) as efetch, patch.object(
+            monthly.Entrez, "read", side_effect=lambda handle: handle.payload
+        ), patch.object(monthly.time, "sleep") as sleep:
+            records, requests = monthly._entrez_fetch_batch(["1"])
+        self.assertEqual(records, {})
+        self.assertEqual(requests, 2)
+        self.assertEqual(efetch.call_count, 2)
+        self.assertEqual(wait.call_count, 2)
+        sleep.assert_called_once_with(1)
+
+        with patch.object(
+            monthly.NCBI_RATE_LIMITER, "wait"
+        ) as wait, patch.object(
+            monthly.Entrez,
+            "efetch",
+            side_effect=RuntimeError("HTTP request returned 400 status."),
+        ) as efetch, patch.object(monthly.time, "sleep") as sleep:
+            with self.assertRaisesRegex(RuntimeError, "after 1 request"):
+                monthly._entrez_fetch_batch(["1"])
+        self.assertEqual(efetch.call_count, 1)
+        self.assertEqual(wait.call_count, 1)
+        sleep.assert_not_called()
+
+    def test_pmc_fetch_reports_retry_attempt_count(self):
+        class BytesHandle:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_args):
+                return False
+
+            def read(self):
+                return b"<article>complete text</article>"
+
+        with patch.object(
+            monthly.NCBI_RATE_LIMITER, "wait"
+        ) as wait, patch.object(
+            monthly.Entrez,
+            "efetch",
+            side_effect=[
+                RuntimeError("HTTP request returned 502 status."),
+                BytesHandle(),
+            ],
+        ) as efetch, patch.object(monthly.time, "sleep") as sleep:
+            payload, requests = monthly.fetch_pmc_full_text("PMC123")
+        self.assertEqual(payload, b"<article>complete text</article>")
+        self.assertEqual(requests, 2)
+        self.assertEqual(efetch.call_count, 2)
+        self.assertEqual(wait.call_count, 2)
+        sleep.assert_called_once_with(1)
+
     def test_all_history_uses_thirteen_fixed_non_overlapping_periods(self):
         calls = []
 
@@ -339,9 +482,17 @@ class PubMedPaginationTests(unittest.TestCase):
             audit["cross_period_duplicate_counts"], {"2": 3, "10": 2}
         )
 
-    def test_pre_1900_and_reversed_windows_are_rejected(self):
-        with self.assertRaisesRegex(ValueError, "begins in 1900"):
-            monthly.entrez_search("query", "1899-01-01", "1900-01-01")
+    def test_unbounded_history_adds_one_pre_1900_catchall_period(self):
+        periods = monthly.fixed_pubmed_search_periods(
+            date(1, 1, 1), date(1900, 1, 1)
+        )
+        self.assertEqual(
+            periods,
+            [
+                (date(1, 1, 1), date(1899, 12, 31)),
+                (date(1900, 1, 1), date(1900, 1, 1)),
+            ],
+        )
         with self.assertRaisesRegex(ValueError, "must not be after"):
             monthly.entrez_search("query", "2026-02-01", "2026-01-01")
 
@@ -398,9 +549,8 @@ class PubMedPaginationTests(unittest.TestCase):
         ), patch.object(
             monthly.Entrez, "read", side_effect=lambda value: value.payload
         ):
-            records, requests = monthly.entrez_fetch(["1"])
-        self.assertEqual(records, {})
-        self.assertEqual(requests, 1)
+            with self.assertRaisesRegex(RuntimeError, "omitted requested PMID"):
+                monthly.entrez_fetch(["1"])
         wait.assert_called_once_with()
 
 
@@ -744,7 +894,7 @@ class DiscoveryDuplicateArtifactTests(unittest.TestCase):
                     return_value={"Tomato": []},
                 ),
                 patch.object(monthly, "configure_entrez", return_value="working"),
-                patch.object(monthly, "saved_pmids", return_value=set()),
+                patch.object(monthly, "saved_contexts", return_value=set()),
                 patch.object(monthly, "entrez_search", return_value=search_result),
                 patch.object(
                     monthly,

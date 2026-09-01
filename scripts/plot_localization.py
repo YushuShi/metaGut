@@ -158,6 +158,10 @@ vitamin_b6\t维生素 B6\tVitamina B6\tVitamine B6
 vitamin_c\t维生素 C\tVitamina C\tVitamine C
 vitamin_d\t维生素 D\tVitamina D\tVitamine D
 vitamin_e\t维生素 E\tVitamina E\tVitamine E
+vitamin_k\t维生素 K\tVitamina K\tVitamine K
+vitamin_k1\t维生素 K1\tVitamina K1\tVitamine K1
+vitamin_k2\t维生素 K2\tVitamina K2\tVitamine K2
+vitamin_k3\t维生素 K3\tVitamina K3\tVitamine K3
 yogurt\t酸奶\tYogur\tYaourt
 zinc\t锌\tZinc\tZinc
 """

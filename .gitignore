@@ -5,11 +5,12 @@ __pycache__/
 *.pyc
 *.log
 *_log.txt
+*.lock
+*.pid
 
-# Generated evidence artifacts (the repository intentionally starts clean)
-/Cached_results/*
-!/Cached_results/.gitkeep
-/static/**/*.png
+# Publication artifacts
+# Cached analysis results and static UI plots are versioned so a checkout can
+# reproduce the published interface without rerunning the screening pipeline.
 /Plot/.RData
 /Plot/.Rhistory
 /Plot/*.png
@@ -21,8 +22,26 @@ __pycache__/
 !/Plot/plot_eggers_vs_heterogeneity_*.pdf
 !/Plot/exposures_meta_analysis_*_combined.xlsx
 !/Plot/exposures_meta_analysis_*_dietary.xlsx
-/data/monthly_updates/
-/data/monthly_reports/
+
+# Evidence runs are ignored by default.  The completed 2026-08-29 packages are
+# published, while raw discovery/full-text/runtime and superseded artifacts stay
+# local.
+/data/monthly_updates/*
+!/data/monthly_updates/all_history_through_2026-08-29/
+!/data/monthly_updates/bacterial_alias_delta_through_2026-08-29/
+!/data/monthly_updates/vitamin_k_subtypes_all_history_through_2026-08-29/
+/data/monthly_updates/**/candidates.json
+/data/monthly_updates/**/full_text/
+/data/monthly_updates/**/full_text_review_progress.json
+/data/monthly_updates/**/full_text_luna_service_wait.json
+/data/monthly_updates/**/full_text_luna_service_health_responses/
+/data/monthly_updates/**/pmc12917217_embargo_audit/
+/data/monthly_updates/**/superseded_discovery_generations/
+/data/monthly_updates/**/superseded_second_screen_generations/
+
+/data/monthly_reports/*
+!/data/monthly_reports/all_history_through_2026-08-29/
+!/data/monthly_reports/bacterial_alias_delta_through_2026-08-29/
 
 # Local OS, editor, and test artifacts
 .DS_Store

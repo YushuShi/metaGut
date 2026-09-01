@@ -63,6 +63,7 @@ CATEGORY_MEMBERS = {
     "Carotenoids": {"beta_carotene", "lycopene", "lutein"},
     "Vitamins A, C, D, E, K": {
         "vitamin_a", "vitamin_c", "vitamin_d", "vitamin_e", "vitamin_k",
+        "vitamin_k1", "vitamin_k2", "vitamin_k3",
     },
     "B Vitamins": {
         "folic_acid", "pantothenic_acid", "vitamin_b1", "vitamin_b2",

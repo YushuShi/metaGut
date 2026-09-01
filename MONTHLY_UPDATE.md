@@ -10,6 +10,14 @@ excludes Mendelian-randomization and other genetic-focus evidence, and
 regenerates the affected workbook and paper plots. The complete criteria are in
 [`SCREENING_PROTOCOL.md`](SCREENING_PROTOCOL.md).
 
+The Sol round uses the Responses API with `store=false` and a strict JSON Schema
+Structured Outputs contract. Its stage protocol, API style, and schema digest
+are independent R2 lineage fields, so older Chat Completions progress cannot be
+resumed as current work. A forced R2 migration archives and hash-verifies the
+old R2 files while preserving the completed Luna R1 packet byte-for-byte.
+`--stage prepare-second-screen` performs that archival check offline; it neither
+loads credentials nor permits an NCBI or model request.
+
 Each run writes a permanent dated directory under `data/monthly_reports/`.
 That directory contains `summary.txt`, every unsaved candidate PMID in
 `newCandidatePMIDs.txt`, every first-/second-/full-text exclusion with its

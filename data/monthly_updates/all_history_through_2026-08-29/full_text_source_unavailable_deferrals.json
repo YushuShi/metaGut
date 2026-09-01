@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "authorization_scope": "narrow_fail_closed_source_unavailable_deferral_for_exact_PMC12917217_contexts",
+  "source_second_screen_sha256": "eb0794cfec083085d5630a31f2cafe09218c2fc3ca8ae4be423fcc87d920a473",
+  "created_at": "2026-08-31T14:37:26.599859+08:00",
+  "source_audit_artifact": "pmc12917217_embargo_audit.json",
+  "source_audit_artifact_sha256": "d142439dd89075fde757a87c793b0a025ad3e10b1b62f43299c507b415b8cf85",
+  "source_audit_sha256": "ec45065fa77536cdddde60854815853c4f1e2b1fee2520a799ec4fbc9780178b",
+  "source_gate": {
+    "required_pmcids": 234,
+    "receipt_bound_pmcids": 233,
+    "source_unavailable_pmcids": 1,
+    "required_contexts": 346,
+    "screenable_contexts": 344,
+    "deferred_contexts": 2
+  },
+  "authoritative_routes": [
+    {
+      "route": "pmc_canonical",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12917217/",
+      "http_status": 403,
+      "result": "embargo_403_no_full_body",
+      "body_sha256": "8ba7229191495de2ce79ff2947f52e99ce452610ac40a4ba245379fba571188f"
+    },
+    {
+      "route": "efetch_jats",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC12917217&retmode=xml",
+      "http_status": 200,
+      "result": "identity_only_no_direct_body",
+      "body_sha256": "935c71f71a091eb7e5ea3280645faedb399d6a2ffce660cfb9a88114fe8179bb"
+    },
+    {
+      "route": "oai",
+      "url": "https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/?verb=GetRecord&identifier=oai%3Apubmedcentral.nih.gov%3A12917217&metadataPrefix=pmc",
+      "http_status": 400,
+      "result": "cannotDisseminateFormat",
+      "body_sha256": "234b9491a627b3a51e55a2cf8d36dbd9e2f731351147d9bc52fd5e9996703e53"
+    },
+    {
+      "route": "bioc",
+      "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC12917217/unicode",
+      "http_status": 200,
+      "result": "no_result",
+      "body_sha256": "3acc5f4c51ec704cd708d3379196db9f66442a96c9bf275773710e0de0196b52"
+    },
+    {
+      "route": "oa_service_docs",
+      "url": "https://pmc.ncbi.nlm.nih.gov/tools/oa-service/",
+      "http_status": 200,
+      "result": "legacy_service_retired_2026-08-25",
+      "body_sha256": "844b668bd95417742e4b8735c30ce42803f2ce87be48ebff699e6caa8de97854"
+    },
+    {
+      "route": "article_dataset_docs",
+      "url": "https://pmc.ncbi.nlm.nih.gov/tools/textmining/",
+      "http_status": 200,
+      "result": "current_services_documented_no_asset_found",
+      "body_sha256": "ac946a4a01dc80f0605bafe1c4d776e3f4f99a1fd2d5d96349aa65ac0f84c33b"
+    },
+    {
+      "route": "doi",
+      "url": "https://doi.org/10.1016/j.ajcnut.2025.101135",
+      "http_status": 302,
+      "result": "resolved_to_elsevier_linking_hub",
+      "body_sha256": "70d696b8347ebf92b08e6b45419bb864d549fb5eac954eda126ae12cbf3bd378"
+    },
+    {
+      "route": "publisher_linkinghub",
+      "url": "https://linkinghub.elsevier.com/retrieve/pii/S0002916525007270",
+      "http_status": 200,
+      "result": "identified_canonical_sciencedirect_article",
+      "body_sha256": "dcf9254a5d7f297aef8a278941675de49ad646ff4bc178df975b3168a6618d2e"
+    },
+    {
+      "route": "publisher",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0002916525007270",
+      "http_status": 403,
+      "result": "access_controlled_403_no_article_body",
+      "body_sha256": "c216a0ef0d41f4b08f0900321fbca5d2e5fda4d57d5dca5bfaa97ab759880e35"
+    }
+  ],
+  "records": [
+    {
+      "context_id": "41391639|Plant-based diet|Colorectal cancer",
+      "pmid": "41391639",
+      "pmcid": "PMC12917217",
+      "exposure": "Plant-based diet",
+      "cancer": "Colorectal cancer",
+      "outcome": "Incidence",
+      "status": "UNRESOLVED_SOURCE_WORK",
+      "reason_code": "PMC_EMBARGO",
+      "reason": "Required complete authoritative full text is unavailable before the PMC embargo release date; no scientific or model decision has been made.",
+      "release_date": "2026-12-12",
+      "resume_not_before": "2026-12-12",
+      "resumable": true,
+      "scientific_decision": null,
+      "model_decision": null,
+      "screening_model": null,
+      "model_calls": 0,
+      "included_in_scientific_results": false,
+      "included_in_cost_denominator": false,
+      "source_audit_sha256": "ec45065fa77536cdddde60854815853c4f1e2b1fee2520a799ec4fbc9780178b"
+    },
+    {
+      "context_id": "41391639|Plant-based diet|Pancreatic cancer",
+      "pmid": "41391639",
+      "pmcid": "PMC12917217",
+      "exposure": "Plant-based diet",
+      "cancer": "Pancreatic cancer",
+      "outcome": "Incidence",
+      "status": "UNRESOLVED_SOURCE_WORK",
+      "reason_code": "PMC_EMBARGO",
+      "reason": "Required complete authoritative full text is unavailable before the PMC embargo release date; no scientific or model decision has been made.",
+      "release_date": "2026-12-12",
+      "resume_not_before": "2026-12-12",
+      "resumable": true,
+      "scientific_decision": null,
+      "model_decision": null,
+      "screening_model": null,
+      "model_calls": 0,
+      "included_in_scientific_results": false,
+      "included_in_cost_denominator": false,
+      "source_audit_sha256": "ec45065fa77536cdddde60854815853c4f1e2b1fee2520a799ec4fbc9780178b"
+    }
+  ],
+  "record_context_ids_digest": "203a6e0eb73e8bd7ae740e9c74a6fdd02c597b51ca2d72f5150e90a555eed350",
+  "records_digest": "3d83be5489b5da6dc0285c0b7087255ab08cc4250615b4f12316d00be9c4b711",
+  "policy": "Only these exact source-unavailable contexts are deferred. They receive zero Luna calls, no scientific disposition, and no cost-denominator or final-results membership. Resume from this ledger after the source release or another authoritative source-state change.",
+  "packet_digest": "18d129c1ad8bc6239f5add62c1cea99a592cb921ba162f1ab08598bbab1c4b70"
+}

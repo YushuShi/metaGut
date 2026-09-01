@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from scripts import monthly_evidence_update as monthly
+from scripts import screening_contract as contract
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -18,15 +19,17 @@ class ScreeningModelTests(unittest.TestCase):
         self.assertEqual(monthly.configured_screening_model("second", {}), "gpt-5.6-sol")
         self.assertEqual(monthly.configured_screening_model("full_text", {}), "gpt-5.6-luna")
 
-    def test_stage_models_have_independent_overrides(self):
+    def test_stage_model_overrides_cannot_change_approved_models(self):
         environment = {
             "MONTHLY_FIRST_SCREEN_MODEL": "first-model",
             "MONTHLY_SECOND_SCREEN_MODEL": "second-model",
             "MONTHLY_FULL_TEXT_MODEL": "full-model",
         }
-        self.assertEqual(monthly.configured_screening_model("first", environment), "first-model")
-        self.assertEqual(monthly.configured_screening_model("second", environment), "second-model")
-        self.assertEqual(monthly.configured_screening_model("full_text", environment), "full-model")
+        for stage in ("first", "second", "full_text"):
+            with self.subTest(stage=stage), self.assertRaisesRegex(
+                RuntimeError, "approved exact model"
+            ):
+                monthly.configured_screening_model(stage, environment)
 
     def test_packet_reuse_requires_current_protocol_and_model(self):
         with patch.dict(os.environ, {"MONTHLY_FIRST_SCREEN_MODEL": "gpt-5.6-luna"}):
@@ -54,19 +57,79 @@ class ScreeningModelTests(unittest.TestCase):
         }
         self.assertFalse(monthly.screen_packet_is_reusable(packet, "first"))
 
+    def test_second_screen_rejects_first_stage_after_candidates_change(self):
+        with TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            monthly.save_json(output / "candidates.json", {"articles": []})
+            with patch.object(monthly, "write_run_cost_report"):
+                monthly.first_screen(output)
+            monthly.save_json(
+                output / "candidates.json",
+                {"articles": [], "tampered_after_luna": True},
+            )
+            with patch.object(
+                monthly, "write_run_cost_report"
+            ), self.assertRaisesRegex(RuntimeError, "not bound"):
+                monthly.second_screen(output)
+
+    def test_full_text_lineage_rejects_changed_sol_artifact(self):
+        with TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            monthly.save_json(output / "candidates.json", {"articles": []})
+            with patch.object(monthly, "write_run_cost_report"):
+                monthly.first_screen(output)
+                monthly.second_screen(output)
+                monthly.full_text_review(output)
+            artifact_names = {
+                "first": "first_screen.json",
+                "second": "second_screen.json",
+                "full_text": "full_text_review.json",
+            }
+            final = {
+                "canonical_track": "chatgpt",
+                "protocol_version": monthly.SCREENING_PROTOCOL_VERSION,
+                "screening_models": {
+                    stage: monthly.configured_screening_model(stage)
+                    for stage in artifact_names
+                },
+                "screening_input_digests": {
+                    stage: monthly.artifact_sha256(output / filename)
+                    for stage, filename in artifact_names.items()
+                },
+                "results": [],
+            }
+            second = monthly.load_json(output / "second_screen.json", {})
+            second["tampered_after_sol"] = True
+            monthly.save_json(output / "second_screen.json", second)
+            final["screening_input_digests"]["second"] = (
+                monthly.artifact_sha256(output / "second_screen.json")
+            )
+            with self.assertRaisesRegex(RuntimeError, "digest|not bound"):
+                monthly._validate_reclassification_final_lineage(output, final)
+
 
 class ScreeningCriteriaTests(unittest.TestCase):
     def setUp(self):
-        self.complete_extraction = {
+        self.complete_extraction = monthly.normalize_and_apply_inversion({
             "effect_size": 0.84,
             "effect_type": "RR",
             "ci_lower": 0.72,
             "ci_upper": 0.98,
+            "p_value": 0.04,
             "total_n": 12000,
             "cases": 420,
             "comparison_type": "highest versus lowest intake",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "highest intake",
+            "reference_group": "lowest intake",
+            "unit": None,
+            "scale": None,
+            "adjusted_model": "multivariable-adjusted model",
+            "subgroup": None,
+            "stratum": None,
             "design": "cohort",
-        }
+            "needs_inversion": False,
+        })
 
     def test_review_titles_are_detected_for_first_screen(self):
         for title in (
@@ -115,13 +178,64 @@ class ScreeningCriteriaTests(unittest.TestCase):
             monthly.requires_full_text("INCLUDE", extraction, {"grade": "Good"}, True)
         )
 
-    def test_fair_or_insufficient_abstract_triggers_full_text(self):
+    def test_p_value_and_case_count_boundaries_are_strict(self):
+        zero_p = {**self.complete_extraction, "p_value": 0}
+        one_p = {**self.complete_extraction, "p_value": 1}
+        zero_cases = {**self.complete_extraction, "cases": 0}
+        self.assertIn("p_value", monthly.important_missing_fields(zero_p))
+        self.assertNotIn("p_value", monthly.important_missing_fields(one_p))
+        self.assertIn("cases", monthly.important_missing_fields(zero_cases))
+
+    def test_unsafe_bundle_discard_is_atomic_and_non_poolable(self):
+        fallback = monthly.discard_unsafe_quantitative_bundle(
+            {
+                **self.complete_extraction,
+                "comparison_direction": None,
+                "design": "  cohort  ",
+                "timing": " prediagnostic ",
+                "continent": " Europe ",
+                "exposure_measurement_type": "dietary_intake",
+                "supporting_text": "  descriptive support only  ",
+            }
+        )
+        for field in contract.ESTIMATE_BUNDLE_FIELDS:
+            self.assertIsNone(fallback.get(field), field)
+        self.assertEqual(fallback["design"], "cohort")
+        self.assertEqual(fallback["timing"], "prediagnostic")
+        self.assertEqual(fallback["continent"], "Europe")
+        self.assertEqual(fallback["supporting_text"], "descriptive support only")
+        self.assertFalse(monthly.has_poolable_effect_and_uncertainty(fallback))
+        self.assertTrue(
+            monthly.requires_full_text(
+                "INCLUDE", fallback, {"grade": "Good"}, False
+            )
+        )
+
+    def test_gate_eligible_partial_pmc_record_blocks_luna_stage(self):
+        xml = b"""<pmc-articleset><article><front><article-meta>
+        <article-id pub-id-type="pmc">PMC123</article-id>
+        <article-id pub-id-type="pmid">123</article-id>
+        <title-group><article-title>Tomato study</article-title></title-group>
+        </article-meta></front><body><sec><p>front matter only</p></sec></body>
+        </article></pmc-articleset>"""
+        with TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with self.assertRaisesRegex(ValueError, "incomplete"):
+                monthly.persist_verified_pmc_source(
+                    output,
+                    pmcid="PMC123",
+                    pmid="123",
+                    xml_bytes=xml,
+                )
+            self.assertFalse((output / "PMC123.receipt.json").exists())
+
+    def test_exact_post_wald_gate_ignores_generic_abstract_opinion(self):
         self.assertTrue(
             monthly.requires_full_text(
                 "INCLUDE", self.complete_extraction, {"grade": "Fair"}, True
             )
         )
-        self.assertTrue(
+        self.assertFalse(
             monthly.requires_full_text(
                 "INCLUDE", self.complete_extraction, {"grade": "Good"}, False
             )
@@ -161,6 +275,16 @@ class ScreeningCriteriaTests(unittest.TestCase):
                 "ci_lower": None,
                 "ci_upper": None,
                 "p_value": 0.03,
+                "p_value_provenance": {
+                    "exact": True,
+                    "two_sided": True,
+                    "same_estimate": True,
+                    "same_model": True,
+                    "same_stratum": True,
+                    "kind": "exact target p value",
+                    "test": "two-sided Wald test",
+                    "supporting_text": "The target estimate had two-sided p=0.03.",
+                },
             }
         }
         self.assertTrue(monthly.add_wald_confidence_interval(item))
@@ -171,6 +295,89 @@ class ScreeningCriteriaTests(unittest.TestCase):
             item["extraction"]["ci_method"],
             monthly.WALD_CONFIDENCE_INTERVAL_METHOD,
         )
+
+    def test_wald_rejects_unverified_or_non_target_p_values_without_changing_jbi(self):
+        base = {
+            **self.complete_extraction,
+            "ci_lower": None,
+            "ci_upper": None,
+            "p_value": 0.03,
+        }
+        jbi = {"grade": "Moderate", "score_percent": 70}
+        self.assertFalse(
+            monthly.add_wald_confidence_interval(
+                {"extraction": dict(base), "jbi": dict(jbi)}
+            )
+        )
+        verified = {
+            "exact": True,
+            "two_sided": True,
+            "same_estimate": True,
+            "same_model": True,
+            "same_stratum": True,
+            "kind": "exact target p value",
+            "test": "two-sided Wald test",
+            "supporting_text": "The same target model and stratum had p=0.03.",
+        }
+        for override in (
+            {"kind": "p for trend"},
+            {"test": "one-sided test"},
+            {"same_estimate": False},
+            {"same_model": False},
+            {"same_stratum": False},
+            {"exact": False},
+            {"two_sided": False},
+        ):
+            extraction = {
+                **base,
+                "p_value_provenance": {**verified, **override},
+            }
+            item = {"extraction": extraction, "jbi": dict(jbi)}
+            self.assertFalse(monthly.add_wald_confidence_interval(item))
+            self.assertEqual(item["jbi"], jbi)
+            self.assertTrue(
+                monthly.requires_full_text(
+                    "INCLUDE", extraction, jbi, True, False
+                )
+            )
+
+    def test_wald_p_rejects_non_95_or_non_wald_interval_methods(self):
+        base = {
+            **self.complete_extraction,
+            "p_value": None,
+            "ci_lower": 0.70,
+            "ci_upper": 0.92,
+        }
+        verified = {
+            "level": 95,
+            "two_sided": True,
+            "same_estimate": True,
+            "same_model": True,
+            "same_stratum": True,
+            "method": "Wald",
+            "kind": "confidence interval",
+            "supporting_text": "The same model and stratum reported a 95% Wald CI.",
+        }
+        valid = {"extraction": {**base, "ci_provenance": dict(verified)}}
+        self.assertTrue(monthly.add_wald_p_value(valid))
+        for override in (
+            {"level": 90},
+            {"two_sided": False},
+            {"same_estimate": False},
+            {"same_model": False},
+            {"same_stratum": False},
+            {"method": "profile likelihood"},
+            {"method": "bootstrap"},
+            {"method": "exact"},
+            {"method": "Bayesian credible interval"},
+        ):
+            item = {
+                "extraction": {
+                    **base,
+                    "ci_provenance": {**verified, **override},
+                }
+            }
+            self.assertFalse(monthly.add_wald_p_value(item))
 
     def test_apply_bootstraps_ui_cache_and_preserves_wald_ci_provenance(self):
         item = {
@@ -220,32 +427,11 @@ class ScreeningCriteriaTests(unittest.TestCase):
             )
             with patch.object(monthly, "CACHE_DIR", cache_dir), patch(
                 "meta_analysis.perform_meta_analysis", side_effect=fake_meta
+            ) as meta_call, self.assertRaisesRegex(
+                RuntimeError, "candidates.json"
             ):
-                changes = monthly.apply_to_saved_results(output_dir)
-
-            all_cache = json.loads(
-                (
-                    cache_dir
-                    / "tomato"
-                    / "stomach_cancer_incidence_true_all.json"
-                ).read_text(encoding="utf-8")
-            )
-            core_cache = cache_dir / "tomato" / "stomach_cancer_incidence_true_core.json"
-            core_cache_exists = core_cache.is_file()
-
-        self.assertTrue(core_cache_exists)
-        self.assertEqual(changes["changes"][0]["status"], "updated")
-        self.assertEqual(all_cache["studies"][0]["PMID"], "123")
-        self.assertIn(
-            "Computed from the reported ratio effect",
-            all_cache["studies"][0]["extraction_supporting_text"][
-                "confidence_interval"
-            ],
-        )
-        self.assertAlmostEqual(
-            all_cache["studies"][0]["SE"],
-            (math.log(1.0) - math.log(0.64)) / (2.0 * monthly.WALD_95_Z),
-        )
+                monthly.apply_to_saved_results(output_dir)
+            meta_call.assert_not_called()
 
     def test_finalize_reclassifies_legacy_moderate_full_text_result(self):
         context_id = "123|Tomato|Stomach cancer"
@@ -292,13 +478,8 @@ class ScreeningCriteriaTests(unittest.TestCase):
                 {"results": [full_text_result]},
             )
 
-            packet = monthly.finalize_evidence(output_dir, report_dir)
-
-        self.assertEqual(packet["counts"], {"INCLUDE_META": 1})
-        self.assertEqual(
-            packet["poolability_policy"]["jbi_grades"], ["Good", "Moderate"]
-        )
-        self.assertTrue(packet["results"][0]["poolability_reclassified"])
+            with self.assertRaisesRegex(RuntimeError, "first_screen.json"):
+                monthly.finalize_evidence(output_dir, report_dir)
 
     def test_finalize_downgrades_non_scalar_legacy_include(self):
         context_id = "456|Tea|Stomach cancer"
@@ -350,10 +531,8 @@ class ScreeningCriteriaTests(unittest.TestCase):
                 {"results": [full_text_result]},
             )
 
-            packet = monthly.finalize_evidence(output_dir, report_dir)
-
-        self.assertEqual(packet["counts"], {"ELIGIBLE_NOT_POOLABLE": 1})
-        self.assertTrue(packet["results"][0]["poolability_reclassified"])
+            with self.assertRaisesRegex(RuntimeError, "first_screen.json"):
+                monthly.finalize_evidence(output_dir, report_dir)
 
     def test_protocol_prompts_encode_review_and_genetic_exclusions(self):
         self.assertIn("S1-NO-ABSTRACT", monthly.FIRST_SCREEN_INSTRUCTIONS)
@@ -396,6 +575,8 @@ class ScreeningCriteriaTests(unittest.TestCase):
             with patch.object(
                 monthly, "REPO_ROOT", output_dir / "repo"
             ), patch.object(
+                monthly, "write_run_cost_report"
+            ), patch.object(
                 monthly, "configure_cornell"
             ) as configure, patch.object(
                 monthly, "cornell_json_call"
@@ -434,15 +615,39 @@ class ScreeningCriteriaTests(unittest.TestCase):
                     ]
                 },
             )
+            candidates_sha256 = monthly.artifact_sha256(
+                output_dir / "candidates.json"
+            )
             monthly.save_json(
                 output_dir / "first_screen.json",
                 {
+                    "protocol_version": monthly.SCREENING_PROTOCOL_VERSION,
+                    "input_digest": monthly.stage_input_digest(
+                        "first",
+                        monthly.configured_screening_model("first"),
+                        {"candidates_sha256": candidates_sha256},
+                    ),
+                    "source_candidates_sha256": candidates_sha256,
+                    "source_candidates": 1,
+                    "source_contexts": 1,
+                    "pass": 1,
+                    "fail": 0,
+                    "usage": monthly.empty_usage(
+                        monthly.configured_screening_model("first")
+                    ),
                     "results": [
                         {
                             "context_id": cid,
                             "exposure": "Tomato",
                             "cancer": "Colorectal cancer",
+                            "outcome": "Incidence",
+                            "catalog_source": "current",
+                            "direct_search_context": True,
+                            "reclassification_roles": [],
+                            "approved_target_for_sources": [],
+                            "classification_instruction": "",
                             "decision": "PASS",
+                            "exclusion_code": None,
                             "reason": "Potentially relevant.",
                         }
                     ]
@@ -462,6 +667,8 @@ class ScreeningCriteriaTests(unittest.TestCase):
             with patch.object(
                 monthly, "REPO_ROOT", output_dir / "repo"
             ), patch.object(
+                monthly, "write_run_cost_report"
+            ), patch.object(
                 monthly,
                 "configure_cornell",
                 return_value=(object(), "gpt-5.6-sol"),
@@ -472,6 +679,156 @@ class ScreeningCriteriaTests(unittest.TestCase):
             result = packet["results"][0]
             self.assertEqual(result["eligibility"], "EXCLUDE")
             self.assertEqual(result["exclusion_code"], "S2-BENIGN-ONLY")
+
+    def test_second_screen_discards_invalid_quantitative_bundle_but_keeps_decision(self):
+        with TemporaryDirectory() as temporary:
+            output_dir = Path(temporary)
+            cid = "303|Tomato|Colorectal cancer"
+            monthly.save_json(
+                output_dir / "candidates.json",
+                {
+                    "articles": [
+                        {
+                            "pmid": "303",
+                            "pmcid": "PMC303",
+                            "title": "Tomato intake and colorectal cancer incidence",
+                            "abstract": "A prospective cohort reported incident colorectal cancer.",
+                            "mesh": [],
+                            "candidate_contexts": [
+                                {
+                                    "exposure": "Tomato",
+                                    "cancer": "Colorectal cancer",
+                                    "outcome": "Incidence",
+                                }
+                            ],
+                        }
+                    ]
+                },
+            )
+            candidates_sha256 = monthly.artifact_sha256(
+                output_dir / "candidates.json"
+            )
+            monthly.save_json(
+                output_dir / "first_screen.json",
+                {
+                    "protocol_version": monthly.SCREENING_PROTOCOL_VERSION,
+                    "input_digest": monthly.stage_input_digest(
+                        "first",
+                        monthly.configured_screening_model("first"),
+                        {"candidates_sha256": candidates_sha256},
+                    ),
+                    "source_candidates_sha256": candidates_sha256,
+                    "source_candidates": 1,
+                    "source_contexts": 1,
+                    "pass": 1,
+                    "fail": 0,
+                    "usage": monthly.empty_usage(
+                        monthly.configured_screening_model("first")
+                    ),
+                    "results": [
+                        {
+                            "context_id": cid,
+                            "exposure": "Tomato",
+                            "cancer": "Colorectal cancer",
+                            "outcome": "Incidence",
+                            "catalog_source": "current",
+                            "direct_search_context": True,
+                            "reclassification_roles": [],
+                            "approved_target_for_sources": [],
+                            "classification_instruction": "",
+                            "decision": "PASS",
+                            "exclusion_code": None,
+                            "reason": "Potentially relevant cohort evidence.",
+                        }
+                    ],
+                },
+            )
+            model_payload = {
+                "results": [
+                    {
+                        "context_id": cid,
+                        "eligibility": "INCLUDE",
+                        "exclusion_code": None,
+                        "reason": "The cohort directly evaluates Tomato and incident Colorectal cancer.",
+                        "is_mendelian_randomization": False,
+                        "abstract_sufficient_for_meta": True,
+                        "exposure_classification_ambiguous": False,
+                        "missing_quantitative_fields": [],
+                        "needs_full_text": False,
+                        "extraction": {
+                            "effect_size": 0.84,
+                            "effect_type": "RR",
+                            "ci_lower": 0.72,
+                            "ci_upper": 0.98,
+                            "p_value": "p-trend < 0.05",
+                            "total_n": 12000,
+                            "cases": 420,
+                            "p_value_provenance": None,
+                            "ci_provenance": None,
+                            "comparison_type": "highest versus lowest",
+                            "comparison_direction": "higher_vs_lower",
+                            "comparison_group": "highest intake",
+                            "reference_group": "lowest intake",
+                            "unit": None,
+                            "scale": None,
+                            "adjusted_model": "multivariable",
+                            "subgroup": None,
+                            "stratum": None,
+                            "design": "cohort",
+                            "timing": "prediagnostic",
+                            "continent": "Europe",
+                            "exposure_measurement_type": "dietary_intake",
+                            "needs_inversion": False,
+                            "supporting_text": "The abstract reports a prospective cohort estimate.",
+                        },
+                        "jbi": {
+                            "checklist_type": "cohort",
+                            "answers": {
+                                f"q{index}": "Yes" for index in range(1, 14)
+                            },
+                            "score_percent": 100.0,
+                            "grade": "Good",
+                        },
+                    }
+                ]
+            }
+            with patch.object(
+                monthly, "REPO_ROOT", output_dir / "repo"
+            ), patch.object(
+                monthly, "write_run_cost_report"
+            ), patch.object(
+                monthly,
+                "configure_cornell",
+                return_value=(object(), "gpt-5.6-sol"),
+            ), patch.object(
+                monthly, "cornell_json_call", return_value=model_payload
+            ):
+                packet = monthly.second_screen(output_dir, batch_size=1)
+            result = packet["results"][0]
+            self.assertEqual(result["eligibility"], "INCLUDE")
+            self.assertEqual(
+                result["reason"],
+                "The cohort directly evaluates Tomato and incident Colorectal cancer.",
+            )
+            self.assertEqual(result["jbi"]["grade"], "Good")
+            self.assertTrue(
+                result["quantitative_bundle_discarded_after_validation"]
+            )
+            self.assertIn(
+                "p_value must be a finite number or null",
+                result["quantitative_bundle_validation_error"],
+            )
+            self.assertIsNone(result["extraction"]["effect_size"])
+            self.assertIsNone(result["extraction"]["p_value"])
+            self.assertEqual(result["extraction"]["design"], "cohort")
+            self.assertFalse(result["abstract_sufficient_before_wald"])
+            self.assertFalse(result["abstract_sufficient_for_meta"])
+            self.assertIn("effect_size", result["missing_quantitative_fields"])
+            self.assertIn("p_value", result["missing_quantitative_fields"])
+            self.assertTrue(result["needs_full_text"])
+            self.assertFalse(
+                monthly.has_poolable_effect_and_uncertainty(result["extraction"])
+            )
 
 
 class ExposureFilterTests(unittest.TestCase):

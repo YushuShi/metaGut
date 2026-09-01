@@ -16,10 +16,10 @@ import json
 import math
 import os
 import re
+import shutil
 import sys
 import threading
 import time
-import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -42,21 +42,59 @@ from digestive_cancer_config import (
 )
 from scripts.screening_usage import (
     add_usage,
+    calculated_cost_usd,
     effective_cost,
     empty_usage,
     reconcile_usage_from_ledger,
     snapshot_usage,
+)
+from scripts import reclassification_review
+from scripts.pmc_pdf_contract import (
+    PmcPdfContractError,
+    validate_and_extract_pmc_pdf,
+    validate_pmc_pdf_receipt,
+)
+from scripts.screening_contract import (
+    ESTIMATE_IDENTITY_FIELDS,
+    SEMANTIC_CONTRACT_VERSION,
+    digest_json,
+    digest_strings,
+    estimate_bundle_digest,
+    estimate_identity_digest,
+    exact_model_results,
+    merge_r3_estimate_bundle,
+    normalize_and_apply_inversion,
+    result_units,
+    strict_bool,
+    validate_and_extract_jats,
+    validate_and_extract_pmc_html,
+    validate_pmc_html_receipt,
+    validate_pmc_receipt,
+    validate_result_units,
 )
 
 DATA_DIR = REPO_ROOT / "data"
 CACHE_DIR = REPO_ROOT / "Cached_results"
 EXPOSURES_FILE = REPO_ROOT / "static" / "exposures.json"
 SYNONYMS_FILE = DATA_DIR / "synonyms_cache.json"
+ADDITIONAL_EXPOSURES_FILE = DATA_DIR / "additionalExposure.json"
+EXPOSURE_REVISION_FILE = DATA_DIR / "exposure_revision_manifest.json"
+EXPOSURE_HIERARCHY_FILE = DATA_DIR / "exposure_hierarchy.json"
+ADDITIONAL_EXPOSURE_COST_FILE = REPO_ROOT / "additionalExposureCost.txt"
 
 CANCER_QUERIES = digestive_cancer_queries()
 CANCER_SCOPE_SUMMARY = "; ".join(CANCER_QUERIES)
 
 SCREENING_PROTOCOL_VERSION = 5
+SCREENING_PACKET_SCHEMA_VERSION = 2
+# R1 is an already-completed, valid Luna generation and must remain reusable.
+# R2 has its own protocol lineage because changing its transport/output contract
+# must not invalidate or rewrite R1.  Version 1 was the legacy Chat Completions
+# free-form JSON route; version 2 is Responses with strict Structured Outputs.
+SECOND_SCREEN_STAGE_PROTOCOL_VERSION = 2
+SECOND_SCREEN_API_STYLE = "responses"
+SECOND_SCREEN_STRUCTURED_OUTPUT_VERSION = 1
+PMC_MINIMUM_TEXT_CHARACTERS = 5000
 POOLABLE_JBI_GRADES = frozenset({"Moderate", "Good"})
 POOLABLE_RATIO_EFFECT_TYPES = frozenset({"OR", "RR", "IRR", "HR"})
 SCREENING_MODEL_CONFIG = {
@@ -64,6 +102,14 @@ SCREENING_MODEL_CONFIG = {
     "second": ("MONTHLY_SECOND_SCREEN_MODEL", "gpt-5.6-sol"),
     "full_text": ("MONTHLY_FULL_TEXT_MODEL", "gpt-5.6-luna"),
 }
+RECLASSIFICATION_ROLE_INSTRUCTIONS = """
+When a context supplies reclassification_roles, those roles and its
+classification_instruction are binding. Judge the source and every approved
+target independently; never infer a direct parent/family exposure from an atomic
+name alone. In particular, DHA/EPA-only wording can support the corresponding
+atomic exposure but is not direct Fish oil or direct Omega-3 evidence. Accepted
+atomic evidence reaches its parent only through the post-screen hierarchy roll-up.
+"""
 SCREENING_GATEWAY_PROFILES = {
     "first": {
         "connect_timeout": 10.0,
@@ -92,7 +138,7 @@ SECOND_SCREEN_DEFAULT_BATCH_SIZE = 8
 SCREENING_DEFERRED_RETRY_PASSES = 2
 SCREENING_DEFERRED_RETRY_DELAY_SECONDS = 30.0
 DISCOVERY_PROGRESS_SCHEMA_VERSION = 2
-ESEARCH_PROTOCOL_VERSION = 4
+ESEARCH_PROTOCOL_VERSION = 5
 ESEARCH_PAGE_SIZE = 5000
 FIXED_SEARCH_PERIOD_ANCHOR_YEAR = 1900
 FIXED_SEARCH_PERIOD_YEARS = 10
@@ -116,10 +162,40 @@ IMPORTANT_FULL_TEXT_FIELDS = (
     "effect_type",
     "ci_lower",
     "ci_upper",
+    "p_value",
     "total_n",
     "cases",
     "comparison_type",
+    "comparison_direction",
+    "comparison_group",
+    "reference_group",
+    "adjusted_model",
     "design",
+)
+
+REVISION_SCOPE_FIELDS = (
+    "alias_expanded_existing",
+    "new_in_modified_synonyms",
+)
+RECLASSIFICATION_REVIEW_FIELDS = ("alias_narrowed_or_reclassified",)
+
+# These edges keep the already-approved subtype behavior deterministic even
+# before a shared hierarchy file is installed.  A repository-local hierarchy
+# file may extend them, but conflicting parents are rejected.
+DEFAULT_EXPOSURE_HIERARCHY_EDGES = (
+    ("Vitamin K1", "Vitamin K"),
+    ("Vitamin K2", "Vitamin K"),
+    ("Vitamin K3", "Vitamin K"),
+    ("Linoleic acid", "Omega-6 fatty acids"),
+    ("Gamma-linolenic acid", "Omega-6 fatty acids"),
+    ("Omega-3 fatty acids", "Polyunsaturated fat (PUFA)"),
+    ("Omega-6 fatty acids", "Polyunsaturated fat (PUFA)"),
+    ("Lion's mane mushroom", "Mushrooms"),
+    ("Collagen type I", "Collagen"),
+    ("Collagen type II", "Collagen"),
+    ("Collagen type III", "Collagen"),
+    ("Collagen type V", "Collagen"),
+    ("Collagen type X", "Collagen"),
 )
 
 
@@ -303,16 +379,33 @@ cancers are eligible only when the requested primary site/subtype is separable.
 
 For each INCLUDE context, extract only explicitly supported abstract data:
 effect_size, effect_type (RR/IRR/OR/HR), ci_lower, ci_upper, p_value, total_n, cases,
-comparison_type, design, timing, continent, exposure_measurement_type
+comparison_type, comparison_direction (higher_vs_lower, lower_vs_higher, or
+per_unit_increase), comparison_group, reference_group, unit, scale,
+adjusted_model, subgroup, stratum, design, timing, continent,
+exposure_measurement_type
 (dietary_intake/human_biospecimen/unclear), needs_inversion, and concise supporting
-text. Use null when absent. abstract_sufficient_for_meta is true only when a
+text. For any p value, also return p_value_provenance with exact, two_sided,
+same_estimate, same_model, and same_stratum booleans plus kind/test/supporting_text.
+For any CI, return ci_provenance with level, two_sided, same_estimate, same_model,
+same_stratum, method, kind, and supporting_text. Mark a provenance boolean true
+only when the abstract explicitly establishes it; otherwise use false/null. A
+trend/global/interaction/heterogeneity/one-sided/bounded p value is not the exact
+target p value. Label profile-likelihood, bootstrap, exact, Bayesian/credible,
+and other non-Wald interval methods explicitly. Use null when absent.
+abstract_sufficient_for_meta is true only when a
 usable target-context effect estimate and uncertainty (normally both CI bounds)
 are available with enough comparison/design information to pool responsibly.
+Set exposure_classification_ambiguous=true when the article is eligible but the
+abstract cannot distinguish the requested exposure from a sibling, parent,
+subtype, mixture, or similarly named exposure. Ambiguity is a full-text trigger,
+not an exclusion reason.
 
 Perform preliminary JBI appraisal using the appropriate current checklist:
 cohort q1-q11, case_control q1-q10, cross_sectional q1-q8, or rct q1-q13. Answers
-must be Yes, No, Unclear, or NA. Score Yes/(total-NA)*100. Good >80%; Moderate
+must be Yes, No, Unclear, or NA. Score Yes/complete-checklist-total*100; NA does
+not shrink the denominator. Good >80%; Moderate
 51-80%; Fair <51%. Do not infer unreported methods as Yes.
+Always return q1-q13; mark questions beyond the selected checklist NA.
 
 needs_full_text must be true for an INCLUDE context when any important field
 (effect estimate/type, confidence interval, total sample size, case count,
@@ -325,10 +418,14 @@ Return exactly:
  "context_id":"...","eligibility":"INCLUDE or EXCLUDE",
  "exclusion_code":"one approved code or null","reason":"one sentence",
  "is_mendelian_randomization":false,"abstract_sufficient_for_meta":false,
+ "exposure_classification_ambiguous":false,
  "missing_quantitative_fields":["..."],"needs_full_text":false,
  "extraction":{"effect_size":null,"effect_type":null,"ci_lower":null,
  "ci_upper":null,"p_value":null,"total_n":null,"cases":null,
- "comparison_type":null,"design":null,"timing":null,"continent":null,
+ "p_value_provenance":null,"ci_provenance":null,
+ "comparison_type":null,"comparison_direction":null,"comparison_group":null,
+ "reference_group":null,"unit":null,"scale":null,"adjusted_model":null,
+ "subgroup":null,"stratum":null,"design":null,"timing":null,"continent":null,
  "exposure_measurement_type":"unclear","needs_inversion":false,
  "supporting_text":""},
  "jbi":{"checklist_type":"cohort/case_control/cross_sectional/rct",
@@ -343,6 +440,9 @@ FULL_TEXT_INSTRUCTIONS = """
 Re-evaluate each supplied exposure-cancer-incidence context using the complete PMC
 article text. Missing abstract statistics were not an exclusion; now inspect text
 and tables for context-specific quantitative results.
+Resolve any abstract-stage exposure-classification ambiguity explicitly; do not
+silently substitute a sibling, parent, subtype, or mixture for the requested
+direct exposure.
 
 The requested cancer must be a primary malignancy arising at the requested
 digestive site and histologic subtype. A primary cancer from another organ that
@@ -365,13 +465,29 @@ higher versus lower exposure and flag needs_inversion when the published contras
 is lower versus higher. Never invent values.
 
 Extract: effect_size, effect_type (RR/IRR/OR/HR), ci_lower, ci_upper, p_value, total_n,
-cases, comparison_type, design, timing, continent, exposure_measurement_type,
-needs_inversion, and concise supporting_text. Reperform JBI using cohort q1-q11,
+cases, comparison_type, comparison_direction (higher_vs_lower,
+lower_vs_higher, or per_unit_increase), comparison_group, reference_group,
+unit, scale, adjusted_model, subgroup, stratum, design, timing, continent,
+exposure_measurement_type, needs_inversion, and concise supporting_text. Supply
+the same explicit
+p_value_provenance and ci_provenance fields defined by the abstract protocol;
+never infer exact/two-sided/same-estimate/model/stratum, 95% level, or a
+Wald-compatible method when the full text does not establish it. Reperform JBI using cohort q1-q11,
 case_control q1-q10, cross_sectional q1-q8, or rct q1-q13, with Yes/No/Unclear/NA.
 Unreported information is Unclear, not Yes.
 
+When the supplied context contains an R2 estimate_identity_digest, also return
+reaffirms_r2_estimate as a JSON boolean and r2_estimate_identity_digest as that
+exact supplied digest. Set reaffirms_r2_estimate=true only when the full-text
+estimate has exactly the same effect value, comparison/reference, direction,
+unit/scale, adjusted model, subgroup/stratum, and estimate-specific sample size.
+If it is a different estimate, return a complete standalone estimate bundle and
+set the boolean false. If no full-text estimate is found, return null quantitative
+fields and false; the deterministic merger will preserve R2 without overlaying
+partial R3 fields.
+
 Return exactly:
-{"results":[{"context_id":"...","status":"INCLUDE_META, ELIGIBLE_NOT_POOLABLE, or EXCLUDE","exclusion_code":null,"reason":"one sentence","extraction":{"effect_size":null,"effect_type":null,"ci_lower":null,"ci_upper":null,"p_value":null,"total_n":null,"cases":null,"comparison_type":null,"design":null,"timing":null,"continent":null,"exposure_measurement_type":"unclear","needs_inversion":false,"supporting_text":""},"jbi":{"checklist_type":"cohort/case_control/cross_sectional/rct","answers":{"q1":"Unclear"}}}]}
+{"results":[{"context_id":"...","status":"INCLUDE_META, ELIGIBLE_NOT_POOLABLE, or EXCLUDE","exclusion_code":null,"reason":"one sentence","reaffirms_r2_estimate":false,"r2_estimate_identity_digest":"exact supplied digest or null","extraction":{"effect_size":null,"effect_type":null,"ci_lower":null,"ci_upper":null,"p_value":null,"p_value_provenance":null,"ci_provenance":null,"total_n":null,"cases":null,"comparison_type":null,"comparison_direction":null,"comparison_group":null,"reference_group":null,"unit":null,"scale":null,"adjusted_model":null,"subgroup":null,"stratum":null,"design":null,"timing":null,"continent":null,"exposure_measurement_type":"unclear","needs_inversion":false,"supporting_text":""},"jbi":{"checklist_type":"cohort/case_control/cross_sectional/rct","answers":{"q1":"Unclear"}}}]}
 Return one result for every context_id and do not add prose.
 """
 
@@ -384,7 +500,13 @@ def configured_screening_model(
         raise ValueError(f"Unknown screening stage: {stage}")
     env_name, default_model = SCREENING_MODEL_CONFIG[stage]
     environment = os.environ if environ is None else environ
-    return str(environment.get(env_name) or default_model)
+    configured = str(environment.get(env_name) or default_model)
+    if configured != default_model:
+        raise RuntimeError(
+            f"{env_name}={configured!r} violates the approved exact model "
+            f"for {stage}: {default_model}"
+        )
+    return default_model
 
 
 def screening_gateway_profile(stage: str) -> dict[str, float | int]:
@@ -444,23 +566,818 @@ def configure_cornell(stage: str) -> tuple[OpenAI, str]:
 def screen_packet_is_reusable(packet: dict[str, Any], stage: str) -> bool:
     """Reject packets created by an older protocol or a different stage model."""
     usage = packet.get("usage") if isinstance(packet, dict) else None
-    return bool(
+    reusable = bool(
         packet
         and packet.get("protocol_version") == SCREENING_PROTOCOL_VERSION
         and isinstance(usage, dict)
         and usage.get("model") == configured_screening_model(stage)
         and isinstance(usage.get("by_exposure"), dict)
     )
+    if stage == "second":
+        reusable = bool(
+            reusable
+            and packet.get("stage_protocol_version")
+            == SECOND_SCREEN_STAGE_PROTOCOL_VERSION
+            and packet.get("api_style") == SECOND_SCREEN_API_STYLE
+            and packet.get("structured_output_version")
+            == SECOND_SCREEN_STRUCTURED_OUTPUT_VERSION
+            and packet.get("response_schema_digest")
+            == second_screen_response_schema_digest()
+        )
+    return reusable
+
+
+def artifact_sha256(path: Path) -> str:
+    if not path.is_file():
+        raise RuntimeError(f"Required screening artifact is missing: {path}")
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def stage_input_digest(
+    stage: str,
+    model: str,
+    inputs: Mapping[str, Any],
+) -> str:
+    payload = {
+        "stage": stage,
+        "model": model,
+        "protocol_version": SCREENING_PROTOCOL_VERSION,
+        "inputs": dict(inputs),
+    }
+    # Preserve the completed R1 digest byte-for-byte while making the new R2
+    # generation impossible to confuse with legacy Chat Completions progress.
+    if stage == "second":
+        payload.update(
+            {
+                "stage_protocol_version": SECOND_SCREEN_STAGE_PROTOCOL_VERSION,
+                "api_style": SECOND_SCREEN_API_STYLE,
+                "structured_output_version": (
+                    SECOND_SCREEN_STRUCTURED_OUTPUT_VERSION
+                ),
+                "response_schema_digest": second_screen_response_schema_digest(),
+            }
+        )
+    return hashlib.sha256(
+        json.dumps(
+            payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+        ).encode("utf-8")
+    ).hexdigest()
+
+
+def prompt_contract_digest(stage: str) -> str:
+    """Bind a screening generation to the exact instructions and policies."""
+    prompts = {
+        "first": (FIRST_SCREEN_SYSTEM, FIRST_SCREEN_INSTRUCTIONS),
+        "second": (SECOND_SCREEN_SYSTEM, SECOND_SCREEN_INSTRUCTIONS),
+        "full_text": (FULL_TEXT_SYSTEM, FULL_TEXT_INSTRUCTIONS),
+    }
+    if stage not in prompts:
+        raise ValueError(f"Unknown screening stage: {stage}")
+    system, instructions = prompts[stage]
+    contract = {
+        "semantic_contract_version": SEMANTIC_CONTRACT_VERSION,
+        "stage": stage,
+        "system": system,
+        "instructions": instructions,
+        "reclassification_instructions": RECLASSIFICATION_ROLE_INSTRUCTIONS,
+        "exclusion_codes": sorted(
+            FIRST_SCREEN_EXCLUSION_CODES
+            if stage == "first"
+            else globals().get("EXCLUSION_CODES", set())
+        ),
+        "poolable_effect_types": sorted(POOLABLE_RATIO_EFFECT_TYPES),
+        "poolable_jbi_grades": sorted(POOLABLE_JBI_GRADES),
+    }
+    if stage == "second":
+        contract.update(
+            {
+                "stage_protocol_version": SECOND_SCREEN_STAGE_PROTOCOL_VERSION,
+                "api_style": SECOND_SCREEN_API_STYLE,
+                "structured_output_version": (
+                    SECOND_SCREEN_STRUCTURED_OUTPUT_VERSION
+                ),
+                "response_schema_digest": second_screen_response_schema_digest(),
+            }
+        )
+    return digest_json(contract)
+
+
+def candidate_context_map(candidates: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
+    """Reconstruct the immutable canonical metadata for every candidate context."""
+    expected: dict[str, dict[str, Any]] = {}
+    articles = candidates.get("articles")
+    if not isinstance(articles, list):
+        raise RuntimeError("Candidate packet lacks an articles array")
+    for article in articles:
+        if not isinstance(article, Mapping):
+            raise RuntimeError("Candidate article must be an object")
+        pmid = str(article.get("pmid") or "").strip()
+        if not pmid:
+            raise RuntimeError("Candidate article lacks PMID")
+        contexts = article.get("candidate_contexts")
+        if not isinstance(contexts, list):
+            raise RuntimeError(f"Candidate {pmid} lacks candidate_contexts")
+        for context in contexts:
+            if not isinstance(context, Mapping):
+                raise RuntimeError(f"Candidate {pmid} context must be an object")
+            exposure = str(context.get("exposure") or "").strip()
+            cancer = str(context.get("cancer") or "").strip()
+            cid = context_id(pmid, exposure, cancer)
+            if not exposure or not cancer or cid in expected:
+                raise RuntimeError(f"Invalid or duplicate candidate context: {cid!r}")
+            expected[cid] = {
+                "context_id": cid,
+                "pmid": pmid,
+                "pmcid": str(article.get("pmcid") or ""),
+                "published_date": article.get("published_date") or "Unknown",
+                "title": article.get("title") or "",
+                "authors": article.get("authors") or [],
+                "journal": article.get("journal") or "",
+                "pubmed_url": article.get("pubmed_url") or "",
+                "exposure": exposure,
+                "cancer": cancer,
+                "outcome": "Incidence",
+                "catalog_source": context.get("catalog_source") or "current",
+                "direct_search_context": True,
+                "reclassification_roles": context.get("reclassification_roles") or [],
+                "approved_target_for_sources": context.get("approved_target_for_sources") or [],
+                "classification_instruction": context.get("classification_instruction") or "",
+                "has_abstract": bool(str(article.get("abstract") or "").strip()),
+            }
+    return expected
+
+
+def _require_exact_metadata(
+    item: Mapping[str, Any],
+    expected: Mapping[str, Any],
+    fields: Iterable[str],
+    *,
+    stage: str,
+) -> None:
+    for field in fields:
+        if item.get(field) != expected.get(field):
+            raise RuntimeError(
+                f"{stage} result {expected.get('context_id')} changed candidate "
+                f"metadata field {field!r}"
+            )
+
+
+def _validate_reason(item: Mapping[str, Any], stage: str) -> None:
+    if not one_line(item.get("reason")):
+        raise RuntimeError(
+            f"{stage} result {item.get('context_id')} lacks a reason"
+        )
+
+
+def _validate_first_result(
+    item: Mapping[str, Any], expected: Mapping[str, Any]
+) -> None:
+    _require_exact_metadata(
+        item,
+        expected,
+        (
+            "context_id",
+            "exposure",
+            "cancer",
+            "outcome",
+            "catalog_source",
+            "direct_search_context",
+            "reclassification_roles",
+            "approved_target_for_sources",
+            "classification_instruction",
+        ),
+        stage="first",
+    )
+    _validate_reason(item, "first")
+    decision = item.get("decision")
+    if decision not in {"PASS", "FAIL"}:
+        raise RuntimeError(f"Invalid first-screen decision for {item.get('context_id')}")
+    code = item.get("exclusion_code")
+    if decision == "PASS" and code is not None:
+        raise RuntimeError("First-screen PASS cannot have an exclusion code")
+    if decision == "FAIL" and code not in FIRST_SCREEN_EXCLUSION_CODES:
+        raise RuntimeError("First-screen FAIL has an invalid exclusion code")
+    if not expected.get("has_abstract") and (
+        decision != "FAIL" or code != "S1-NO-ABSTRACT"
+    ):
+        raise RuntimeError("Candidate without an abstract must be S1-NO-ABSTRACT")
+
+
+def _canonicalize_include_extraction(item: dict[str, Any], stage: str) -> None:
+    extraction = item.get("extraction")
+    if not isinstance(extraction, Mapping):
+        raise RuntimeError(f"{stage} INCLUDE result lacks an extraction object")
+    try:
+        normalized = normalize_and_apply_inversion(extraction)
+    except ValueError as exc:
+        raise RuntimeError(
+            f"{stage} extraction is invalid for {item.get('context_id')}: {exc}"
+        ) from exc
+    if normalized != extraction:
+        raise RuntimeError(
+            f"{stage} extraction for {item.get('context_id')} is not canonical"
+        )
+    if extraction.get("estimate_identity_digest") != estimate_identity_digest(
+        extraction
+    ) or extraction.get("estimate_bundle_digest") != estimate_bundle_digest(
+        extraction
+    ):
+        raise RuntimeError(
+            f"{stage} extraction digest is invalid for {item.get('context_id')}"
+        )
+    if not validate_wald_derivation_binding(extraction):
+        raise RuntimeError(
+            f"{stage} Wald provenance is invalid for {item.get('context_id')}"
+        )
+
+
+def _validate_second_result(
+    item: Mapping[str, Any],
+    expected: Mapping[str, Any],
+    first_item: Mapping[str, Any],
+) -> None:
+    _require_exact_metadata(
+        item,
+        expected,
+        (
+            "context_id",
+            "pmid",
+            "pmcid",
+            "published_date",
+            "title",
+            "authors",
+            "journal",
+            "pubmed_url",
+            "exposure",
+            "cancer",
+            "outcome",
+            "catalog_source",
+            "direct_search_context",
+            "reclassification_roles",
+            "approved_target_for_sources",
+            "classification_instruction",
+        ),
+        stage="second",
+    )
+    if item.get("first_screen_reason") != first_item.get("reason"):
+        raise RuntimeError("Second-screen result changed its R1 reason binding")
+    _validate_reason(item, "second")
+    eligibility = item.get("eligibility")
+    if eligibility not in {"INCLUDE", "EXCLUDE"}:
+        raise RuntimeError("Second-screen eligibility is invalid")
+    if type(item.get("is_mendelian_randomization")) is not bool:
+        raise RuntimeError("Second-screen MR flag must be a JSON boolean")
+    if eligibility == "EXCLUDE":
+        if item.get("exclusion_code") not in EXCLUSION_CODES:
+            raise RuntimeError("Second-screen exclusion code is invalid")
+        if item.get("extraction") is not None or item.get("jbi") is not None:
+            raise RuntimeError("Second-screen EXCLUDE must have null extraction/JBI")
+        return
+    if item.get("exclusion_code") is not None:
+        raise RuntimeError("Second-screen INCLUDE cannot have an exclusion code")
+    for field in (
+        "abstract_sufficient_for_meta",
+        "abstract_sufficient_before_wald",
+        "exposure_classification_ambiguous",
+        "wald_confidence_interval_added_after_second_screen",
+        "wald_p_value_added_after_second_screen",
+        "needs_full_text",
+    ):
+        if type(item.get(field)) is not bool:
+            raise RuntimeError(f"Second-screen {field} must be a JSON boolean")
+    mutable = dict(item)
+    _canonicalize_include_extraction(mutable, "second")
+    if item.get("jbi") != normalise_jbi(item.get("jbi")):
+        raise RuntimeError("Second-screen JBI is not canonical")
+    missing = important_missing_fields(item.get("extraction"))
+    if item.get("missing_quantitative_fields") != missing:
+        raise RuntimeError("Second-screen missing-field list is stale")
+    expected_gate = requires_full_text(
+        "INCLUDE",
+        item.get("extraction"),
+        item.get("jbi"),
+        bool(item.get("abstract_sufficient_for_meta")),
+        bool(item.get("exposure_classification_ambiguous")),
+    )
+    if item.get("needs_full_text") is not expected_gate:
+        raise RuntimeError("Second-screen full-text gate is stale")
+
+
+def _stage_results(packet: Mapping[str, Any], *, progress: bool) -> list[dict[str, Any]]:
+    if progress:
+        mapping = packet.get("results_by_context")
+        if not isinstance(mapping, Mapping):
+            raise RuntimeError("Progress packet lacks results_by_context")
+        if any(str(key) != str(value.get("context_id") or "") for key, value in mapping.items() if isinstance(value, Mapping)):
+            raise RuntimeError("Progress result map key/context mismatch")
+        results = list(mapping.values())
+    else:
+        results = packet.get("results")
+        if not isinstance(results, list):
+            raise RuntimeError("Completed packet lacks a results array")
+    if any(not isinstance(item, dict) for item in results):
+        raise RuntimeError("Screen results must be objects")
+    return list(results)
+
+
+def seal_stage_packet(
+    packet: dict[str, Any],
+    *,
+    stage: str,
+    results: list[dict[str, Any]],
+    expected_context_ids: Iterable[str],
+    progress: bool = False,
+) -> dict[str, Any]:
+    """Attach deterministic semantic, set, usage, and per-result lineage."""
+    expected = {str(value) for value in expected_context_ids}
+    actual = {str(item.get("context_id") or "") for item in results}
+    if len(actual) != len(results) or not actual.issubset(expected):
+        raise RuntimeError(f"Cannot seal invalid {stage} context set")
+    if not progress and actual != expected:
+        raise RuntimeError(f"Cannot seal incomplete {stage} packet")
+    model = configured_screening_model(stage)
+    input_digest = str(packet.get("input_digest") or "")
+    packet["schema_version"] = SCREENING_PACKET_SCHEMA_VERSION
+    packet["semantic_contract_version"] = SEMANTIC_CONTRACT_VERSION
+    packet["prompt_contract_digest"] = prompt_contract_digest(stage)
+    if stage == "second":
+        packet.update(
+            {
+                "stage_protocol_version": SECOND_SCREEN_STAGE_PROTOCOL_VERSION,
+                "api_style": SECOND_SCREEN_API_STYLE,
+                "structured_output_version": (
+                    SECOND_SCREEN_STRUCTURED_OUTPUT_VERSION
+                ),
+                "response_schema_digest": second_screen_response_schema_digest(),
+            }
+        )
+    packet["expected_context_ids_digest"] = digest_strings(expected)
+    packet["completed_context_ids_digest"] = digest_strings(actual)
+    packet["results_digest"] = digest_json(sorted(results, key=lambda row: row["context_id"]))
+    packet["usage_digest"] = digest_json(packet.get("usage"))
+    packet["result_units"] = result_units(
+        results,
+        stage=stage,
+        model=model,
+        input_digest=input_digest,
+    )
+    unsigned = {key: value for key, value in packet.items() if key != "packet_digest"}
+    packet["packet_digest"] = digest_json(unsigned)
+    return packet
+
+
+def validate_usage_semantics(usage: Any, model: str) -> None:
+    if not isinstance(usage, dict) or usage.get("model") != model:
+        raise RuntimeError("Screening usage has the wrong model")
+    ledger = usage.get("call_ledger")
+    if not isinstance(ledger, list):
+        raise RuntimeError("Screening usage lacks a call ledger")
+    if int(usage.get("calls") or 0) != len(ledger):
+        raise RuntimeError("Screening usage call count does not match its ledger")
+    for index, entry in enumerate(ledger, start=1):
+        if not isinstance(entry, dict) or entry.get("call") != index:
+            raise RuntimeError("Screening usage ledger sequence is invalid")
+        if entry.get("model") != model or not str(entry.get("exposure") or "").strip():
+            raise RuntimeError("Screening usage ledger model/exposure is invalid")
+        numeric_fields = (
+            "input_tokens",
+            "cached_input_tokens",
+            "output_tokens",
+            "reasoning_tokens",
+        )
+        values: dict[str, int] = {}
+        for field in numeric_fields:
+            value = entry.get(field)
+            if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+                raise RuntimeError(f"Screening usage {field} is invalid")
+            values[field] = value
+        if values["cached_input_tokens"] > values["input_tokens"]:
+            raise RuntimeError("Cached input tokens exceed total input tokens")
+        expected_cost = calculated_cost_usd(
+            model,
+            values["input_tokens"],
+            values["output_tokens"],
+            values["cached_input_tokens"],
+        )
+        if not math.isclose(
+            float(entry.get("calculated_cost_usd") or 0),
+            expected_cost,
+            rel_tol=0.0,
+            abs_tol=5e-10,
+        ):
+            raise RuntimeError("Screening usage calculated cost is invalid")
+        for field in ("gateway_reported_cost_usd", "effective_cost_usd"):
+            value = entry.get(field)
+            if value is not None and (
+                isinstance(value, bool)
+                or not math.isfinite(float(value))
+                or float(value) < 0
+            ):
+                raise RuntimeError(f"Screening usage {field} is invalid")
+    try:
+        reconciled = reconcile_usage_from_ledger(usage)
+    except (TypeError, ValueError) as exc:
+        raise RuntimeError(f"Screening usage ledger is invalid: {exc}") from exc
+    if reconciled != usage:
+        raise RuntimeError("Screening usage aggregates do not match the call ledger")
+
+
+def _validate_packet_seal(
+    packet: Mapping[str, Any],
+    *,
+    stage: str,
+    results: list[dict[str, Any]],
+    expected_context_ids: set[str],
+    progress: bool,
+) -> None:
+    if packet.get("schema_version") != SCREENING_PACKET_SCHEMA_VERSION:
+        raise RuntimeError(f"{stage} packet schema is stale")
+    if packet.get("semantic_contract_version") != SEMANTIC_CONTRACT_VERSION:
+        raise RuntimeError(f"{stage} packet semantic contract is stale")
+    if packet.get("prompt_contract_digest") != prompt_contract_digest(stage):
+        raise RuntimeError(f"{stage} prompt contract is stale")
+    if stage == "second" and (
+        packet.get("stage_protocol_version")
+        != SECOND_SCREEN_STAGE_PROTOCOL_VERSION
+        or packet.get("api_style") != SECOND_SCREEN_API_STYLE
+        or packet.get("structured_output_version")
+        != SECOND_SCREEN_STRUCTURED_OUTPUT_VERSION
+        or packet.get("response_schema_digest")
+        != second_screen_response_schema_digest()
+    ):
+        raise RuntimeError("second packet Responses/Structured Outputs lineage is stale")
+    model = configured_screening_model(stage)
+    if packet.get("model") != model:
+        raise RuntimeError(f"{stage} packet top-level model is invalid")
+    validate_usage_semantics(packet.get("usage"), model)
+    actual = [str(item.get("context_id") or "") for item in results]
+    if len(actual) != len(set(actual)):
+        raise RuntimeError(f"{stage} packet has duplicate contexts")
+    actual_set = set(actual)
+    if not actual_set.issubset(expected_context_ids) or (
+        not progress and actual_set != expected_context_ids
+    ):
+        raise RuntimeError(f"{stage} packet has the wrong exact context set")
+    if packet.get("expected_context_ids_digest") != digest_strings(expected_context_ids):
+        raise RuntimeError(f"{stage} expected-context digest is invalid")
+    if packet.get("completed_context_ids_digest") != digest_strings(actual_set):
+        raise RuntimeError(f"{stage} completed-context digest is invalid")
+    sorted_results = sorted(results, key=lambda row: row["context_id"])
+    if packet.get("results_digest") != digest_json(sorted_results):
+        raise RuntimeError(f"{stage} result digest is invalid")
+    if packet.get("usage_digest") != digest_json(packet.get("usage")):
+        raise RuntimeError(f"{stage} usage digest is invalid")
+    validate_result_units(
+        results,
+        packet.get("result_units"),
+        stage=stage,
+        model=model,
+        input_digest=str(packet.get("input_digest") or ""),
+    )
+    unsigned = {key: value for key, value in packet.items() if key != "packet_digest"}
+    if packet.get("packet_digest") != digest_json(unsigned):
+        raise RuntimeError(f"{stage} packet digest is invalid")
+    if not progress:
+        if stage == "first":
+            if packet.get("source_contexts") != len(expected_context_ids):
+                raise RuntimeError("First-screen source-context count is invalid")
+            if packet.get("pass") != sum(
+                item.get("decision") == "PASS" for item in results
+            ) or packet.get("fail") != sum(
+                item.get("decision") == "FAIL" for item in results
+            ):
+                raise RuntimeError("First-screen disposition counts are invalid")
+        elif stage == "second":
+            if packet.get("source_first_screen_pass") != len(expected_context_ids):
+                raise RuntimeError("Second-screen source count is invalid")
+            if packet.get("include") != sum(
+                item.get("eligibility") == "INCLUDE" for item in results
+            ) or packet.get("exclude") != sum(
+                item.get("eligibility") == "EXCLUDE" for item in results
+            ):
+                raise RuntimeError("Second-screen disposition counts are invalid")
+            if packet.get("needs_full_text") != sum(
+                item.get("needs_full_text") is True for item in results
+            ) or packet.get("pmcid_full_text_candidates") != sum(
+                item.get("needs_full_text") is True and bool(item.get("pmcid"))
+                for item in results
+            ):
+                raise RuntimeError("Second-screen gate counts are invalid")
+        elif stage == "full_text":
+            if packet.get("contexts") != len(expected_context_ids):
+                raise RuntimeError("Full-text context count is invalid")
+            expected_status = Counter(
+                item.get("full_text_status") for item in results
+            )
+            if packet.get("status_counts", {}) != dict(expected_status):
+                raise RuntimeError("Full-text status counts are invalid")
+
+
+def validate_first_screen_packet(
+    candidates: Mapping[str, Any],
+    packet: Mapping[str, Any],
+    *,
+    progress: bool = False,
+    allow_legacy_active_r1: bool = False,
+) -> dict[str, dict[str, Any]]:
+    if not screen_packet_is_reusable(dict(packet), "first"):
+        raise RuntimeError("First-screen packet has invalid protocol/model usage")
+    validate_usage_semantics(
+        packet.get("usage"), configured_screening_model("first")
+    )
+    expected = candidate_context_map(candidates)
+    results = _stage_results(packet, progress=progress)
+    by_context: dict[str, dict[str, Any]] = {}
+    for item in results:
+        cid = str(item.get("context_id") or "")
+        if cid in by_context or cid not in expected:
+            raise RuntimeError("First-screen packet has duplicate/unknown contexts")
+        _validate_first_result(item, expected[cid])
+        by_context[cid] = item
+    if progress:
+        if not set(by_context).issubset(expected):
+            raise RuntimeError("First-screen progress has unknown contexts")
+    elif set(by_context) != set(expected):
+        raise RuntimeError("First-screen packet does not cover the exact candidate set")
+    if not progress and packet.get("source_candidates") != len(
+        candidates.get("articles", [])
+    ):
+        raise RuntimeError("First-screen source-candidate count is invalid")
+    if packet.get("semantic_contract_version") == SEMANTIC_CONTRACT_VERSION:
+        _validate_packet_seal(
+            packet,
+            stage="first",
+            results=results,
+            expected_context_ids=set(expected),
+            progress=progress,
+        )
+    elif not allow_legacy_active_r1:
+        raise RuntimeError("Unsealed legacy first-screen packet cannot be reused")
+    # The sole compatibility bridge for the already-running production R1 is
+    # semantic validation of its exact packet; no legacy downstream packet is
+    # accepted and the R1 bytes are never rewritten here.
+    return by_context
+
+
+def validate_second_screen_packet(
+    candidates: Mapping[str, Any],
+    first_packet: Mapping[str, Any],
+    packet: Mapping[str, Any],
+    *,
+    progress: bool = False,
+) -> dict[str, dict[str, Any]]:
+    if not screen_packet_is_reusable(dict(packet), "second"):
+        raise RuntimeError("Second-screen packet has invalid protocol/model usage")
+    candidate_map = candidate_context_map(candidates)
+    first_by_context = validate_first_screen_packet(
+        candidates,
+        first_packet,
+        allow_legacy_active_r1=True,
+    )
+    expected_ids = {
+        cid for cid, item in first_by_context.items() if item.get("decision") == "PASS"
+    }
+    results = _stage_results(packet, progress=progress)
+    by_context: dict[str, dict[str, Any]] = {}
+    for item in results:
+        cid = str(item.get("context_id") or "")
+        if cid in by_context or cid not in expected_ids:
+            raise RuntimeError("Second-screen packet has duplicate/unknown contexts")
+        _validate_second_result(
+            item, candidate_map[cid], first_by_context[cid]
+        )
+        by_context[cid] = item
+    _validate_packet_seal(
+        packet,
+        stage="second",
+        results=results,
+        expected_context_ids=expected_ids,
+        progress=progress,
+    )
+    return by_context
+
+
+def validate_abstract_screen_lineage(output_dir: Path) -> dict[str, Any]:
+    """Bind Sol input to the exact candidates and Luna-R1 artifacts."""
+    candidates_path = output_dir / "candidates.json"
+    first_path = output_dir / "first_screen.json"
+    second_path = output_dir / "second_screen.json"
+    candidates_sha256 = artifact_sha256(candidates_path)
+    candidates_packet = load_json(candidates_path, {})
+    first_sha256 = artifact_sha256(first_path)
+    first_packet = load_json(first_path, {})
+    expected_first_input = stage_input_digest(
+        "first",
+        configured_screening_model("first"),
+        {"candidates_sha256": candidates_sha256},
+    )
+    if (
+        not screen_packet_is_reusable(first_packet, "first")
+        or first_packet.get("input_digest") != expected_first_input
+        or first_packet.get("source_candidates_sha256") != candidates_sha256
+    ):
+        raise RuntimeError(
+            "First-screen packet has stale lineage or is not bound to the "
+            "current candidates artifact"
+        )
+    validate_first_screen_packet(
+        candidates_packet,
+        first_packet,
+        allow_legacy_active_r1=True,
+    )
+
+    second_sha256 = artifact_sha256(second_path)
+    second_packet = load_json(second_path, {})
+    expected_second_input = stage_input_digest(
+        "second",
+        configured_screening_model("second"),
+        {
+            "candidates_sha256": candidates_sha256,
+            "first_screen_sha256": first_sha256,
+        },
+    )
+    if (
+        not screen_packet_is_reusable(second_packet, "second")
+        or second_packet.get("input_digest") != expected_second_input
+        or second_packet.get("source_candidates_sha256") != candidates_sha256
+        or second_packet.get("source_first_screen_sha256") != first_sha256
+    ):
+        raise RuntimeError(
+            "Second-screen packet has stale lineage or is not bound to the "
+            "current candidates and first-screen artifacts"
+        )
+    validate_second_screen_packet(candidates_packet, first_packet, second_packet)
+    return {
+        "candidates_sha256": candidates_sha256,
+        "first_screen_sha256": first_sha256,
+        "second_screen_sha256": second_sha256,
+        "first_packet": first_packet,
+        "second_packet": second_packet,
+        "candidates_packet": candidates_packet,
+    }
+
+
+def full_text_source_manifest(
+    full_text_dir: Path,
+    pmcids: Iterable[str] | Mapping[str, str],
+    expected_pmids: Mapping[str, str] | None = None,
+    expected_identities: Mapping[str, Mapping[str, str]] | None = None,
+) -> tuple[dict[str, str], dict[str, dict[str, Any]]] | None:
+    """Load only receipt-bound, identity-matched complete official PMC sources."""
+    if isinstance(pmcids, Mapping):
+        requirements = {
+            str(pmcid).upper(): str(pmid)
+            for pmcid, pmid in pmcids.items()
+            if str(pmcid) and str(pmid)
+        }
+    else:
+        normalized_pmcids = {
+            str(value).upper() for value in pmcids if str(value)
+        }
+        if not normalized_pmcids:
+            requirements = {}
+        elif expected_pmids is None:
+            # A PMCID alone cannot prove that the article is the expected PMID.
+            return None
+        else:
+            requirements = {
+                pmcid: str(expected_pmids.get(pmcid) or "")
+                for pmcid in normalized_pmcids
+            }
+            if any(not pmid for pmid in requirements.values()):
+                return None
+    texts: dict[str, str] = {}
+    manifest: dict[str, dict[str, Any]] = {}
+    for pmcid, pmid in sorted(requirements.items()):
+        xml_path = full_text_dir / f"{pmcid}.xml"
+        html_path = full_text_dir / f"{pmcid}.html"
+        pdf_path = full_text_dir / f"{pmcid}.pdf"
+        pdf_link_path = full_text_dir / f"{pmcid}.source.html"
+        text_path = full_text_dir / f"{pmcid}.txt"
+        receipt_path = full_text_dir / f"{pmcid}.receipt.json"
+        if not (text_path.is_file() and receipt_path.is_file()):
+            return None
+        try:
+            receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+            if receipt.get("source_format") == "pmc_pdf":
+                identity = (
+                    expected_identities.get(pmcid)
+                    if expected_identities is not None
+                    else None
+                )
+                if (
+                    not isinstance(identity, Mapping)
+                    or not pdf_path.is_file()
+                    or not pdf_link_path.is_file()
+                ):
+                    return None
+                text, verified = validate_pmc_pdf_receipt(
+                    pdf_link_path.read_bytes(),
+                    pdf_path.read_bytes(),
+                    text_path.read_bytes(),
+                    receipt,
+                    expected_pmcid=pmcid,
+                    expected_pmid=pmid,
+                    expected_title=str(identity.get("title") or ""),
+                    expected_doi=str(identity.get("doi") or ""),
+                )
+            elif receipt.get("source_format") == "pmc_html":
+                if not html_path.is_file():
+                    return None
+                text, verified = validate_pmc_html_receipt(
+                    html_path.read_bytes(),
+                    text_path.read_bytes(),
+                    receipt,
+                    expected_pmcid=pmcid,
+                    expected_pmid=pmid,
+                    minimum_characters=PMC_MINIMUM_TEXT_CHARACTERS,
+                )
+            else:
+                if not xml_path.is_file():
+                    return None
+                text, verified = validate_pmc_receipt(
+                    xml_path.read_bytes(),
+                    text_path.read_bytes(),
+                    receipt,
+                    expected_pmcid=pmcid,
+                    expected_pmid=pmid,
+                    minimum_characters=PMC_MINIMUM_TEXT_CHARACTERS,
+                )
+        except (
+            OSError,
+            UnicodeError,
+            json.JSONDecodeError,
+            ValueError,
+            PmcPdfContractError,
+        ) as exc:
+            raise RuntimeError(
+                f"Invalid complete-source PMC cache for {pmcid}/{pmid}: {exc}"
+            ) from exc
+        texts[pmcid] = text
+        manifest[pmcid] = {**verified, "status": "full_text"}
+    return texts, manifest
 
 
 def important_missing_fields(extraction: Any) -> list[str]:
-    """Return critical fields that require an accessible full-text fallback."""
+    """Return missing or invalid critical fields requiring full-text rescue."""
     values = extraction if isinstance(extraction, dict) else {}
-    return [
+    issues = [
         field
         for field in IMPORTANT_FULL_TEXT_FIELDS
         if values.get(field) is None or values.get(field) == ""
     ]
+
+    def finite_number(field: str) -> float | None:
+        value = values.get(field)
+        if isinstance(value, bool) or value is None or value == "":
+            return None
+        try:
+            number = float(value)
+        except (TypeError, ValueError):
+            return None
+        return number if math.isfinite(number) else None
+
+    effect_type = str(values.get("effect_type") or "").strip().upper()
+    if effect_type and effect_type not in POOLABLE_RATIO_EFFECT_TYPES:
+        issues.append("effect_type")
+
+    effect = finite_number("effect_size")
+    lower = finite_number("ci_lower")
+    upper = finite_number("ci_upper")
+    for field, number in (
+        ("effect_size", effect),
+        ("ci_lower", lower),
+        ("ci_upper", upper),
+    ):
+        supplied = values.get(field)
+        if supplied is not None and supplied != "" and (number is None or number <= 0):
+            issues.append(field)
+    if (
+        effect is not None
+        and lower is not None
+        and upper is not None
+        and not (0 < lower <= effect <= upper and lower < upper)
+    ):
+        issues.extend(("ci_lower", "ci_upper"))
+
+    total_n = finite_number("total_n")
+    cases = finite_number("cases")
+    if values.get("total_n") is not None and values.get("total_n") != "" and (
+        total_n is None or total_n <= 0
+    ):
+        issues.append("total_n")
+    if values.get("cases") is not None and values.get("cases") != "" and (
+        cases is None
+        or cases <= 0
+        or (total_n is not None and cases > total_n)
+    ):
+        issues.append("cases")
+    p_value = finite_number("p_value")
+    if values.get("p_value") is not None and values.get("p_value") != "" and (
+        p_value is None or not 0 < p_value <= 1
+    ):
+        issues.append("p_value")
+    return sorted(set(issues))
 
 
 def requires_full_text(
@@ -468,15 +1385,21 @@ def requires_full_text(
     extraction: Any,
     jbi: Any,
     abstract_sufficient_for_meta: bool,
+    exposure_classification_ambiguous: bool = False,
 ) -> bool:
-    """Apply the protocol's deterministic full-text trigger."""
+    """Apply the exact post-Sol, post-Wald deterministic full-text trigger.
+
+    ``abstract_sufficient_for_meta`` remains in the signature for checkpoint
+    compatibility, but a model's generic sufficiency opinion must not broaden
+    the deterministic gate after the quantitative fields have been validated.
+    """
     if eligibility != "INCLUDE":
         return False
     grade = str((jbi or {}).get("grade") or "") if isinstance(jbi, dict) else ""
     return bool(
         important_missing_fields(extraction)
         or grade == "Fair"
-        or not abstract_sufficient_for_meta
+        or exposure_classification_ambiguous
     )
 
 
@@ -495,6 +1418,177 @@ def json_from_model_text(text: str) -> dict[str, Any]:
         raise
 
 
+def _nullable_schema(*types: str) -> dict[str, Any]:
+    return {"type": [*types, "null"]}
+
+
+def _second_screen_provenance_schema(kind: str) -> dict[str, Any]:
+    common = {
+        "two_sided": _nullable_schema("boolean"),
+        "same_estimate": _nullable_schema("boolean"),
+        "same_model": _nullable_schema("boolean"),
+        "same_stratum": _nullable_schema("boolean"),
+        "kind": _nullable_schema("string"),
+        "supporting_text": _nullable_schema("string"),
+    }
+    if kind == "p_value":
+        properties = {
+            "exact": _nullable_schema("boolean"),
+            **common,
+            "test": _nullable_schema("string"),
+        }
+    elif kind == "ci":
+        properties = {
+            "level": _nullable_schema("number", "string"),
+            **common,
+            "method": _nullable_schema("string"),
+        }
+    else:  # pragma: no cover - internal programming invariant
+        raise ValueError(f"Unknown provenance schema: {kind}")
+    return {
+        "type": ["object", "null"],
+        "properties": properties,
+        "required": list(properties),
+        "additionalProperties": False,
+    }
+
+
+def _second_screen_extraction_schema() -> dict[str, Any]:
+    properties = {
+        "effect_size": _nullable_schema("number"),
+        "effect_type": _nullable_schema("string"),
+        "ci_lower": _nullable_schema("number"),
+        "ci_upper": _nullable_schema("number"),
+        "p_value": _nullable_schema("number", "string"),
+        "total_n": _nullable_schema("number"),
+        "cases": _nullable_schema("number"),
+        "p_value_provenance": _second_screen_provenance_schema("p_value"),
+        "ci_provenance": _second_screen_provenance_schema("ci"),
+        "comparison_type": _nullable_schema("string"),
+        "comparison_direction": {
+            "type": ["string", "null"],
+            "enum": [
+                "higher_vs_lower",
+                "lower_vs_higher",
+                "per_unit_increase",
+                None,
+            ],
+        },
+        "comparison_group": _nullable_schema("string"),
+        "reference_group": _nullable_schema("string"),
+        "unit": _nullable_schema("string"),
+        "scale": _nullable_schema("string"),
+        "adjusted_model": _nullable_schema("string"),
+        "subgroup": _nullable_schema("string"),
+        "stratum": _nullable_schema("string"),
+        "design": _nullable_schema("string"),
+        "timing": _nullable_schema("string"),
+        "continent": _nullable_schema("string"),
+        "exposure_measurement_type": {
+            "type": "string",
+            "enum": ["dietary_intake", "human_biospecimen", "unclear"],
+        },
+        "needs_inversion": {"type": "boolean"},
+        "supporting_text": {"type": "string"},
+    }
+    return {
+        "type": ["object", "null"],
+        "properties": properties,
+        "required": list(properties),
+        "additionalProperties": False,
+    }
+
+
+def _second_screen_jbi_schema() -> dict[str, Any]:
+    answers = {
+        f"q{index}": {
+            "type": "string",
+            "enum": ["Yes", "No", "Unclear", "NA"],
+        }
+        for index in range(1, 14)
+    }
+    properties = {
+        "checklist_type": {
+            "type": "string",
+            "enum": ["cohort", "case_control", "cross_sectional", "rct"],
+        },
+        "answers": {
+            "type": "object",
+            "properties": answers,
+            "required": list(answers),
+            "additionalProperties": False,
+        },
+        "score_percent": {"type": "number"},
+        "grade": {
+            "type": "string",
+            "enum": ["Good", "Moderate", "Fair"],
+        },
+    }
+    return {
+        "type": ["object", "null"],
+        "properties": properties,
+        "required": list(properties),
+        "additionalProperties": False,
+    }
+
+
+def second_screen_response_schema() -> dict[str, Any]:
+    """Return the exact strict Structured Outputs contract for Sol R2."""
+    item_properties = {
+        "context_id": {"type": "string"},
+        "eligibility": {"type": "string", "enum": ["INCLUDE", "EXCLUDE"]},
+        "exclusion_code": _nullable_schema("string"),
+        "reason": {"type": "string"},
+        "is_mendelian_randomization": {"type": "boolean"},
+        "abstract_sufficient_for_meta": {"type": "boolean"},
+        "exposure_classification_ambiguous": {"type": "boolean"},
+        "missing_quantitative_fields": {
+            "type": "array",
+            "items": {"type": "string"},
+        },
+        "needs_full_text": {"type": "boolean"},
+        "extraction": _second_screen_extraction_schema(),
+        "jbi": _second_screen_jbi_schema(),
+    }
+    schema = {
+        "type": "object",
+        "properties": {
+            "results": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": item_properties,
+                    "required": list(item_properties),
+                    "additionalProperties": False,
+                },
+            }
+        },
+        "required": ["results"],
+        "additionalProperties": False,
+    }
+    return {
+        "type": "json_schema",
+        "name": "metagut_monthly_second_screen",
+        "strict": True,
+        "schema": schema,
+    }
+
+
+def second_screen_response_schema_digest() -> str:
+    return digest_json(second_screen_response_schema())
+
+
+def second_screen_contracted_prompt(prompt: str) -> str:
+    schema = second_screen_response_schema()
+    return (
+        prompt
+        + "\n\nOUTPUT CONTRACT:\nReturn exactly one JSON object matching this "
+        "JSON Schema. Include every required property, use null for unavailable "
+        "values, and do not add prose.\n"
+        + json.dumps(schema["schema"], ensure_ascii=False, separators=(",", ":"))
+    )
+
+
 def cornell_json_call(
     client: OpenAI,
     model: str,
@@ -506,31 +1600,49 @@ def cornell_json_call(
     stage: str,
 ) -> dict[str, Any]:
     profile = screening_gateway_profile(stage)
+    api_style = SECOND_SCREEN_API_STYLE if stage == "second" else "chat_completions"
+    request_prompt = (
+        second_screen_contracted_prompt(prompt) if stage == "second" else prompt
+    )
     last_error: Exception | None = None
     for attempt in range(1, 3):
         started = time.monotonic()
         print(
             f"Gateway {stage} start: exposure={exposure!r}; model={model}; "
-            f"attempt={attempt}/2; prompt_chars={len(prompt):,}",
+            f"api_style={api_style}; attempt={attempt}/2; "
+            f"prompt_chars={len(request_prompt):,}",
             flush=True,
         )
         try:
-            raw_response = client.chat.completions.with_raw_response.create(
-                model=model,
-                messages=[
-                    {"role": "system", "content": system},
-                    {"role": "user", "content": prompt},
-                ],
-                max_completion_tokens=int(profile["max_completion_tokens"]),
-            )
-            response = raw_response.parse()
-            add_usage(
-                usage,
-                response,
-                raw_response.headers,
-                exposure=exposure,
-            )
-            payload = json_from_model_text(response.choices[0].message.content)
+            if stage == "second":
+                response = client.responses.create(
+                    model=model,
+                    instructions=system,
+                    input=request_prompt,
+                    text={"format": second_screen_response_schema()},
+                    store=False,
+                )
+                add_usage(usage, response, None, exposure=exposure)
+                payload = json_from_model_text(response.output_text)
+            else:
+                raw_response = client.chat.completions.with_raw_response.create(
+                    model=model,
+                    messages=[
+                        {"role": "system", "content": system},
+                        {"role": "user", "content": request_prompt},
+                    ],
+                    max_completion_tokens=int(profile["max_completion_tokens"]),
+                )
+                response = raw_response.parse()
+                add_usage(
+                    usage,
+                    response,
+                    raw_response.headers,
+                    exposure=exposure,
+                )
+                payload = json_from_model_text(
+                    response.choices[0].message.content
+                )
             print(
                 f"Gateway {stage} complete: exposure={exposure!r}; model={model}; "
                 f"attempt={attempt}/2; elapsed={time.monotonic() - started:.1f}s",
@@ -566,6 +1678,119 @@ def save_json(path: Path, data: Any, indent: int = 2, ensure_ascii: bool = False
     with temporary.open("w", encoding="utf-8") as handle:
         json.dump(data, handle, ensure_ascii=ensure_ascii, indent=indent)
     temporary.replace(path)
+
+
+def archive_stale_second_screen_generation(
+    output_dir: Path,
+    *,
+    current_input_digest: str,
+    force: bool,
+) -> dict[str, Any] | None:
+    """Preserve an incompatible R2 generation before an explicit fresh start.
+
+    R1 is deliberately outside this operation.  A stale R2 is never consumed,
+    overwritten, or merged.  ``--force`` is the explicit migration authority;
+    its files are copied, hash-verified, and only then removed from the active
+    filenames so the Responses generation starts with empty scientific state.
+    """
+    names = (
+        "second_screen.json",
+        "second_screen_progress.json",
+        "second_screen_errors.json",
+    )
+    paths = [output_dir / name for name in names]
+    existing = [path for path in paths if path.is_file()]
+    if not existing:
+        return None
+
+    screen_packets = [
+        load_json(path, {})
+        for path in paths[:2]
+        if path.is_file()
+    ]
+    stale = any(
+        packet.get("input_digest") != current_input_digest
+        or not screen_packet_is_reusable(packet, "second")
+        for packet in screen_packets
+    )
+    # A detached error file has no scientific results and no independently
+    # sufficient lineage; never attach it to a new generation implicitly.
+    if not screen_packets and paths[2].is_file():
+        stale = True
+    if not stale:
+        return None
+    if not force:
+        raise RuntimeError(
+            "Stale second-screen Chat Completions artifacts cannot be resumed "
+            "under the Responses/Structured Outputs protocol. Re-run the "
+            "second-screen stage with --force to hash-archive only R2 state; "
+            "the completed first_screen.json will be preserved."
+        )
+
+    old_packet = next((packet for packet in screen_packets if packet), {})
+    old_digest = str(old_packet.get("input_digest") or "unknown")
+    generation_key = hashlib.sha256(
+        ("legacy-second-screen\n" + old_digest).encode("utf-8")
+    ).hexdigest()[:16]
+    archive_dir = (
+        output_dir / "superseded_second_screen_generations" / generation_key
+    )
+    archive_dir.mkdir(parents=True, exist_ok=True)
+    archived_files: list[dict[str, Any]] = []
+    for source in existing:
+        source_sha256 = artifact_sha256(source)
+        destination = archive_dir / source.name
+        if destination.exists():
+            if artifact_sha256(destination) != source_sha256:
+                raise RuntimeError(
+                    f"R2 archive collision for {destination}; active state was not changed"
+                )
+        else:
+            shutil.copy2(source, destination)
+        if artifact_sha256(destination) != source_sha256:
+            raise RuntimeError(
+                f"R2 archive verification failed for {source.name}; active state was not changed"
+            )
+        archived_files.append(
+            {
+                "active_name": source.name,
+                "archive_path": str(destination.relative_to(output_dir)),
+                "sha256": source_sha256,
+                "bytes": source.stat().st_size,
+            }
+        )
+
+    manifest = {
+        "schema_version": 1,
+        "archived_at": datetime.now().astimezone().isoformat(),
+        "reason": (
+            "Legacy R2 used Chat Completions/free-form JSON and is incompatible "
+            "with the required Responses/strict Structured Outputs generation."
+        ),
+        "old_lineage": {
+            "protocol_version": old_packet.get("protocol_version"),
+            "stage_protocol_version": old_packet.get("stage_protocol_version", 1),
+            "api_style": old_packet.get("api_style", "chat_completions"),
+            "input_digest": old_packet.get("input_digest"),
+            "response_schema_digest": old_packet.get("response_schema_digest"),
+        },
+        "new_lineage": {
+            "protocol_version": SCREENING_PROTOCOL_VERSION,
+            "stage_protocol_version": SECOND_SCREEN_STAGE_PROTOCOL_VERSION,
+            "api_style": SECOND_SCREEN_API_STYLE,
+            "structured_output_version": SECOND_SCREEN_STRUCTURED_OUTPUT_VERSION,
+            "input_digest": current_input_digest,
+            "response_schema_digest": second_screen_response_schema_digest(),
+        },
+        "r1_preserved": True,
+        "files": archived_files,
+    }
+    save_json(archive_dir / "migration_manifest.json", manifest)
+    # Every byte is now recoverable under the verified archive.
+    for source in existing:
+        source.unlink()
+    save_json(output_dir / "second_screen_generation_migration.json", manifest)
+    return manifest
 
 
 _Job = TypeVar("_Job")
@@ -755,7 +1980,40 @@ def previous_month(today: date | None = None) -> tuple[str, str]:
     return first_previous.isoformat(), last_previous.isoformat()
 
 
-def configure_entrez() -> str:
+def _retryable_ncbi_request_failure(exc: BaseException) -> bool:
+    """Retry transient backend failures while stopping bad requests/invariants."""
+    code = getattr(exc, "code", None)
+    if isinstance(code, int) and 400 <= code < 500 and code not in {408, 429}:
+        return False
+    message = str(exc)
+    status_match = re.search(
+        r"\b(?:HTTP(?:\s+(?:request\s+returned|error))?\s+)?"
+        r"(\d{3})(?:\s+status)?\b",
+        message,
+        flags=re.IGNORECASE,
+    )
+    if status_match:
+        status = int(status_match.group(1))
+        if 400 <= status < 500 and status not in {408, 429}:
+            return False
+    deterministic_markers = (
+        "NCBI ESearch returned a non-object payload",
+        "NCBI ESearch returned invalid Count",
+        "NCBI ESearch returned negative Count",
+        "NCBI ESearch Count changed during pagination",
+        "NCBI ESearch returned a non-list IdList",
+        "NCBI ESearch returned a non-numeric PubMed ID",
+        "Paginated PubMed ESearch returned",
+        "PubMed results changed while recursively splitting",
+        "Date-partitioned PubMed ESearch returned",
+        "exceeding PubMed's 10,000-UID retrieval limit",
+        "NCBI EFetch returned unexpected PMID",
+        "NCBI EFetch omitted requested PMID",
+    )
+    return not any(marker in message for marker in deterministic_markers)
+
+
+def configure_entrez(*, validate_api_key: bool = True) -> str:
     # A locally edited mykey.env should take precedence over stale variables in
     # a long-lived shell. GitHub Actions has no mykey.env, so repository secrets
     # remain authoritative there.
@@ -776,43 +2034,127 @@ def configure_entrez() -> str:
         return "not_configured"
 
     NCBI_RATE_LIMITER.configure(keyed=True)
+    if not validate_api_key:
+        return "configured_unvalidated"
 
     # NCBI returns HTTP 400 for an invalid/expired API key. Detect that once and
     # continue through the public rate-limited endpoint so evidence discovery is
     # not lost; the status is persisted for alerting and audit purposes.
-    try:
-        NCBI_RATE_LIMITER.wait()
-        with Entrez.esearch(db="pubmed", term="colorectal cancer", retmax=0) as handle:
-            Entrez.read(handle)
-        return "working"
-    except Exception as exc:
-        if "400" not in str(exc):
-            raise RuntimeError(f"NCBI API-key validation failed: {exc}") from exc
-        if strict_key:
-            raise RuntimeError(
-                "NCBI_API_KEY was rejected with HTTP 400 (expired or invalid); "
-                "strict monthly validation is enabled"
-            ) from exc
-        print(
-            "WARNING: NCBI_API_KEY was rejected (HTTP 400; likely expired or invalid). "
-            "Continuing through NCBI's public rate-limited endpoint.",
-            flush=True,
+    last_error: Exception | None = None
+    for attempt in range(4):
+        try:
+            NCBI_RATE_LIMITER.wait()
+            with Entrez.esearch(
+                db="pubmed", term="colorectal cancer", retmax=0
+            ) as handle:
+                Entrez.read(handle)
+            return "working"
+        except Exception as exc:
+            last_error = exc
+            if not _retryable_ncbi_request_failure(exc):
+                break
+            if attempt < 3:
+                time.sleep(2 ** attempt)
+    assert last_error is not None
+    if "400" not in str(last_error):
+        raise RuntimeError(
+            f"NCBI API-key validation failed after retries: {last_error}"
+        ) from last_error
+    if strict_key:
+        raise RuntimeError(
+            "NCBI_API_KEY was rejected with HTTP 400 (expired or invalid); "
+            "strict monthly validation is enabled"
+        ) from last_error
+    print(
+        "WARNING: NCBI_API_KEY was rejected (HTTP 400; likely expired or invalid). "
+        "Continuing through NCBI's public rate-limited endpoint.",
+        flush=True,
+    )
+    Entrez.api_key = None
+    NCBI_RATE_LIMITER.configure(keyed=False)
+    return "rejected_http_400"
+
+
+def safe_context_part(value: Any) -> str:
+    return re.sub(r"[^a-zA-Z0-9]+", "_", str(value or "").casefold()).strip("_")
+
+
+def context_specific_exclusion_reason(
+    reason: Any,
+    exposure: Any,
+    cancer: Any,
+) -> str:
+    """Require a substantive reason and bind it to one exposure/outcome context."""
+    text = re.sub(r"\s+", " ", str(reason or "")).strip()
+    if not text:
+        raise ValueError(
+            f"Excluded {exposure!r}/{cancer!r} context lacks an exclusion reason"
         )
-        Entrez.api_key = None
-        NCBI_RATE_LIMITER.configure(keyed=False)
-        return "rejected_http_400"
+    suffix = f"This decision applies to {exposure} and incident {cancer}."
+    if suffix.casefold() not in text.casefold():
+        text = f"{text.rstrip('.')}. {suffix}"
+    return text
 
 
-def saved_pmids() -> set[str]:
-    values: set[str] = set()
+def saved_contexts() -> set[tuple[str, str, str]]:
+    """Return saved PMID/exposure/cancer contexts, never PMID-only exclusions."""
+    values: set[tuple[str, str, str]] = set()
     for filename in glob.glob(str(CACHE_DIR / "**" / "*.json"), recursive=True):
-        cached = load_json(Path(filename), {})
+        path = Path(filename)
+        cached = load_json(path, {})
         if not isinstance(cached, dict):
+            continue
+        exposure = safe_context_part(cached.get("exposure") or path.parent.name)
+        cancer = safe_context_part(cached.get("cancer"))
+        if not exposure or not cancer:
             continue
         for study in cached.get("studies", []):
             pmid = str(study.get("PMID") or "").strip()
             if pmid and pmid.lower() not in {"none", "nan"}:
-                values.add(pmid)
+                values.add((pmid, exposure, cancer))
+    return values
+
+
+def included_direct_contexts(
+    exposures: Iterable[str],
+    cancers: Iterable[str],
+) -> set[tuple[str, str, str]]:
+    """Return canonical prior direct contexts for authoritative rescreening."""
+    exposure_by_key = {
+        safe_context_part(value): str(value) for value in exposures
+    }
+    cancer_by_key = {
+        safe_context_part(value): str(value) for value in cancers
+    }
+    values: set[tuple[str, str, str]] = set()
+    for path in sorted(CACHE_DIR.glob("**/*.json")):
+        cached = load_json(path, {})
+        if not isinstance(cached, dict):
+            continue
+        exposure_key = safe_context_part(
+            cached.get("exposure") or path.parent.name
+        )
+        cancer_key = safe_context_part(cached.get("cancer"))
+        exposure = exposure_by_key.get(exposure_key)
+        cancer = cancer_by_key.get(cancer_key)
+        if not exposure or not cancer:
+            continue
+        for study in cached.get("studies", []):
+            if not isinstance(study, dict):
+                continue
+            pmid = str(study.get("PMID") or "").strip()
+            direct = str(
+                study.get("direct_exposure")
+                or study.get("Direct Exposure")
+                or exposure
+            )
+            if (
+                pmid
+                and pmid.casefold() not in {"none", "nan"}
+                and safe_context_part(direct)
+                == safe_context_part(exposure)
+            ):
+                values.add((pmid, exposure, cancer))
     return values
 
 
@@ -820,15 +2162,302 @@ def clean_search_term(term: str) -> str:
     return re.sub(r"\s+", " ", str(term or "")).strip().strip('"')
 
 
-def exposure_terms() -> dict[str, list[str]]:
+def _catalog_alias_text(value: Any) -> str:
+    if isinstance(value, str):
+        return value
+    if isinstance(value, (list, tuple, set)):
+        return ", ".join(str(item) for item in value if str(item).strip())
+    return ""
+
+
+def _catalog_search_value(value: Any) -> str | list[str]:
+    """Keep structured search terms structured, including embedded commas."""
+    if isinstance(value, str):
+        return value
+    if isinstance(value, set):
+        value = sorted(value, key=lambda item: str(item).casefold())
+    if isinstance(value, (list, tuple)):
+        return [str(item) for item in value if str(item).strip()]
+    return ""
+
+
+def _catalog_alias_terms(value: Any) -> list[str]:
+    """Preserve list-backed aliases that legitimately contain commas."""
+    if isinstance(value, str):
+        return [part for part in value.split(",") if part.strip()]
+    if isinstance(value, set):
+        value = sorted(value, key=lambda item: str(item).casefold())
+    if isinstance(value, (list, tuple)):
+        return [str(item) for item in value if str(item).strip()]
+    return []
+
+
+def _normalise_additional_catalog(raw: Any) -> dict[str, dict[str, Any]]:
+    """Accept the approved object form and a conservative list form."""
+    if isinstance(raw, dict):
+        for key in ("exposures", "entries", "additional_exposures"):
+            if isinstance(raw.get(key), (dict, list)):
+                raw = raw[key]
+                break
+    if isinstance(raw, list):
+        entries: dict[str, Any] = {}
+        for item in raw:
+            if not isinstance(item, dict):
+                raise ValueError("additionalExposure.json list entries must be objects")
+            name = str(
+                item.get("exposure")
+                or item.get("name")
+                or item.get("canonical")
+                or ""
+            ).strip()
+            if not name or name in entries:
+                raise ValueError(
+                    "additionalExposure.json requires unique nonblank exposure names"
+                )
+            entries[name] = item
+        raw = entries
+    if not isinstance(raw, dict):
+        raise ValueError("additionalExposure.json must contain an object or exposure list")
+
+    result: dict[str, dict[str, Any]] = {}
+    for raw_name, raw_entry in raw.items():
+        name = str(raw_name or "").strip()
+        if not name:
+            raise ValueError("additionalExposure.json contains a blank exposure name")
+        if isinstance(raw_entry, dict):
+            entry = dict(raw_entry)
+        elif isinstance(raw_entry, (str, list, tuple, set)):
+            entry = {"core": raw_entry}
+        else:
+            raise ValueError(f"Invalid additional exposure entry for {name!r}")
+        # Search vocabulary fields must retain list item boundaries: chemical
+        # names such as ``1,4-dihydronicotinamide mononucleotide`` contain a
+        # meaningful comma and cannot safely make a list -> CSV -> list round
+        # trip.  Legacy string values remain comma-delimited for compatibility.
+        core = _catalog_search_value(entry.get("core") or entry.get("aliases"))
+        downstream = _catalog_alias_text(
+            entry.get("downstream") or entry.get("guarded_aliases")
+        )
+        guarded = _catalog_search_value(
+            entry.get("guarded") or entry.get("guarded_aliases")
+        )
+        search_terms = _catalog_search_value(entry.get("search_terms"))
+        excluded = _catalog_search_value(entry.get("excluded"))
+        result[name] = {
+            **entry,
+            "core": core,
+            "downstream": downstream,
+            "guarded": guarded,
+            "search_terms": search_terms,
+            "excluded": excluded,
+            "catalog_source": "additional",
+        }
+    return result
+
+
+def current_exposure_catalog() -> dict[str, dict[str, Any]]:
     exposures = load_json(EXPOSURES_FILE, [])
     synonyms = load_json(SYNONYMS_FILE, {})
     synonyms_by_name = {str(name).casefold(): entry for name, entry in synonyms.items()}
-    result: dict[str, list[str]] = {}
+    result: dict[str, dict[str, Any]] = {}
+    missing: list[str] = []
     for exposure in exposures:
-        cache_entry = synonyms_by_name.get(str(exposure).casefold(), {})
+        cache_entry = synonyms_by_name.get(str(exposure).casefold())
+        if cache_entry is None:
+            missing.append(str(exposure))
+            continue
+        entry = dict(cache_entry) if isinstance(cache_entry, dict) else {"core": cache_entry}
+        result[str(exposure)] = {**entry, "catalog_source": "current"}
+    if missing:
+        raise ValueError(
+            "static/exposures.json entries missing from synonyms_cache.json: "
+            + ", ".join(missing)
+        )
+    return result
+
+
+def additional_exposure_catalog(
+    path: Path = ADDITIONAL_EXPOSURES_FILE,
+) -> dict[str, dict[str, Any]]:
+    if not path.exists():
+        return {}
+    return _normalise_additional_catalog(load_json(path, {}))
+
+
+def revision_scope_names(path: Path = EXPOSURE_REVISION_FILE) -> set[str]:
+    if not path.exists():
+        raise FileNotFoundError(
+            f"Revision-aware discovery requires {path.relative_to(REPO_ROOT)}"
+        )
+    packet = load_json(path, {})
+    groups = packet.get("sets") if isinstance(packet, dict) else None
+    groups = groups if isinstance(groups, dict) else packet
+    if not isinstance(groups, dict):
+        raise ValueError("Exposure revision manifest must be an object")
+    selected: set[str] = set()
+    for field in REVISION_SCOPE_FIELDS:
+        values = groups.get(field, [])
+        if values is None:
+            continue
+        if not isinstance(values, list) or not all(isinstance(value, str) for value in values):
+            raise ValueError(f"Revision manifest field {field!r} must be a string list")
+        selected.update(value.strip().casefold() for value in values if value.strip())
+    if not selected:
+        raise ValueError(
+            "Revision manifest selects no modified current exposures; expected one "
+            f"of {', '.join(REVISION_SCOPE_FIELDS)}"
+        )
+    return selected
+
+
+def reclassification_review_names(
+    path: Path = EXPOSURE_REVISION_FILE,
+) -> set[str]:
+    """Return current exposures restricted to included-record review.
+
+    Narrowed or reclassified vocabularies must never enter revision-aware NCBI
+    discovery.  They are retained separately so callers can audit only already
+    included evidence and move records without deleting them.
+    """
+    if not path.exists():
+        raise FileNotFoundError(
+            f"Reclassification review requires {path.relative_to(REPO_ROOT)}"
+        )
+    packet = load_json(path, {})
+    groups = packet.get("sets") if isinstance(packet, dict) else None
+    groups = groups if isinstance(groups, dict) else packet
+    if not isinstance(groups, dict):
+        raise ValueError("Exposure revision manifest must be an object")
+    selected: set[str] = set()
+    for field in RECLASSIFICATION_REVIEW_FIELDS:
+        values = groups.get(field, [])
+        if values is None:
+            continue
+        if not isinstance(values, list) or not all(
+            isinstance(value, str) for value in values
+        ):
+            raise ValueError(f"Revision manifest field {field!r} must be a string list")
+        selected.update(value.strip().casefold() for value in values if value.strip())
+    return selected
+
+
+def revision_manifest(
+    path: Path = EXPOSURE_REVISION_FILE,
+) -> dict[str, Any]:
+    packet = load_json(path, {})
+    if not isinstance(packet, dict):
+        raise ValueError("Exposure revision manifest must be an object")
+    return packet
+
+
+def reclassification_targets(
+    path: Path = EXPOSURE_REVISION_FILE,
+) -> dict[str, list[str]]:
+    packet = revision_manifest(path)
+    raw = packet.get("reclassification_targets")
+    if not isinstance(raw, dict) or not raw:
+        raise ValueError("Revision manifest has no reclassification_targets")
+    current_names = {
+        name.casefold(): name for name in current_exposure_catalog()
+    }
+    all_names = {
+        name.casefold(): name for name in exposure_catalog("combined")
+    }
+    result: dict[str, list[str]] = {}
+    for raw_source, raw_targets in raw.items():
+        source = current_names.get(str(raw_source).casefold())
+        if source is None:
+            raise ValueError(
+                f"Reclassification source is not a current exposure: {raw_source!r}"
+            )
+        if not isinstance(raw_targets, list) or not raw_targets:
+            raise ValueError(
+                f"Reclassification source {source!r} has no targets"
+            )
+        targets = []
+        for raw_target in raw_targets:
+            target = all_names.get(str(raw_target).casefold())
+            if target is None:
+                raise ValueError(
+                    f"Reclassification target is not catalogued: {raw_target!r}"
+                )
+            if target.casefold() not in {value.casefold() for value in targets}:
+                targets.append(target)
+        result[source] = targets
+    narrowed = reclassification_review_names(path)
+    if set(name.casefold() for name in result) != narrowed:
+        raise ValueError(
+            "Reclassification targets must exactly cover the narrowed-current set"
+        )
+    return result
+
+
+def exposure_catalog(
+    catalog: str = "current",
+    *,
+    revision_aware: bool = False,
+    revision_file: Path = EXPOSURE_REVISION_FILE,
+) -> dict[str, dict[str, Any]]:
+    if catalog not in {"current", "additional", "combined"}:
+        raise ValueError(f"Unsupported exposure catalog: {catalog!r}")
+    current = current_exposure_catalog() if catalog in {"current", "combined"} else {}
+    additional = (
+        additional_exposure_catalog()
+        if catalog in {"additional", "combined"} or revision_aware
+        else {}
+    )
+    current_norm = {name.casefold(): name for name in current}
+    collisions = sorted(
+        name for name in additional if name.casefold() in current_norm
+    )
+    if collisions:
+        # The approved cross-repository additional catalog is intentionally
+        # identical.  A repository may already contain one of its canonicals;
+        # keep a single direct search context and let the additional entry own
+        # the revision run instead of screening the same article twice.
+        collision_norms = {name.casefold() for name in collisions}
+        current = {
+            name: entry
+            for name, entry in current.items()
+            if name.casefold() not in collision_norms
+        }
+    if revision_aware:
+        selected = revision_scope_names(revision_file)
+        unknown = sorted(selected - set(current_norm))
+        if unknown:
+            raise ValueError(
+                "Revision manifest names are not current canonical exposures: "
+                + ", ".join(unknown)
+            )
+        current = {
+            name: entry for name, entry in current.items() if name.casefold() in selected
+        }
+        # Revision-scoped runs always search every approved new exposure.
+        return {**current, **additional}
+    return {**current, **additional}
+
+
+def exposure_terms_from_catalog(
+    entries: Mapping[str, Mapping[str, Any]],
+) -> dict[str, list[str]]:
+    result: dict[str, list[str]] = {}
+    for exposure, cache_entry in entries.items():
         core = cache_entry.get("core", "") if isinstance(cache_entry, dict) else str(cache_entry)
-        terms = [str(exposure)] + [part for part in core.split(",") if part.strip()]
+        search_terms = cache_entry.get("search_terms", "") if isinstance(cache_entry, dict) else ""
+        guarded = cache_entry.get("guarded", "") if isinstance(cache_entry, dict) else ""
+        terms = (
+            [str(exposure)]
+            if not isinstance(cache_entry, dict)
+            or cache_entry.get("include_canonical_in_search", True)
+            else []
+        )
+        terms.extend(_catalog_alias_terms(core))
+        terms.extend(_catalog_alias_terms(search_terms))
+        if (
+            not isinstance(cache_entry, dict)
+            or cache_entry.get("include_guarded_in_search", True)
+        ):
+            terms.extend(_catalog_alias_terms(guarded))
         seen: set[str] = set()
         cleaned: list[str] = []
         for raw_term in terms:
@@ -841,21 +2470,28 @@ def exposure_terms() -> dict[str, list[str]]:
     return result
 
 
-def exposure_excluded_terms() -> dict[str, list[str]]:
+def exposure_terms() -> dict[str, list[str]]:
+    """Backward-compatible current-platform search vocabulary."""
+    return exposure_terms_from_catalog(current_exposure_catalog())
+
+
+def exposure_excluded_terms_from_catalog(
+    entries: Mapping[str, Mapping[str, Any]],
+) -> dict[str, list[str]]:
     """Return explicitly disallowed lookalikes for each canonical exposure."""
-    exposures = load_json(EXPOSURES_FILE, [])
-    synonyms = load_json(SYNONYMS_FILE, {})
-    synonyms_by_name = {str(name).casefold(): entry for name, entry in synonyms.items()}
     result: dict[str, list[str]] = {}
-    for exposure in exposures:
-        cache_entry = synonyms_by_name.get(str(exposure).casefold(), {})
+    for exposure, cache_entry in entries.items():
         excluded = cache_entry.get("excluded", "") if isinstance(cache_entry, dict) else ""
         result[str(exposure)] = [
             clean_search_term(part)
-            for part in excluded.split(",")
+            for part in _catalog_alias_terms(excluded)
             if clean_search_term(part)
         ]
     return result
+
+
+def exposure_excluded_terms() -> dict[str, list[str]]:
+    return exposure_excluded_terms_from_catalog(current_exposure_catalog())
 
 
 def filter_exposure_terms(
@@ -885,6 +2521,222 @@ def filter_exposure_terms(
         for name, terms in terms_by_exposure.items()
         if name.casefold() in requested_keys
     }
+
+
+VITAMIN_K_PARENT_EXPOSURE = "Vitamin K"
+VITAMIN_K_CHILD_EXPOSURES = frozenset({"Vitamin K1", "Vitamin K2", "Vitamin K3"})
+
+
+def _hierarchy_edges_from_packet(raw: Any) -> list[tuple[str, str]]:
+    if isinstance(raw, dict) and isinstance(raw.get("edges"), list):
+        raw = raw["edges"]
+    if isinstance(raw, dict):
+        return [
+            (str(child).strip(), str(parent).strip())
+            for child, parents in raw.items()
+            for parent in (parents if isinstance(parents, list) else [parents])
+            if str(child).strip() and str(parent).strip()
+        ]
+    if not isinstance(raw, list):
+        return []
+    edges: list[tuple[str, str]] = []
+    for item in raw:
+        if isinstance(item, dict):
+            child = str(item.get("child") or "").strip()
+            parent = str(item.get("parent") or "").strip()
+        elif isinstance(item, (list, tuple)) and len(item) == 2:
+            child, parent = (str(value).strip() for value in item)
+        else:
+            raise ValueError("Hierarchy edges must contain child and parent")
+        if child and parent:
+            edges.append((child, parent))
+    return edges
+
+
+def exposure_hierarchy(
+    path: Path = EXPOSURE_HIERARCHY_FILE,
+) -> dict[str, tuple[str, ...]]:
+    """Return a validated DAG of immediate parents keyed case-insensitively."""
+    edges = list(DEFAULT_EXPOSURE_HIERARCHY_EDGES)
+    if path.exists():
+        edges.extend(_hierarchy_edges_from_packet(load_json(path, {})))
+    canonical_by_norm: dict[str, str] = {}
+    parents: dict[str, set[str]] = defaultdict(set)
+    for child, parent in edges:
+        child_norm, parent_norm = child.casefold(), parent.casefold()
+        if child_norm == parent_norm:
+            raise ValueError(f"Exposure hierarchy self-cycle: {child!r}")
+        canonical_by_norm.setdefault(child_norm, child)
+        canonical_by_norm.setdefault(parent_norm, parent)
+        parents[child_norm].add(parent_norm)
+
+    visiting: set[str] = set()
+    visited: set[str] = set()
+
+    def visit(node: str) -> None:
+        if node in visiting:
+            raise ValueError(
+                f"Exposure hierarchy cycle includes {canonical_by_norm.get(node, node)!r}"
+            )
+        if node in visited:
+            return
+        visiting.add(node)
+        for parent in parents.get(node, set()):
+            visit(parent)
+        visiting.remove(node)
+        visited.add(node)
+
+    for node in set(canonical_by_norm):
+        visit(node)
+    return {
+        canonical_by_norm[child]: tuple(
+            canonical_by_norm[parent] for parent in sorted(parent_norms)
+        )
+        for child, parent_norms in parents.items()
+    }
+
+
+def hierarchy_ancestors(
+    exposure: str,
+    hierarchy: Mapping[str, tuple[str, ...]] | None = None,
+) -> list[str]:
+    hierarchy = hierarchy or exposure_hierarchy()
+    canonical_by_norm = {name.casefold(): name for name in hierarchy}
+    parent_by_norm = {
+        child.casefold(): tuple(parents) for child, parents in hierarchy.items()
+    }
+    lipid_classes = {
+        "Monounsaturated fat (MUFA)".casefold(),
+        "Polyunsaturated fat (PUFA)".casefold(),
+    }
+    explicit_root_classes = {
+        parent.casefold()
+        for parent in parent_by_norm.get(str(exposure).casefold(), ())
+        if parent.casefold() in lipid_classes
+    }
+    result: list[str] = []
+    seen: set[str] = set()
+
+    def add_parents(child_norm: str) -> None:
+        for parent in parent_by_norm.get(child_norm, ()):
+            parent_norm = parent.casefold()
+            # A leaf's explicit lipid class is authoritative.  Mead acid is an
+            # omega-9 PUFA, so its explicit PUFA edge must suppress the generic
+            # omega-9 -> MUFA inheritance without suppressing Omega-9 itself.
+            if (
+                parent_norm in lipid_classes
+                and explicit_root_classes
+                and parent_norm not in explicit_root_classes
+            ):
+                continue
+            if parent_norm in seen:
+                continue
+            seen.add(parent_norm)
+            result.append(parent)
+            add_parents(canonical_by_norm.get(parent_norm, parent).casefold())
+
+    add_parents(str(exposure).casefold())
+    return result
+
+
+def dedupe_parent_search_contexts(
+    contexts_by_pmid: dict[str, set[tuple[str, str]]],
+    hierarchy: Mapping[str, tuple[str, ...]] | None = None,
+) -> list[dict[str, Any]]:
+    """Omit redundant parent model contexts while retaining an audit record.
+
+    A direct parent hit remains screenable when no child hit exists for the
+    same PMID and cancer scope.  When both exist, only the child is screened;
+    accepted child evidence receives its parent memberships after screening.
+    """
+    hierarchy = hierarchy or exposure_hierarchy()
+    omissions: list[dict[str, Any]] = []
+    for pmid, contexts in contexts_by_pmid.items():
+        by_cancer: dict[str, set[str]] = defaultdict(set)
+        for exposure, cancer in contexts:
+            by_cancer[cancer].add(exposure)
+        for cancer, exposures in by_cancer.items():
+            actual_by_norm = {value.casefold(): value for value in exposures}
+            children_by_parent: dict[str, set[str]] = defaultdict(set)
+            for child in exposures:
+                child_norm = child.casefold()
+                for ancestor in hierarchy_ancestors(child, hierarchy):
+                    parent = actual_by_norm.get(ancestor.casefold())
+                    if parent is not None and parent.casefold() != child_norm:
+                        children_by_parent[parent].add(child)
+            for parent, children in sorted(children_by_parent.items()):
+                contexts.discard((parent, cancer))
+                omissions.append(
+                    {
+                        "pmid": str(pmid),
+                        "omitted_parent_exposure": parent,
+                        "omitted_context": {
+                            "exposure": parent,
+                            "cancer": cancer,
+                            "outcome": "Incidence",
+                        },
+                        "child_contexts": [
+                            {
+                                "exposure": child,
+                                "cancer": cancer,
+                                "outcome": "Incidence",
+                            }
+                            for child in sorted(children)
+                        ],
+                        "reason": (
+                            "Omitted the redundant parent screening context because "
+                            "this PMID also matched a child exposure in the same "
+                            "disease/outcome scope; accepted child evidence will roll "
+                            "up to the parent after screening."
+                        ),
+                    }
+                )
+    return sorted(
+        omissions,
+        key=lambda item: (
+            item["pmid"],
+            item["omitted_parent_exposure"].casefold(),
+            item["omitted_context"]["cancer"].casefold(),
+        ),
+    )
+
+
+def add_candidate_context(
+    contexts_by_pmid: dict[str, set[tuple[str, str]]],
+    known_contexts: set[tuple[str, str, str]],
+    pmid: str,
+    exposure: str,
+    cancer: str,
+    *,
+    rollup_vitamin_k: bool = False,
+) -> None:
+    """Add only the directly searched context.
+
+    ``rollup_vitamin_k`` is retained for CLI/checkpoint compatibility, but
+    hierarchy membership is deliberately applied only after direct screening.
+    """
+    pmid = str(pmid)
+    cancer_key = safe_context_part(cancer)
+    direct_key = (pmid, safe_context_part(exposure), cancer_key)
+    if direct_key not in known_contexts:
+        contexts_by_pmid[pmid].add((exposure, cancer))
+
+
+def build_search_jobs(
+    terms_by_exposure: Mapping[str, list[str]],
+    cancer_queries: Mapping[str, str],
+    exclusions_by_exposure: Mapping[str, list[str]] | None = None,
+) -> list[tuple[str, str, str]]:
+    exclusions = exclusions_by_exposure or {}
+    return [
+        (
+            exposure,
+            cancer,
+            build_query(terms, cancer_query, exclusions.get(exposure)),
+        )
+        for exposure, terms in terms_by_exposure.items()
+        for cancer, cancer_query in cancer_queries.items()
+    ]
 
 
 def quote_term(term: str) -> str:
@@ -923,8 +2775,8 @@ def _entrez_search_page(
                 retstart=retstart,
                 retmax=retmax,
                 datetype="pdat",
-                mindate=start_date.strftime("%Y/%m/%d"),
-                maxdate=end_date.strftime("%Y/%m/%d"),
+                mindate=start_date.isoformat().replace("-", "/"),
+                maxdate=end_date.isoformat().replace("-", "/"),
             ) as handle:
                 record = Entrez.read(handle)
             if not isinstance(record, dict):
@@ -932,7 +2784,7 @@ def _entrez_search_page(
             return record, request_count
         except Exception as exc:  # pragma: no cover - network retry path
             last_error = exc
-            if "400" in str(exc):
+            if not _retryable_ncbi_request_failure(exc):
                 break
             if attempt < 3:
                 time.sleep(2 ** attempt)
@@ -1090,16 +2942,17 @@ def fixed_pubmed_search_periods(
     """Return non-overlapping decade-aligned periods clipped to the request."""
     if start_date > end_date:
         raise ValueError("PubMed search start_date must not be after end_date")
+    periods: list[tuple[date, date]] = []
     if start_date.year < FIXED_SEARCH_PERIOD_ANCHOR_YEAR:
-        raise ValueError(
-            "PubMed fixed-period search begins in "
-            f"{FIXED_SEARCH_PERIOD_ANCHOR_YEAR}; earlier dates are unsupported"
-        )
+        early_end = min(end_date, date(FIXED_SEARCH_PERIOD_ANCHOR_YEAR - 1, 12, 31))
+        periods.append((start_date, early_end))
+        if end_date.year < FIXED_SEARCH_PERIOD_ANCHOR_YEAR:
+            return periods
+        start_date = date(FIXED_SEARCH_PERIOD_ANCHOR_YEAR, 1, 1)
     decade_start_year = FIXED_SEARCH_PERIOD_ANCHOR_YEAR + (
         (start_date.year - FIXED_SEARCH_PERIOD_ANCHOR_YEAR)
         // FIXED_SEARCH_PERIOD_YEARS
     ) * FIXED_SEARCH_PERIOD_YEARS
-    periods: list[tuple[date, date]] = []
     while decade_start_year <= end_date.year:
         fixed_start = date(decade_start_year, 1, 1)
         fixed_end = date(
@@ -1121,7 +2974,7 @@ def pubmed_search_period_manifest(
     """Serialize the exact fixed search schedule for progress and audit files."""
     return [
         {
-            "period_label": f"{period_start.year}-{period_end.year}",
+            "period_label": f"{period_start.year:04d}-{period_end.year:04d}",
             "period_start": period_start.isoformat(),
             "period_end": period_end.isoformat(),
         }
@@ -1130,10 +2983,10 @@ def pubmed_search_period_manifest(
 
 
 def entrez_search(
-    query: str, start_date: str, end_date: str
+    query: str, start_date: str | None, end_date: str
 ) -> tuple[list[str], int, dict[str, Any]]:
     """Search every fixed period and return IDs, requests, and period audit."""
-    start = date.fromisoformat(start_date)
+    start = date.fromisoformat(start_date or "0001-01-01")
     end = date.fromisoformat(end_date)
     periods = fixed_pubmed_search_periods(start, end)
     all_ids: list[str] = []
@@ -1151,7 +3004,7 @@ def entrez_search(
             bool(window.get("split_required")) for window in window_audit
         )
         audit_entry = {
-            "period_label": f"{period_start.year}-{period_end.year}",
+            "period_label": f"{period_start.year:04d}-{period_end.year:04d}",
             "period_start": period_start.isoformat(),
             "period_end": period_end.isoformat(),
             "reported_count": len(period_ids),
@@ -1328,7 +3181,7 @@ def book_article_record(article: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def date_overlaps_window(value: str, start_date: str, end_date: str) -> bool:
+def date_overlaps_window(value: str, start_date: str | None, end_date: str) -> bool:
     """Return whether a PubMed date, including year/month precision, overlaps."""
     match = re.fullmatch(r"(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?", str(value or ""))
     if not match:
@@ -1343,10 +3196,11 @@ def date_overlaps_window(value: str, start_date: str, end_date: str) -> bool:
         last = date(year, month, calendar.monthrange(year, month)[1])
     else:
         last = date(year, 12, 31)
-    return last >= date.fromisoformat(start_date) and first <= date.fromisoformat(end_date)
+    lower_matches = start_date is None or last >= date.fromisoformat(start_date)
+    return lower_matches and first <= date.fromisoformat(end_date)
 
 
-def select_in_window_publication_date(record: dict[str, Any], start_date: str, end_date: str) -> str | None:
+def select_in_window_publication_date(record: dict[str, Any], start_date: str | None, end_date: str) -> str | None:
     """Select the PubMed online or issue publication date falling in-window."""
     issue_date = record.get("journal_publication_date") or record.get("published_date")
     electronic_date = record.get("electronic_publication_date")
@@ -1390,6 +3244,8 @@ def _entrez_fetch_batch(
             return records, request_count
         except Exception as exc:  # pragma: no cover - network retry path
             last_error = exc
+            if not _retryable_ncbi_request_failure(exc):
+                break
             if attempt < 3:
                 time.sleep(2 ** attempt)
     raise RuntimeError(
@@ -1409,6 +3265,19 @@ def entrez_fetch(pmids: list[str]) -> tuple[dict[str, dict[str, Any]], int]:
         )
         records.update(batch_records)
         request_count += batch_requests
+    requested = {str(pmid) for pmid in pmids}
+    unexpected = set(records) - requested
+    if unexpected:
+        raise RuntimeError(
+            "NCBI EFetch returned unexpected PMID(s): "
+            + ", ".join(sorted(unexpected, key=int))
+        )
+    missing = requested - set(records)
+    if missing:
+        raise RuntimeError(
+            "NCBI EFetch omitted requested PMID(s): "
+            + ", ".join(sorted(missing, key=int))
+        )
     return records, request_count
 
 
@@ -1691,6 +3560,48 @@ def discovery_query_fingerprint(search_jobs: list[tuple[str, str, str]]) -> str:
         sort_keys=True,
     )
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def vocabulary_supersession_record_digest(record: Mapping[str, Any]) -> str:
+    """Digest a supersession record without its self-referential digest field."""
+    payload = {key: value for key, value in record.items() if key != "record_digest"}
+    canonical = json.dumps(
+        payload, ensure_ascii=False, separators=(",", ":"), sort_keys=True
+    )
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def validated_vocabulary_supersession(
+    output_dir: Path,
+    summary: Any,
+    *,
+    query_fingerprint: str,
+) -> dict[str, Any] | None:
+    """Validate an optional exact-query migration record before carrying it."""
+    if summary is None:
+        return None
+    if not isinstance(summary, dict):
+        raise RuntimeError("Discovery vocabulary supersession summary is malformed")
+    manifest_name = summary.get("manifest_file")
+    if manifest_name != "discovery_vocabulary_supersession.json":
+        raise RuntimeError("Discovery vocabulary supersession path is not canonical")
+    manifest = load_json(output_dir / manifest_name, None)
+    if (
+        not isinstance(manifest, dict)
+        or manifest.get("schema_version") != 1
+        or manifest.get("new_query_fingerprint") != query_fingerprint
+        or manifest.get("record_digest")
+        != vocabulary_supersession_record_digest(manifest)
+        or summary.get("record_digest") != manifest.get("record_digest")
+        or summary.get("old_query_fingerprint")
+        != manifest.get("old_query_fingerprint")
+        or summary.get("new_query_fingerprint")
+        != manifest.get("new_query_fingerprint")
+    ):
+        raise RuntimeError(
+            "Discovery vocabulary supersession record is missing or tampered"
+        )
+    return dict(summary)
 
 
 def validated_duplicate_summary(
@@ -2042,7 +3953,7 @@ def reusable_discovery_queries(
 def discovery_progress_is_reusable(
     packet: Any,
     *,
-    start_date: str,
+    start_date: str | None,
     end_date: str,
     exposures: list[str],
     cancer_types: list[str],
@@ -2065,14 +3976,18 @@ def discovery_progress_is_reusable(
 
 
 def discover(
-    start_date: str,
+    start_date: str | None,
     end_date: str,
     output_dir: Path,
     requested_exposures: list[str] | None = None,
+    rollup_vitamin_k: bool = False,
+    catalog: str = "current",
+    revision_aware: bool = False,
+    revision_file: Path = EXPOSURE_REVISION_FILE,
 ) -> dict[str, Any]:
     protocol_artifacts = write_protocol_artifacts(output_dir)
     fixed_periods = fixed_pubmed_search_periods(
-        date.fromisoformat(start_date), date.fromisoformat(end_date)
+        date.fromisoformat(start_date or "0001-01-01"), date.fromisoformat(end_date)
     )
     fixed_period_manifest = pubmed_search_period_manifest(fixed_periods)
     period_artifact_path = output_dir / "pubmed_search_periods.json"
@@ -2082,6 +3997,7 @@ def discover(
             "schema_version": 1,
             "esearch_protocol_version": ESEARCH_PROTOCOL_VERSION,
             "requested_start_date": start_date,
+            "effective_start_date": start_date or "0001-01-01",
             "requested_end_date": end_date,
             "fixed_period_anchor_year": FIXED_SEARCH_PERIOD_ANCHOR_YEAR,
             "fixed_period_years": FIXED_SEARCH_PERIOD_YEARS,
@@ -2102,23 +4018,43 @@ def discover(
         },
     )
     protocol_artifacts["pubmed_search_periods"] = str(period_artifact_path)
-    all_terms_by_exposure = exposure_terms()
+    if catalog == "current" and not revision_aware:
+        # Keep the long-standing helper seam used by dry-runs and tests.
+        all_terms_by_exposure = exposure_terms()
+        catalog_entries = {
+            name: {"catalog_source": "current"}
+            for name in all_terms_by_exposure
+        }
+        all_exclusions_by_exposure = exposure_excluded_terms()
+    else:
+        catalog_entries = exposure_catalog(
+            catalog,
+            revision_aware=revision_aware,
+            revision_file=revision_file,
+        )
+        all_terms_by_exposure = exposure_terms_from_catalog(catalog_entries)
+        all_exclusions_by_exposure = exposure_excluded_terms_from_catalog(
+            catalog_entries
+        )
     terms_by_exposure = filter_exposure_terms(
         all_terms_by_exposure, requested_exposures
     )
-    exclusions_by_exposure = exposure_excluded_terms()
+    selected_entries = {
+        name: catalog_entries[name] for name in terms_by_exposure
+    }
+    exclusions_by_exposure = {
+        name: all_exclusions_by_exposure.get(name, []) for name in terms_by_exposure
+    }
+    catalog_source_by_exposure = {
+        name: str(selected_entries[name].get("catalog_source") or "current")
+        for name in terms_by_exposure
+    }
     total_contexts = len(terms_by_exposure) * len(CANCER_QUERIES)
     started = time.time()
 
-    search_jobs = [
-        (
-            exposure,
-            cancer,
-            build_query(terms, cancer_query, exclusions_by_exposure.get(exposure)),
-        )
-        for exposure, terms in terms_by_exposure.items()
-        for cancer, cancer_query in CANCER_QUERIES.items()
-    ]
+    search_jobs = build_search_jobs(
+        terms_by_exposure, CANCER_QUERIES, exclusions_by_exposure
+    )
     fixed_period_executions = len(search_jobs) * len(fixed_period_manifest)
     print(
         f"PubMed ESearch protocol {ESEARCH_PROTOCOL_VERSION}: "
@@ -2140,6 +4076,17 @@ def discover(
         fixed_search_periods=fixed_period_manifest,
         query_fingerprint=query_fingerprint,
     )
+    vocabulary_supersession = validated_vocabulary_supersession(
+        output_dir,
+        progress_packet.get("vocabulary_supersession")
+        if progress_is_reusable
+        else None,
+        query_fingerprint=query_fingerprint,
+    )
+    if vocabulary_supersession is not None:
+        protocol_artifacts["discovery_vocabulary_supersession"] = str(
+            output_dir / vocabulary_supersession["manifest_file"]
+        )
     if progress_packet and not progress_is_reusable:
         print(
             "Ignoring incompatible discovery progress and restarting ESearch "
@@ -2174,7 +4121,15 @@ def discover(
     )
 
     api_key_status = configure_entrez()
-    known_pmids = saved_pmids()
+    prior_direct_contexts = (
+        included_direct_contexts(terms_by_exposure, CANCER_QUERIES)
+        if revision_aware
+        else set()
+    )
+    # A revision-aware run is an authoritative all-history replacement.  Do
+    # not suppress a PMID merely because an older screening run saved it; seed
+    # every prior direct row into the fresh screening universe below instead.
+    known_contexts = set() if revision_aware else saved_contexts()
     contexts_by_pmid: dict[str, set[tuple[str, str]]] = defaultdict(set)
     for value in completed_queries.values():
         exposure = str(value.get("exposure") or "")
@@ -2182,9 +4137,14 @@ def discover(
         if not exposure or not cancer:
             continue
         for pmid in value.get("pmids", []):
-            pmid_text = str(pmid)
-            if pmid_text not in known_pmids:
-                contexts_by_pmid[pmid_text].add((exposure, cancer))
+            add_candidate_context(
+                contexts_by_pmid,
+                known_contexts,
+                str(pmid),
+                exposure,
+                cancer,
+                rollup_vitamin_k=rollup_vitamin_k,
+            )
 
     resumed_queries = len(completed_queries)
     pending_jobs = [
@@ -2203,6 +4163,11 @@ def discover(
             "publication_date_start": start_date,
             "publication_date_end": end_date,
             "exposures": list(terms_by_exposure),
+            "selected_exposures": list(terms_by_exposure),
+            "catalog": catalog,
+            "catalog_sources": catalog_source_by_exposure,
+            "revision_aware": bool(revision_aware),
+            "rollup_vitamin_k": bool(rollup_vitamin_k),
             "cancer_types": list(CANCER_QUERIES),
             "fixed_search_periods": fixed_period_manifest,
             "query_fingerprint": query_fingerprint,
@@ -2210,6 +4175,8 @@ def discover(
         }
         if metadata_fetch_progress is not None:
             packet["metadata_fetch"] = metadata_fetch_progress
+        if vocabulary_supersession is not None:
+            packet["vocabulary_supersession"] = vocabulary_supersession
         save_json(progress_path, packet)
         return packet
 
@@ -2284,8 +4251,14 @@ def discover(
                 )
             completed_queries[job_key] = validated_entry
             for pmid in canonical_pmids:
-                if pmid not in known_pmids:
-                    contexts_by_pmid[pmid].add((exposure, cancer))
+                add_candidate_context(
+                    contexts_by_pmid,
+                    known_contexts,
+                    pmid,
+                    exposure,
+                    cancer,
+                    rollup_vitamin_k=rollup_vitamin_k,
+                )
             queries_this_run += 1
             esearch_requests_this_run += request_count
             completed_count = len(completed_queries)
@@ -2301,6 +4274,29 @@ def discover(
         if len(completed_queries) < total_contexts:
             save_discovery_progress()
 
+    for pmid, exposure, cancer in prior_direct_contexts:
+        contexts_by_pmid[pmid].add((exposure, cancer))
+
+    redundant_parent_context_omissions = dedupe_parent_search_contexts(
+        contexts_by_pmid
+    )
+    redundant_parent_audit_path = (
+        output_dir / "redundant_parent_context_omissions.json"
+    )
+    save_json(
+        redundant_parent_audit_path,
+        {
+            "schema_version": 1,
+            "created_at": datetime.now().astimezone().isoformat(),
+            "redundant_parent_contexts_omitted": len(
+                redundant_parent_context_omissions
+            ),
+            "records": redundant_parent_context_omissions,
+        },
+    )
+    protocol_artifacts["redundant_parent_context_omissions"] = str(
+        redundant_parent_audit_path
+    )
     pmids = sorted(contexts_by_pmid, key=lambda value: int(value))
     esearch_audit_path = output_dir / "esearch_audit.json"
     esearch_request_total = sum(
@@ -2347,6 +4343,11 @@ def discover(
             "created_at": datetime.now().astimezone().isoformat(),
             "publication_date_start": start_date,
             "publication_date_end": end_date,
+            "selected_exposures": list(terms_by_exposure),
+            "catalog": catalog,
+            "catalog_sources": catalog_source_by_exposure,
+            "revision_aware": bool(revision_aware),
+            "rollup_vitamin_k": bool(rollup_vitamin_k),
             "fixed_search_periods": fixed_period_manifest,
             "logical_exposure_scope_queries": len(completed_queries),
             "fixed_period_executions_expected": fixed_period_executions,
@@ -2373,20 +4374,49 @@ def discover(
         current_progress_packet,
         progress_path,
     )
+    missing_efetch_pmids = sorted(
+        set(pmids).difference(articles), key=int
+    )
+    if missing_efetch_pmids or fetch_stats.get("missing_pmids"):
+        raise RuntimeError(
+            "NCBI EFetch omitted requested PMID(s); discovery remains "
+            "checkpointed and no candidate packet was written: "
+            + ", ".join(missing_efetch_pmids or fetch_stats["missing_pmids"])
+        )
     fetch_requests = int(fetch_stats["requests_total"])
     candidate_records = []
     out_of_window = []
     for pmid in pmids:
         record = articles.get(pmid, {"pmid": pmid})
         record["candidate_contexts"] = [
-            {"exposure": exposure, "cancer": cancer, "outcome": "Incidence"}
+            {
+                "exposure": exposure,
+                "cancer": cancer,
+                "outcome": "Incidence",
+                "catalog_source": catalog_source_by_exposure.get(exposure, "current"),
+                "direct_search_context": True,
+                "included_source_context": (
+                    pmid, exposure, cancer
+                ) in prior_direct_contexts,
+            }
             for exposure, cancer in sorted(contexts_by_pmid[pmid])
         ]
         selected_date = select_in_window_publication_date(record, start_date, end_date)
-        if selected_date is None:
+        has_prior_direct_context = any(
+            (pmid, exposure, cancer) in prior_direct_contexts
+            for exposure, cancer in contexts_by_pmid[pmid]
+        )
+        if selected_date is None and not has_prior_direct_context:
             out_of_window.append(record)
             continue
-        record["published_date"] = selected_date
+        record["published_date"] = selected_date or (
+            record.get("journal_publication_date")
+            or record.get("electronic_publication_date")
+            or record.get("published_date")
+            or "Unknown"
+        )
+        if selected_date is None and has_prior_direct_context:
+            record["prior_direct_context_outside_window"] = True
         candidate_records.append(record)
 
     packet = {
@@ -2396,6 +4426,11 @@ def discover(
         "publication_date_end": end_date,
         "listed_exposures": len(terms_by_exposure),
         "exposures": list(terms_by_exposure),
+        "selected_exposures": list(terms_by_exposure),
+        "catalog": catalog,
+        "catalog_sources": catalog_source_by_exposure,
+        "revision_aware": bool(revision_aware),
+        "rollup_vitamin_k": bool(rollup_vitamin_k),
         "cancer_types": list(CANCER_QUERIES),
         "esearch_protocol_version": ESEARCH_PROTOCOL_VERSION,
         "fixed_search_periods": fixed_period_manifest,
@@ -2403,7 +4438,13 @@ def discover(
         "esearch_match_totals": esearch_match_totals,
         "cross_period_duplicates": cross_period_duplicate_summary,
         "protocol_artifacts": protocol_artifacts,
-        "saved_pmids_omitted": len(known_pmids),
+        "vocabulary_supersession": vocabulary_supersession,
+        "saved_contexts_omitted": len(known_contexts),
+        "included_direct_contexts_seeded": len(prior_direct_contexts),
+        "redundant_parent_contexts_omitted": len(
+            redundant_parent_context_omissions
+        ),
+        "redundant_parent_context_omissions": redundant_parent_context_omissions,
         "ncbi_api_key_status": api_key_status,
         "discovery_resumed_queries": resumed_queries,
         "esearch_executed_this_run": queries_this_run,
@@ -2438,11 +4479,55 @@ def discover(
     return packet
 
 
+POST_DISCOVERY_SCREENING_ARTIFACTS = (
+    "first_screen.json",
+    "first_screen_progress.json",
+    "first_screen_errors.json",
+    "second_screen.json",
+    "second_screen_progress.json",
+    "second_screen_errors.json",
+    "full_text_review.json",
+    "full_text_review_progress.json",
+    "full_text_review_errors.json",
+    "full_text_retrieval_failures.json",
+    "final_screening.json",
+    "exclusions.json",
+    "hierarchy_memberships.json",
+    "duplicate_sample_effect_audit.json",
+    "applied_changes.json",
+    "revision_authoritative_rebuild.json",
+    "full_text_manual_exclusions.json",
+    "final_manual_exclusions.json",
+    "poolability_adjudications.json",
+)
+
+
+def existing_post_discovery_screening_artifacts(output_dir: Path) -> list[Path]:
+    artifacts = [
+        output_dir / name
+        for name in POST_DISCOVERY_SCREENING_ARTIFACTS
+        if (output_dir / name).exists()
+    ]
+    full_text_dir = output_dir / "full_text"
+    if full_text_dir.exists():
+        artifacts.append(full_text_dir)
+    return artifacts
+
+
 def refresh_candidate_metadata(output_dir: Path) -> dict[str, Any]:
     """Refresh cached PubMed metadata without repeating discovery or LLM calls."""
-    configure_entrez()
     path = output_dir / "candidates.json"
     packet = load_json(path, {})
+    screening_artifacts = existing_post_discovery_screening_artifacts(output_dir)
+    if screening_artifacts:
+        names = ", ".join(sorted(path.name for path in screening_artifacts))
+        raise RuntimeError(
+            "Candidate metadata cannot be refreshed after screening has begun "
+            f"({names}); create a new discovery generation and perform a full rescreen"
+        )
+    configure_entrez(
+        validate_api_key=packet.get("run_mode") != "included_reclassification"
+    )
     articles = list(packet.get("articles", []))
     # A refresh may be correcting an earlier date-selection rule, so include
     # records previously parked as out-of-window rather than losing them.
@@ -2597,13 +4682,28 @@ def record_screening_failure(
     job: Any,
     error: Exception,
     deferred_pass: int,
+    *,
+    input_digest: str | None = None,
 ) -> dict[str, Any]:
     """Append one auditable failed-job event and return the current packet."""
     packet = load_json(path, {})
+    second_lineage_matches = bool(
+        stage != "second"
+        or (
+            input_digest
+            and packet.get("input_digest") == input_digest
+            and packet.get("stage_protocol_version")
+            == SECOND_SCREEN_STAGE_PROTOCOL_VERSION
+            and packet.get("api_style") == SECOND_SCREEN_API_STYLE
+            and packet.get("response_schema_digest")
+            == second_screen_response_schema_digest()
+        )
+    )
     if (
         packet.get("schema_version") != 1
         or packet.get("protocol_version") != SCREENING_PROTOCOL_VERSION
         or packet.get("stage") != stage
+        or not second_lineage_matches
     ):
         packet = {
             "schema_version": 1,
@@ -2611,6 +4711,20 @@ def record_screening_failure(
             "stage": stage,
             "failures": [],
         }
+        if stage == "second":
+            if not input_digest:
+                raise ValueError("Second-screen failure audit requires input lineage")
+            packet.update(
+                {
+                    "stage_protocol_version": SECOND_SCREEN_STAGE_PROTOCOL_VERSION,
+                    "api_style": SECOND_SCREEN_API_STYLE,
+                    "structured_output_version": (
+                        SECOND_SCREEN_STRUCTURED_OUTPUT_VERSION
+                    ),
+                    "input_digest": input_digest,
+                    "response_schema_digest": second_screen_response_schema_digest(),
+                }
+            )
     packet.setdefault("failures", []).append(
         screening_job_location(stage, job, error, deferred_pass)
     )
@@ -2626,17 +4740,50 @@ def resolve_screening_failures(
     path: Path,
     stage: str,
     results_by_context: Mapping[str, Any],
+    *,
+    input_digest: str | None = None,
 ) -> dict[str, Any]:
     """Mark prior failure events resolved once all affected contexts are saved."""
     packet = load_json(path, {})
-    if packet.get("stage") != stage or not isinstance(packet.get("failures"), list):
-        return {
+    second_lineage_matches = bool(
+        stage != "second"
+        or (
+            input_digest
+            and packet.get("input_digest") == input_digest
+            and packet.get("stage_protocol_version")
+            == SECOND_SCREEN_STAGE_PROTOCOL_VERSION
+            and packet.get("api_style") == SECOND_SCREEN_API_STYLE
+            and packet.get("response_schema_digest")
+            == second_screen_response_schema_digest()
+        )
+    )
+    if (
+        packet.get("stage") != stage
+        or not isinstance(packet.get("failures"), list)
+        or not second_lineage_matches
+    ):
+        empty = {
             "schema_version": 1,
             "protocol_version": SCREENING_PROTOCOL_VERSION,
             "stage": stage,
             "failures": [],
             "unresolved_count": 0,
         }
+        if stage == "second":
+            if not input_digest:
+                raise ValueError("Second-screen failure audit requires input lineage")
+            empty.update(
+                {
+                    "stage_protocol_version": SECOND_SCREEN_STAGE_PROTOCOL_VERSION,
+                    "api_style": SECOND_SCREEN_API_STYLE,
+                    "structured_output_version": (
+                        SECOND_SCREEN_STRUCTURED_OUTPUT_VERSION
+                    ),
+                    "input_digest": input_digest,
+                    "response_schema_digest": second_screen_response_schema_digest(),
+                }
+            )
+        return empty
     changed = False
     resolved_at = datetime.now().astimezone().isoformat()
     for item in packet["failures"]:
@@ -2701,11 +4848,32 @@ def first_screen(
     load_runtime_environment()
     model_name = configured_screening_model("first")
     candidates = load_json(output_dir / "candidates.json", {})
+    candidates_sha256 = artifact_sha256(output_dir / "candidates.json")
+    canonical_candidates = candidate_context_map(candidates)
+    input_digest = stage_input_digest(
+        "first", model_name, {"candidates_sha256": candidates_sha256}
+    )
     articles = candidates.get("articles", [])
     if not articles:
+        existing_empty = {} if force else load_json(output_path, {})
+        if existing_empty:
+            if (
+                existing_empty.get("input_digest") != input_digest
+                or existing_empty.get("source_candidates_sha256")
+                != candidates_sha256
+            ):
+                raise RuntimeError(
+                    "Stale empty first-screen packet belongs to another generation"
+                )
+            validate_first_screen_packet(candidates, existing_empty)
+            write_run_cost_report(output_dir)
+            return existing_empty
         packet = {
             "schema_version": 1,
             "protocol_version": SCREENING_PROTOCOL_VERSION,
+            "model": model_name,
+            "input_digest": input_digest,
+            "source_candidates_sha256": candidates_sha256,
             "created_at": datetime.now().astimezone().isoformat(),
             "source_candidates": 0,
             "source_contexts": 0,
@@ -2714,17 +4882,38 @@ def first_screen(
             "usage": empty_usage(model_name),
             "results": [],
         }
+        seal_stage_packet(
+            packet,
+            stage="first",
+            results=[],
+            expected_context_ids=(),
+        )
         save_json(output_path, packet)
         write_run_cost_report(output_dir)
         print("No unsaved PubMed candidates were found; first screen is empty.")
         return packet
 
-    expected_context_ids = {
-        context_id(str(article.get("pmid") or ""), item["exposure"], item["cancer"])
-        for article in articles for item in article.get("candidate_contexts", [])
-    }
+    expected_context_ids = set(canonical_candidates)
     existing_packet = {} if force else load_json(output_path, {})
-    if not screen_packet_is_reusable(existing_packet, "first"):
+    existing_lineage_matches = bool(
+        existing_packet
+        and existing_packet.get("input_digest") == input_digest
+        and existing_packet.get("source_candidates_sha256") == candidates_sha256
+    )
+    if existing_lineage_matches:
+        if not screen_packet_is_reusable(existing_packet, "first"):
+            raise RuntimeError("Current-generation first-screen packet is invalid")
+        validate_first_screen_packet(
+            candidates,
+            existing_packet,
+            allow_legacy_active_r1=True,
+        )
+    if not existing_lineage_matches:
+        if existing_packet:
+            raise RuntimeError(
+                "Stale first-screen packet belongs to a different discovery "
+                "generation; use a new output directory or explicit --force"
+            )
         existing_packet = {}
     existing_results = {
         item["context_id"]: item for item in existing_packet.get("results", [])
@@ -2736,7 +4925,26 @@ def first_screen(
         return existing_packet
 
     progress_packet = {} if force else load_json(progress_path, {})
-    if not screen_packet_is_reusable(progress_packet, "first"):
+    progress_lineage_matches = bool(
+        progress_packet
+        and progress_packet.get("input_digest") == input_digest
+        and progress_packet.get("source_candidates_sha256") == candidates_sha256
+    )
+    if progress_lineage_matches:
+        if not screen_packet_is_reusable(progress_packet, "first"):
+            raise RuntimeError("Current-generation first-screen progress is invalid")
+        validate_first_screen_packet(
+            candidates,
+            progress_packet,
+            progress=True,
+            allow_legacy_active_r1=True,
+        )
+    else:
+        if progress_packet:
+            raise RuntimeError(
+                "Stale first-screen progress belongs to a different discovery "
+                "generation; use a new output directory or explicit --force"
+            )
         progress_packet = {}
     usage = reconcile_usage_from_ledger(
         progress_packet.get("usage")
@@ -2762,10 +4970,22 @@ def first_screen(
                     "exposure": item["exposure"],
                     "cancer": item["cancer"],
                     "outcome": "Incidence",
+                    "catalog_source": item.get("catalog_source") or "current",
+                    "direct_search_context": True,
+                    "reclassification_roles": item.get(
+                        "reclassification_roles"
+                    ) or [],
+                    "approved_target_for_sources": item.get(
+                        "approved_target_for_sources"
+                    ) or [],
+                    "classification_instruction": item.get(
+                        "classification_instruction"
+                    ) or "",
                     "decision": "FAIL",
                     "exclusion_code": "S1-NO-ABSTRACT",
                     "reason": (
-                        "PubMed supplied no abstract, so this context was stopped "
+                        f"PubMed supplied no abstract for {item['exposure']} and "
+                        f"incident {item['cancer']}, so this context was stopped "
                         "before the first model screen."
                     ),
                 }
@@ -2810,6 +5030,17 @@ def first_screen(
                     "exposure": item["exposure"],
                     "cancer": item["cancer"],
                     "outcome": "Incidence",
+                    "catalog_source": item.get("catalog_source") or "current",
+                    "direct_search_context": True,
+                    "reclassification_roles": item.get(
+                        "reclassification_roles"
+                    ) or [],
+                    "approved_target_for_sources": item.get(
+                        "approved_target_for_sources"
+                    ) or [],
+                    "classification_instruction": item.get(
+                        "classification_instruction"
+                    ) or "",
                 }
                 contexts.append(context)
                 expected[cid] = context
@@ -2826,10 +5057,11 @@ def first_screen(
 
         if not expected:
             return []
-        prompt = FIRST_SCREEN_INSTRUCTIONS + "\n\nARTICLES:\n" + json.dumps(
+        prompt = FIRST_SCREEN_INSTRUCTIONS + RECLASSIFICATION_ROLE_INSTRUCTIONS + "\n\nARTICLES:\n" + json.dumps(
             compact_articles, ensure_ascii=False, separators=(",", ":")
         )
         returned: dict[str, dict[str, Any]] = {}
+        validation_error = "model response was invalid"
         for validation_attempt in range(2):
             payload = cornell_json_call(
                 client,
@@ -2840,32 +5072,51 @@ def first_screen(
                 exposure=exposure,
                 stage="first",
             )
+            try:
+                raw_results = exact_model_results(payload, expected)
+            except ValueError as exc:
+                validation_error = str(exc)
+                continue
             attempt_returned = {}
-            for item in payload.get("results", []):
+            for item in raw_results:
                 cid = str(item.get("context_id") or "")
                 if cid in expected:
-                    decision = str(item.get("decision") or "PASS").strip().upper()
+                    decision = str(item.get("decision") or "").strip().upper()
                     exclusion_code = str(item.get("exclusion_code") or "").strip().upper()
                     reason = re.sub(r"\s+", " ", str(item.get("reason") or "")).strip()
                     if deterministic_review[cid]:
                         decision = "FAIL"
                         exclusion_code = "S1-REVIEW"
                         reason = "The title identifies this article as a review or meta-analysis rather than an original study."
+                    elif decision not in {"PASS", "FAIL"}:
+                        continue
                     elif decision == "FAIL" and exclusion_code not in FIRST_SCREEN_EXCLUSION_CODES:
-                        exclusion_code = "S1-NOT-DIRECT"
+                        continue
+                    if decision == "FAIL":
+                        try:
+                            reason = context_specific_exclusion_reason(
+                                reason,
+                                expected[cid]["exposure"],
+                                expected[cid]["cancer"],
+                            )
+                        except ValueError:
+                            continue
+                    elif not reason:
+                        continue
                     attempt_returned[cid] = {
                         **expected[cid],
                         "decision": "FAIL" if decision == "FAIL" else "PASS",
                         "exclusion_code": exclusion_code if decision == "FAIL" else None,
                         "reason": reason,
                     }
-            returned.update(attempt_returned)
-            missing = set(expected) - set(returned)
+            missing = set(expected) - set(attempt_returned)
             if not missing:
-                return list(returned.values())
+                return list(attempt_returned.values())
+            validation_error = f"normalized response omitted {sorted(missing)}"
+            returned = {}
         raise ScreeningBatchError(
-            f"First-screen batch {batch_number} omitted {len(missing)} of {len(expected)} contexts",
-            missing,
+            f"First-screen batch {batch_number} failed exact response validation: {validation_error}",
+            set(expected) - set(returned),
             returned.values(),
         )
 
@@ -2876,17 +5127,25 @@ def first_screen(
         failure_audit = resolve_screening_failures(
             failure_path, "first", results_by_context
         )
-        save_json(
-            progress_path,
-            {
+        progress_payload = {
                 "protocol_version": SCREENING_PROTOCOL_VERSION,
+                "model": model_name,
+                "input_digest": input_digest,
+                "source_candidates_sha256": candidates_sha256,
                 "updated_at": datetime.now().astimezone().isoformat(),
                 "usage": snapshot_usage(usage),
                 "results_by_context": results_by_context,
                 "failure_log": failure_path.name,
                 "unresolved_failures": failure_audit.get("unresolved_count", 0),
-            },
+            }
+        seal_stage_packet(
+            progress_payload,
+            stage="first",
+            results=list(results_by_context.values()),
+            expected_context_ids=expected_context_ids,
+            progress=True,
         )
+        save_json(progress_path, progress_payload)
         return failure_audit
 
     if no_abstract_results:
@@ -2919,17 +5178,25 @@ def first_screen(
         failure_audit = record_screening_failure(
             failure_path, "first", job, error, deferred_pass
         )
-        save_json(
-            progress_path,
-            {
+        progress_payload = {
                 "protocol_version": SCREENING_PROTOCOL_VERSION,
+                "model": model_name,
+                "input_digest": input_digest,
+                "source_candidates_sha256": candidates_sha256,
                 "updated_at": datetime.now().astimezone().isoformat(),
                 "usage": snapshot_usage(usage),
                 "results_by_context": results_by_context,
                 "failure_log": failure_path.name,
                 "unresolved_failures": failure_audit.get("unresolved_count", 0),
-            },
+            }
+        seal_stage_packet(
+            progress_payload,
+            stage="first",
+            results=list(results_by_context.values()),
+            expected_context_ids=expected_context_ids,
+            progress=True,
         )
+        save_json(progress_path, progress_payload)
         write_run_cost_report(output_dir)
         location = failure_audit["failures"][-1]
         print(
@@ -2965,6 +5232,9 @@ def first_screen(
     packet = {
         "schema_version": 1,
         "protocol_version": SCREENING_PROTOCOL_VERSION,
+        "model": model_name,
+        "input_digest": input_digest,
+        "source_candidates_sha256": candidates_sha256,
         "created_at": datetime.now().astimezone().isoformat(),
         "source_candidates": len(articles),
         "source_contexts": sum(len(article.get("candidate_contexts", [])) for article in articles),
@@ -2978,6 +5248,13 @@ def first_screen(
         "unresolved_failures": 0,
         "results": results,
     }
+    seal_stage_packet(
+        packet,
+        stage="first",
+        results=results,
+        expected_context_ids=expected_context_ids,
+    )
+    validate_first_screen_packet(candidates, packet)
     save_json(output_path, packet)
     if progress_path.exists():
         progress_path.unlink()
@@ -3022,8 +5299,12 @@ def normalise_jbi(value: Any) -> dict[str, Any]:
             "n/a": "NA",
             "unclear": "Unclear",
         }.get(answer, "Unclear")
-    denominator = total - sum(answer == "NA" for answer in answers.values())
-    score = round(100 * sum(answer == "Yes" for answer in answers.values()) / denominator, 1) if denominator else 0.0
+    # Keep the complete checklist denominator. Sparse abstract reporting must
+    # not become Good merely because the model labels unreported items NA.
+    score = round(
+        100 * sum(answer == "Yes" for answer in answers.values()) / total,
+        1,
+    )
     grade = "Good" if score > 80 else "Moderate" if score >= 51 else "Fair"
     return {
         "checklist_type": checklist_type,
@@ -3033,9 +5314,83 @@ def normalise_jbi(value: Any) -> dict[str, Any]:
     }
 
 
+def discard_unsafe_quantitative_bundle(extraction: Any) -> dict[str, Any]:
+    """Return a canonical, deliberately non-poolable extraction.
+
+    This fallback is used only after a Sol row's eligibility, reason, and
+    non-quantitative flags have passed validation but its estimate bundle has
+    failed the strict quantitative contract.  Estimate identity and uncertainty
+    are atomic: retaining a plausible-looking subset could silently combine
+    statistics from different contrasts.  Keep only safe study descriptors and
+    supporting text, then let the deterministic missing-field gate route the
+    context to full text when a PMCID is available.
+    """
+    raw = extraction if isinstance(extraction, Mapping) else {}
+
+    def clean_text(field: str) -> str | None:
+        value = raw.get(field)
+        if value is None:
+            return None
+        text = re.sub(r"\s+", " ", str(value)).strip()
+        return text or None
+
+    measurement = str(
+        raw.get("exposure_measurement_type") or "unclear"
+    ).strip()
+    if measurement not in {
+        "dietary_intake",
+        "human_biospecimen",
+        "unclear",
+    }:
+        measurement = "unclear"
+    supporting_text = re.sub(
+        r"\s+", " ", str(raw.get("supporting_text") or "")
+    ).strip()
+    safe = {
+        "effect_size": None,
+        "effect_type": None,
+        "ci_lower": None,
+        "ci_upper": None,
+        "p_value": None,
+        "p_value_provenance": None,
+        "ci_provenance": None,
+        "comparison_type": None,
+        "comparison_direction": None,
+        "comparison_group": None,
+        "reference_group": None,
+        "unit": None,
+        "scale": None,
+        "adjusted_model": None,
+        "subgroup": None,
+        "stratum": None,
+        "total_n": None,
+        "cases": None,
+        "design": clean_text("design"),
+        "timing": clean_text("timing"),
+        "continent": clean_text("continent"),
+        "exposure_measurement_type": measurement,
+        "needs_inversion": False,
+        "supporting_text": supporting_text,
+    }
+    return normalize_and_apply_inversion(safe)
+
+
 def has_poolable_effect_and_uncertainty(extraction: Any) -> bool:
     """Return whether a finite ratio estimate has coherent 95% uncertainty."""
-    values = extraction if isinstance(extraction, dict) else {}
+    if not isinstance(extraction, dict):
+        return False
+    try:
+        values = normalize_and_apply_inversion(extraction)
+    except ValueError:
+        return False
+    if values != extraction:
+        return False
+    if values.get("estimate_identity_digest") != estimate_identity_digest(values):
+        return False
+    if values.get("estimate_bundle_digest") != estimate_bundle_digest(values):
+        return False
+    if not validate_wald_derivation_binding(values):
+        return False
     effect_type = values.get("effect_type")
     if not isinstance(effect_type, str):
         return False
@@ -3062,6 +5417,250 @@ def is_poolable(extraction: Any, jbi: Any) -> bool:
     )
 
 
+def expected_full_text_contexts(
+    second_packet: Mapping[str, Any],
+) -> dict[str, dict[str, Any]]:
+    return {
+        str(item.get("context_id") or ""): item
+        for item in second_packet.get("results", [])
+        if isinstance(item, Mapping)
+        and item.get("eligibility") == "INCLUDE"
+        and item.get("needs_full_text") is True
+        and bool(item.get("pmcid"))
+    }
+
+
+def full_text_source_requirements(
+    contexts: Iterable[Mapping[str, Any]],
+) -> dict[str, str]:
+    requirements: dict[str, str] = {}
+    for item in contexts:
+        pmcid = str(item.get("pmcid") or "").upper()
+        pmid = str(item.get("pmid") or "")
+        if not pmcid or not pmid:
+            raise RuntimeError("PMC-gated context lacks PMCID or PMID")
+        prior = requirements.get(pmcid)
+        if prior is not None and prior != pmid:
+            raise RuntimeError(
+                f"PMCID {pmcid} is ambiguously bound to PMIDs {prior} and {pmid}"
+            )
+        requirements[pmcid] = pmid
+    return requirements
+
+
+def full_text_source_identities(
+    candidates_packet: Mapping[str, Any],
+    contexts: Iterable[Mapping[str, Any]],
+) -> dict[str, dict[str, str]]:
+    """Bind each PMCID to immutable PubMed title/DOI metadata for PDF checks."""
+    articles = {
+        str(item.get("pmid") or ""): item
+        for item in candidates_packet.get("articles", [])
+        if isinstance(item, Mapping) and item.get("pmid")
+    }
+    identities: dict[str, dict[str, str]] = {}
+    for context in contexts:
+        pmcid = str(context.get("pmcid") or "").upper()
+        pmid = str(context.get("pmid") or "")
+        candidate = articles.get(pmid)
+        if not pmcid or not pmid or not isinstance(candidate, Mapping):
+            raise RuntimeError("PMC-gated context lacks candidate identity metadata")
+        identity = {
+            "pmid": pmid,
+            "title": one_line(candidate.get("title") or context.get("title")),
+            "doi": one_line(candidate.get("doi")),
+        }
+        prior = identities.get(pmcid)
+        if prior is not None and prior != identity:
+            raise RuntimeError(f"PMCID {pmcid} has ambiguous title/DOI identity")
+        identities[pmcid] = identity
+    return identities
+
+
+def validate_full_text_screen_packet(
+    second_packet: Mapping[str, Any],
+    packet: Mapping[str, Any],
+    *,
+    progress: bool = False,
+) -> dict[str, dict[str, Any]]:
+    if not screen_packet_is_reusable(dict(packet), "full_text"):
+        raise RuntimeError("Full-text packet has invalid protocol/model usage")
+    all_expected = expected_full_text_contexts(second_packet)
+    source_deferrals = packet_source_deferrals(second_packet, packet)
+    expected = {
+        context_id: item
+        for context_id, item in all_expected.items()
+        if context_id not in source_deferrals
+    }
+    results = _stage_results(packet, progress=progress)
+    by_context: dict[str, dict[str, Any]] = {}
+    source_manifest = packet.get("source_manifest")
+    if not isinstance(source_manifest, Mapping):
+        raise RuntimeError("Full-text packet lacks a source manifest")
+    expected_source_pmcids = {
+        str(item.get("pmcid") or "").upper() for item in expected.values()
+    }
+    if set(source_manifest) != expected_source_pmcids:
+        raise RuntimeError("Full-text source manifest has the wrong exact PMCID set")
+    for item in results:
+        cid = str(item.get("context_id") or "")
+        if cid in by_context or cid not in expected:
+            raise RuntimeError("Full-text packet has duplicate/unknown contexts")
+        source = expected[cid]
+        _require_exact_metadata(
+            item,
+            source,
+            (
+                "context_id",
+                "pmid",
+                "pmcid",
+                "published_date",
+                "title",
+                "authors",
+                "journal",
+                "pubmed_url",
+                "exposure",
+                "cancer",
+                "outcome",
+                "catalog_source",
+                "direct_search_context",
+                "reclassification_roles",
+                "approved_target_for_sources",
+                "classification_instruction",
+            ),
+            stage="full_text",
+        )
+        _validate_reason(item, "full_text")
+        pmcid = str(item.get("pmcid") or "").upper()
+        receipt = source_manifest.get(pmcid)
+        if not isinstance(receipt, Mapping) or receipt.get("status") != "full_text":
+            raise RuntimeError("Full-text result lacks a verified source receipt")
+        if item.get("pmc_source_status") != "full_text" or (
+            item.get("pmc_source_receipt_sha256") != receipt.get("receipt_sha256")
+        ):
+            raise RuntimeError("Full-text result is not bound to its PMC receipt")
+        status = item.get("full_text_status")
+        if status not in {"INCLUDE_META", "ELIGIBLE_NOT_POOLABLE", "EXCLUDE"}:
+            raise RuntimeError("Full-text status is invalid")
+        if status == "EXCLUDE":
+            if item.get("exclusion_code") not in EXCLUSION_CODES:
+                raise RuntimeError("Full-text exclusion code is invalid")
+            if item.get("extraction") is not None or item.get("jbi") is not None:
+                raise RuntimeError("Full-text EXCLUDE must have null extraction/JBI")
+        else:
+            if item.get("exclusion_code") is not None:
+                raise RuntimeError("Eligible full-text result has an exclusion code")
+            mutable = dict(item)
+            _canonicalize_include_extraction(mutable, "full_text")
+            if item.get("jbi") != normalise_jbi(item.get("jbi")):
+                raise RuntimeError("Full-text JBI is not canonical")
+            expected_status = (
+                "INCLUDE_META"
+                if is_poolable(item.get("extraction"), item.get("jbi"))
+                else "ELIGIBLE_NOT_POOLABLE"
+            )
+            if status != expected_status:
+                raise RuntimeError("Full-text status is stale relative to poolability")
+            if item.get("r2_estimate_identity_digest") != estimate_identity_digest(
+                source.get("extraction") or {}
+            ):
+                raise RuntimeError("Full-text result has stale R2 estimate identity")
+            if type(item.get("reaffirms_r2_estimate")) is not bool:
+                raise RuntimeError("Full-text reaffirmation flag must be a JSON boolean")
+            if item.get("r3_estimate_source") not in {
+                "r2_no_r3_estimate",
+                "r3_exact_reaffirmation",
+                "r3_new_estimate",
+            }:
+                raise RuntimeError("Full-text estimate source is invalid")
+        by_context[cid] = item
+    _validate_packet_seal(
+        packet,
+        stage="full_text",
+        results=results,
+        expected_context_ids=set(expected),
+        progress=progress,
+    )
+    if not progress:
+        expected_pmcids = expected_source_pmcids
+        expected_groups = {
+            (
+                str(item.get("pmcid") or "").upper(),
+                str(item.get("exposure") or ""),
+            )
+            for item in expected.values()
+        }
+        if packet.get("pmc_articles", 0) != len(expected_pmcids):
+            raise RuntimeError("Full-text PMC article count is invalid")
+        if packet.get("llm_review_groups", 0) != len(expected_groups):
+            raise RuntimeError("Full-text review-group count is invalid")
+    return by_context
+
+
+def prepare_second_screen_responses_migration(
+    output_dir: Path,
+) -> dict[str, Any]:
+    """Archive incompatible R2 state without loading credentials or calling APIs."""
+    candidates_path = output_dir / "candidates.json"
+    first_path = output_dir / "first_screen.json"
+    candidates_sha256 = artifact_sha256(candidates_path)
+    first_sha256 = artifact_sha256(first_path)
+    candidates = load_json(candidates_path, {})
+    first_packet = load_json(first_path, {})
+    expected_first_input = stage_input_digest(
+        "first",
+        configured_screening_model("first"),
+        {"candidates_sha256": candidates_sha256},
+    )
+    if (
+        first_packet.get("input_digest") != expected_first_input
+        or first_packet.get("source_candidates_sha256") != candidates_sha256
+    ):
+        raise RuntimeError(
+            "First-screen packet is not bound to the current candidates artifact"
+        )
+    validate_first_screen_packet(
+        candidates,
+        first_packet,
+        allow_legacy_active_r1=True,
+    )
+    input_digest = stage_input_digest(
+        "second",
+        configured_screening_model("second"),
+        {
+            "candidates_sha256": candidates_sha256,
+            "first_screen_sha256": first_sha256,
+        },
+    )
+    migration = archive_stale_second_screen_generation(
+        output_dir,
+        current_input_digest=input_digest,
+        force=True,
+    )
+    packet = {
+        "schema_version": 1,
+        "prepared_at": datetime.now().astimezone().isoformat(),
+        "network_calls": 0,
+        "credentials_loaded": False,
+        "r1_preserved": True,
+        "first_screen_sha256": first_sha256,
+        "new_second_screen_lineage": {
+            "protocol_version": SCREENING_PROTOCOL_VERSION,
+            "stage_protocol_version": SECOND_SCREEN_STAGE_PROTOCOL_VERSION,
+            "model": configured_screening_model("second"),
+            "api_style": SECOND_SCREEN_API_STYLE,
+            "structured_output_version": SECOND_SCREEN_STRUCTURED_OUTPUT_VERSION,
+            "response_schema_digest": second_screen_response_schema_digest(),
+            "input_digest": input_digest,
+        },
+        "legacy_generation_archived": migration is not None,
+        "migration": migration,
+    }
+    save_json(output_dir / "second_screen_responses_migration_preparation.json", packet)
+    print(json.dumps(packet, indent=2))
+    return packet
+
+
 def second_screen(output_dir: Path, batch_size: int = 8, force: bool = False) -> dict[str, Any]:
     output_path = output_dir / "second_screen.json"
     progress_path = output_dir / "second_screen_progress.json"
@@ -3070,15 +5669,68 @@ def second_screen(output_dir: Path, batch_size: int = 8, force: bool = False) ->
     model_name = configured_screening_model("second")
     candidates = load_json(output_dir / "candidates.json", {})
     first_packet = load_json(output_dir / "first_screen.json", {})
+    candidates_sha256 = artifact_sha256(output_dir / "candidates.json")
+    first_sha256 = artifact_sha256(output_dir / "first_screen.json")
+    expected_first_input = stage_input_digest(
+        "first",
+        configured_screening_model("first"),
+        {"candidates_sha256": candidates_sha256},
+    )
+    if (
+        first_packet.get("input_digest") != expected_first_input
+        or first_packet.get("source_candidates_sha256") != candidates_sha256
+    ):
+        raise RuntimeError(
+            "First-screen packet is not bound to the current candidates artifact"
+        )
+    first_by_context = validate_first_screen_packet(
+        candidates,
+        first_packet,
+        allow_legacy_active_r1=True,
+    )
+    input_digest = stage_input_digest(
+        "second",
+        model_name,
+        {
+            "candidates_sha256": candidates_sha256,
+            "first_screen_sha256": first_sha256,
+        },
+    )
+    archive_stale_second_screen_generation(
+        output_dir,
+        current_input_digest=input_digest,
+        force=force,
+    )
     passing = {
-        item["context_id"]: item
-        for item in first_packet.get("results", [])
+        cid: item
+        for cid, item in first_by_context.items()
         if item.get("decision") == "PASS"
     }
     if not passing:
+        existing_empty = {} if force else load_json(output_path, {})
+        if existing_empty:
+            if (
+                existing_empty.get("input_digest") != input_digest
+                or existing_empty.get("source_candidates_sha256")
+                != candidates_sha256
+                or existing_empty.get("source_first_screen_sha256")
+                != first_sha256
+            ):
+                raise RuntimeError(
+                    "Stale empty second-screen packet belongs to another generation"
+                )
+            validate_second_screen_packet(
+                candidates, first_packet, existing_empty
+            )
+            write_run_cost_report(output_dir)
+            return existing_empty
         packet = {
             "schema_version": 1,
             "protocol_version": SCREENING_PROTOCOL_VERSION,
+            "model": model_name,
+            "input_digest": input_digest,
+            "source_candidates_sha256": candidates_sha256,
+            "source_first_screen_sha256": first_sha256,
             "created_at": datetime.now().astimezone().isoformat(),
             "source_first_screen_pass": 0,
             "include": 0,
@@ -3088,6 +5740,13 @@ def second_screen(output_dir: Path, batch_size: int = 8, force: bool = False) ->
             "usage": empty_usage(model_name),
             "results": [],
         }
+        seal_stage_packet(
+            packet,
+            stage="second",
+            results=[],
+            expected_context_ids=(),
+        )
+        validate_second_screen_packet(candidates, first_packet, packet)
         save_json(output_path, packet)
         write_run_cost_report(output_dir)
         print("No contexts passed the first screen; second screen is empty.")
@@ -3095,7 +5754,22 @@ def second_screen(output_dir: Path, batch_size: int = 8, force: bool = False) ->
 
     expected_context_ids = set(passing)
     existing_packet = {} if force else load_json(output_path, {})
-    if not screen_packet_is_reusable(existing_packet, "second"):
+    existing_lineage_matches = bool(
+        existing_packet
+        and existing_packet.get("input_digest") == input_digest
+        and existing_packet.get("source_candidates_sha256") == candidates_sha256
+        and existing_packet.get("source_first_screen_sha256") == first_sha256
+    )
+    if existing_lineage_matches:
+        if not screen_packet_is_reusable(existing_packet, "second"):
+            raise RuntimeError("Current-generation second-screen packet is invalid")
+        validate_second_screen_packet(candidates, first_packet, existing_packet)
+    else:
+        if existing_packet:
+            raise RuntimeError(
+                "Stale second-screen packet belongs to a different input "
+                "generation; use a new output directory or explicit --force"
+            )
         existing_packet = {}
     existing_results = {
         item["context_id"]: item for item in existing_packet.get("results", [])
@@ -3114,7 +5788,27 @@ def second_screen(output_dir: Path, batch_size: int = 8, force: bool = False) ->
 
     client, model = configure_cornell("second")
     progress_packet = {} if force else load_json(progress_path, {})
-    if not screen_packet_is_reusable(progress_packet, "second"):
+    progress_lineage_matches = bool(
+        progress_packet
+        and progress_packet.get("input_digest") == input_digest
+        and progress_packet.get("source_candidates_sha256") == candidates_sha256
+        and progress_packet.get("source_first_screen_sha256") == first_sha256
+    )
+    if progress_lineage_matches:
+        if not screen_packet_is_reusable(progress_packet, "second"):
+            raise RuntimeError("Current-generation second-screen progress is invalid")
+        validate_second_screen_packet(
+            candidates,
+            first_packet,
+            progress_packet,
+            progress=True,
+        )
+    else:
+        if progress_packet:
+            raise RuntimeError(
+                "Stale second-screen progress belongs to a different input "
+                "generation; use a new output directory or explicit --force"
+            )
         progress_packet = {}
     usage = reconcile_usage_from_ledger(
         progress_packet.get("usage")
@@ -3173,7 +5867,18 @@ def second_screen(output_dir: Path, batch_size: int = 8, force: bool = False) ->
                     "exposure": context["exposure"],
                     "cancer": context["cancer"],
                     "outcome": "Incidence",
+                    "catalog_source": context.get("catalog_source") or "current",
+                    "direct_search_context": True,
                     "first_screen_reason": context.get("reason") or "",
+                    "reclassification_roles": context.get(
+                        "reclassification_roles"
+                    ) or [],
+                    "approved_target_for_sources": context.get(
+                        "approved_target_for_sources"
+                    ) or [],
+                    "classification_instruction": context.get(
+                        "classification_instruction"
+                    ) or "",
                 }
                 compact_contexts.append(
                     {
@@ -3181,6 +5886,15 @@ def second_screen(output_dir: Path, batch_size: int = 8, force: bool = False) ->
                         "exposure": context["exposure"],
                         "cancer": context["cancer"],
                         "outcome": "Incidence",
+                        "reclassification_roles": context.get(
+                            "reclassification_roles"
+                        ) or [],
+                        "approved_target_for_sources": context.get(
+                            "approved_target_for_sources"
+                        ) or [],
+                        "classification_instruction": context.get(
+                            "classification_instruction"
+                        ) or "",
                     }
                 )
             compact_articles.append(
@@ -3197,11 +5911,12 @@ def second_screen(output_dir: Path, batch_size: int = 8, force: bool = False) ->
 
         if not expected:
             return []
-        prompt = SECOND_SCREEN_INSTRUCTIONS + "\n\nARTICLES:\n" + json.dumps(
+        prompt = SECOND_SCREEN_INSTRUCTIONS + RECLASSIFICATION_ROLE_INSTRUCTIONS + "\n\nARTICLES:\n" + json.dumps(
             compact_articles, ensure_ascii=False, separators=(",", ":")
         )
         missing: set[str] = set(expected)
         returned: dict[str, dict[str, Any]] = {}
+        validation_error = "model response was invalid"
         for validation_attempt in range(2):
             payload = cornell_json_call(
                 client,
@@ -3212,14 +5927,25 @@ def second_screen(output_dir: Path, batch_size: int = 8, force: bool = False) ->
                 exposure=exposure,
                 stage="second",
             )
+            try:
+                raw_results = exact_model_results(payload, expected)
+            except ValueError as exc:
+                validation_error = str(exc)
+                continue
             attempt_returned = {}
-            for item in payload.get("results", []):
+            invalid_reasons: dict[str, str] = {}
+            for item in raw_results:
                 cid = str(item.get("context_id") or "")
-                if cid not in expected:
-                    continue
                 eligibility = str(item.get("eligibility") or "").strip().upper()
                 exclusion_code = str(item.get("exclusion_code") or "").strip().upper() or None
-                model_mr = bool(item.get("is_mendelian_randomization"))
+                try:
+                    model_mr = strict_bool(
+                        item.get("is_mendelian_randomization"),
+                        "is_mendelian_randomization",
+                    )
+                except ValueError as exc:
+                    invalid_reasons[cid] = str(exc)
+                    continue
                 is_mr = deterministic_mr[cid] or model_mr
                 if is_mr or deterministic_genetic_focus[cid]:
                     eligibility = "EXCLUDE"
@@ -3228,12 +5954,43 @@ def second_screen(output_dir: Path, batch_size: int = 8, force: bool = False) ->
                     eligibility = "EXCLUDE"
                     exclusion_code = "S2-BENIGN-ONLY"
                 if eligibility not in {"INCLUDE", "EXCLUDE"}:
+                    invalid_reasons[cid] = f"invalid eligibility {eligibility!r}"
                     continue
                 if eligibility == "EXCLUDE" and exclusion_code not in EXCLUSION_CODES:
+                    invalid_reasons[cid] = (
+                        f"invalid exclusion_code {exclusion_code!r}"
+                    )
                     continue
                 extraction = item.get("extraction") if eligibility == "INCLUDE" else None
                 jbi = normalise_jbi(item.get("jbi")) if eligibility == "INCLUDE" else None
-                abstract_sufficient = bool(item.get("abstract_sufficient_for_meta")) if eligibility == "INCLUDE" else False
+                quantitative_bundle_discarded = False
+                quantitative_bundle_validation_error: str | None = None
+                if eligibility == "INCLUDE":
+                    try:
+                        abstract_sufficient = strict_bool(
+                            item.get("abstract_sufficient_for_meta"),
+                            "abstract_sufficient_for_meta",
+                        )
+                        classification_ambiguous = strict_bool(
+                            item.get("exposure_classification_ambiguous"),
+                            "exposure_classification_ambiguous",
+                        )
+                    except ValueError as exc:
+                        invalid_reasons[cid] = str(exc)
+                        continue
+                    try:
+                        extraction = normalize_and_apply_inversion(extraction)
+                    except ValueError as exc:
+                        quantitative_bundle_discarded = True
+                        quantitative_bundle_validation_error = str(exc)
+                        extraction = discard_unsafe_quantitative_bundle(extraction)
+                        # An invalid estimate can never be abstract-sufficient;
+                        # Wald will no-op on the empty bundle and the missing-
+                        # field gate will require R3 when full text is available.
+                        abstract_sufficient = False
+                else:
+                    abstract_sufficient = False
+                    classification_ambiguous = False
                 reason = re.sub(r"\s+", " ", str(item.get("reason") or "")).strip()
                 if is_mr:
                     reason = "Mendelian-randomization or other genetic-proxy evidence is excluded from nutritional-exposure screening."
@@ -3244,34 +6001,86 @@ def second_screen(output_dir: Path, batch_size: int = 8, force: bool = False) ->
                         "The title identifies a nonmalignant digestive adenoma or "
                         "adenomatous-polyp outcome without cancer or carcinoma."
                     )
+                if eligibility == "EXCLUDE":
+                    try:
+                        reason = context_specific_exclusion_reason(
+                            reason,
+                            expected[cid]["exposure"],
+                            expected[cid]["cancer"],
+                        )
+                    except ValueError as exc:
+                        invalid_reasons[cid] = str(exc)
+                        continue
+                elif not reason:
+                    invalid_reasons[cid] = "included context lacks a reason"
+                    continue
+                wald_ci_added = False
+                wald_p_added = False
+                if eligibility == "INCLUDE" and isinstance(extraction, dict):
+                    wald_item = {"extraction": extraction}
+                    wald_ci_added = add_wald_confidence_interval(wald_item)
+                    wald_p_added = add_wald_p_value(wald_item)
+                    extraction["estimate_identity_digest"] = (
+                        estimate_identity_digest(extraction)
+                    )
+                    extraction["estimate_bundle_digest"] = (
+                        estimate_bundle_digest(extraction)
+                    )
+                quantitative_complete_after_wald = bool(
+                    eligibility == "INCLUDE"
+                    and not important_missing_fields(extraction)
+                )
+                abstract_sufficient_after_wald = bool(
+                    abstract_sufficient
+                    or (wald_ci_added and quantitative_complete_after_wald)
+                )
                 missing_fields = list(item.get("missing_quantitative_fields") or [])
                 if eligibility == "INCLUDE":
-                    for field in important_missing_fields(extraction):
-                        if field not in missing_fields:
-                            missing_fields.append(field)
+                    missing_fields = important_missing_fields(extraction)
                 attempt_returned[cid] = {
                     **expected[cid],
                     "eligibility": eligibility,
                     "exclusion_code": exclusion_code if eligibility == "EXCLUDE" else None,
                     "reason": reason,
                     "is_mendelian_randomization": is_mr,
-                    "abstract_sufficient_for_meta": abstract_sufficient,
+                    "abstract_sufficient_for_meta": abstract_sufficient_after_wald,
+                    "abstract_sufficient_before_wald": abstract_sufficient,
+                    "exposure_classification_ambiguous": classification_ambiguous,
+                    "wald_confidence_interval_added_after_second_screen": wald_ci_added,
+                    "wald_p_value_added_after_second_screen": wald_p_added,
                     "missing_quantitative_fields": missing_fields,
                     "needs_full_text": requires_full_text(
                         eligibility,
                         extraction,
                         jbi,
-                        abstract_sufficient,
+                        abstract_sufficient_after_wald,
+                        classification_ambiguous,
                     ),
                     "extraction": extraction,
                     "jbi": jbi,
                 }
-            returned.update(attempt_returned)
-            missing = set(expected) - set(returned)
+                if quantitative_bundle_discarded:
+                    attempt_returned[cid][
+                        "quantitative_bundle_discarded_after_validation"
+                    ] = True
+                    attempt_returned[cid][
+                        "quantitative_bundle_validation_error"
+                    ] = quantitative_bundle_validation_error
+            missing = set(expected) - set(attempt_returned)
             if not missing:
-                return list(returned.values())
+                return list(attempt_returned.values())
+            validation_details = {
+                cid: invalid_reasons.get(cid, "model row absent after normalization")
+                for cid in sorted(missing)
+            }
+            validation_error = (
+                f"normalized response omitted {sorted(missing)}; "
+                "per-context validation="
+                + json.dumps(validation_details, sort_keys=True)
+            )
+            returned = {}
         raise ScreeningBatchError(
-            f"Second-screen batch {batch_number} omitted/invalidated {len(missing)} of {len(expected)} contexts",
+            f"Second-screen batch {batch_number} failed exact response validation: {validation_error}",
             missing,
             returned.values(),
         )
@@ -3280,19 +6089,31 @@ def second_screen(output_dir: Path, batch_size: int = 8, force: bool = False) ->
 
     def checkpoint_second_screen() -> dict[str, Any]:
         failure_audit = resolve_screening_failures(
-            failure_path, "second", results_by_context
+            failure_path,
+            "second",
+            results_by_context,
+            input_digest=input_digest,
         )
-        save_json(
-            progress_path,
-            {
+        progress_payload = {
                 "protocol_version": SCREENING_PROTOCOL_VERSION,
+                "model": model_name,
+                "input_digest": input_digest,
+                "source_candidates_sha256": candidates_sha256,
+                "source_first_screen_sha256": first_sha256,
                 "updated_at": datetime.now().astimezone().isoformat(),
                 "usage": snapshot_usage(usage),
                 "results_by_context": results_by_context,
                 "failure_log": failure_path.name,
                 "unresolved_failures": failure_audit.get("unresolved_count", 0),
-            },
+            }
+        seal_stage_packet(
+            progress_payload,
+            stage="second",
+            results=list(results_by_context.values()),
+            expected_context_ids=expected_context_ids,
+            progress=True,
         )
+        save_json(progress_path, progress_payload)
         return failure_audit
 
     completed = 0
@@ -3316,19 +6137,33 @@ def second_screen(output_dir: Path, batch_size: int = 8, force: bool = False) ->
         for item in getattr(error, "partial_results", ()):
             results_by_context[item["context_id"]] = item
         failure_audit = record_screening_failure(
-            failure_path, "second", job, error, deferred_pass
+            failure_path,
+            "second",
+            job,
+            error,
+            deferred_pass,
+            input_digest=input_digest,
         )
-        save_json(
-            progress_path,
-            {
+        progress_payload = {
                 "protocol_version": SCREENING_PROTOCOL_VERSION,
+                "model": model_name,
+                "input_digest": input_digest,
+                "source_candidates_sha256": candidates_sha256,
+                "source_first_screen_sha256": first_sha256,
                 "updated_at": datetime.now().astimezone().isoformat(),
                 "usage": snapshot_usage(usage),
                 "results_by_context": results_by_context,
                 "failure_log": failure_path.name,
                 "unresolved_failures": failure_audit.get("unresolved_count", 0),
-            },
+            }
+        seal_stage_packet(
+            progress_payload,
+            stage="second",
+            results=list(results_by_context.values()),
+            expected_context_ids=expected_context_ids,
+            progress=True,
         )
+        save_json(progress_path, progress_payload)
         write_run_cost_report(output_dir)
         location = failure_audit["failures"][-1]
         print(
@@ -3363,6 +6198,10 @@ def second_screen(output_dir: Path, batch_size: int = 8, force: bool = False) ->
     packet = {
         "schema_version": 1,
         "protocol_version": SCREENING_PROTOCOL_VERSION,
+        "model": model_name,
+        "input_digest": input_digest,
+        "source_candidates_sha256": candidates_sha256,
+        "source_first_screen_sha256": first_sha256,
         "created_at": datetime.now().astimezone().isoformat(),
         "source_first_screen_pass": len(passing),
         "include": sum(item["eligibility"] == "INCLUDE" for item in results),
@@ -3379,6 +6218,13 @@ def second_screen(output_dir: Path, batch_size: int = 8, force: bool = False) ->
         "unresolved_failures": 0,
         "results": results,
     }
+    seal_stage_packet(
+        packet,
+        stage="second",
+        results=results,
+        expected_context_ids=expected_context_ids,
+    )
+    validate_second_screen_packet(candidates, first_packet, packet)
     save_json(output_path, packet)
     if progress_path.exists():
         progress_path.unlink()
@@ -3454,7 +6300,7 @@ def write_reports(output_dir: Path, report_dir: Path) -> dict[str, Any]:
         f"Digestive cancer scopes: {CANCER_SCOPE_SUMMARY}",
         "Outcome: Incidence",
         f"Listed exposures searched: {candidates.get('listed_exposures')}",
-        f"Previously saved unique PMIDs omitted globally: {candidates.get('saved_pmids_omitted')}",
+        f"Previously saved PMID/exposure/cancer contexts omitted: {candidates.get('saved_contexts_omitted')}",
         f"Unsaved candidate PMIDs indexed: {candidates.get('candidate_pmids')}",
         f"First-screen passing contexts: {first_packet.get('pass')}",
         f"Second-screen eligible contexts: {len(included)}",
@@ -3549,39 +6395,509 @@ def write_reports(output_dir: Path, report_dir: Path) -> dict[str, Any]:
     return summary
 
 
-def local_name(tag: str) -> str:
-    return tag.rsplit("}", 1)[-1]
-
-
 def jats_to_text(xml_bytes: bytes) -> str:
-    root = ET.fromstring(xml_bytes)
-    blocks = []
-    allowed = {"article-title", "title", "p", "th", "td", "caption"}
-    for element in root.iter():
-        if local_name(element.tag) not in allowed:
-            continue
-        value = one_line(" ".join(element.itertext()))
-        if value and (not blocks or value != blocks[-1]):
-            blocks.append(value)
-    return "\n".join(blocks)
+    """Retired unbound parser retained only for an explicit fail-closed error."""
+    raise RuntimeError(
+        "JATS extraction requires expected PMCID/PMID and a verification receipt; "
+        "use validate_and_extract_jats or persist_verified_pmc_source"
+    )
 
 
-def fetch_pmc_full_text(pmcid: str) -> bytes:
+def persist_verified_pmc_source(
+    full_text_dir: Path,
+    *,
+    pmcid: str,
+    pmid: str,
+    xml_bytes: bytes,
+) -> dict[str, Any]:
+    """Atomically publish XML, direct-body text, then its verification receipt."""
+    normalized_pmcid = str(pmcid).upper()
+    if isinstance(xml_bytes, str):
+        xml_bytes = xml_bytes.encode("utf-8")
+    if not isinstance(xml_bytes, bytes):
+        raise ValueError("PMC XML response must be bytes or UTF-8 text")
+    text, receipt = validate_and_extract_jats(
+        xml_bytes,
+        expected_pmcid=normalized_pmcid,
+        expected_pmid=str(pmid),
+        minimum_characters=PMC_MINIMUM_TEXT_CHARACTERS,
+    )
+    full_text_dir.mkdir(parents=True, exist_ok=True)
+    xml_path = full_text_dir / f"{normalized_pmcid}.xml"
+    text_path = full_text_dir / f"{normalized_pmcid}.txt"
+    receipt_path = full_text_dir / f"{normalized_pmcid}.receipt.json"
+    xml_tmp = xml_path.with_suffix(xml_path.suffix + ".tmp")
+    text_tmp = text_path.with_suffix(text_path.suffix + ".tmp")
+    receipt_tmp = receipt_path.with_suffix(receipt_path.suffix + ".tmp")
+    xml_tmp.write_bytes(xml_bytes)
+    text_tmp.write_text(text + "\n", encoding="utf-8")
+    receipt_tmp.write_text(
+        json.dumps(receipt, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    xml_tmp.replace(xml_path)
+    text_tmp.replace(text_path)
+    # Receipt last: a crash can leave an incomplete untrusted pair, never a
+    # receipt that validates bytes which were not durably published.
+    receipt_tmp.replace(receipt_path)
+    return receipt
+
+
+def persist_verified_pmc_html_source(
+    full_text_dir: Path,
+    *,
+    pmcid: str,
+    pmid: str,
+    html_bytes: bytes,
+) -> dict[str, Any]:
+    """Atomically publish canonical PMC HTML, extracted text, then its receipt."""
+    normalized_pmcid = str(pmcid).upper()
+    if isinstance(html_bytes, str):
+        html_bytes = html_bytes.encode("utf-8")
+    if not isinstance(html_bytes, bytes):
+        raise ValueError("PMC HTML response must be bytes or UTF-8 text")
+    text, receipt = validate_and_extract_pmc_html(
+        html_bytes,
+        expected_pmcid=normalized_pmcid,
+        expected_pmid=str(pmid),
+        minimum_characters=PMC_MINIMUM_TEXT_CHARACTERS,
+    )
+    full_text_dir.mkdir(parents=True, exist_ok=True)
+    html_path = full_text_dir / f"{normalized_pmcid}.html"
+    text_path = full_text_dir / f"{normalized_pmcid}.txt"
+    receipt_path = full_text_dir / f"{normalized_pmcid}.receipt.json"
+    html_tmp = html_path.with_suffix(html_path.suffix + ".tmp")
+    text_tmp = text_path.with_suffix(text_path.suffix + ".tmp")
+    receipt_tmp = receipt_path.with_suffix(receipt_path.suffix + ".tmp")
+    html_tmp.write_bytes(html_bytes)
+    text_tmp.write_text(text + "\n", encoding="utf-8")
+    receipt_tmp.write_text(
+        json.dumps(receipt, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    html_tmp.replace(html_path)
+    text_tmp.replace(text_path)
+    receipt_tmp.replace(receipt_path)
+    return receipt
+
+
+def persist_verified_pmc_pdf_source(
+    full_text_dir: Path,
+    *,
+    pmcid: str,
+    pmid: str,
+    title: str,
+    doi: str,
+    source_html_bytes: bytes,
+    pdf_bytes: bytes,
+) -> dict[str, Any]:
+    """Atomically publish an official PMC-linked PDF, text, and receipt."""
+    normalized_pmcid = str(pmcid).upper()
+    text, receipt = validate_and_extract_pmc_pdf(
+        source_html_bytes,
+        pdf_bytes,
+        expected_pmcid=normalized_pmcid,
+        expected_pmid=str(pmid),
+        expected_title=str(title),
+        expected_doi=str(doi),
+    )
+    full_text_dir.mkdir(parents=True, exist_ok=True)
+    source_path = full_text_dir / f"{normalized_pmcid}.source.html"
+    pdf_path = full_text_dir / f"{normalized_pmcid}.pdf"
+    text_path = full_text_dir / f"{normalized_pmcid}.txt"
+    receipt_path = full_text_dir / f"{normalized_pmcid}.receipt.json"
+    artifacts = (
+        (source_path, source_html_bytes),
+        (pdf_path, pdf_bytes),
+        (text_path, (text + "\n").encode("utf-8")),
+        (
+            receipt_path,
+            json.dumps(receipt, ensure_ascii=False, indent=2).encode("utf-8"),
+        ),
+    )
+    temporary_paths = []
+    for path, material in artifacts:
+        temporary = path.with_suffix(path.suffix + ".tmp")
+        temporary.write_bytes(material)
+        temporary_paths.append((temporary, path))
+    # Publish the receipt last so a crash can leave only an untrusted partial set.
+    for temporary, path in temporary_paths[:-1]:
+        temporary.replace(path)
+    temporary_paths[-1][0].replace(temporary_paths[-1][1])
+    return receipt
+
+
+class PmcSourceFetchError(RuntimeError):
+    """Network-source failure carrying the exact number of attempted requests."""
+
+    def __init__(self, message: str, request_count: int) -> None:
+        self.request_count = int(request_count)
+        super().__init__(message)
+
+
+def fetch_pmc_full_text(pmcid: str) -> tuple[bytes, int]:
+    """Fetch one complete PMC response and report every attempted request."""
     last_error: Exception | None = None
+    request_count = 0
     for attempt in range(4):
         try:
             NCBI_RATE_LIMITER.wait()
+            request_count += 1
             with Entrez.efetch(db="pmc", id=pmcid, retmode="xml") as handle:
-                return handle.read()
+                return handle.read(), request_count
         except Exception as exc:  # pragma: no cover - network retry path
             last_error = exc
-            time.sleep(2 ** attempt)
-    raise RuntimeError(f"PMC EFetch failed for {pmcid}: {last_error}")
+            if not _retryable_ncbi_request_failure(exc):
+                break
+            if attempt < 3:
+                time.sleep(2 ** attempt)
+    raise PmcSourceFetchError(
+        f"PMC EFetch failed after {request_count} request(s) for {pmcid}: "
+        f"{last_error}",
+        request_count,
+    )
+
+
+def fetch_pmc_html_full_text(pmcid: str) -> tuple[bytes, int]:
+    """Fetch one canonical official PMC HTML article with explicit retries."""
+    normalized_pmcid = str(pmcid).upper()
+    url = f"https://pmc.ncbi.nlm.nih.gov/articles/{normalized_pmcid}/"
+    headers = {
+        "Accept": "text/html,application/xhtml+xml",
+        "User-Agent": (
+            "MetaGutEvidenceScreen/1.0 "
+            f"({Entrez.email or 'contact unavailable'})"
+        ),
+    }
+    last_error: Exception | None = None
+    request_count = 0
+    for attempt in range(4):
+        try:
+            NCBI_RATE_LIMITER.wait()
+            request_count += 1
+            response = httpx.get(
+                url,
+                headers=headers,
+                timeout=httpx.Timeout(60.0),
+                follow_redirects=False,
+            )
+            response.raise_for_status()
+            content_type = str(response.headers.get("content-type") or "").casefold()
+            if "text/html" not in content_type:
+                raise RuntimeError(
+                    f"PMC HTML returned unexpected content type {content_type!r}"
+                )
+            return response.content, request_count
+        except Exception as exc:  # pragma: no cover - network retry path
+            last_error = exc
+            if not _retryable_ncbi_request_failure(exc):
+                break
+            if attempt < 3:
+                time.sleep(2 ** attempt)
+    raise PmcSourceFetchError(
+        f"PMC HTML fetch failed after {request_count} request(s) for {pmcid}: "
+        f"{last_error}",
+        request_count,
+    )
 
 
 FULL_TEXT_MANUAL_EXCLUSIONS_FILENAME = "full_text_manual_exclusions.json"
 FINAL_MANUAL_EXCLUSIONS_FILENAME = "final_manual_exclusions.json"
 POOLABILITY_ADJUDICATIONS_FILENAME = "poolability_adjudications.json"
+FULL_TEXT_SOURCE_DEFERRALS_FILENAME = (
+    "full_text_source_unavailable_deferrals.json"
+)
+
+
+def load_full_text_source_deferrals(
+    output_dir: Path,
+    second_packet: Mapping[str, Any],
+    second_sha256: str,
+) -> tuple[dict[str, Any], dict[str, dict[str, Any]]]:
+    """Load the one explicitly authorized, non-scientific source deferral."""
+    path = output_dir / FULL_TEXT_SOURCE_DEFERRALS_FILENAME
+    if not path.is_file():
+        return {}, {}
+    packet = load_json(path, {})
+    allowed_packet_fields = {
+        "schema_version",
+        "authorization_scope",
+        "source_second_screen_sha256",
+        "created_at",
+        "source_audit_artifact",
+        "source_audit_artifact_sha256",
+        "source_audit_sha256",
+        "source_gate",
+        "authoritative_routes",
+        "records",
+        "record_context_ids_digest",
+        "records_digest",
+        "policy",
+        "packet_digest",
+    }
+    if set(packet) != allowed_packet_fields or packet.get("schema_version") != 1:
+        raise RuntimeError("Full-text source-deferral ledger schema is invalid")
+    if packet.get("authorization_scope") != (
+        "narrow_fail_closed_source_unavailable_deferral_for_exact_"
+        "PMC12917217_contexts"
+    ):
+        raise RuntimeError("Full-text source-deferral authorization is out of scope")
+    if packet.get("source_second_screen_sha256") != second_sha256:
+        raise RuntimeError("Full-text source deferral is not bound to exact Sol R2")
+    if packet.get("packet_digest") != digest_json(
+        {key: value for key, value in packet.items() if key != "packet_digest"}
+    ):
+        raise RuntimeError("Full-text source-deferral packet digest is invalid")
+
+    audit_name = str(packet.get("source_audit_artifact") or "")
+    if audit_name != "pmc12917217_embargo_audit.json":
+        raise RuntimeError("Full-text source-deferral audit path is invalid")
+    audit_path = output_dir / audit_name
+    if not audit_path.is_file() or artifact_sha256(audit_path) != packet.get(
+        "source_audit_artifact_sha256"
+    ):
+        raise RuntimeError("Full-text source-deferral audit artifact is stale")
+    audit = load_json(audit_path, {})
+    if (
+        audit.get("audit_type") != "exact_authoritative_embargo_source_audit"
+        or audit.get("source_second_screen_sha256") != second_sha256
+        or audit.get("pmcid") != "PMC12917217"
+        or audit.get("pmid") != "41391639"
+        or audit.get("release_date") != "2026-12-12"
+        or audit.get("r3_source_status")
+        != "irrecoverable_before_pmc_embargo_release"
+        or audit.get("luna_calls_for_record") != 0
+        or audit.get("audit_sha256") != packet.get("source_audit_sha256")
+        or audit.get("audit_sha256")
+        != digest_json(
+            {key: value for key, value in audit.items() if key != "audit_sha256"}
+        )
+    ):
+        raise RuntimeError("Full-text source-deferral audit identity is invalid")
+
+    all_expected = expected_full_text_contexts(second_packet)
+    exact_context_ids = {
+        "41391639|Plant-based diet|Colorectal cancer",
+        "41391639|Plant-based diet|Pancreatic cancer",
+    }
+    records = packet.get("records")
+    if not isinstance(records, list) or len(records) != 2:
+        raise RuntimeError("Full-text source deferral must contain exactly two records")
+    if packet.get("records_digest") != digest_json(records):
+        raise RuntimeError("Full-text source-deferral record digest is invalid")
+    record_fields = {
+        "context_id",
+        "pmid",
+        "pmcid",
+        "exposure",
+        "cancer",
+        "outcome",
+        "status",
+        "reason_code",
+        "reason",
+        "release_date",
+        "resume_not_before",
+        "resumable",
+        "scientific_decision",
+        "model_decision",
+        "screening_model",
+        "model_calls",
+        "included_in_scientific_results",
+        "included_in_cost_denominator",
+        "source_audit_sha256",
+    }
+    by_context: dict[str, dict[str, Any]] = {}
+    for record in records:
+        if not isinstance(record, dict) or set(record) != record_fields:
+            raise RuntimeError("Full-text source-deferral record schema is invalid")
+        context_id = str(record.get("context_id") or "")
+        source = all_expected.get(context_id)
+        if context_id in by_context or source is None:
+            raise RuntimeError("Full-text source deferral has duplicate/unknown context")
+        if any(
+            record.get(field) != source.get(field)
+            for field in ("pmid", "pmcid", "exposure", "cancer", "outcome")
+        ):
+            raise RuntimeError("Full-text source-deferral metadata differs from Sol R2")
+        if (
+            record.get("pmid") != "41391639"
+            or record.get("pmcid") != "PMC12917217"
+            or record.get("status") != "UNRESOLVED_SOURCE_WORK"
+            or record.get("reason_code") != "PMC_EMBARGO"
+            or not one_line(record.get("reason"))
+            or record.get("release_date") != "2026-12-12"
+            or record.get("resume_not_before") != "2026-12-12"
+            or record.get("resumable") is not True
+            or record.get("scientific_decision") is not None
+            or record.get("model_decision") is not None
+            or record.get("screening_model") is not None
+            or record.get("model_calls") != 0
+            or record.get("included_in_scientific_results") is not False
+            or record.get("included_in_cost_denominator") is not False
+            or record.get("source_audit_sha256") != audit.get("audit_sha256")
+        ):
+            raise RuntimeError("Full-text source deferral violates zero-decision policy")
+        by_context[context_id] = dict(record)
+    if set(by_context) != exact_context_ids or set(audit.get("contexts") or []) != exact_context_ids:
+        raise RuntimeError("Full-text source deferral differs from exact authorization")
+    if packet.get("record_context_ids_digest") != digest_strings(by_context):
+        raise RuntimeError("Full-text source-deferral context digest is invalid")
+    if date.today() >= date.fromisoformat("2026-12-12"):
+        raise RuntimeError(
+            "PMC12917217 deferral reached its resume date; retry authoritative sources"
+        )
+
+    routes = packet.get("authoritative_routes")
+    expected_routes = {
+        "pmc_canonical",
+        "efetch_jats",
+        "oai",
+        "bioc",
+        "oa_service_docs",
+        "article_dataset_docs",
+        "doi",
+        "publisher_linkinghub",
+        "publisher",
+    }
+    if not isinstance(routes, list) or {
+        str(item.get("route") or "") for item in routes if isinstance(item, dict)
+    } != expected_routes:
+        raise RuntimeError("Full-text source deferral lacks authoritative route audit")
+    for route in routes:
+        if (
+            not isinstance(route, dict)
+            or set(route) != {"route", "url", "http_status", "result", "body_sha256"}
+            or not one_line(route.get("url"))
+            or isinstance(route.get("http_status"), bool)
+            or not isinstance(route.get("http_status"), int)
+            or not one_line(route.get("result"))
+            or not re.fullmatch(r"[0-9a-f]{64}", str(route.get("body_sha256") or ""))
+        ):
+            raise RuntimeError("Full-text authoritative-route receipt is invalid")
+
+    all_pmcids = {
+        str(item.get("pmcid") or "").upper() for item in all_expected.values()
+    }
+    deferred_pmcids = {
+        str(item.get("pmcid") or "").upper() for item in by_context.values()
+    }
+    gate = packet.get("source_gate")
+    expected_gate = {
+        "required_pmcids": len(all_pmcids),
+        "receipt_bound_pmcids": len(all_pmcids - deferred_pmcids),
+        "source_unavailable_pmcids": len(deferred_pmcids),
+        "required_contexts": len(all_expected),
+        "screenable_contexts": len(all_expected) - len(by_context),
+        "deferred_contexts": len(by_context),
+    }
+    if gate != expected_gate:
+        raise RuntimeError("Full-text source-deferral gate accounting is invalid")
+    return packet, by_context
+
+
+def full_text_deferral_binding(
+    ledger: Mapping[str, Any],
+    records: Mapping[str, Mapping[str, Any]],
+    *,
+    ledger_sha256: str | None,
+) -> dict[str, Any]:
+    if not records:
+        return {}
+    ordered = [dict(records[key]) for key in sorted(records)]
+    return {
+        "source_deferral_ledger": FULL_TEXT_SOURCE_DEFERRALS_FILENAME,
+        "source_deferral_ledger_sha256": str(ledger_sha256 or ""),
+        "source_unavailable_deferrals": ordered,
+        "source_unavailable_context_ids_digest": digest_strings(records),
+        "source_unavailable_records_digest": digest_json(ordered),
+        "all_gated_contexts": int(ledger["source_gate"]["required_contexts"]),
+        "screenable_contexts": int(ledger["source_gate"]["screenable_contexts"]),
+        "source_unavailable_contexts": len(records),
+    }
+
+
+def packet_source_deferrals(
+    second_packet: Mapping[str, Any],
+    packet: Mapping[str, Any],
+) -> dict[str, dict[str, Any]]:
+    """Validate the sealed packet's non-scientific source-deferral binding."""
+    records = packet.get("source_unavailable_deferrals")
+    if records is None:
+        return {}
+    if not isinstance(records, list):
+        raise RuntimeError("Full-text packet source deferrals must be a list")
+    all_expected = expected_full_text_contexts(second_packet)
+    by_context: dict[str, dict[str, Any]] = {}
+    for record in records:
+        if not isinstance(record, dict):
+            raise RuntimeError("Full-text packet source-deferral record is invalid")
+        context_id = str(record.get("context_id") or "")
+        source = all_expected.get(context_id)
+        if context_id in by_context or source is None:
+            raise RuntimeError("Full-text packet source deferral is duplicate/unknown")
+        if any(
+            record.get(field) != source.get(field)
+            for field in ("pmid", "pmcid", "exposure", "cancer", "outcome")
+        ):
+            raise RuntimeError("Full-text packet source-deferral metadata is invalid")
+        if (
+            record.get("status") != "UNRESOLVED_SOURCE_WORK"
+            or record.get("model_calls") != 0
+            or record.get("scientific_decision") is not None
+            or record.get("model_decision") is not None
+            or record.get("included_in_scientific_results") is not False
+            or record.get("included_in_cost_denominator") is not False
+        ):
+            raise RuntimeError("Full-text packet source deferral has a decision/cost")
+        by_context[context_id] = dict(record)
+    if set(by_context) != {
+        "41391639|Plant-based diet|Colorectal cancer",
+        "41391639|Plant-based diet|Pancreatic cancer",
+    }:
+        raise RuntimeError("Full-text packet deferral differs from exact authorization")
+    if (
+        packet.get("source_deferral_ledger")
+        != FULL_TEXT_SOURCE_DEFERRALS_FILENAME
+        or not re.fullmatch(
+            r"[0-9a-f]{64}",
+            str(packet.get("source_deferral_ledger_sha256") or ""),
+        )
+        or packet.get("source_unavailable_context_ids_digest")
+        != digest_strings(by_context)
+        or packet.get("source_unavailable_records_digest")
+        != digest_json([by_context[key] for key in sorted(by_context)])
+        or packet.get("all_gated_contexts") != len(all_expected)
+        or packet.get("screenable_contexts") != len(all_expected) - len(by_context)
+        or packet.get("source_unavailable_contexts") != len(by_context)
+    ):
+        raise RuntimeError("Full-text packet source-deferral binding is invalid")
+    return by_context
+
+
+def full_text_input_material(
+    second_sha256: str,
+    source_manifest: Mapping[str, Any],
+    deferral_binding: Mapping[str, Any],
+) -> dict[str, Any]:
+    material: dict[str, Any] = {
+        "second_screen_sha256": second_sha256,
+        "source_manifest": source_manifest,
+    }
+    if deferral_binding:
+        material.update(
+            {
+                "source_deferral_ledger_sha256": deferral_binding[
+                    "source_deferral_ledger_sha256"
+                ],
+                "source_unavailable_context_ids_digest": deferral_binding[
+                    "source_unavailable_context_ids_digest"
+                ],
+                "source_unavailable_records_digest": deferral_binding[
+                    "source_unavailable_records_digest"
+                ],
+            }
+        )
+    return material
 
 
 def _load_manual_exclusions(
@@ -3612,10 +6928,17 @@ def _load_manual_exclusions(
             )
         if not reason:
             raise ValueError(f"Manual full-text exclusion lacks a reason: {context_id}")
+        recorded_at = one_line(
+            item.get("recorded_at") or packet.get("recorded_at")
+        )
+        if not recorded_at:
+            raise ValueError(
+                f"Manual {label} exclusion lacks recorded_at: {context_id}"
+            )
         exclusions[context_id] = {
             "exclusion_code": exclusion_code,
             "reason": reason,
-            "recorded_at": one_line(item.get("recorded_at") or packet.get("recorded_at")),
+            "recorded_at": recorded_at,
         }
     return exclusions
 
@@ -3689,126 +7012,421 @@ def full_text_review(output_dir: Path, force: bool = False) -> dict[str, Any]:
     load_runtime_environment()
     model_name = configured_screening_model("full_text")
     existing_packet = {} if force else load_json(output_path, {})
-
-    second_packet = load_json(output_dir / "second_screen.json", {})
-    contexts = [
+    lineage = validate_abstract_screen_lineage(output_dir)
+    second_packet = lineage["second_packet"]
+    second_sha256 = lineage["second_screen_sha256"]
+    all_contexts = [
         item
         for item in second_packet.get("results", [])
         if item.get("eligibility") == "INCLUDE" and item.get("needs_full_text") and item.get("pmcid")
     ]
+    deferral_ledger, source_deferrals = load_full_text_source_deferrals(
+        output_dir,
+        second_packet,
+        second_sha256,
+    )
+    deferral_binding = full_text_deferral_binding(
+        deferral_ledger,
+        source_deferrals,
+        ledger_sha256=(
+            artifact_sha256(output_dir / FULL_TEXT_SOURCE_DEFERRALS_FILENAME)
+            if source_deferrals
+            else None
+        ),
+    )
+    contexts = [
+        item
+        for item in all_contexts
+        if str(item.get("context_id") or "") not in source_deferrals
+    ]
+    source_requirements = full_text_source_requirements(contexts)
+    candidates = lineage["candidates_packet"]
+    source_identities = full_text_source_identities(candidates, contexts)
     manual_exclusions = load_manual_full_text_exclusions(output_dir, contexts)
     expected_context_ids = {str(item.get("context_id") or "") for item in contexts}
     existing_context_ids = {
         str(item.get("context_id") or "")
         for item in existing_packet.get("results", [])
     }
-    existing_by_context = {
-        str(item.get("context_id") or ""): item
-        for item in existing_packet.get("results", [])
-    }
-    manual_exclusions_are_current = all(
-        existing_by_context.get(context_id, {}).get("manual_adjudication_source")
-        == FULL_TEXT_MANUAL_EXCLUSIONS_FILENAME
-        and existing_by_context.get(context_id, {}).get("full_text_status") == "EXCLUDE"
-        for context_id in manual_exclusions
+    full_text_dir = output_dir / "full_text"
+    cached_sources = full_text_source_manifest(
+        full_text_dir,
+        source_requirements,
+        expected_identities=source_identities,
     )
+    cached_source_manifest = cached_sources[1] if cached_sources is not None else None
+    cached_input_digest = (
+        stage_input_digest(
+            "full_text",
+            model_name,
+            full_text_input_material(
+                second_sha256,
+                cached_source_manifest,
+                deferral_binding,
+            ),
+        )
+        if cached_source_manifest is not None
+        else None
+    )
+    existing_has_verified_luna_reviews = all(
+        item.get("pmc_source_status") == "full_text"
+        and not item.get("manual_adjudication")
+        for item in existing_packet.get("results", [])
+    )
+    existing_lineage_matches = bool(
+        existing_packet
+        and cached_input_digest is not None
+        and existing_packet.get("input_digest") == cached_input_digest
+        and existing_packet.get("source_second_screen_sha256") == second_sha256
+        and existing_packet.get("source_manifest") == cached_source_manifest
+        and all(
+            existing_packet.get(key) == value
+            for key, value in deferral_binding.items()
+        )
+    )
+    if existing_lineage_matches:
+        if not screen_packet_is_reusable(existing_packet, "full_text"):
+            raise RuntimeError("Current-generation full-text packet is invalid")
+        validate_full_text_screen_packet(second_packet, existing_packet)
+    elif existing_packet:
+        raise RuntimeError(
+            "Stale full-text packet belongs to a different input/source "
+            "generation; use a new output directory or explicit --force"
+        )
     if (
-        screen_packet_is_reusable(existing_packet, "full_text")
+        cached_input_digest is not None
+        and screen_packet_is_reusable(existing_packet, "full_text")
+        and existing_packet.get("input_digest") == cached_input_digest
+        and existing_packet.get("source_second_screen_sha256") == second_sha256
+        and existing_packet.get("source_manifest") == cached_source_manifest
+        and all(
+            existing_packet.get(key) == value
+            for key, value in deferral_binding.items()
+        )
         and existing_context_ids == expected_context_ids
-        and manual_exclusions_are_current
+        and not manual_exclusions
+        and existing_has_verified_luna_reviews
+        and all(
+            item.get("status") == "full_text"
+            for item in cached_source_manifest.values()
+        )
     ):
         write_run_cost_report(output_dir)
         print(f"Using existing full-text review packet: {output_path}")
         return existing_packet
     if not contexts:
+        source_manifest: dict[str, dict[str, Any]] = {}
+        input_digest = stage_input_digest(
+            "full_text",
+            model_name,
+            full_text_input_material(
+                second_sha256,
+                source_manifest,
+                deferral_binding,
+            ),
+        )
         packet = {
             "schema_version": 1,
             "protocol_version": SCREENING_PROTOCOL_VERSION,
+            "model": model_name,
+            "input_digest": input_digest,
+            "source_second_screen_sha256": second_sha256,
+            "source_manifest": source_manifest,
+            **deferral_binding,
+            "created_at": datetime.now().astimezone().isoformat(),
             "contexts": 0,
             "results": [],
             "ncbi_requests": 0,
             "usage": empty_usage(model_name),
         }
+        seal_stage_packet(
+            packet,
+            stage="full_text",
+            results=[],
+            expected_context_ids=(),
+        )
+        validate_full_text_screen_packet(second_packet, packet)
         save_json(output_path, packet)
         write_run_cost_report(output_dir)
         return packet
 
-    api_key_status = configure_entrez()
-    full_text_dir = output_dir / "full_text"
+    api_key_status = configure_entrez(
+        validate_api_key=(
+            candidates.get("run_mode") != "included_reclassification"
+        )
+    )
     full_text_dir.mkdir(parents=True, exist_ok=True)
     contexts_by_pmcid: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for item in contexts:
-        contexts_by_pmcid[str(item["pmcid"])].append(item)
+        contexts_by_pmcid[str(item["pmcid"]).upper()].append(item)
 
-    source_texts = {}
-    source_status = {}
     ncbi_requests = 0
+    fallback_audit_path = output_dir / "pmc_html_fallback_audit.json"
+    fallback_audit = load_json(fallback_audit_path, {})
+    fallback_records = {
+        str(item.get("pmcid") or "").upper(): item
+        for item in fallback_audit.get("records", [])
+        if isinstance(item, dict) and item.get("pmcid")
+    }
+    def prepare_one_pmc_source(pmcid: str) -> int:
+        existing_verified = None if force else full_text_source_manifest(
+            full_text_dir,
+            {pmcid: source_requirements[pmcid]},
+            expected_identities={pmcid: source_identities[pmcid]},
+        )
+        if existing_verified is not None:
+            return 0
+        source_requests = 0
+        try:
+            xml_bytes, request_count = fetch_pmc_full_text(pmcid)
+            source_requests += request_count
+            try:
+                persist_verified_pmc_source(
+                    full_text_dir,
+                    pmcid=pmcid,
+                    pmid=source_requirements[pmcid],
+                    xml_bytes=xml_bytes,
+                )
+            except ValueError as exc:
+                jats_error = one_line(exc)
+                if not (
+                    "must have exactly one direct body" in jats_error
+                    or "direct main-article body is incomplete" in jats_error
+                ):
+                    raise
+                rejected_path = full_text_dir / f"{pmcid}.jats_rejected.xml"
+                rejected_tmp = rejected_path.with_suffix(rejected_path.suffix + ".tmp")
+                rejected_tmp.write_bytes(xml_bytes)
+                rejected_tmp.replace(rejected_path)
+                try:
+                    html_bytes, html_request_count = fetch_pmc_html_full_text(pmcid)
+                except PmcSourceFetchError as html_exc:
+                    source_requests += html_exc.request_count
+                    raise
+                source_requests += html_request_count
+                receipt = persist_verified_pmc_html_source(
+                    full_text_dir,
+                    pmcid=pmcid,
+                    pmid=source_requirements[pmcid],
+                    html_bytes=html_bytes,
+                )
+                fallback_records[pmcid] = {
+                    "pmcid": pmcid,
+                    "pmid": source_requirements[pmcid],
+                    "source_format": "pmc_html",
+                    "source_url": (
+                        f"https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/"
+                    ),
+                    "reason": "official_efetch_jats_lacked_a_complete_direct_body",
+                    "jats_validation_error": jats_error,
+                    "jats_bytes": len(xml_bytes),
+                    "jats_sha256": hashlib.sha256(xml_bytes).hexdigest(),
+                    "jats_artifact": rejected_path.name,
+                    "html_bytes": len(html_bytes),
+                    "html_sha256": hashlib.sha256(html_bytes).hexdigest(),
+                    "html_receipt_sha256": receipt["receipt_sha256"],
+                    "efetch_requests": request_count,
+                    "html_requests": html_request_count,
+                    "recorded_at": datetime.now().astimezone().isoformat(),
+                }
+                save_json(
+                    fallback_audit_path,
+                    {
+                        "schema_version": 1,
+                        "policy": (
+                            "Use canonical official PMC HTML only when exact-identity "
+                            "EFetch JATS lacks a complete direct body; validate one "
+                            "substantive non-abstract main article body and bind all "
+                            "persisted bytes with a cryptographic receipt."
+                        ),
+                        "records": [
+                            fallback_records[key]
+                            for key in sorted(fallback_records)
+                        ],
+                    },
+                )
+        except Exception as exc:
+            if isinstance(exc, PmcSourceFetchError) and source_requests == 0:
+                source_requests += exc.request_count
+            wrapped = PmcSourceFetchError(
+                f"Official PMC source preparation failed for {pmcid}: "
+                f"{type(exc).__name__}: {one_line(exc)}",
+                source_requests,
+            )
+            raise wrapped from exc
+        return source_requests
+
+    retrieval_failures: list[dict[str, Any]] = []
     for pmcid in sorted(contexts_by_pmcid):
-        text_path = full_text_dir / f"{pmcid}.txt"
-        if text_path.exists() and not force:
-            text = text_path.read_text(encoding="utf-8")
-        else:
-            xml_bytes = fetch_pmc_full_text(pmcid)
-            ncbi_requests += 1
-            text = jats_to_text(xml_bytes)
-            text_path.write_text(text + "\n", encoding="utf-8")
-        source_texts[pmcid] = text
-        source_status[pmcid] = "full_text" if len(text) >= 5000 else "partial_front_matter"
+        try:
+            ncbi_requests += prepare_one_pmc_source(pmcid)
+        except PmcSourceFetchError as exc:
+            ncbi_requests += exc.request_count
+            retrieval_failures.append(
+                {
+                    "pmcid": pmcid,
+                    "pmid": source_requirements[pmcid],
+                    "context_ids": sorted(
+                        str(item["context_id"])
+                        for item in contexts_by_pmcid[pmcid]
+                    ),
+                    "request_attempts_this_run": exc.request_count,
+                    "error_type": type(exc.__cause__ or exc).__name__,
+                    "error": one_line(exc.__cause__ or exc),
+                    "recorded_at": datetime.now().astimezone().isoformat(),
+                }
+            )
+            print(
+                f"PMC source deferred: {pmcid}; {one_line(exc)}",
+                flush=True,
+            )
+    if retrieval_failures:
+        save_json(
+            output_dir / "full_text_retrieval_failures.json",
+            {
+                "schema_version": 2,
+                "recorded_at": datetime.now().astimezone().isoformat(),
+                "model": model_name,
+                "policy": (
+                    "No Luna R3 call begins until every gated context has a "
+                    "receipt-bound complete official PMC source."
+                ),
+                "ncbi_requests_this_run": ncbi_requests,
+                "failure_count": len(retrieval_failures),
+                "failed_context_count": sum(
+                    len(item["context_ids"]) for item in retrieval_failures
+                ),
+                "failures": retrieval_failures,
+            },
+        )
+        raise RuntimeError(
+            "Every PMCID-gated context must receive Luna review of verified full "
+            "PMC content; source preparation remains unresolved for "
+            + ", ".join(item["pmcid"] for item in retrieval_failures)
+        )
+    loaded_sources = full_text_source_manifest(
+        full_text_dir,
+        source_requirements,
+        expected_identities=source_identities,
+    )
+    if loaded_sources is None:
+        raise RuntimeError("One or more required PMC text artifacts are missing")
+    source_texts, source_manifest = loaded_sources
+    source_status = {
+        pmcid: str(item["status"])
+        for pmcid, item in source_manifest.items()
+    }
+    for pmcid in sorted(contexts_by_pmcid):
         print(
-            f"PMC source ready: {pmcid} ({len(text):,} characters; {source_status[pmcid]})",
+            f"PMC source ready: {pmcid} "
+            f"({len(source_texts[pmcid]):,} characters; {source_status[pmcid]})",
             flush=True,
         )
 
+    retrieval_failures = [
+        {
+            "pmcid": pmcid,
+            "status": status,
+            "characters": len(source_texts.get(pmcid, "")),
+            "reason": "Verified complete PMC article text was not retrieved.",
+        }
+        for pmcid, status in source_status.items()
+        if status != "full_text"
+    ]
+    if retrieval_failures:
+        save_json(
+            output_dir / "full_text_retrieval_failures.json",
+            {
+                "schema_version": 1,
+                "recorded_at": datetime.now().astimezone().isoformat(),
+                "model": model_name,
+                "failures": retrieval_failures,
+            },
+        )
+        raise RuntimeError(
+            "Every PMCID-gated context must receive Luna review of verified full "
+            "PMC content; retrieval failed for "
+            + ", ".join(item["pmcid"] for item in retrieval_failures)
+        )
+    if manual_exclusions:
+        raise RuntimeError(
+            "Manual full-text exclusion cannot replace the required Luna PMC review"
+        )
+
+    input_digest = stage_input_digest(
+        "full_text",
+        model_name,
+        full_text_input_material(
+            second_sha256,
+            source_manifest,
+            deferral_binding,
+        ),
+    )
+
     client, model = configure_cornell("full_text")
     progress_packet = {} if force else load_json(progress_path, {})
-    if not screen_packet_is_reusable(progress_packet, "full_text"):
+    progress_lineage_matches = bool(
+        progress_packet
+        and progress_packet.get("input_digest") == input_digest
+        and progress_packet.get("source_second_screen_sha256") == second_sha256
+        and progress_packet.get("source_manifest") == source_manifest
+        and all(
+            progress_packet.get(key) == value
+            for key, value in deferral_binding.items()
+        )
+    )
+    if progress_lineage_matches:
+        if not screen_packet_is_reusable(progress_packet, "full_text"):
+            raise RuntimeError("Current-generation full-text progress is invalid")
+        validate_full_text_screen_packet(
+            second_packet,
+            progress_packet,
+            progress=True,
+        )
+    else:
+        if progress_packet:
+            raise RuntimeError(
+                "Stale full-text progress belongs to a different input/source "
+                "generation; use a new output directory or explicit --force"
+            )
         progress_packet = {}
     usage = reconcile_usage_from_ledger(
         progress_packet.get("usage") or empty_usage(model)
     )
-    results_by_context = progress_packet.get("results_by_context", {})
+    results_by_context = {
+        context_id: item
+        for context_id, item in progress_packet.get(
+            "results_by_context", {}
+        ).items()
+        if context_id in expected_context_ids
+    }
 
     def checkpoint_full_text() -> dict[str, Any]:
         failure_audit = resolve_screening_failures(
             failure_path, "full_text", results_by_context
         )
-        save_json(
-            progress_path,
-            {
+        progress_payload = {
                 "protocol_version": SCREENING_PROTOCOL_VERSION,
+                "model": model_name,
+                "input_digest": input_digest,
+                "source_second_screen_sha256": second_sha256,
+                "source_manifest": source_manifest,
+                **deferral_binding,
                 "updated_at": datetime.now().astimezone().isoformat(),
                 "usage": snapshot_usage(usage),
                 "results_by_context": results_by_context,
                 "failure_log": failure_path.name,
                 "unresolved_failures": failure_audit.get("unresolved_count", 0),
-            },
-        )
-        return failure_audit
-
-    if manual_exclusions:
-        context_by_id = {item["context_id"]: item for item in contexts}
-        for context_id, adjudication in manual_exclusions.items():
-            item = context_by_id[context_id]
-            pmcid = str(item.get("pmcid") or "")
-            results_by_context[context_id] = {
-                **item,
-                "full_text_status": "EXCLUDE",
-                "exclusion_code": adjudication["exclusion_code"],
-                "reason": adjudication["reason"],
-                "extraction": None,
-                "jbi": None,
-                "full_text_characters_reviewed": len(source_texts.get(pmcid, "")),
-                "pmc_source_status": source_status.get(pmcid, "unknown"),
-                "manual_adjudication": True,
-                "manual_adjudication_source": FULL_TEXT_MANUAL_EXCLUSIONS_FILENAME,
-                "manual_adjudication_recorded_at": adjudication["recorded_at"],
             }
-        checkpoint_full_text()
-        print(
-            f"Applied {len(manual_exclusions)} audited manual full-text exclusion(s) "
-            f"from {FULL_TEXT_MANUAL_EXCLUSIONS_FILENAME}.",
-            flush=True,
+        seal_stage_packet(
+            progress_payload,
+            stage="full_text",
+            results=list(results_by_context.values()),
+            expected_context_ids=expected_context_ids,
+            progress=True,
         )
+        save_json(progress_path, progress_payload)
+        return failure_audit
 
     def appraise_article(
         pmcid: str,
@@ -3819,22 +7437,9 @@ def full_text_review(output_dir: Path, force: bool = False) -> dict[str, Any]:
         if not pending:
             return []
         if source_status[pmcid] != "full_text":
-            return [
-                {
-                    **item,
-                    "full_text_status": "EXCLUDE" if item.get("is_mendelian_randomization") else "ELIGIBLE_NOT_POOLABLE",
-                    "exclusion_code": "S2-GENETIC-FOCUS" if item.get("is_mendelian_randomization") else None,
-                    "reason": (
-                        "The PMC record currently contains only abstract/front matter, so no complete "
-                        "full-text extraction or JBI upgrade was possible."
-                    ),
-                    "extraction": item.get("extraction") or {},
-                    "jbi": item.get("jbi") or normalise_jbi({}),
-                    "full_text_characters_reviewed": len(source_texts[pmcid]),
-                    "pmc_source_status": source_status[pmcid],
-                }
-                for item in pending
-            ]
+            raise RuntimeError(
+                f"Verified complete PMC article text is unavailable for {pmcid}"
+            )
         expected = {item["context_id"]: item for item in pending}
         compact_contexts = [
             {
@@ -3846,11 +7451,25 @@ def full_text_review(output_dir: Path, force: bool = False) -> dict[str, Any]:
                 "cancer": item["cancer"],
                 "outcome": "Incidence",
                 "abstract_screen_reason": item["reason"],
+                "reclassification_roles": item.get(
+                    "reclassification_roles"
+                ) or [],
+                "approved_target_for_sources": item.get(
+                    "approved_target_for_sources"
+                ) or [],
+                "classification_instruction": item.get(
+                    "classification_instruction"
+                ) or "",
+                "r2_estimate_identity_digest": estimate_identity_digest(
+                    item.get("extraction") or {}
+                ),
+                "r2_extraction": item.get("extraction") or {},
             }
             for item in pending
         ]
         prompt = (
             FULL_TEXT_INSTRUCTIONS
+            + RECLASSIFICATION_ROLE_INSTRUCTIONS
             + "\n\nCONTEXTS:\n"
             + json.dumps(compact_contexts, ensure_ascii=False, separators=(",", ":"))
             + "\n\nFULL ARTICLE TEXT:\n"
@@ -3858,6 +7477,7 @@ def full_text_review(output_dir: Path, force: bool = False) -> dict[str, Any]:
         )
         missing: set[str] = set(expected)
         returned: dict[str, dict[str, Any]] = {}
+        validation_error = "model response was invalid"
         for validation_attempt in range(2):
             payload = cornell_json_call(
                 client,
@@ -3868,19 +7488,15 @@ def full_text_review(output_dir: Path, force: bool = False) -> dict[str, Any]:
                 exposure=exposure,
                 stage="full_text",
             )
+            try:
+                raw_results = exact_model_results(payload, expected)
+            except ValueError as exc:
+                validation_error = str(exc)
+                continue
             attempt_returned = {}
-            for item in payload.get("results", []):
+            for item in raw_results:
                 cid = str(item.get("context_id") or "")
-                if cid not in expected:
-                    continue
                 status = re.sub(r"[^A-Z]+", "_", str(item.get("status") or "").strip().upper()).strip("_")
-                status = {
-                    "INCLUDE": "INCLUDE_META",
-                    "INCLUDE_IN_META": "INCLUDE_META",
-                    "ELIGIBLE_BUT_NOT_POOLABLE": "ELIGIBLE_NOT_POOLABLE",
-                    "MENDELIAN_RANDOMIZATION": "EXCLUDE",
-                    "MR": "EXCLUDE",
-                }.get(status, status)
                 if expected[cid].get("is_mendelian_randomization"):
                     status = "EXCLUDE"
                     item["exclusion_code"] = "S2-GENETIC-FOCUS"
@@ -3894,33 +7510,89 @@ def full_text_review(output_dir: Path, force: bool = False) -> dict[str, Any]:
                 if status == "EXCLUDE" and exclusion_code not in EXCLUSION_CODES:
                     print(f"Invalid full-text exclusion code for {cid}: {exclusion_code!r}", flush=True)
                     continue
-                jbi = normalise_jbi(item.get("jbi"))
-                # Enforce protocol status from quantitative usability and JBI.
-                extraction = item.get("extraction") if isinstance(item.get("extraction"), dict) else {}
-                if status == "INCLUDE_META" and not is_poolable(extraction, jbi):
-                    status = "ELIGIBLE_NOT_POOLABLE"
+                reason = one_line(item.get("reason"))
+                if status == "EXCLUDE":
+                    try:
+                        reason = context_specific_exclusion_reason(
+                            reason,
+                            expected[cid]["exposure"],
+                            expected[cid]["cancer"],
+                        )
+                    except ValueError:
+                        continue
+                    extraction = None
+                    jbi = None
+                    reaffirmed = False
+                    estimate_source = None
+                else:
+                    if not reason:
+                        continue
+                    try:
+                        reaffirmed = strict_bool(
+                            item.get("reaffirms_r2_estimate"),
+                            "reaffirms_r2_estimate",
+                        )
+                        extraction, estimate_source = merge_r3_estimate_bundle(
+                            expected[cid].get("extraction") or {},
+                            item.get("extraction"),
+                            reaffirms_r2_estimate=reaffirmed,
+                            claimed_r2_identity_digest=item.get(
+                                "r2_estimate_identity_digest"
+                            ),
+                        )
+                    except ValueError:
+                        continue
+                    jbi = normalise_jbi(item.get("jbi"))
+                    wald_item = {"extraction": extraction}
+                    add_wald_confidence_interval(wald_item)
+                    add_wald_p_value(wald_item)
+                    extraction["estimate_identity_digest"] = (
+                        estimate_identity_digest(extraction)
+                    )
+                    extraction["estimate_bundle_digest"] = (
+                        estimate_bundle_digest(extraction)
+                    )
+                    status = (
+                        "INCLUDE_META"
+                        if is_poolable(extraction, jbi)
+                        else "ELIGIBLE_NOT_POOLABLE"
+                    )
                 attempt_returned[cid] = {
                     **expected[cid],
                     "full_text_status": status,
                     "exclusion_code": exclusion_code if status == "EXCLUDE" else None,
-                    "reason": one_line(item.get("reason")),
+                    "reason": reason,
                     "extraction": extraction,
                     "jbi": jbi,
+                    "reaffirms_r2_estimate": reaffirmed,
+                    "r2_estimate_identity_digest": estimate_identity_digest(
+                        expected[cid].get("extraction") or {}
+                    ),
+                    "r3_estimate_source": estimate_source,
                     "full_text_characters_reviewed": min(len(source_texts[pmcid]), 180000),
                     "pmc_source_status": source_status[pmcid],
+                    "pmc_source_receipt_sha256": source_manifest[pmcid][
+                        "receipt_sha256"
+                    ],
                 }
-            returned.update(attempt_returned)
-            missing = set(expected) - set(returned)
+            missing = set(expected) - set(attempt_returned)
             if not missing:
-                return list(returned.values())
+                return list(attempt_returned.values())
+            validation_error = f"normalized response omitted {sorted(missing)}"
+            returned = {}
         raise ScreeningBatchError(
-            f"Full-text appraisal for {pmcid} omitted {len(missing)} contexts",
+            f"Full-text appraisal for {pmcid} failed exact response validation: {validation_error}",
             missing,
             returned.values(),
         )
 
     completed = 0
     items = []
+    all_review_groups = {
+        (pmcid, str(context.get("exposure") or ""))
+        for pmcid, article_contexts in contexts_by_pmcid.items()
+        for context in article_contexts
+    }
     for pmcid, article_contexts in sorted(contexts_by_pmcid.items()):
         contexts_by_exposure: dict[str, list[dict[str, Any]]] = defaultdict(list)
         for context in article_contexts:
@@ -3932,6 +7604,37 @@ def full_text_review(output_dir: Path, force: bool = False) -> dict[str, Any]:
                 context["context_id"] not in results_by_context
                 for context in exposure_contexts
             )
+        )
+    # A service outage may require a process-level pause after a durable
+    # pass-0 checkpoint.  On resume, finish every never-attempted peer before
+    # revisiting groups already represented in the unresolved failure ledger.
+    # This reconstructs the original deferred-queue ordering without consuming
+    # either bounded retry pass merely because the process was restarted.
+    prior_failure_packet = load_json(failure_path, {})
+    prior_failed_groups = {
+        (str(pmcid).upper(), str(failure.get("exposure") or ""))
+        for failure in prior_failure_packet.get("failures", [])
+        if failure.get("status") == "unresolved"
+        and int(failure.get("deferred_pass", -1)) == 0
+        for pmcid in failure.get("pmcids") or []
+    }
+    if prior_failed_groups:
+        items.sort(
+            key=lambda job: (
+                (str(job[0]).upper(), str(job[1])) in prior_failed_groups,
+                str(job[0]).upper(),
+                str(job[1]),
+            )
+        )
+        never_attempted = sum(
+            (str(job[0]).upper(), str(job[1])) not in prior_failed_groups
+            for job in items
+        )
+        print(
+            "Full-text outage resume order: "
+            f"{never_attempted} never-attempted pass-0 peer group(s) before "
+            f"{len(items) - never_attempted} previously deferred group(s).",
+            flush=True,
         )
     # Full texts are expensive calls; sequential processing guarantees that each
     # completed result and its usage are checkpointed before the next call.
@@ -3948,17 +7651,27 @@ def full_text_review(output_dir: Path, force: bool = False) -> dict[str, Any]:
         failure_audit = record_screening_failure(
             failure_path, "full_text", job, error, deferred_pass
         )
-        save_json(
-            progress_path,
-            {
+        progress_payload = {
                 "protocol_version": SCREENING_PROTOCOL_VERSION,
+                "model": model_name,
+                "input_digest": input_digest,
+                "source_second_screen_sha256": second_sha256,
+                "source_manifest": source_manifest,
+                **deferral_binding,
                 "updated_at": datetime.now().astimezone().isoformat(),
                 "usage": snapshot_usage(usage),
                 "results_by_context": results_by_context,
                 "failure_log": failure_path.name,
                 "unresolved_failures": failure_audit.get("unresolved_count", 0),
-            },
+            }
+        seal_stage_packet(
+            progress_payload,
+            stage="full_text",
+            results=list(results_by_context.values()),
+            expected_context_ids=expected_context_ids,
+            progress=True,
         )
+        save_json(progress_path, progress_payload)
         write_run_cost_report(output_dir)
         location = failure_audit["failures"][-1]
         print(
@@ -3995,11 +7708,16 @@ def full_text_review(output_dir: Path, force: bool = False) -> dict[str, Any]:
     packet = {
         "schema_version": 1,
         "protocol_version": SCREENING_PROTOCOL_VERSION,
+        "model": model_name,
+        "input_digest": input_digest,
+        "source_second_screen_sha256": second_sha256,
+        "source_manifest": source_manifest,
+        **deferral_binding,
         "created_at": datetime.now().astimezone().isoformat(),
         "ncbi_api_key_status": api_key_status,
         "ncbi_requests": ncbi_requests,
         "pmc_articles": len(contexts_by_pmcid),
-        "llm_review_groups": len(items),
+        "llm_review_groups": len(all_review_groups),
         "contexts": len(results),
         "status_counts": dict(status_counts),
         "usage": snapshot_usage(usage),
@@ -4010,6 +7728,13 @@ def full_text_review(output_dir: Path, force: bool = False) -> dict[str, Any]:
         "unresolved_failures": 0,
         "results": results,
     }
+    seal_stage_packet(
+        packet,
+        stage="full_text",
+        results=results,
+        expected_context_ids=expected_context_ids,
+    )
+    validate_full_text_screen_packet(second_packet, packet)
     save_json(output_path, packet)
     if progress_path.exists():
         progress_path.unlink()
@@ -4027,28 +7752,107 @@ WALD_CONFIDENCE_INTERVAL_METHOD = (
     "95% Wald CI from effect and two-sided p value on the log scale"
 )
 WALD_P_VALUE_METHOD = "two-sided Wald test from effect and 95% CI on the log scale"
+NON_TARGET_P_VALUE_PATTERN = re.compile(
+    r"\b(?:trend|p[- ]?trend|global|overall|interaction|heterogeneity|"
+    r"one[- ]?sided|one[- ]?tailed)\b|[<>≤≥]",
+    re.IGNORECASE,
+)
+NON_WALD_INTERVAL_PATTERN = re.compile(
+    r"\b(?:profile(?: likelihood)?|bootstrap|exact|bayes(?:ian)?|credible|"
+    r"posterior|likelihood[- ]ratio)\b",
+    re.IGNORECASE,
+)
+WALD_COMPATIBLE_INTERVAL_METHODS = frozenset(
+    {
+        "wald",
+        "wald confidence interval",
+        "log wald",
+        "log scale wald",
+        "normal approximation",
+        "asymptotic normal",
+    }
+)
 
 
 def _wald_p_value_input(value: Any) -> float | None:
-    """Return an invertible two-sided p value, including reported upper bounds."""
+    """Return an exact invertible two-sided p value, never an inequality bound."""
     if isinstance(value, bool) or value is None:
         return None
     if isinstance(value, (int, float)):
         p_value = float(value)
     else:
         text = str(value).strip().lower().replace("−", "-")
-        # A lower-bound report such as p>0.05 cannot identify a Wald standard
-        # error. For p<x, x gives a conservative (widest) threshold-based CI.
-        if re.search(
-            r"(?:^|\bp(?:\s*[- ]?\s*value)?\b[^0-9<>]{0,20})>=?",
-            text,
-        ):
+        if NON_TARGET_P_VALUE_PATTERN.search(text):
             return None
         match = re.search(r"(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?", text)
         if not match:
             return None
         p_value = float(match.group(0))
-    return p_value if math.isfinite(p_value) and 0 < p_value < 1 else None
+    return p_value if math.isfinite(p_value) and 0 < p_value <= 1 else None
+
+
+def _verified_target_p_value(extraction: dict[str, Any]) -> bool:
+    """Require explicit Sol provenance for the exact target two-sided p value."""
+    provenance = extraction.get("p_value_provenance")
+    if not isinstance(provenance, dict):
+        return False
+    descriptive = " ".join(
+        str(value or "")
+        for value in (
+            extraction.get("p_value"),
+            provenance.get("kind"),
+            provenance.get("test"),
+            provenance.get("supporting_text"),
+        )
+    )
+    return bool(
+        provenance.get("exact") is True
+        and provenance.get("two_sided") is True
+        and provenance.get("same_estimate") is True
+        and provenance.get("same_model") is True
+        and provenance.get("same_stratum") is True
+        and not NON_TARGET_P_VALUE_PATTERN.search(descriptive)
+    )
+
+
+def _confidence_level_is_95(value: Any) -> bool:
+    try:
+        numeric = float(str(value).strip().rstrip("%"))
+    except (TypeError, ValueError):
+        return False
+    return math.isclose(
+        numeric if numeric > 1 else numeric * 100,
+        95.0,
+        rel_tol=0.0,
+        abs_tol=1e-9,
+    )
+
+
+def _verified_wald_compatible_ci(extraction: dict[str, Any]) -> bool:
+    """Require an explicit same-target, two-sided 95% Wald-compatible CI."""
+    provenance = extraction.get("ci_provenance")
+    if not isinstance(provenance, dict):
+        return False
+    method = re.sub(
+        r"[^a-z0-9]+", " ", str(provenance.get("method") or "").casefold()
+    ).strip()
+    descriptive = " ".join(
+        str(value or "")
+        for value in (
+            provenance.get("method"),
+            provenance.get("kind"),
+            provenance.get("supporting_text"),
+        )
+    )
+    return bool(
+        _confidence_level_is_95(provenance.get("level"))
+        and provenance.get("two_sided") is True
+        and provenance.get("same_estimate") is True
+        and provenance.get("same_model") is True
+        and provenance.get("same_stratum") is True
+        and method in WALD_COMPATIBLE_INTERVAL_METHODS
+        and not NON_WALD_INTERVAL_PATTERN.search(descriptive)
+    )
 
 
 def wald_ratio_ci_from_effect_p(
@@ -4092,6 +7896,8 @@ def add_wald_confidence_interval(item: dict[str, Any]) -> bool:
         return False
     if extraction.get("ci_lower") is not None or extraction.get("ci_upper") is not None:
         return False
+    if not _verified_target_p_value(extraction):
+        return False
     interval = wald_ratio_ci_from_effect_p(
         extraction.get("effect_size"),
         extraction.get("p_value"),
@@ -4102,6 +7908,11 @@ def add_wald_confidence_interval(item: dict[str, Any]) -> bool:
     extraction["ci_lower"], extraction["ci_upper"] = interval
     extraction["ci_method"] = WALD_CONFIDENCE_INTERVAL_METHOD
     extraction["ci_source_p_value"] = extraction.get("p_value")
+    extraction["ci_wald_source_estimate_identity_digest"] = (
+        estimate_identity_digest(extraction)
+    )
+    extraction["estimate_identity_digest"] = estimate_identity_digest(extraction)
+    extraction["estimate_bundle_digest"] = estimate_bundle_digest(extraction)
     return True
 
 
@@ -4145,6 +7956,8 @@ def add_wald_p_value(item: dict[str, Any]) -> bool:
         "not reported",
     }:
         return False
+    if not _verified_wald_compatible_ci(extraction):
+        return False
     p_value = wald_p_value_from_ratio_ci(
         extraction.get("effect_size"),
         extraction.get("ci_lower"),
@@ -4155,6 +7968,70 @@ def add_wald_p_value(item: dict[str, Any]) -> bool:
         return False
     extraction["p_value"] = p_value
     extraction["p_value_method"] = WALD_P_VALUE_METHOD
+    extraction["p_value_wald_source_estimate_identity_digest"] = (
+        estimate_identity_digest(extraction)
+    )
+    extraction["estimate_identity_digest"] = estimate_identity_digest(extraction)
+    extraction["estimate_bundle_digest"] = estimate_bundle_digest(extraction)
+    return True
+
+
+def validate_wald_derivation_binding(extraction: Mapping[str, Any]) -> bool:
+    """Reject Wald values detached from the exact atomic estimate identity."""
+    identity_digest = estimate_identity_digest(extraction)
+    if extraction.get("ci_method") == WALD_CONFIDENCE_INTERVAL_METHOD:
+        if (
+            extraction.get("ci_wald_source_estimate_identity_digest")
+            != identity_digest
+        ):
+            return False
+        interval = wald_ratio_ci_from_effect_p(
+            extraction.get("effect_size"),
+            extraction.get("ci_source_p_value"),
+            extraction.get("effect_type"),
+        )
+        if interval is None:
+            return False
+        try:
+            if not (
+                math.isclose(
+                    float(extraction.get("ci_lower")),
+                    interval[0],
+                    rel_tol=1e-12,
+                    abs_tol=0.0,
+                )
+                and math.isclose(
+                    float(extraction.get("ci_upper")),
+                    interval[1],
+                    rel_tol=1e-12,
+                    abs_tol=0.0,
+                )
+            ):
+                return False
+        except (TypeError, ValueError):
+            return False
+    if extraction.get("p_value_method") == WALD_P_VALUE_METHOD:
+        if (
+            extraction.get("p_value_wald_source_estimate_identity_digest")
+            != identity_digest
+        ):
+            return False
+        expected = wald_p_value_from_ratio_ci(
+            extraction.get("effect_size"),
+            extraction.get("ci_lower"),
+            extraction.get("ci_upper"),
+            extraction.get("effect_type"),
+        )
+        try:
+            if expected is None or not math.isclose(
+                float(extraction.get("p_value")),
+                expected,
+                rel_tol=1e-12,
+                abs_tol=0.0,
+            ):
+                return False
+        except (TypeError, ValueError):
+            return False
     return True
 
 
@@ -4260,8 +8137,148 @@ def write_duplicate_sample_effect_audit(
     return packet
 
 
-def finalize_evidence(output_dir: Path, report_dir: Path) -> dict[str, Any]:
+def effect_record_id(item: Mapping[str, Any]) -> str:
+    extraction = item.get("extraction") if isinstance(item, Mapping) else {}
+    extraction = extraction if isinstance(extraction, Mapping) else {}
+    payload = {
+        "pmid": str(item.get("pmid") or ""),
+        "direct_exposure": str(item.get("exposure") or ""),
+        "cancer": str(item.get("cancer") or ""),
+        "comparison_type": extraction.get("comparison_type"),
+        "effect_type": extraction.get("effect_type"),
+        "effect_size": extraction.get("effect_size"),
+        "design": extraction.get("design"),
+    }
+    serialized = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(serialized.encode("utf-8")).hexdigest()[:24]
+
+
+def annotate_hierarchy_memberships(
+    results: list[dict[str, Any]],
+    output_dir: Path,
+    *,
+    write: bool = True,
+) -> dict[str, Any]:
+    """Attach parent memberships after direct screening; never create model contexts."""
+    hierarchy = exposure_hierarchy()
+    records: list[dict[str, Any]] = []
+    for item in results:
+        direct = str(item.get("exposure") or "")
+        item["direct_exposure"] = direct
+        item["effect_record_id"] = effect_record_id(item)
+        ancestors = (
+            hierarchy_ancestors(direct, hierarchy)
+            if item.get("full_text_status") != "EXCLUDE"
+            else []
+        )
+        item["inherited_exposure_memberships"] = ancestors
+        item["hierarchy_applied_after_direct_screening"] = True
+        if ancestors:
+            records.append(
+                {
+                    "context_id": item.get("context_id"),
+                    "pmid": str(item.get("pmid") or ""),
+                    "effect_record_id": item["effect_record_id"],
+                    "direct_exposure": direct,
+                    "inherited_exposures": ancestors,
+                    "cancer": item.get("cancer"),
+                    "pool_in_parent_meta_analysis": False,
+                }
+            )
+    packet = {
+        "schema_version": 2,
+        "semantic_contract_version": SEMANTIC_CONTRACT_VERSION,
+        "created_at": datetime.now().astimezone().isoformat(),
+        "rule": "Hierarchy is applied after direct screening without parent model contexts",
+        "projection_policy": {
+            "ui_visible": True,
+            "pool_in_parent_meta_analysis": False,
+            "inherit_parent_headline": False,
+        },
+        "source_results_digest": digest_json(results),
+        "records_digest": digest_json(records),
+        "records": records,
+    }
+    packet["packet_digest"] = digest_json(packet)
+    if write:
+        save_json(output_dir / "hierarchy_memberships.json", packet)
+    return packet
+
+
+def expected_exclusion_records(
+    final_results: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    by_context = {
+        str(item.get("context_id")): item
+        for item in final_results
+        if item.get("full_text_status") == "EXCLUDE"
+    }
+    records = []
+    for cid, item in sorted(by_context.items()):
+        exposure = item.get("exposure")
+        cancer = item.get("cancer")
+        reason = context_specific_exclusion_reason(
+            item.get("reason"), exposure, cancer
+        )
+        records.append(
+            {
+                "context_id": cid,
+                "pmid": str(item.get("pmid") or cid.split("|", 1)[0]),
+                "pmcid": item.get("pmcid") or "",
+                "exposure": exposure,
+                "cancer": cancer,
+                "outcome": item.get("outcome") or "Incidence",
+                "catalog_source": item.get("catalog_source") or "current",
+                "screen_layer": item.get("screen_layer"),
+                "model": item.get("source_model"),
+                "exclusion_code": item.get("exclusion_code"),
+                "reason": reason,
+                "disposition": "EXCLUDED_FROM_CONTEXT",
+                "candidate_metadata_digest": item.get(
+                    "candidate_metadata_digest"
+                ),
+                "source_stage_result_digest": item.get(
+                    "source_stage_result_digest"
+                ),
+                "manual_adjudication": bool(item.get("manual_adjudication")),
+                "manual_adjudication_source": item.get(
+                    "manual_adjudication_source"
+                ),
+                "manual_adjudication_recorded_at": item.get(
+                    "manual_adjudication_recorded_at"
+                ),
+            }
+        )
+    return records
+
+
+def write_exclusion_ledger(
+    output_dir: Path,
+    final_results: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Persist one sealed terminal exclusion for every rejected context."""
+    records = expected_exclusion_records(final_results)
+    excluded_ids = {str(item.get("context_id")) for item in records}
+    packet = {
+        "schema_version": 2,
+        "semantic_contract_version": SEMANTIC_CONTRACT_VERSION,
+        "created_at": datetime.now().astimezone().isoformat(),
+        "count": len(records),
+        "excluded_context_ids_digest": digest_strings(excluded_ids),
+        "source_final_results_digest": digest_json(final_results),
+        "records_digest": digest_json(records),
+        "records": records,
+    }
+    packet["packet_digest"] = digest_json(packet)
+    save_json(output_dir / "exclusions.json", packet)
+    return packet
+
+
+def _legacy_finalize_evidence(output_dir: Path, report_dir: Path) -> dict[str, Any]:
     """Combine abstract and PMC decisions into one final, auditable disposition."""
+    raise RuntimeError(
+        "The legacy overlay finalizer is retired; use deterministic finalize_evidence"
+    )
     candidates = load_json(output_dir / "candidates.json", {})
     second = load_json(output_dir / "second_screen.json", {})
     full_text = load_json(output_dir / "full_text_review.json", {})
@@ -4400,6 +8417,8 @@ def finalize_evidence(output_dir: Path, report_dir: Path) -> dict[str, Any]:
         final_results.append(final)
 
     final_results.sort(key=lambda value: value["context_id"])
+    hierarchy_packet = annotate_hierarchy_memberships(final_results, output_dir)
+    exclusion_packet = write_exclusion_ledger(output_dir, final_results)
     wald_confidence_intervals_computed = sum(
         (item.get("extraction") or {}).get("ci_method")
         == WALD_CONFIDENCE_INTERVAL_METHOD
@@ -4416,6 +8435,26 @@ def finalize_evidence(output_dir: Path, report_dir: Path) -> dict[str, Any]:
         counts[item["full_text_status"]] += 1
     packet = {
         "schema_version": 1,
+        "canonical_track": "chatgpt",
+        "protocol_version": SCREENING_PROTOCOL_VERSION,
+        "screening_models": {
+            stage: configured_screening_model(stage)
+            for stage in ("first", "second", "full_text")
+        },
+        "screening_input_digests": {
+            stage: (
+                hashlib.sha256(
+                    (output_dir / filename).read_bytes()
+                ).hexdigest()
+                if (output_dir / filename).exists()
+                else None
+            )
+            for stage, filename in (
+                ("first", "first_screen.json"),
+                ("second", "second_screen.json"),
+                ("full_text", "full_text_review.json"),
+            )
+        },
         "created_at": datetime.now().astimezone().isoformat(),
         "publication_date_start": candidates.get("publication_date_start"),
         "publication_date_end": candidates.get("publication_date_end"),
@@ -4426,6 +8465,8 @@ def finalize_evidence(output_dir: Path, report_dir: Path) -> dict[str, Any]:
         "wald_p_value_method": WALD_P_VALUE_METHOD,
         "manual_final_exclusions": len(manual_final_exclusions),
         "manual_poolability_adjudications": len(poolability_adjudications),
+        "hierarchy_memberships": len(hierarchy_packet["records"]),
+        "terminal_exclusions": exclusion_packet["count"],
         "poolability_policy": {
             "jbi_grades": sorted(POOLABLE_JBI_GRADES),
             "effect_types": sorted(POOLABLE_RATIO_EFFECT_TYPES),
@@ -4438,6 +8479,597 @@ def finalize_evidence(output_dir: Path, report_dir: Path) -> dict[str, Any]:
     packet["duplicate_sample_effect_groups"] = duplicate_audit["duplicate_groups"]
     save_json(output_dir / "final_screening.json", packet)
     write_final_reports(output_dir, report_dir, packet)
+    return packet
+
+
+FINAL_PACKET_SCHEMA_VERSION = 2
+FINAL_SEMANTIC_CONTRACT = "candidate-r1-r2-wald-r3-reconstruction-v2"
+
+
+def _candidate_final_metadata(candidate: Mapping[str, Any]) -> dict[str, Any]:
+    return {
+        key: json.loads(json.dumps(candidate.get(key), ensure_ascii=False))
+        for key in (
+            "context_id",
+            "pmid",
+            "pmcid",
+            "published_date",
+            "title",
+            "authors",
+            "journal",
+            "pubmed_url",
+            "exposure",
+            "cancer",
+            "outcome",
+            "catalog_source",
+            "direct_search_context",
+            "reclassification_roles",
+            "approved_target_for_sources",
+            "classification_instruction",
+        )
+    }
+
+
+def _optional_artifact_sha256(path: Path) -> str | None:
+    return artifact_sha256(path) if path.is_file() else None
+
+
+def final_source_artifacts(output_dir: Path) -> dict[str, str | None]:
+    names = {
+        "candidates": "candidates.json",
+        "first": "first_screen.json",
+        "second": "second_screen.json",
+        "full_text": "full_text_review.json",
+        "manual_final_exclusions": FINAL_MANUAL_EXCLUSIONS_FILENAME,
+        "poolability_adjudications": POOLABILITY_ADJUDICATIONS_FILENAME,
+    }
+    return {
+        key: _optional_artifact_sha256(output_dir / filename)
+        for key, filename in names.items()
+    }
+
+
+def validate_full_text_lineage_and_sources(
+    output_dir: Path,
+    second_packet: Mapping[str, Any],
+) -> tuple[dict[str, Any], dict[str, dict[str, Any]]]:
+    path = output_dir / "full_text_review.json"
+    if not path.is_file():
+        raise RuntimeError("A sealed full-text stage packet is required")
+    packet = load_json(path, {})
+    second_sha = artifact_sha256(output_dir / "second_screen.json")
+    if packet.get("source_second_screen_sha256") != second_sha:
+        raise RuntimeError("Full-text packet is not bound to the exact Sol artifact")
+    source_deferrals = packet_source_deferrals(second_packet, packet)
+    if source_deferrals:
+        raise RuntimeError(
+            "Final scientific results cannot be sealed while authorized "
+            "source-unavailable R3 contexts remain unresolved; resume "
+            + ", ".join(sorted(source_deferrals))
+        )
+    expected = expected_full_text_contexts(second_packet)
+    requirements = full_text_source_requirements(expected.values())
+    candidates_packet = load_json(output_dir / "candidates.json", {})
+    identities = full_text_source_identities(
+        candidates_packet, expected.values()
+    )
+    loaded = full_text_source_manifest(
+        output_dir / "full_text",
+        requirements,
+        expected_identities=identities,
+    )
+    if loaded is None:
+        raise RuntimeError("Complete receipt-bound PMC sources are missing")
+    _, source_manifest = loaded
+    if packet.get("source_manifest") != source_manifest:
+        raise RuntimeError("Full-text source manifest is stale or tampered")
+    expected_input = stage_input_digest(
+        "full_text",
+        configured_screening_model("full_text"),
+        {
+            "second_screen_sha256": second_sha,
+            "source_manifest": source_manifest,
+        },
+    )
+    if packet.get("input_digest") != expected_input:
+        raise RuntimeError("Full-text input digest is invalid")
+    by_context = validate_full_text_screen_packet(second_packet, packet)
+    return packet, by_context
+
+
+def _source_provenance(
+    row: dict[str, Any],
+    *,
+    candidate: Mapping[str, Any],
+    source: Mapping[str, Any],
+    layer: str,
+) -> dict[str, Any]:
+    row["screen_layer"] = layer
+    row["source_stage"] = layer
+    row["source_model"] = configured_screening_model(
+        "full_text" if layer == "full_text" else layer
+    )
+    row["candidate_metadata_digest"] = digest_json(
+        _candidate_final_metadata(candidate)
+    )
+    row["source_stage_result_digest"] = digest_json(source)
+    row["semantic_contract_version"] = SEMANTIC_CONTRACT_VERSION
+    return row
+
+
+def reconstruct_final_results(
+    output_dir: Path,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Replay every final disposition from immutable source-stage artifacts."""
+    lineage = validate_abstract_screen_lineage(output_dir)
+    candidates = lineage["candidates_packet"]
+    first = lineage["first_packet"]
+    second = lineage["second_packet"]
+    candidate_map = candidate_context_map(candidates)
+    first_map = validate_first_screen_packet(
+        candidates,
+        first,
+        allow_legacy_active_r1=True,
+    )
+    second_map = validate_second_screen_packet(candidates, first, second)
+    full_packet, full_map = validate_full_text_lineage_and_sources(
+        output_dir, second
+    )
+    eligible_second = [
+        item for item in second_map.values() if item.get("eligibility") == "INCLUDE"
+    ]
+    manual_exclusions = load_manual_final_exclusions(output_dir, eligible_second)
+    poolability_adjudications = load_poolability_adjudications(
+        output_dir, eligible_second
+    )
+
+    results: list[dict[str, Any]] = []
+    for cid in sorted(candidate_map):
+        candidate = candidate_map[cid]
+        metadata = _candidate_final_metadata(candidate)
+        first_item = first_map[cid]
+        if first_item.get("decision") == "FAIL":
+            row = {
+                **metadata,
+                "decision": "FAIL",
+                "eligibility": "EXCLUDE",
+                "full_text_status": "EXCLUDE",
+                "exclusion_code": first_item.get("exclusion_code"),
+                "reason": first_item.get("reason"),
+                "extraction": None,
+                "jbi": None,
+                "poolable": False,
+                "wald_confidence_interval_added_after_second_screen": False,
+                "wald_p_value_added_after_second_screen": False,
+            }
+            _source_provenance(
+                row,
+                candidate=candidate,
+                source=first_item,
+                layer="first",
+            )
+        else:
+            second_item = second_map.get(cid)
+            if second_item is None:
+                raise RuntimeError(f"R1 PASS context lacks exact R2 result: {cid}")
+            if second_item.get("eligibility") == "EXCLUDE":
+                row = {
+                    **metadata,
+                    "decision": "PASS",
+                    "eligibility": "EXCLUDE",
+                    "full_text_status": "EXCLUDE",
+                    "exclusion_code": second_item.get("exclusion_code"),
+                    "reason": second_item.get("reason"),
+                    "extraction": None,
+                    "jbi": None,
+                    "poolable": False,
+                }
+                _source_provenance(
+                    row,
+                    candidate=candidate,
+                    source=second_item,
+                    layer="second",
+                )
+            elif second_item.get("needs_full_text") is True and second_item.get("pmcid"):
+                full_item = full_map.get(cid)
+                if full_item is None:
+                    raise RuntimeError(
+                        f"PMCID-gated context lacks exact Luna-R3 result: {cid}"
+                    )
+                row = {**full_item}
+                row["poolable"] = row.get("full_text_status") == "INCLUDE_META"
+                _source_provenance(
+                    row,
+                    candidate=candidate,
+                    source=full_item,
+                    layer="full_text",
+                )
+            else:
+                row = {**second_item}
+                if isinstance(row.get("extraction"), dict):
+                    row["extraction"] = dict(row["extraction"])
+                poolable = bool(
+                    second_item.get("needs_full_text") is False
+                    and is_poolable(row.get("extraction"), row.get("jbi"))
+                )
+                if second_item.get("needs_full_text") and not second_item.get("pmcid"):
+                    reason = (
+                        "The study is eligible, but the deterministic third-round gate "
+                        "was triggered and no PMCID complete source was available; it "
+                        "therefore remains unpooled."
+                    )
+                elif poolable:
+                    reason = (
+                        "The abstract supplies one internally consistent, direction-"
+                        "normalized ratio estimate with usable uncertainty and a "
+                        "Moderate-or-Good JBI grade."
+                    )
+                else:
+                    reason = (
+                        "The study is eligible, but its sealed abstract extraction is "
+                        "not poolable under the quantitative and JBI contract."
+                    )
+                row.update(
+                    {
+                        "full_text_status": (
+                            "INCLUDE_META" if poolable else "ELIGIBLE_NOT_POOLABLE"
+                        ),
+                        "exclusion_code": None,
+                        "reason": reason,
+                        "poolable": poolable,
+                    }
+                )
+                _source_provenance(
+                    row,
+                    candidate=candidate,
+                    source=second_item,
+                    layer="second",
+                )
+
+        if cid in poolability_adjudications and row["full_text_status"] != "EXCLUDE":
+            adjudication = poolability_adjudications[cid]
+            row.update(
+                {
+                    "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+                    "poolable": False,
+                    "exclusion_code": None,
+                    "reason": adjudication["reason"],
+                    "manual_poolability_adjudication": True,
+                    "manual_poolability_adjudication_source": POOLABILITY_ADJUDICATIONS_FILENAME,
+                    "manual_poolability_adjudication_recorded_at": adjudication[
+                        "recorded_at"
+                    ],
+                }
+            )
+        if cid in manual_exclusions and row["full_text_status"] != "EXCLUDE":
+            adjudication = manual_exclusions[cid]
+            row.update(
+                {
+                    "full_text_status": "EXCLUDE",
+                    "poolable": False,
+                    "exclusion_code": adjudication["exclusion_code"],
+                    "reason": adjudication["reason"],
+                    "screen_layer": "final_manual",
+                    "manual_adjudication": True,
+                    "manual_adjudication_source": FINAL_MANUAL_EXCLUSIONS_FILENAME,
+                    "manual_adjudication_recorded_at": adjudication["recorded_at"],
+                }
+            )
+        results.append(row)
+
+    annotate_hierarchy_memberships(results, output_dir, write=False)
+    for row in results:
+        unsigned = {
+            key: value for key, value in row.items() if key != "sealed_result_digest"
+        }
+        row["sealed_result_digest"] = digest_json(unsigned)
+    results.sort(key=lambda item: item["context_id"])
+    return results, {
+        "candidates": candidates,
+        "first": first,
+        "second": second,
+        "full_text": full_packet,
+        "manual_final_exclusions": manual_exclusions,
+        "poolability_adjudications": poolability_adjudications,
+    }
+
+
+def seal_final_packet(packet: dict[str, Any]) -> dict[str, Any]:
+    results = packet.get("results")
+    if not isinstance(results, list):
+        raise RuntimeError("Final packet lacks results")
+    context_ids = [str(item.get("context_id") or "") for item in results]
+    if not context_ids or len(context_ids) != len(set(context_ids)):
+        if context_ids:
+            raise RuntimeError("Final packet has duplicate/blank contexts")
+    packet["schema_version"] = FINAL_PACKET_SCHEMA_VERSION
+    packet["semantic_contract_version"] = SEMANTIC_CONTRACT_VERSION
+    packet["final_semantic_contract"] = FINAL_SEMANTIC_CONTRACT
+    packet["expected_context_ids_digest"] = digest_strings(context_ids)
+    packet["results_digest"] = digest_json(results)
+    packet["packet_digest"] = digest_json(
+        {key: value for key, value in packet.items() if key != "packet_digest"}
+    )
+    return packet
+
+
+def _validate_derived_final_artifacts(
+    output_dir: Path, final_results: list[dict[str, Any]]
+) -> None:
+    hierarchy = load_json(output_dir / "hierarchy_memberships.json", {})
+    if set(hierarchy) != {
+        "schema_version",
+        "semantic_contract_version",
+        "created_at",
+        "rule",
+        "projection_policy",
+        "source_results_digest",
+        "records_digest",
+        "records",
+        "packet_digest",
+    }:
+        raise RuntimeError("Hierarchy projection packet has unsupported fields")
+    if not one_line(hierarchy.get("created_at")):
+        raise RuntimeError("Hierarchy projection packet lacks created_at")
+    expected_copy = json.loads(json.dumps(final_results, ensure_ascii=False))
+    expected_hierarchy = annotate_hierarchy_memberships(
+        expected_copy, output_dir, write=False
+    )
+    for field in (
+        "schema_version",
+        "semantic_contract_version",
+        "rule",
+        "projection_policy",
+    ):
+        if hierarchy.get(field) != expected_hierarchy.get(field):
+            raise RuntimeError(
+                f"Hierarchy projection field {field!r} is invalid"
+            )
+    if hierarchy.get("records") != expected_hierarchy.get("records"):
+        raise RuntimeError("Hierarchy projection ledger is not reconstructed exactly")
+    if hierarchy.get("source_results_digest") != digest_json(final_results):
+        raise RuntimeError("Hierarchy projection ledger has stale final lineage")
+    if hierarchy.get("records_digest") != digest_json(hierarchy.get("records")):
+        raise RuntimeError("Hierarchy projection record digest is invalid")
+    if hierarchy.get("packet_digest") != digest_json(
+        {key: value for key, value in hierarchy.items() if key != "packet_digest"}
+    ):
+        raise RuntimeError("Hierarchy projection packet digest is invalid")
+
+    exclusions = load_json(output_dir / "exclusions.json", {})
+    if set(exclusions) != {
+        "schema_version",
+        "semantic_contract_version",
+        "created_at",
+        "count",
+        "excluded_context_ids_digest",
+        "source_final_results_digest",
+        "records_digest",
+        "records",
+        "packet_digest",
+    }:
+        raise RuntimeError("Exclusion packet has unsupported fields")
+    if not one_line(exclusions.get("created_at")):
+        raise RuntimeError("Exclusion packet lacks created_at")
+    if exclusions.get("schema_version") != 2 or exclusions.get(
+        "semantic_contract_version"
+    ) != SEMANTIC_CONTRACT_VERSION:
+        raise RuntimeError("Exclusion ledger contract is invalid")
+    expected_records = expected_exclusion_records(final_results)
+    expected_excluded_ids = {
+        str(item.get("context_id"))
+        for item in final_results
+        if item.get("full_text_status") == "EXCLUDE"
+    }
+    if exclusions.get("count") != len(exclusions.get("records", [])):
+        raise RuntimeError("Exclusion ledger count is invalid")
+    if exclusions.get("records") != expected_records:
+        raise RuntimeError("Exclusion ledger is not reconstructed exactly")
+    if {
+        str(item.get("context_id")) for item in exclusions.get("records", [])
+    } != expected_excluded_ids:
+        raise RuntimeError("Exclusion ledger does not cover the exact excluded set")
+    if exclusions.get("excluded_context_ids_digest") != digest_strings(
+        expected_excluded_ids
+    ):
+        raise RuntimeError("Exclusion context-set digest is invalid")
+    if exclusions.get("source_final_results_digest") != digest_json(final_results):
+        raise RuntimeError("Exclusion ledger has stale final lineage")
+    if exclusions.get("records_digest") != digest_json(exclusions.get("records")):
+        raise RuntimeError("Exclusion record digest is invalid")
+    if exclusions.get("packet_digest") != digest_json(
+        {key: value for key, value in exclusions.items() if key != "packet_digest"}
+    ):
+        raise RuntimeError("Exclusion packet digest is invalid")
+
+
+def validate_final_screening(output_dir: Path) -> dict[str, Any]:
+    final_path = output_dir / "final_screening.json"
+    if not final_path.is_file():
+        raise RuntimeError("A sealed final_screening.json is required before apply")
+    packet = load_json(final_path, {})
+    expected_results, sources = reconstruct_final_results(output_dir)
+    allowed_keys = {
+        "schema_version",
+        "semantic_contract_version",
+        "final_semantic_contract",
+        "canonical_track",
+        "protocol_version",
+        "screening_models",
+        "screening_input_digests",
+        "source_artifacts",
+        "created_at",
+        "publication_date_start",
+        "publication_date_end",
+        "counts",
+        "manual_final_exclusions",
+        "manual_poolability_adjudications",
+        "hierarchy_memberships",
+        "terminal_exclusions",
+        "wald_confidence_interval_method",
+        "wald_p_value_method",
+        "poolability_policy",
+        "results",
+        "expected_context_ids_digest",
+        "results_digest",
+        "duplicate_sample_effect_groups",
+        "packet_digest",
+    }
+    if set(packet) != allowed_keys:
+        raise RuntimeError("Final packet has missing or unsupported top-level fields")
+    if packet.get("schema_version") != FINAL_PACKET_SCHEMA_VERSION or (
+        packet.get("semantic_contract_version") != SEMANTIC_CONTRACT_VERSION
+    ):
+        raise RuntimeError("Final packet contract is stale")
+    if packet.get("final_semantic_contract") != FINAL_SEMANTIC_CONTRACT:
+        raise RuntimeError("Final semantic contract is invalid")
+    expected_models = {
+        stage: configured_screening_model(stage)
+        for stage in ("first", "second", "full_text")
+    }
+    expected_stage_hashes = {
+        stage: artifact_sha256(output_dir / filename)
+        for stage, filename in (
+            ("first", "first_screen.json"),
+            ("second", "second_screen.json"),
+            ("full_text", "full_text_review.json"),
+        )
+    }
+    if packet.get("canonical_track") != "chatgpt" or packet.get(
+        "protocol_version"
+    ) != SCREENING_PROTOCOL_VERSION:
+        raise RuntimeError("Final track/protocol is invalid")
+    if packet.get("screening_models") != expected_models or packet.get(
+        "screening_input_digests"
+    ) != expected_stage_hashes:
+        raise RuntimeError("Final screening model/stage lineage is invalid")
+    if packet.get("source_artifacts") != final_source_artifacts(output_dir):
+        raise RuntimeError("Final packet source-artifact lineage is stale")
+    if packet.get("results") != expected_results:
+        raise RuntimeError("Final results do not equal deterministic reconstruction")
+    expected_ids = set(candidate_context_map(sources["candidates"]))
+    if packet.get("expected_context_ids_digest") != digest_strings(expected_ids):
+        raise RuntimeError("Final exact-context digest is invalid")
+    if packet.get("results_digest") != digest_json(expected_results):
+        raise RuntimeError("Final results digest is invalid")
+    counts = Counter(item.get("full_text_status") for item in expected_results)
+    if packet.get("counts") != dict(counts):
+        raise RuntimeError("Final status counts are invalid")
+    candidates = sources["candidates"]
+    expected_policy = {
+        "jbi_grades": sorted(POOLABLE_JBI_GRADES),
+        "effect_types": sorted(POOLABLE_RATIO_EFFECT_TYPES),
+        "requires_coherent_effect_and_95_ci": True,
+        "requires_explicit_direction_and_reference": True,
+        "hierarchy_projections_pooled": False,
+    }
+    hierarchy_preview = annotate_hierarchy_memberships(
+        json.loads(json.dumps(expected_results, ensure_ascii=False)),
+        output_dir,
+        write=False,
+    )
+    expected_static = {
+        "publication_date_start": candidates.get("publication_date_start"),
+        "publication_date_end": candidates.get("publication_date_end"),
+        "manual_final_exclusions": len(sources["manual_final_exclusions"]),
+        "manual_poolability_adjudications": len(
+            sources["poolability_adjudications"]
+        ),
+        "hierarchy_memberships": len(hierarchy_preview["records"]),
+        "terminal_exclusions": sum(
+            item.get("full_text_status") == "EXCLUDE"
+            for item in expected_results
+        ),
+        "wald_confidence_interval_method": WALD_CONFIDENCE_INTERVAL_METHOD,
+        "wald_p_value_method": WALD_P_VALUE_METHOD,
+        "poolability_policy": expected_policy,
+        "duplicate_sample_effect_groups": len(
+            duplicate_sample_effect_groups(expected_results)
+        ),
+    }
+    for field, expected_value in expected_static.items():
+        if packet.get(field) != expected_value:
+            raise RuntimeError(f"Final field {field!r} is not reconstructed exactly")
+    if not one_line(packet.get("created_at")):
+        raise RuntimeError("Final packet lacks created_at")
+    for item in expected_results:
+        digest = item.get("sealed_result_digest")
+        if digest != digest_json(
+            {key: value for key, value in item.items() if key != "sealed_result_digest"}
+        ):
+            raise RuntimeError("Final result-unit digest is invalid")
+        if item.get("screen_layer") == "first" and (
+            item.get("extraction") is not None or item.get("jbi") is not None
+        ):
+            raise RuntimeError("R1 FAIL result contains extracted quantitative data")
+    if packet.get("packet_digest") != digest_json(
+        {key: value for key, value in packet.items() if key != "packet_digest"}
+    ):
+        raise RuntimeError("Final packet digest is invalid")
+    _validate_derived_final_artifacts(output_dir, expected_results)
+    return packet
+
+
+def finalize_evidence(output_dir: Path, report_dir: Path) -> dict[str, Any]:
+    """Reconstruct and seal every context before any saved-result mutation."""
+    results, sources = reconstruct_final_results(output_dir)
+    candidates = sources["candidates"]
+    counts = Counter(item.get("full_text_status") for item in results)
+    hierarchy_preview = annotate_hierarchy_memberships(
+        json.loads(json.dumps(results, ensure_ascii=False)), output_dir, write=False
+    )
+    terminal_exclusions = sum(
+        item.get("full_text_status") == "EXCLUDE" for item in results
+    )
+    packet = {
+        "canonical_track": "chatgpt",
+        "protocol_version": SCREENING_PROTOCOL_VERSION,
+        "screening_models": {
+            stage: configured_screening_model(stage)
+            for stage in ("first", "second", "full_text")
+        },
+        "screening_input_digests": {
+            stage: artifact_sha256(output_dir / filename)
+            for stage, filename in (
+                ("first", "first_screen.json"),
+                ("second", "second_screen.json"),
+                ("full_text", "full_text_review.json"),
+            )
+        },
+        "source_artifacts": final_source_artifacts(output_dir),
+        "created_at": datetime.now().astimezone().isoformat(),
+        "publication_date_start": candidates.get("publication_date_start"),
+        "publication_date_end": candidates.get("publication_date_end"),
+        "counts": dict(counts),
+        "manual_final_exclusions": len(sources["manual_final_exclusions"]),
+        "manual_poolability_adjudications": len(
+            sources["poolability_adjudications"]
+        ),
+        "hierarchy_memberships": len(hierarchy_preview["records"]),
+        "terminal_exclusions": terminal_exclusions,
+        "wald_confidence_interval_method": WALD_CONFIDENCE_INTERVAL_METHOD,
+        "wald_p_value_method": WALD_P_VALUE_METHOD,
+        "poolability_policy": {
+            "jbi_grades": sorted(POOLABLE_JBI_GRADES),
+            "effect_types": sorted(POOLABLE_RATIO_EFFECT_TYPES),
+            "requires_coherent_effect_and_95_ci": True,
+            "requires_explicit_direction_and_reference": True,
+            "hierarchy_projections_pooled": False,
+        },
+        "results": results,
+    }
+    seal_final_packet(packet)
+    save_json(output_dir / "final_screening.json", packet)
+    annotate_hierarchy_memberships(results, output_dir)
+    write_exclusion_ledger(output_dir, results)
+    duplicate_audit = write_duplicate_sample_effect_audit(output_dir, results)
+    packet["duplicate_sample_effect_groups"] = duplicate_audit["duplicate_groups"]
+    # The diagnostic count is itself sealed; derived ledgers bind the unchanged
+    # results digest rather than the final file hash, avoiding circular lineage.
+    seal_final_packet(packet)
+    save_json(output_dir / "final_screening.json", packet)
+    write_final_reports(output_dir, report_dir, packet)
+    validate_final_screening(output_dir)
     return packet
 
 
@@ -4492,10 +9124,13 @@ def write_final_reports(output_dir: Path, report_dir: Path, final_packet: dict[s
     exclusion_path = report_dir / "newStudyExclusions.txt"
     existing = exclusion_path.read_text(encoding="utf-8") if exclusion_path.exists() else ""
     for item in final_results:
-        if item.get("full_text_status") != "EXCLUDE":
+        if item.get("full_text_status") != "EXCLUDE" or item.get(
+            "screen_layer"
+        ) not in {"full_text", "final_manual"}:
             continue
+        layer = str(item.get("screen_layer") or "full_text").replace("_", "-")
         line = (
-            f"{item.get('pmid')} | {item.get('published_date') or 'Unknown'} | full-text | "
+            f"{item.get('pmid')} | {item.get('published_date') or 'Unknown'} | {layer} | "
             f"{item.get('exclusion_code')} | {item.get('exposure')} | {item.get('cancer')} | "
             f"{one_line(item.get('reason'))}"
         )
@@ -4600,17 +9235,28 @@ def study_row(item: dict[str, Any]) -> dict[str, Any]:
             "outcome_definition": f"Incident {item.get('cancer')}",
             "exposure_definition": one_line(extraction.get("comparison_type")),
         },
+        "effect_record_id": item.get("effect_record_id"),
+        "direct_exposure": item.get("direct_exposure") or item.get("exposure"),
+        "displayed_exposure": item.get("exposure"),
+        "hierarchy_inherited": bool(item.get("hierarchy_inherited")),
+        "hierarchy_projection_unpooled": bool(item.get("hierarchy_inherited")),
+        "included_in_parent_meta_analysis": not bool(
+            item.get("hierarchy_inherited")
+        ),
+        "inherited_exposure_memberships": item.get(
+            "inherited_exposure_memberships"
+        ) or [],
     }
 
 
-def apply_to_saved_results(output_dir: Path) -> dict[str, Any]:
+def _apply_to_saved_results_nontransactional(output_dir: Path) -> dict[str, Any]:
     """Add final Moderate-or-Good poolable conventional studies and rebuild diagnostics."""
     import pandas as pd
 
     sys.path.insert(0, str(REPO_ROOT))
     import meta_analysis
 
-    final_packet = load_json(output_dir / "final_screening.json", {})
+    final_packet = validate_final_screening(output_dir)
     included = [
         item for item in final_packet.get("results", [])
         if item.get("full_text_status") == "INCLUDE_META"
@@ -4618,7 +9264,28 @@ def apply_to_saved_results(output_dir: Path) -> dict[str, Any]:
     changes = []
     grouped: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
     for item in included:
-        grouped[(item["exposure"], item["cancer"])].append(item)
+        direct = str(item.get("direct_exposure") or item.get("exposure") or "")
+        targets = [
+            direct,
+            *[
+                str(value)
+                for value in item.get("inherited_exposure_memberships") or []
+            ],
+        ]
+        seen_targets: set[str] = set()
+        for target in targets:
+            target_key = target.casefold()
+            if not target or target_key in seen_targets:
+                continue
+            seen_targets.add(target_key)
+            grouped[(target, item["cancer"])].append(
+                {
+                    **item,
+                    "exposure": target,
+                    "direct_exposure": direct,
+                    "hierarchy_inherited": target_key != direct.casefold(),
+                }
+            )
 
     for (exposure, cancer), items in grouped.items():
         safe_exposure = re.sub(r"[^a-zA-Z0-9]+", "_", exposure.lower()).strip("_")
@@ -4642,22 +9309,53 @@ def apply_to_saved_results(output_dir: Path) -> dict[str, Any]:
             and update.get("publication_date_end") == window_end
             for pmid in update.get("added_pmids", [])
         }
-        index_by_pmid = {str(study.get("PMID")): index for index, study in enumerate(studies)}
+        index_by_effect = {
+            str(study.get("effect_record_id")): index
+            for index, study in enumerate(studies)
+            if study.get("effect_record_id")
+        }
+        legacy_direct_by_pmid = {
+            str(study.get("PMID")): index
+            for index, study in enumerate(studies)
+            if not study.get("effect_record_id")
+        }
         appended = []
         refreshed = []
         for item in items:
             pmid = str(item.get("pmid"))
             new_row = study_row(item)
-            if pmid in index_by_pmid:
-                index = index_by_pmid[pmid]
+            effect_id = str(
+                new_row.get("effect_record_id") or f"legacy-pmid:{pmid}"
+            )
+            if (
+                effect_id not in index_by_effect
+                and not item.get("hierarchy_inherited")
+                and pmid in legacy_direct_by_pmid
+            ):
+                index = legacy_direct_by_pmid.pop(pmid)
+                studies[index] = new_row
+                index_by_effect[effect_id] = index
+                refreshed.append(pmid)
+                continue
+            if effect_id in index_by_effect:
+                index = index_by_effect[effect_id]
                 if studies[index] != new_row:
                     studies[index] = new_row
                     refreshed.append(pmid)
                 continue
             studies.append(new_row)
-            index_by_pmid[pmid] = len(studies) - 1
+            index_by_effect[effect_id] = len(studies) - 1
             appended.append(pmid)
-        if not appended and not refreshed:
+        has_hierarchy_projections = any(
+            bool(study.get("hierarchy_inherited"))
+            or bool(study.get("hierarchy_projection_unpooled"))
+            or (
+                str(study.get("direct_exposure") or exposure).casefold()
+                != exposure.casefold()
+            )
+            for study in studies
+        )
+        if not appended and not refreshed and not has_hierarchy_projections:
             # Consolidate duplicate audit entries from an interrupted/replayed
             # run without recomputing an unchanged meta-analysis.
             for path in cache_paths:
@@ -4665,6 +9363,11 @@ def apply_to_saved_results(output_dir: Path) -> dict[str, Any]:
                 cache["exposure"] = exposure
                 cache["cancer"] = cancer
                 cache["outcome"] = "Incidence"
+                cache["canonical_track"] = "chatgpt"
+                cache["screening_protocol_version"] = SCREENING_PROTOCOL_VERSION
+                cache["screening_models"] = {
+                    stage: model for stage, (_, model) in SCREENING_MODEL_CONFIG.items()
+                }
                 other_updates = [
                     update for update in cache.get("monthly_updates", [])
                     if not (
@@ -4692,34 +9395,60 @@ def apply_to_saved_results(output_dir: Path) -> dict[str, Any]:
             )
             continue
 
-        frame = pd.DataFrame(studies)
+        direct_studies = [
+            study
+            for study in studies
+            if not bool(study.get("hierarchy_inherited"))
+            and not bool(study.get("hierarchy_projection_unpooled"))
+            and str(study.get("direct_exposure") or exposure).casefold()
+            == exposure.casefold()
+        ]
+        frame = pd.DataFrame(direct_studies)
         for column in ("Effect Size", "Lower CI", "Upper CI", "SE", "Cases", "Sample Size", "Estimated Cases"):
             if column in frame:
                 frame[column] = pd.to_numeric(
                     frame[column].astype(str).str.replace(",", "", regex=False).str.strip(), errors="coerce"
                 )
-        result = meta_analysis.perform_meta_analysis(
-            frame,
-            cancer,
-            exposure,
-            outcome="Incidence",
-            exclude_meta=True,
-            df_all=frame,
-            screening_stats=source_cache.get("screening_stats") or {
-                "total_fetched": len(final_packet.get("results", [])),
-                "after_prefilter": len(final_packet.get("results", [])),
-                "llm_screened_in": sum(
-                    item.get("full_text_status")
-                    in {"INCLUDE_META", "ELIGIBLE_NOT_POOLABLE"}
-                    for item in final_packet.get("results", [])
+        screening_stats = dict(source_cache.get("screening_stats") or {
+            "total_fetched": len(final_packet.get("results", [])),
+            "after_prefilter": len(final_packet.get("results", [])),
+            "llm_screened_in": sum(
+                item.get("full_text_status")
+                in {"INCLUDE_META", "ELIGIBLE_NOT_POOLABLE"}
+                for item in final_packet.get("results", [])
+            ),
+            "llm_screened_out": sum(
+                item.get("full_text_status") == "EXCLUDE"
+                for item in final_packet.get("results", [])
+            ),
+            "extracted": len(direct_studies),
+        })
+        screening_stats["extracted"] = len(direct_studies)
+        if direct_studies:
+            result = meta_analysis.perform_meta_analysis(
+                frame,
+                cancer,
+                exposure,
+                outcome="Incidence",
+                exclude_meta=True,
+                df_all=frame,
+                screening_stats=screening_stats,
+            )
+        else:
+            result = {
+                "success": True,
+                "studies": [],
+                "summary_html": (
+                    "<p>Child-exposure evidence is displayed for hierarchy "
+                    "navigation but is not pooled into this parent exposure. "
+                    "No direct parent-exposure estimate is available.</p>"
                 ),
-                "llm_screened_out": sum(
-                    item.get("full_text_status") == "EXCLUDE"
-                    for item in final_packet.get("results", [])
-                ),
-                "extracted": len(studies),
-            },
-        )
+                "headline": None,
+                "screening_stats": {**screening_stats, "extracted": 0},
+                "plot_url": None,
+                "funnel_plot_url": None,
+                "baujat_plot_url": None,
+            }
         if not result.get("success"):
             raise RuntimeError(f"Meta-analysis rebuild failed for {exposure}/{cancer}: {result}")
         for path in cache_paths:
@@ -4732,6 +9461,11 @@ def apply_to_saved_results(output_dir: Path) -> dict[str, Any]:
             cache["exposure"] = exposure
             cache["cancer"] = cancer
             cache["outcome"] = "Incidence"
+            cache["canonical_track"] = "chatgpt"
+            cache["screening_protocol_version"] = SCREENING_PROTOCOL_VERSION
+            cache["screening_models"] = {
+                stage: model for stage, (_, model) in SCREENING_MODEL_CONFIG.items()
+            }
             cache["last_run"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
             all_added = sorted(recorded_added | set(appended))
             updates = [
@@ -4757,7 +9491,11 @@ def apply_to_saved_results(output_dir: Path) -> dict[str, Any]:
                 "status": "updated",
                 "added_pmids": sorted(recorded_added | set(appended)),
                 "refreshed_pmids": refreshed,
-                "studies_after": len(result.get("studies", [])),
+                "studies_after": len(studies),
+                "direct_studies_pooled": len(direct_studies),
+                "hierarchy_projections_displayed_unpooled": (
+                    len(studies) - len(direct_studies)
+                ),
                 "headline": result.get("headline"),
             }
         )
@@ -4765,6 +9503,1273 @@ def apply_to_saved_results(output_dir: Path) -> dict[str, Any]:
     save_json(output_dir / "applied_changes.json", json_compatible(packet))
     print(json.dumps(packet, indent=2, default=str))
     return packet
+
+
+def _restore_atomic_bytes(path: Path, payload: bytes) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".rollback.tmp")
+    temporary.write_bytes(payload)
+    temporary.replace(path)
+
+
+def apply_to_saved_results(output_dir: Path) -> dict[str, Any]:
+    """Validate first, then atomically roll back every touched JSON cache on error."""
+    final_packet = validate_final_screening(output_dir)
+    targets: set[Path] = {output_dir / "applied_changes.json"}
+    for item in final_packet.get("results", []):
+        if item.get("full_text_status") != "INCLUDE_META":
+            continue
+        direct = str(item.get("direct_exposure") or item.get("exposure") or "")
+        exposures = [direct, *(item.get("inherited_exposure_memberships") or [])]
+        for exposure in exposures:
+            targets.update(_canonical_cache_paths(str(exposure), str(item.get("cancer") or "")))
+    backups = {
+        path: path.read_bytes() if path.is_file() else None
+        for path in sorted(targets, key=str)
+    }
+    try:
+        packet = _apply_to_saved_results_nontransactional(output_dir)
+        sealed = {
+            **packet,
+            "schema_version": 2,
+            "semantic_contract_version": SEMANTIC_CONTRACT_VERSION,
+            "source_final_screening_sha256": artifact_sha256(
+                output_dir / "final_screening.json"
+            ),
+            "source_final_results_digest": final_packet.get("results_digest"),
+            "changes_digest": digest_json(packet.get("changes", [])),
+        }
+        sealed["packet_digest"] = digest_json(sealed)
+        save_json(output_dir / "applied_changes.json", json_compatible(sealed))
+        return sealed
+    except Exception:
+        for path, payload in backups.items():
+            if payload is None:
+                path.unlink(missing_ok=True)
+            else:
+                _restore_atomic_bytes(path, payload)
+        raise
+
+
+def _canonical_cache_paths(exposure: str, cancer: str) -> list[Path]:
+    safe_exposure = re.sub(
+        r"[^a-zA-Z0-9]+", "_", exposure.lower()
+    ).strip("_")
+    safe_cancer = re.sub(
+        r"[^a-zA-Z0-9]+", "_", cancer.lower()
+    ).strip("_")
+    return [
+        CACHE_DIR
+        / safe_exposure
+        / f"{safe_cancer}_incidence_true_{suffix}.json"
+        for suffix in ("all", "core")
+    ]
+
+
+def _replace_unsearched_parent_rows(
+    path: Path,
+    exposure: str,
+    cancer: str,
+    retained: list[dict[str, Any]],
+    removed: list[dict[str, Any]],
+    final_packet: dict[str, Any],
+) -> None:
+    """Preserve parent-direct rows while replacing revised child projections."""
+    import pandas as pd
+
+    sys.path.insert(0, str(REPO_ROOT))
+    import meta_analysis
+
+    cached = load_json(path, {}) if path.exists() else {}
+    if retained:
+        frame = pd.DataFrame(retained)
+        for column in (
+            "Effect Size", "Lower CI", "Upper CI", "SE", "Cases",
+            "Sample Size", "Estimated Cases",
+        ):
+            if column in frame:
+                frame[column] = pd.to_numeric(
+                    frame[column].astype(str).str.replace(",", "", regex=False).str.strip(),
+                    errors="coerce",
+                )
+        result = meta_analysis.perform_meta_analysis(
+            frame,
+            cancer,
+            exposure,
+            outcome="Incidence",
+            exclude_meta=True,
+            df_all=frame,
+            screening_stats=cached.get("screening_stats"),
+        )
+        if not result.get("success"):
+            raise RuntimeError(
+                f"Unsearched parent rebuild failed for {exposure}/{cancer}: {result}"
+            )
+        studies = result.get("studies")
+        if not isinstance(studies, list):
+            studies = retained
+    else:
+        studies = []
+        result = {
+            "summary_html": (
+                "<p>No studies remain after revised child memberships were rebuilt.</p>"
+            ),
+            "headline": None,
+            "screening_stats": cached.get("screening_stats") or {},
+            "plot_url": None,
+            "funnel_plot_url": None,
+            "baujat_plot_url": None,
+        }
+    cached.update(
+        {
+            "studies": studies,
+            "exposure": exposure,
+            "cancer": cancer,
+            "outcome": "Incidence",
+            "canonical_track": "chatgpt",
+            "screening_models": dict(final_packet["screening_models"]),
+            "screening_input_digests": dict(
+                final_packet["screening_input_digests"]
+            ),
+            "screening_protocol_version": final_packet["protocol_version"],
+            "authoritative_child_rollup_revision": {
+                "mode": "preserve_unsearched_parent_direct_rows",
+                "removed_inherited_rows": removed,
+            },
+        }
+    )
+    for key in (
+        "summary_html", "headline", "screening_stats", "plot_url",
+        "funnel_plot_url", "baujat_plot_url",
+    ):
+        cached[key] = result.get(key)
+    save_json(path, json_compatible(cached), indent=4, ensure_ascii=True)
+
+
+def _display_repo_path(path: Path) -> str:
+    try:
+        return str(path.relative_to(REPO_ROOT))
+    except ValueError:
+        return str(path)
+
+
+def _normalised_comparison(value: Any) -> str:
+    return re.sub(
+        r"[^a-z0-9]+", " ", str(value or "").casefold()
+    ).strip()
+
+
+def _direct_exposure(study: dict[str, Any], fallback: str) -> str:
+    return str(
+        study.get("direct_exposure")
+        or study.get("Direct Exposure")
+        or fallback
+    ).strip()
+
+
+def _source_record_id(
+    source: str,
+    cancer: str,
+    study: dict[str, Any],
+) -> str:
+    explicit = str(study.get("effect_record_id") or "").strip()
+    payload = {
+        "source": source,
+        "cancer": cancer,
+        "pmid": str(study.get("PMID") or ""),
+        "direct_exposure": _direct_exposure(study, source),
+        "effect_record_id": explicit,
+        "effect_type": str(study.get("Effect Type") or "").upper(),
+        "effect_size": study.get("Effect Size"),
+        "ci_lower": study.get("Lower CI"),
+        "ci_upper": study.get("Upper CI"),
+        "comparison": _normalised_comparison(
+            study.get("comparison_type")
+            or (study.get("extraction_supporting_text") or {}).get(
+                "exposure_definition"
+            )
+        ),
+    }
+    material = json.dumps(
+        payload,
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+        default=str,
+    )
+    return hashlib.sha256(material.encode("utf-8")).hexdigest()
+
+
+def included_reclassification_records() -> list[dict[str, Any]]:
+    """Use included source caches only to define the immutable PMID universe."""
+    records: dict[str, dict[str, Any]] = {}
+    for source in reclassification_targets():
+        for cancer in CANCER_QUERIES:
+            cache_path = next(
+                (
+                    path
+                    for path in _canonical_cache_paths(source, cancer)
+                    if path.exists()
+                ),
+                None,
+            )
+            if cache_path is None:
+                continue
+            cached = load_json(cache_path, {})
+            if not isinstance(cached, dict):
+                raise ValueError(
+                    f"Included cache {cache_path} must be an object"
+                )
+            legacy_lineage = {
+                "screening_protocol_version": cached.get(
+                    "screening_protocol_version"
+                ),
+                "screening_models": cached.get("screening_models"),
+                "canonical_track": cached.get("canonical_track"),
+            }
+            for study in cached.get("studies", []):
+                if not isinstance(study, dict):
+                    continue
+                pmid = str(study.get("PMID") or "").strip()
+                if not pmid or pmid.casefold() in {"none", "nan"}:
+                    continue
+                if (
+                    _direct_exposure(study, source).casefold()
+                    != source.casefold()
+                ):
+                    continue
+                record_id = _source_record_id(source, cancer, study)
+                records[record_id] = {
+                    "source_record_id": record_id,
+                    "source_exposure": source,
+                    "cancer": cancer,
+                    "outcome": "Incidence",
+                    "pmid": pmid,
+                    "source_study": study,
+                    "legacy_source_lineage": legacy_lineage,
+                }
+    return sorted(
+        records.values(),
+        key=lambda item: (
+            item["source_exposure"].casefold(),
+            item["cancer"].casefold(),
+            not item["pmid"].isdigit(),
+            int(item["pmid"])
+            if item["pmid"].isdigit()
+            else item["pmid"],
+            item["source_record_id"],
+        ),
+    )
+
+
+def _reclassification_context_metadata(
+    exposure: str,
+    source_exposures: set[str],
+    targets: Mapping[str, list[str]],
+) -> dict[str, Any]:
+    """Describe binding source/target roles for the screening prompts."""
+    target_for = sorted(
+        source
+        for source in source_exposures
+        if exposure in targets.get(source, [])
+    )
+    roles = []
+    if exposure in source_exposures:
+        roles.append("source")
+    if target_for:
+        roles.append("approved_target")
+    wording = {
+        "Fish oil": (
+            "Include this direct Fish oil context only when the article explicitly "
+            "uses fish-oil wording for the exposure; DHA/EPA-only wording is not Fish oil."
+        ),
+        "Omega-3 fatty acids": (
+            "Include this direct Omega-3 context only with explicit omega-3/n-3 family "
+            "wording; DHA-, EPA-, or other atomic-only wording belongs to the atomic "
+            "context and reaches Omega-3 only through post-screen hierarchy roll-up."
+        ),
+        "Tomato": (
+            "Include this direct Tomato context only with explicit tomato wording; "
+            "lycopene-only wording is not Tomato."
+        ),
+        "Lycopene": "Assess explicit lycopene wording as Lycopene, not Tomato.",
+        "Eicosapentaenoic acid": (
+            "Explicit EPA/eicosapentaenoic-acid wording may support this atomic target "
+            "without fish-oil or omega-3 family wording."
+        ),
+        "Docosahexaenoic acid": (
+            "Explicit DHA/docosahexaenoic-acid wording may support this atomic target "
+            "without fish-oil or omega-3 family wording."
+        ),
+    }.get(
+        exposure,
+        "Require article wording that directly supports this requested atomic exposure.",
+    )
+    return {
+        "reclassification_roles": roles,
+        "approved_target_for_sources": target_for,
+        "classification_instruction": wording,
+    }
+
+
+def discover_reclassification(
+    output_dir: Path,
+    force: bool = False,
+) -> dict[str, Any]:
+    """EFetch included PMIDs and create source/target contexts with ESearch=0."""
+    source_records = included_reclassification_records()
+    targets = reclassification_targets()
+    source_digest = hashlib.sha256(
+        json.dumps(
+            {"records": source_records, "targets": targets},
+            ensure_ascii=False,
+            sort_keys=True,
+            separators=(",", ":"),
+            default=str,
+        ).encode("utf-8")
+    ).hexdigest()
+    candidate_path = output_dir / "candidates.json"
+    existing = load_json(candidate_path, {})
+    if (
+        not force
+        and existing.get("run_mode") == "included_reclassification"
+        and existing.get("source_records_digest") == source_digest
+        and isinstance(existing.get("articles"), list)
+    ):
+        return existing
+
+    contexts_by_pmid: dict[str, set[tuple[str, str]]] = defaultdict(set)
+    for record in source_records:
+        source = record["source_exposure"]
+        cancer = record["cancer"]
+        contexts_by_pmid[record["pmid"]].add((source, cancer))
+        for target in targets[source]:
+            contexts_by_pmid[record["pmid"]].add((target, cancer))
+    pmids = sorted(
+        contexts_by_pmid,
+        key=lambda value: (
+            not value.isdigit(),
+            int(value) if value.isdigit() else value,
+        ),
+    )
+    started = time.time()
+    if pmids:
+        api_key_status = configure_entrez(validate_api_key=False)
+        articles, fetch_requests = entrez_fetch(pmids)
+        missing = sorted(set(pmids).difference(articles))
+        if missing:
+            raise RuntimeError(
+                "NCBI EFetch omitted included PMIDs; reclassification stopped: "
+                + ", ".join(missing)
+            )
+    else:
+        api_key_status, articles, fetch_requests = "not_required", {}, 0
+
+    combined = exposure_catalog("combined")
+    source_by_norm = {
+        name.casefold(): str(entry.get("catalog_source") or "current")
+        for name, entry in combined.items()
+    }
+    source_exposures_by_scope: dict[tuple[str, str], set[str]] = defaultdict(set)
+    for source_record in source_records:
+        source_exposures_by_scope[
+            (source_record["pmid"], source_record["cancer"])
+        ].add(source_record["source_exposure"])
+
+    candidate_records = []
+    for pmid in pmids:
+        record = dict(articles[pmid])
+        record["published_date"] = (
+            record.get("journal_publication_date")
+            or record.get("electronic_publication_date")
+            or record.get("published_date")
+            or "Unknown"
+        )
+        record["candidate_contexts"] = [
+            {
+                "exposure": exposure,
+                "cancer": cancer,
+                "outcome": "Incidence",
+                "catalog_source": source_by_norm.get(
+                    exposure.casefold(), "current"
+                ),
+                **_reclassification_context_metadata(
+                    exposure,
+                    source_exposures_by_scope[(pmid, cancer)],
+                    targets,
+                ),
+            }
+            for exposure, cancer in sorted(
+                contexts_by_pmid[pmid],
+                key=lambda item: (
+                    item[0].casefold(), item[1].casefold()
+                ),
+            )
+        ]
+        candidate_records.append(record)
+    revision_date = str(
+        revision_manifest().get("revision_date") or date.today()
+    )
+    listed = sorted(
+        {
+            context["exposure"]
+            for article in candidate_records
+            for context in article["candidate_contexts"]
+        },
+        key=str.casefold,
+    )
+    packet = {
+        "schema_version": 1,
+        "created_at": datetime.now().astimezone().isoformat(),
+        "run_mode": "included_reclassification",
+        "publication_date_start": None,
+        "publication_date_end": revision_date,
+        "selected_exposures": listed,
+        "catalog": "combined",
+        "revision_aware": True,
+        "source_records_digest": source_digest,
+        "cancer_types": list(CANCER_QUERIES),
+        "saved_contexts_omitted": 0,
+        "redundant_parent_contexts_omitted": 0,
+        "redundant_parent_context_omissions": [],
+        "ncbi_api_key_status": api_key_status,
+        "ncbi_requests": {
+            "esearch": 0,
+            "efetch": fetch_requests,
+            "total": fetch_requests,
+        },
+        "candidate_pmids": len(candidate_records),
+        "candidate_contexts": sum(
+            len(item["candidate_contexts"])
+            for item in candidate_records
+        ),
+        "included_source_effects": len(source_records),
+        "elapsed_seconds": round(time.time() - started, 1),
+        "reclassification_targets": targets,
+        "reclassification_source_records": source_records,
+        "articles": candidate_records,
+    }
+    save_json(candidate_path, packet)
+    return packet
+
+
+def _finite_float(value: Any) -> float | None:
+    try:
+        number = float(str(value).replace(",", "").strip())
+    except (TypeError, ValueError):
+        return None
+    return number if math.isfinite(number) else None
+
+
+def _close_reported_number(left: Any, right: Any) -> bool:
+    first, second = _finite_float(left), _finite_float(right)
+    return (
+        first is not None
+        and second is not None
+        and math.isclose(
+            first, second, rel_tol=1e-6, abs_tol=1e-8
+        )
+    )
+
+
+def _comparison_agrees(left: Any, right: Any) -> bool:
+    first = _normalised_comparison(left)
+    second = _normalised_comparison(right)
+    if not first or not second:
+        return False
+    if first in second or second in first:
+        return True
+    first_tokens, second_tokens = set(first.split()), set(second.split())
+    return (
+        len(first_tokens & second_tokens)
+        / max(1, len(first_tokens | second_tokens))
+        >= 0.5
+    )
+
+
+def _same_reported_effect(
+    source_study: dict[str, Any],
+    target_row: dict[str, Any],
+) -> bool:
+    source_type = str(
+        source_study.get("Effect Type") or ""
+    ).strip().upper()
+    target_type = str(
+        target_row.get("Effect Type") or ""
+    ).strip().upper()
+    if not source_type or source_type != target_type:
+        return False
+    if not all(
+        _close_reported_number(
+            source_study.get(field), target_row.get(field)
+        )
+        for field in ("Effect Size", "Lower CI", "Upper CI")
+    ):
+        return False
+    source_comparison = source_study.get("comparison_type") or (
+        source_study.get("extraction_supporting_text") or {}
+    ).get("exposure_definition")
+    target_comparison = target_row.get("comparison_type") or (
+        target_row.get("extraction_supporting_text") or {}
+    ).get("exposure_definition")
+    return _comparison_agrees(source_comparison, target_comparison)
+
+
+def _target_effect_is_persisted(
+    target: str,
+    cancer: str,
+    target_item: dict[str, Any],
+) -> bool:
+    expected = study_row(target_item)
+    pmid = str(expected.get("PMID") or "")
+    for path in _canonical_cache_paths(target, cancer):
+        if not path.exists():
+            continue
+        for study in load_json(path, {}).get("studies", []):
+            if (
+                str(study.get("PMID") or "") == pmid
+                and _direct_exposure(study, target).casefold()
+                == target.casefold()
+                and _same_reported_effect(expected, study)
+            ):
+                return True
+    return False
+
+
+def _validate_reclassification_final_lineage(
+    output_dir: Path,
+    final_packet: dict[str, Any],
+) -> None:
+    expected_models = {
+        stage: configured_screening_model(stage)
+        for stage in ("first", "second", "full_text")
+    }
+    lineage = validate_abstract_screen_lineage(output_dir)
+    second_packet = lineage["second_packet"]
+    expected_full_contexts: dict[str, dict[str, Any]] = {}
+    included_contexts: set[str] = set()
+    for item in second_packet.get("results", []):
+        context = str(item.get("context_id") or "")
+        if item.get("eligibility") == "INCLUDE":
+            included_contexts.add(context)
+        recomputed_gate = requires_full_text(
+            str(item.get("eligibility") or ""),
+            item.get("extraction"),
+            item.get("jbi"),
+            bool(item.get("abstract_sufficient_for_meta")),
+            bool(item.get("exposure_classification_ambiguous")),
+        )
+        if bool(item.get("needs_full_text")) != recomputed_gate:
+            raise RuntimeError(
+                f"Second-screen full-text gate is stale or tampered for {context}"
+            )
+        if recomputed_gate and item.get("pmcid"):
+            expected_full_contexts[context] = item
+
+    full_path = output_dir / "full_text_review.json"
+    full_packet = load_json(full_path, {})
+    if not screen_packet_is_reusable(full_packet, "full_text"):
+        raise RuntimeError(
+            "Reclassification full_text packet has stale model/protocol lineage"
+        )
+    full_results = full_packet.get("results", [])
+    actual_full_contexts = {
+        str(item.get("context_id") or ""): item for item in full_results
+    }
+    if (
+        len(actual_full_contexts) != len(full_results)
+        or set(actual_full_contexts) != set(expected_full_contexts)
+    ):
+        raise RuntimeError(
+            "Conditional Luna full-text contexts do not match the exact Sol post-Wald gate"
+        )
+    for context, item in actual_full_contexts.items():
+        expected = expected_full_contexts[context]
+        if (
+            item.get("pmc_source_status") != "full_text"
+            or item.get("manual_adjudication")
+            or str(item.get("pmcid") or "") != str(expected.get("pmcid") or "")
+        ):
+            raise RuntimeError(
+                f"Conditional Luna review lacks verified PMC lineage for {context}"
+            )
+    usage = full_packet.get("usage") or {}
+    if expected_full_contexts and int(usage.get("calls") or 0) <= 0:
+        raise RuntimeError(
+            "Conditional Luna gate contexts have no recorded model call"
+        )
+
+    expected_requirements = full_text_source_requirements(
+        expected_full_contexts.values()
+    )
+    expected_identities = full_text_source_identities(
+        lineage["candidates_packet"], expected_full_contexts.values()
+    )
+    expected_sources = full_text_source_manifest(
+        output_dir / "full_text",
+        expected_requirements,
+        expected_identities=expected_identities,
+    )
+    if expected_sources is None:
+        raise RuntimeError("A required conditional-Luna PMC artifact is missing")
+    source_manifest = expected_sources[1]
+    if any(
+        item.get("status") != "full_text"
+        for item in source_manifest.values()
+    ):
+        raise RuntimeError(
+            "A conditional-Luna source artifact is not verified full PMC text"
+        )
+    expected_full_input = stage_input_digest(
+        "full_text",
+        expected_models["full_text"],
+        {
+            "second_screen_sha256": lineage["second_screen_sha256"],
+            "source_manifest": source_manifest,
+        },
+    )
+    if (
+        full_packet.get("input_digest") != expected_full_input
+        or full_packet.get("source_second_screen_sha256")
+        != lineage["second_screen_sha256"]
+        or full_packet.get("source_manifest") != source_manifest
+    ):
+        raise RuntimeError(
+            "Full-text packet is not bound to the exact Sol artifact and PMC texts"
+        )
+
+    final_results = final_packet.get("results", [])
+    final_contexts = {
+        str(item.get("context_id") or ""): item for item in final_results
+    }
+    if (
+        len(final_contexts) != len(final_results)
+        or set(final_contexts) != included_contexts
+    ):
+        raise RuntimeError(
+            "Final packet does not contain one disposition for every Sol-included context"
+        )
+    for context in expected_full_contexts:
+        if final_contexts[context].get("pmc_source_status") != "full_text":
+            raise RuntimeError(
+                f"Final disposition bypasses conditional Luna PMC review for {context}"
+            )
+
+    expected_digests = {
+        "first": lineage["first_screen_sha256"],
+        "second": lineage["second_screen_sha256"],
+        "full_text": artifact_sha256(full_path),
+    }
+    if (
+        final_packet.get("canonical_track") != "chatgpt"
+        or final_packet.get("protocol_version")
+        != SCREENING_PROTOCOL_VERSION
+        or final_packet.get("screening_models") != expected_models
+        or final_packet.get("screening_input_digests")
+        != expected_digests
+    ):
+        raise RuntimeError(
+            "Reclassification final packet has stale model/protocol lineage"
+        )
+
+
+def _rebuild_reclassified_source_cache(
+    path: Path,
+    source: str,
+    cancer: str,
+    retained: list[dict[str, Any]],
+    removed_record_ids: list[str],
+    final_packet: dict[str, Any],
+) -> None:
+    import pandas as pd
+
+    sys.path.insert(0, str(REPO_ROOT))
+    import meta_analysis
+
+    cache = load_json(path, {})
+    cache["studies"] = retained
+    cache["exposure"] = source
+    cache["cancer"] = cancer
+    cache["outcome"] = "Incidence"
+    cache["canonical_track"] = "chatgpt"
+    cache["screening_models"] = dict(
+        final_packet["screening_models"]
+    )
+    cache["screening_input_digests"] = dict(
+        final_packet["screening_input_digests"]
+    )
+    cache["screening_protocol_version"] = final_packet[
+        "protocol_version"
+    ]
+    cache.setdefault("reclassification_updates", []).append(
+        {
+            "revision_date": revision_manifest().get("revision_date"),
+            "removed_source_record_ids": sorted(
+                removed_record_ids
+            ),
+            "rule": "target_persisted_before_source_removal",
+        }
+    )
+    if retained:
+        import pandas as pd
+
+        frame = pd.DataFrame(retained)
+        for column in (
+            "Effect Size", "Lower CI", "Upper CI", "SE", "Cases",
+            "Sample Size", "Estimated Cases",
+        ):
+            if column in frame:
+                frame[column] = pd.to_numeric(
+                    frame[column], errors="coerce"
+                )
+        result = meta_analysis.perform_meta_analysis(
+            frame,
+            cancer,
+            source,
+            outcome="Incidence",
+            exclude_meta=True,
+            df_all=frame,
+            screening_stats=cache.get("screening_stats"),
+        )
+        if not result.get("success"):
+            raise RuntimeError(
+                f"Source-cache rebuild failed for {source}/{cancer}: "
+                f"{result}"
+            )
+        for key in (
+            "summary_html", "headline", "screening_stats", "plot_url",
+            "funnel_plot_url", "baujat_plot_url",
+        ):
+            cache[key] = result.get(key)
+    else:
+        cache.update(
+            {
+                "summary_html": (
+                    "<p>No directly included studies remain after audited "
+                    "exposure reclassification.</p>"
+                ),
+                "headline": None,
+                "plot_url": None,
+                "funnel_plot_url": None,
+                "baujat_plot_url": None,
+            }
+        )
+    save_json(
+        path, json_compatible(cache), indent=4, ensure_ascii=True
+    )
+
+
+def apply_reclassification_results(
+    output_dir: Path,
+) -> dict[str, Any]:
+    """Write targets first and remove only a verified identical source effect."""
+    candidates = load_json(output_dir / "candidates.json", {})
+    if candidates.get("run_mode") != "included_reclassification":
+        raise RuntimeError(
+            "Reclassification apply requires an included-only candidate packet"
+        )
+    final_packet = load_json(output_dir / "final_screening.json", {})
+    _validate_reclassification_final_lineage(output_dir, final_packet)
+
+    target_apply = apply_to_saved_results(output_dir)
+    result_by_context = {
+        str(item.get("context_id") or ""): item
+        for item in final_packet.get("results", [])
+    }
+    removal_ids: dict[tuple[str, str], set[str]] = defaultdict(set)
+    audit_records = []
+    for record in (
+        candidates.get("reclassification_source_records") or []
+    ):
+        source = str(record["source_exposure"])
+        cancer = str(record["cancer"])
+        pmid = str(record["pmid"])
+        source_result = result_by_context.get(
+            context_id(pmid, source, cancer)
+        )
+        base = {
+            "source_record_id": record["source_record_id"],
+            "pmid": pmid,
+            "source_exposure": source,
+            "cancer": cancer,
+            "source_final_status": (
+                source_result.get("full_text_status")
+                if source_result
+                else "MISSING"
+            ),
+            "source_screen_reason": (
+                source_result.get("reason")
+                if source_result
+                else "The source screening context is missing."
+            ),
+        }
+        if (
+            source_result
+            and source_result.get("full_text_status")
+            == "INCLUDE_META"
+        ):
+            audit_records.append(
+                {
+                    **base,
+                    "action": "retained_source_reaffirmed",
+                    "accepted_targets": [],
+                    "reason": (
+                        "Fresh Luna-Sol-Luna screening reaffirmed explicit "
+                        "source wording."
+                    ),
+                }
+            )
+            continue
+        matched = []
+        for target in candidates[
+            "reclassification_targets"
+        ].get(source, []):
+            target_result = result_by_context.get(
+                context_id(pmid, target, cancer)
+            )
+            if (
+                target_result
+                and target_result.get("full_text_status")
+                == "INCLUDE_META"
+                and _same_reported_effect(
+                    record["source_study"],
+                    study_row(target_result),
+                )
+            ):
+                matched.append((target, target_result))
+        if not matched:
+            audit_records.append(
+                {
+                    **base,
+                    "action": "retained_for_adjudication",
+                    "accepted_targets": [],
+                    "reason": (
+                        "No accepted target matched the same PMID, effect, "
+                        "CI, effect type, and comparison."
+                    ),
+                }
+            )
+            continue
+        persisted = [
+            target
+            for target, target_result in matched
+            if _target_effect_is_persisted(
+                target, cancer, target_result
+            )
+        ]
+        if not persisted:
+            audit_records.append(
+                {
+                    **base,
+                    "action": "retained_for_adjudication",
+                    "accepted_targets": [
+                        target for target, _ in matched
+                    ],
+                    "reason": (
+                        "Matching target screening passed, but the same "
+                        "target effect was not verified in cache; source "
+                        "retained."
+                    ),
+                }
+            )
+            continue
+        removal_ids[(source, cancer)].add(
+            record["source_record_id"]
+        )
+        audit_records.append(
+            {
+                **base,
+                "action": "moved_to_verified_targets",
+                "accepted_targets": persisted,
+                "reason": (
+                    "Same PMID/effect was accepted and verified in target "
+                    "before source removal."
+                ),
+            }
+        )
+
+    originals: dict[Path, dict[str, Any]] = {}
+    planned = []
+    for (source, cancer), identifiers in sorted(
+        removal_ids.items()
+    ):
+        for path in _canonical_cache_paths(source, cancer):
+            if not path.exists():
+                continue
+            cached = load_json(path, {})
+            retained, removed = [], []
+            for study in cached.get("studies", []):
+                record_id = _source_record_id(
+                    source, cancer, study
+                )
+                if (
+                    _direct_exposure(
+                        study, source
+                    ).casefold() == source.casefold()
+                    and record_id in identifiers
+                ):
+                    removed.append(record_id)
+                else:
+                    retained.append(study)
+            if removed:
+                originals[path] = cached
+                planned.append(
+                    (path, source, cancer, retained, removed)
+                )
+    cache_changes = []
+    try:
+        for path, source, cancer, retained, removed in planned:
+            _rebuild_reclassified_source_cache(
+                path,
+                source,
+                cancer,
+                retained,
+                removed,
+                final_packet,
+            )
+            cache_changes.append(
+                {
+                    "cache": _display_repo_path(path),
+                    "removed_source_record_ids": sorted(removed),
+                    "studies_after": len(retained),
+                }
+            )
+    except Exception:
+        for path, original in originals.items():
+            save_json(
+                path, original, indent=4, ensure_ascii=True
+            )
+        raise
+
+    packet = {
+        "schema_version": 1,
+        "created_at": datetime.now().astimezone().isoformat(),
+        "run_mode": "included_reclassification",
+        "transaction_rule": (
+            "target_persisted_before_source_removal"
+        ),
+        "target_apply": target_apply,
+        "records": audit_records,
+        "cache_changes": cache_changes,
+        "moved_source_effects": sum(
+            item["action"] == "moved_to_verified_targets"
+            for item in audit_records
+        ),
+        "retained_source_effects": sum(
+            item["action"] != "moved_to_verified_targets"
+            for item in audit_records
+        ),
+    }
+    save_json(
+        output_dir / "reclassification_applied_changes.json",
+        json_compatible(packet),
+    )
+    return packet
+
+
+def apply_revision_authoritative_results(
+    output_dir: Path,
+) -> dict[str, Any]:
+    """Replace every searched direct cache, including zero-inclusion scopes."""
+    candidates = load_json(output_dir / "candidates.json", {})
+    final_packet = load_json(output_dir / "final_screening.json", {})
+    exclusions = load_json(output_dir / "exclusions.json", {})
+    if candidates.get("run_mode") == "included_reclassification":
+        raise RuntimeError(
+            "Authoritative revision apply cannot consume an included-only "
+            "reclassification packet"
+        )
+    if not candidates.get("revision_aware"):
+        raise RuntimeError(
+            "Authoritative revision apply requires a revision-aware packet"
+        )
+
+    required_models = {
+        "first": "gpt-5.6-luna",
+        "second": "gpt-5.6-sol",
+        "full_text": "gpt-5.6-luna",
+    }
+    _validate_reclassification_final_lineage(output_dir, final_packet)
+    if final_packet.get("screening_models") != required_models:
+        raise RuntimeError(
+            "Authoritative revision apply requires the approved "
+            "gpt-5.6 Luna/Sol/Luna model sequence"
+        )
+
+    expected_context_ids = {
+        context_id(str(article.get("pmid") or ""), item["exposure"], item["cancer"])
+        for article in candidates.get("articles", [])
+        for item in article.get("candidate_contexts", [])
+    }
+    final_by_context = {
+        str(item.get("context_id") or ""): item
+        for item in final_packet.get("results", [])
+        if str(item.get("context_id") or "")
+    }
+    exclusion_by_context = {
+        str(item.get("context_id") or ""): item
+        for item in exclusions.get("records", [])
+        if str(item.get("context_id") or "")
+    }
+    disposition_by_context = dict(exclusion_by_context)
+    disposition_by_context.update(final_by_context)
+    if set(disposition_by_context) != expected_context_ids:
+        missing = sorted(expected_context_ids.difference(disposition_by_context))
+        unexpected = sorted(set(disposition_by_context).difference(expected_context_ids))
+        raise RuntimeError(
+            "Authoritative revision apply requires one terminal disposition per "
+            f"candidate context; missing={missing}, unexpected={unexpected}"
+        )
+
+    selected_exposures = [
+        str(value) for value in candidates.get("selected_exposures", [])
+    ]
+    selected_norms = {value.casefold() for value in selected_exposures}
+    cancers = [str(value) for value in candidates.get("cancer_types", [])]
+    hierarchy = exposure_hierarchy()
+    unsearched_parent_scopes = {
+        (parent, cancer)
+        for child in selected_exposures
+        for parent in hierarchy_ancestors(child, hierarchy)
+        if parent.casefold() not in selected_norms
+        for cancer in cancers
+    }
+    omissions = candidates.get("redundant_parent_context_omissions") or []
+    omission_by_context = {
+        (
+            str(item.get("pmid") or ""),
+            str(
+                (item.get("omitted_context") or {}).get("exposure")
+                or item.get("omitted_parent_exposure")
+                or ""
+            ).casefold(),
+            str((item.get("omitted_context") or {}).get("cancer") or "").casefold(),
+        ): item
+        for item in omissions
+    }
+
+    removal_audit: list[dict[str, Any]] = []
+    mutation_scopes = {
+        (exposure, cancer)
+        for exposure in selected_exposures
+        for cancer in cancers
+    }
+    mutation_scopes.update(unsearched_parent_scopes)
+    for item in final_packet.get("results", []):
+        if item.get("full_text_status") != "INCLUDE_META":
+            continue
+        direct = str(item.get("direct_exposure") or item.get("exposure") or "")
+        cancer = str(item.get("cancer") or "")
+        mutation_scopes.add((direct, cancer))
+        mutation_scopes.update(
+            (str(parent), cancer)
+            for parent in item.get("inherited_exposure_memberships") or []
+        )
+    mutation_paths = {
+        path
+        for exposure, cancer in mutation_scopes
+        if exposure and cancer
+        for path in _canonical_cache_paths(exposure, cancer)
+    }
+    originals = {
+        path: load_json(path, {}) if path.exists() else None
+        for path in mutation_paths
+    }
+
+    for exposure in selected_exposures:
+        for cancer in cancers:
+            for path in _canonical_cache_paths(exposure, cancer):
+                cached = load_json(path, {}) if path.exists() else {}
+                for study in cached.get("studies", []):
+                    if not isinstance(study, dict):
+                        continue
+                    pmid = str(study.get("PMID") or "").strip()
+                    direct = _direct_exposure(study, exposure)
+                    record = {
+                        "cache": _display_repo_path(path),
+                        "pmid": pmid,
+                        "source_exposure": exposure,
+                        "direct_exposure": direct,
+                        "cancer": cancer,
+                        "source_record_id": _source_record_id(exposure, cancer, study),
+                    }
+                    if direct.casefold() != exposure.casefold():
+                        removal_audit.append(
+                            {
+                                **record,
+                                "disposition": "prior_hierarchy_projection_rebuilt",
+                                "reason": (
+                                    "The prior inherited parent projection is recreated "
+                                    "only from freshly accepted child evidence after "
+                                    "direct screening."
+                                ),
+                            }
+                        )
+                        continue
+                    cid = context_id(pmid, exposure, cancer)
+                    disposition = disposition_by_context.get(cid)
+                    if disposition is not None:
+                        removal_audit.append(
+                            {
+                                **record,
+                                "disposition": str(
+                                    disposition.get("full_text_status")
+                                    or disposition.get("disposition")
+                                    or "EXCLUDED_FROM_CONTEXT"
+                                ),
+                                "reason": str(
+                                    disposition.get("reason")
+                                    or "Fresh screening supplied a terminal disposition."
+                                ),
+                            }
+                        )
+                        continue
+                    omission = omission_by_context.get(
+                        (pmid, exposure.casefold(), cancer.casefold())
+                    )
+                    if omission is not None:
+                        child_ids = [
+                            context_id(pmid, child["exposure"], child["cancer"])
+                            for child in omission.get("child_contexts", [])
+                        ]
+                        if child_ids and all(
+                            child_id in disposition_by_context for child_id in child_ids
+                        ):
+                            removal_audit.append(
+                                {
+                                    **record,
+                                    "disposition": "redundant_parent_context_omitted",
+                                    "reason": str(omission.get("reason") or ""),
+                                    "child_context_ids": child_ids,
+                                }
+                            )
+                            continue
+                    raise RuntimeError(
+                        "Fail-closed authoritative revision: saved row lacks a "
+                        f"terminal disposition ({exposure}/{cancer}/PMID {pmid})"
+                    )
+
+    revision_date = revision_manifest().get("revision_date")
+    digests = dict(final_packet.get("screening_input_digests") or {})
+    parent_rollup_audit: list[dict[str, Any]] = []
+    try:
+        for parent, cancer in sorted(unsearched_parent_scopes):
+            for path in _canonical_cache_paths(parent, cancer):
+                if not path.exists():
+                    continue
+                cached = load_json(path, {})
+                retained, removed_rows = [], []
+                for study in cached.get("studies", []):
+                    direct = _direct_exposure(study, parent)
+                    if direct.casefold() in selected_norms:
+                        removed_rows.append(study)
+                    else:
+                        retained.append(study)
+                if not removed_rows:
+                    continue
+                removed_audit = [
+                    {
+                        "pmid": str(study.get("PMID") or ""),
+                        "parent_exposure": parent,
+                        "direct_exposure": _direct_exposure(study, parent),
+                        "cancer": cancer,
+                        "reason": (
+                            "Replaced an inherited row from an authoritatively "
+                            "rescreened child while preserving unsearched parent-direct rows."
+                        ),
+                    }
+                    for study in removed_rows
+                ]
+                _replace_unsearched_parent_rows(
+                    path,
+                    parent,
+                    cancer,
+                    retained,
+                    removed_audit,
+                    final_packet,
+                )
+                parent_rollup_audit.extend(removed_audit)
+        for exposure in selected_exposures:
+            for cancer in cancers:
+                scoped_audit = [
+                    item
+                    for item in removal_audit
+                    if item["source_exposure"].casefold() == exposure.casefold()
+                    and item["cancer"].casefold() == cancer.casefold()
+                ]
+                for path in _canonical_cache_paths(exposure, cancer):
+                    cached = load_json(path, {}) if path.exists() else {}
+                    cached.update(
+                        {
+                            "studies": [],
+                            "exposure": exposure,
+                            "cancer": cancer,
+                            "outcome": "Incidence",
+                            "summary_html": (
+                                "<p>No studies were retained by the authoritative "
+                                "revision rescreen.</p>"
+                            ),
+                            "headline": None,
+                            "screening_stats": {
+                                "total_fetched": 0,
+                                "after_prefilter": 0,
+                                "llm_screened_in": 0,
+                                "llm_screened_out": 0,
+                                "extracted": 0,
+                            },
+                            "plot_url": None,
+                            "funnel_plot_url": None,
+                            "baujat_plot_url": None,
+                            "canonical_track": "chatgpt",
+                            "screening_models": dict(required_models),
+                            "screening_input_digests": digests,
+                            "screening_protocol_version": final_packet[
+                                "protocol_version"
+                            ],
+                            "authoritative_revision": {
+                                "revision_date": revision_date,
+                                "mode": "all_history_replace",
+                                "zero_inclusion_cache_created": True,
+                                "prior_row_dispositions": scoped_audit,
+                            },
+                        }
+                    )
+                    save_json(
+                        path, json_compatible(cached), indent=4, ensure_ascii=True
+                    )
+        merged = apply_to_saved_results(output_dir)
+    except Exception:
+        for path, original in originals.items():
+            if original is None:
+                path.unlink(missing_ok=True)
+            else:
+                save_json(path, original, indent=4, ensure_ascii=True)
+        raise
+
+    packet = {
+        **merged,
+        "run_mode": "authoritative_revision_rebuild",
+        "revision_date": revision_date,
+        "transaction_rule": "prevalidate_all_old_rows_then_replace_or_rollback",
+        "authoritatively_replaced_scopes": len(selected_exposures) * len(cancers),
+        "prior_row_dispositions": removal_audit,
+        "unsearched_parent_inherited_row_replacements": parent_rollup_audit,
+    }
+    save_json(
+        output_dir / "revision_authoritative_rebuild.json",
+        json_compatible(packet),
+    )
+    save_json(output_dir / "applied_changes.json", json_compatible(packet))
+    return packet
+
+
+def apply_screened_results(output_dir: Path) -> dict[str, Any]:
+    candidates = load_json(output_dir / "candidates.json", {})
+    if candidates.get("run_mode") == "included_reclassification":
+        return apply_reclassification_results(output_dir)
+    if candidates.get("revision_aware"):
+        return apply_revision_authoritative_results(output_dir)
+    return apply_to_saved_results(output_dir)
 
 
 def _live_stage_usage(
@@ -4989,6 +10994,55 @@ def write_run_cost_report(
             continue
         _write_cost_text(destination, content)
         written.add(resolved)
+
+    additional_names = list(additional_exposure_catalog())
+    additional_lines = [
+        "MetaGut additional-exposure screening API use and cost",
+        "======================================================",
+        f"Window: {candidates.get('publication_date_start')} through {candidates.get('publication_date_end')}",
+        "Models: gpt-5.6-luna -> gpt-5.6-sol -> conditional PMCID gpt-5.6-luna",
+        "Only exposures declared in data/additionalExposure.json are included.",
+        "",
+        "Exposure\tLuna calls\tLuna input\tLuna cached input\tLuna output\tLuna USD\t"
+        "Sol calls\tSol input\tSol cached input\tSol output\tSol USD\tTotal USD",
+    ]
+    for exposure in additional_names:
+        buckets = by_exposure.get(
+            exposure,
+            {"Luna": blank_totals(), "Sol": blank_totals()},
+        )
+        luna, sol = buckets["Luna"], buckets["Sol"]
+        additional_lines.append(
+            "\t".join(
+                (
+                    exposure,
+                    str(luna["calls"]),
+                    str(luna["input_tokens"]),
+                    str(luna["cached_input_tokens"]),
+                    str(luna["output_tokens"]),
+                    f"{float(luna['cost_usd']):.9f}",
+                    str(sol["calls"]),
+                    str(sol["input_tokens"]),
+                    str(sol["cached_input_tokens"]),
+                    str(sol["output_tokens"]),
+                    f"{float(sol['cost_usd']):.9f}",
+                    f"{float(luna['cost_usd']) + float(sol['cost_usd']):.9f}",
+                )
+            )
+        )
+    additional_content = "\n".join(additional_lines) + "\n"
+    additional_destinations = (
+        ADDITIONAL_EXPOSURE_COST_FILE,
+        output_dir / "additionalExposureCost.txt",
+        report_dir / "additionalExposureCost.txt",
+    )
+    written_additional: set[Path] = set()
+    for destination in additional_destinations:
+        resolved = destination.resolve()
+        if resolved in written_additional:
+            continue
+        _write_cost_text(destination, additional_content)
+        written_additional.add(resolved)
     return path
 
 
@@ -4997,7 +11051,39 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--start-date")
     parser.add_argument("--end-date")
     parser.add_argument("--previous-month", action="store_true")
+    parser.add_argument(
+        "--all-history",
+        action="store_true",
+        help="search without a lower publication-date bound through END_DATE (or today)",
+    )
     parser.add_argument("--output-dir", type=Path)
+    parser.add_argument(
+        "--catalog",
+        choices=("current", "additional", "combined"),
+        default="current",
+        help="choose current, additionalExposure.json, or the collision-checked union",
+    )
+    parser.add_argument(
+        "--revision-aware",
+        action="store_true",
+        help=(
+            "search only modified current exposures named by the revision manifest "
+            "plus every additionalExposure.json entry"
+        ),
+    )
+    parser.add_argument(
+        "--revision-reclassification",
+        action="store_true",
+        help=(
+            "screen only already-included narrowed-source PMIDs against "
+            "declared targets, with zero PubMed ESearch"
+        ),
+    )
+    parser.add_argument(
+        "--revision-manifest",
+        type=Path,
+        default=EXPOSURE_REVISION_FILE,
+    )
     parser.add_argument(
         "--exposure",
         dest="exposures",
@@ -5008,10 +11094,20 @@ def parse_args() -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "--rollup-vitamin-k",
+        action="store_true",
+        help=(
+            "deprecated compatibility flag; subtype hierarchy is now applied only "
+            "after direct screening and never creates parent model contexts"
+        ),
+    )
+    parser.add_argument(
         "--stage",
         choices=(
-            "discover", "refresh-metadata", "first-screen", "second-screen",
-            "report", "full-text", "finalize", "apply", "cost-report", "all",
+            "discover", "refresh-metadata", "first-screen",
+            "prepare-second-screen", "second-screen",
+            "report", "full-text", "finalize", "apply", "cost-report",
+            "reclassification-review", "all",
         ),
         default="discover",
     )
@@ -5032,16 +11128,84 @@ def parse_args() -> argparse.Namespace:
         help="write human-readable reports under REPORT_DIR/YYYY-MM-DD_YYYY-MM-DD",
     )
     args = parser.parse_args()
+    if args.stage == "reclassification-review":
+        if args.output_dir is None:
+            args.output_dir = DATA_DIR / "exposure_reclassification_review"
+        return args
+    if args.revision_reclassification:
+        conflicts = (
+            args.start_date
+            or args.end_date
+            or args.previous_month
+            or args.all_history
+            or args.revision_aware
+            or args.exposures
+            or args.catalog != "current"
+            or args.rollup_vitamin_k
+        )
+        if conflicts:
+            parser.error(
+                "--revision-reclassification cannot be combined with date, "
+                "catalog, exposure, hierarchy, or --revision-aware options"
+            )
+        revision_date = str(
+            revision_manifest(args.revision_manifest).get(
+                "revision_date"
+            )
+            or ""
+        )
+        try:
+            date.fromisoformat(revision_date)
+        except ValueError:
+            parser.error(
+                "revision manifest requires an ISO revision_date"
+            )
+        args.start_date = None
+        args.end_date = revision_date
+    if args.previous_month and args.all_history:
+        parser.error("--previous-month and --all-history are mutually exclusive")
     if args.previous_month:
         args.start_date, args.end_date = previous_month()
-    if not args.start_date or not args.end_date:
+    if args.all_history:
+        args.start_date = None
+        args.end_date = args.end_date or date.today().isoformat()
+    if args.revision_aware and not args.all_history:
+        parser.error(
+            "--revision-aware requires --all-history; partial-date "
+            "revision discovery is forbidden"
+        )
+    if (
+        not args.revision_reclassification
+        and (
+            not args.end_date
+            or (args.start_date is None and not args.all_history)
+        )
+    ):
         parser.error("provide --start-date and --end-date, or use --previous-month")
     if args.batch_size is not None and args.batch_size < 1:
         parser.error("--batch-size must be at least 1")
     if args.output_dir is None:
-        args.output_dir = DATA_DIR / "monthly_updates" / f"{args.start_date}_{args.end_date}"
+        subdir = (
+            f"included_reclassification_{args.end_date}"
+            if args.revision_reclassification
+            else (
+                f"all_history_through_{args.end_date}"
+                if args.all_history
+                else f"{args.start_date}_{args.end_date}"
+            )
+        )
+        args.output_dir = DATA_DIR / "monthly_updates" / subdir
     if args.monthly_report_subdir:
-        args.report_dir = args.report_dir / f"{args.start_date}_{args.end_date}"
+        subdir = (
+            f"included_reclassification_{args.end_date}"
+            if args.revision_reclassification
+            else (
+                f"all_history_through_{args.end_date}"
+                if args.all_history
+                else f"{args.start_date}_{args.end_date}"
+            )
+        )
+        args.report_dir = args.report_dir / subdir
     return args
 
 
@@ -5050,12 +11214,21 @@ def main() -> int:
     first_batch_size = args.batch_size or FIRST_SCREEN_DEFAULT_BATCH_SIZE
     second_batch_size = args.batch_size or SECOND_SCREEN_DEFAULT_BATCH_SIZE
     if args.stage == "all":
-        discover(
-            args.start_date,
-            args.end_date,
-            args.output_dir,
-            requested_exposures=args.exposures,
-        )
+        if args.revision_reclassification:
+            discover_reclassification(
+                args.output_dir, force=args.force
+            )
+        else:
+            discover(
+                args.start_date,
+                args.end_date,
+                args.output_dir,
+                requested_exposures=args.exposures,
+                rollup_vitamin_k=args.rollup_vitamin_k,
+                catalog=args.catalog,
+                revision_aware=args.revision_aware,
+                revision_file=args.revision_manifest,
+            )
         first_screen(args.output_dir, batch_size=first_batch_size, force=args.force)
         second_screen(args.output_dir, batch_size=second_batch_size, force=args.force)
         # Preserve the requested pre-retrieval report before any full-text or
@@ -5063,19 +11236,30 @@ def main() -> int:
         write_reports(args.output_dir, args.report_dir)
         full_text_review(args.output_dir, force=args.force)
         finalize_evidence(args.output_dir, args.report_dir)
-        apply_to_saved_results(args.output_dir)
+        apply_screened_results(args.output_dir)
         write_run_cost_report(args.output_dir, args.report_dir)
     elif args.stage == "discover":
-        discover(
-            args.start_date,
-            args.end_date,
-            args.output_dir,
-            requested_exposures=args.exposures,
-        )
+        if args.revision_reclassification:
+            discover_reclassification(
+                args.output_dir, force=args.force
+            )
+        else:
+            discover(
+                args.start_date,
+                args.end_date,
+                args.output_dir,
+                requested_exposures=args.exposures,
+                rollup_vitamin_k=args.rollup_vitamin_k,
+                catalog=args.catalog,
+                revision_aware=args.revision_aware,
+                revision_file=args.revision_manifest,
+            )
     elif args.stage == "refresh-metadata":
         refresh_candidate_metadata(args.output_dir)
     elif args.stage == "first-screen":
         first_screen(args.output_dir, batch_size=first_batch_size, force=args.force)
+    elif args.stage == "prepare-second-screen":
+        prepare_second_screen_responses_migration(args.output_dir)
     elif args.stage == "second-screen":
         second_screen(args.output_dir, batch_size=second_batch_size, force=args.force)
     elif args.stage == "report":
@@ -5085,9 +11269,21 @@ def main() -> int:
     elif args.stage == "finalize":
         finalize_evidence(args.output_dir, args.report_dir)
     elif args.stage == "apply":
-        apply_to_saved_results(args.output_dir)
+        apply_screened_results(args.output_dir)
     elif args.stage == "cost-report":
         write_run_cost_report(args.output_dir, args.report_dir)
+    elif args.stage == "reclassification-review":
+        reclassification_review.prepare_review(
+            repo_root=REPO_ROOT,
+            cache_dir=CACHE_DIR,
+            manifest_path=args.revision_manifest,
+            output_path=args.output_dir / "included_reclassification_review.json",
+            expected_protocol=SCREENING_PROTOCOL_VERSION,
+            expected_models={
+                stage: model
+                for stage, (_, model) in SCREENING_MODEL_CONFIG.items()
+            },
+        )
     return 0
 
 

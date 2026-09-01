@@ -1,4 +1,5 @@
 import io
+import hashlib
 import json
 import os
 import threading
@@ -93,6 +94,227 @@ class GatewayProfileTests(unittest.TestCase):
         self.assertIn("Gateway first error", log)
         self.assertIn("Gateway first complete", log)
         self.assertIn("elapsed=", log)
+
+    def test_sol_second_screen_uses_responses_strict_structured_outputs(self):
+        calls = []
+
+        def create(**kwargs):
+            calls.append(kwargs)
+            return SimpleNamespace(
+                output_text='{"results":[]}',
+                usage=SimpleNamespace(
+                    input_tokens=101,
+                    output_tokens=17,
+                    input_tokens_details=SimpleNamespace(cached_tokens=11),
+                    output_tokens_details=SimpleNamespace(reasoning_tokens=3),
+                ),
+            )
+
+        client = SimpleNamespace(
+            responses=SimpleNamespace(create=create),
+            chat=SimpleNamespace(
+                completions=SimpleNamespace(
+                    with_raw_response=SimpleNamespace(
+                        create=lambda **_kwargs: self.fail(
+                            "Sol R2 must not use Chat Completions"
+                        )
+                    )
+                )
+            ),
+        )
+        usage = empty_usage("gpt-5.6-sol")
+        result = monthly.cornell_json_call(
+            client,
+            "gpt-5.6-sol",
+            "system",
+            "prompt",
+            usage,
+            exposure="Vitamin B2",
+            stage="second",
+        )
+
+        self.assertEqual(result, {"results": []})
+        self.assertEqual(len(calls), 1)
+        request = calls[0]
+        self.assertEqual(request["model"], "gpt-5.6-sol")
+        self.assertEqual(request["instructions"], "system")
+        self.assertFalse(request["store"])
+        self.assertEqual(request["text"]["format"]["type"], "json_schema")
+        self.assertTrue(request["text"]["format"]["strict"])
+        self.assertFalse(
+            request["text"]["format"]["schema"]["additionalProperties"]
+        )
+        self.assertIn("OUTPUT CONTRACT", request["input"])
+        self.assertEqual(usage["calls"], 1)
+        self.assertEqual(usage["input_tokens"], 101)
+        self.assertEqual(usage["cached_input_tokens"], 11)
+        self.assertEqual(usage["output_tokens"], 17)
+        self.assertEqual(usage["reasoning_tokens"], 3)
+
+    def test_second_screen_lineage_names_responses_and_schema(self):
+        inputs = {
+            "candidates_sha256": "a" * 64,
+            "first_screen_sha256": "b" * 64,
+        }
+        legacy_payload = {
+            "stage": "second",
+            "model": "gpt-5.6-sol",
+            "protocol_version": monthly.SCREENING_PROTOCOL_VERSION,
+            "inputs": inputs,
+        }
+        legacy_digest = hashlib.sha256(
+            json.dumps(
+                legacy_payload,
+                ensure_ascii=False,
+                sort_keys=True,
+                separators=(",", ":"),
+            ).encode("utf-8")
+        ).hexdigest()
+        current_digest = monthly.stage_input_digest(
+            "second", "gpt-5.6-sol", inputs
+        )
+        self.assertNotEqual(current_digest, legacy_digest)
+
+        usage = empty_usage("gpt-5.6-sol")
+        packet = {
+            "protocol_version": monthly.SCREENING_PROTOCOL_VERSION,
+            "model": "gpt-5.6-sol",
+            "usage": usage,
+        }
+        self.assertFalse(monthly.screen_packet_is_reusable(packet, "second"))
+        packet.update(
+            {
+                "stage_protocol_version": (
+                    monthly.SECOND_SCREEN_STAGE_PROTOCOL_VERSION
+                ),
+                "api_style": monthly.SECOND_SCREEN_API_STYLE,
+                "structured_output_version": (
+                    monthly.SECOND_SCREEN_STRUCTURED_OUTPUT_VERSION
+                ),
+                "response_schema_digest": (
+                    monthly.second_screen_response_schema_digest()
+                ),
+            }
+        )
+        self.assertTrue(monthly.screen_packet_is_reusable(packet, "second"))
+
+    def test_force_archives_stale_r2_without_touching_r1(self):
+        with TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            first = output / "first_screen.json"
+            first.write_text('{"r1":"preserve exactly"}', encoding="utf-8")
+            old_progress = output / "second_screen_progress.json"
+            old_errors = output / "second_screen_errors.json"
+            old_progress.write_text(
+                json.dumps(
+                    {
+                        "protocol_version": monthly.SCREENING_PROTOCOL_VERSION,
+                        "model": "gpt-5.6-sol",
+                        "input_digest": "legacy-chat-digest",
+                        "usage": empty_usage("gpt-5.6-sol"),
+                    }
+                ),
+                encoding="utf-8",
+            )
+            old_errors.write_text(
+                json.dumps(
+                    {
+                        "schema_version": 1,
+                        "protocol_version": monthly.SCREENING_PROTOCOL_VERSION,
+                        "stage": "second",
+                        "failures": [{"status": "unresolved"}],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            first_bytes = first.read_bytes()
+            progress_bytes = old_progress.read_bytes()
+            errors_bytes = old_errors.read_bytes()
+
+            with self.assertRaisesRegex(RuntimeError, "cannot be resumed"):
+                monthly.archive_stale_second_screen_generation(
+                    output,
+                    current_input_digest="responses-digest",
+                    force=False,
+                )
+            self.assertEqual(first.read_bytes(), first_bytes)
+            self.assertEqual(old_progress.read_bytes(), progress_bytes)
+            self.assertEqual(old_errors.read_bytes(), errors_bytes)
+
+            migration = monthly.archive_stale_second_screen_generation(
+                output,
+                current_input_digest="responses-digest",
+                force=True,
+            )
+            self.assertIsNotNone(migration)
+            self.assertEqual(first.read_bytes(), first_bytes)
+            self.assertFalse(old_progress.exists())
+            self.assertFalse(old_errors.exists())
+            archive_dir = next(
+                (output / "superseded_second_screen_generations").iterdir()
+            )
+            self.assertEqual(
+                (archive_dir / old_progress.name).read_bytes(), progress_bytes
+            )
+            self.assertEqual(
+                (archive_dir / old_errors.name).read_bytes(), errors_bytes
+            )
+            manifest = json.loads(
+                (archive_dir / "migration_manifest.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            self.assertTrue(manifest["r1_preserved"])
+            self.assertEqual(
+                manifest["new_lineage"]["api_style"], "responses"
+            )
+
+    def test_prepare_second_screen_migration_is_offline_and_preserves_r1(self):
+        with TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            candidates = output / "candidates.json"
+            first = output / "first_screen.json"
+            candidates.write_text('{"articles":[]}', encoding="utf-8")
+            candidates_sha = monthly.artifact_sha256(candidates)
+            monthly.save_json(
+                first,
+                {
+                    "input_digest": "first-input",
+                    "source_candidates_sha256": candidates_sha,
+                },
+            )
+            first_bytes = first.read_bytes()
+            migration = {"files": [{"active_name": "second_screen_progress.json"}]}
+
+            def digest(stage, _model, _inputs):
+                return "first-input" if stage == "first" else "second-input"
+
+            with patch.object(
+                monthly, "stage_input_digest", side_effect=digest
+            ), patch.object(
+                monthly, "validate_first_screen_packet"
+            ), patch.object(
+                monthly,
+                "archive_stale_second_screen_generation",
+                return_value=migration,
+            ) as archive, patch.object(
+                monthly, "load_runtime_environment"
+            ) as load_environment, patch.object(
+                monthly, "configure_cornell"
+            ) as configure:
+                packet = monthly.prepare_second_screen_responses_migration(output)
+
+            load_environment.assert_not_called()
+            configure.assert_not_called()
+            archive.assert_called_once_with(
+                output,
+                current_input_digest="second-input",
+                force=True,
+            )
+            self.assertEqual(first.read_bytes(), first_bytes)
+            self.assertEqual(packet["network_calls"], 0)
+            self.assertFalse(packet["credentials_loaded"])
+            self.assertTrue(packet["legacy_generation_archived"])
 
     def test_bounded_executor_does_not_start_queued_jobs_after_failure(self):
         started = []
@@ -304,7 +526,7 @@ class DiscoveryResumeTests(unittest.TestCase):
                 patch.object(monthly, "exposure_terms", return_value={"Tomato": ["tomato"]}),
                 patch.object(monthly, "exposure_excluded_terms", return_value={"Tomato": []}),
                 patch.object(monthly, "configure_entrez", return_value="working"),
-                patch.object(monthly, "saved_pmids", return_value=set()),
+                patch.object(monthly, "saved_contexts", return_value=set()),
                 patch.object(monthly, "write_run_cost_report"),
             )
             with common_patches[0], common_patches[1], common_patches[2], common_patches[3], common_patches[4], common_patches[5], common_patches[6], patch.object(

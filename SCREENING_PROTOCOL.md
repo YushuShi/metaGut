@@ -79,6 +79,17 @@ abstract, records an auditable first-screen code.
 
 Model: `gpt-5.6-sol`
 
+Transport/output contract: OpenAI Responses API with `store=false` and strict
+JSON Schema Structured Outputs. The second-screen packet records its independent
+R2 protocol version, API style, structured-output version, and exact schema
+digest. Legacy Chat Completions/free-form JSON progress is never resumed or
+merged. An explicit `--force` R2 restart first copies and SHA-256 verifies those
+legacy R2 artifacts under `superseded_second_screen_generations/`; the completed
+Luna `first_screen.json` is outside that migration and remains unchanged.
+Use the offline `--stage prepare-second-screen` step first when the archive
+should be inspected before any credential is loaded or API call is possible;
+then start `--stage second-screen` without `--force`.
+
 Input: title, abstract, and MeSH terms. The screen
 requires an original human study of the requested nutritional exposure and
 incident requested cancer scope. It excludes reviews/non-primary publications,
@@ -117,8 +128,8 @@ remain non-poolable regardless of JBI grade.
 When both confidence limits are unreported but a positive ratio effect and an
 invertible two-sided p-value are available, the pipeline derives a 95% Wald
 interval on the log scale and records the method. A reported upper bound such
-as `p<0.01` is used as a conservative threshold; lower bounds, p=0/1, and an
-effect exactly equal to 1 are not uniquely invertible and remain unfilled.
+as `p<0.01`, a lower bound, p=0/1, or an effect exactly equal to 1 is not
+uniquely invertible and remains unfilled.
 
 ## PMCID full-text screen
 
@@ -148,6 +159,9 @@ The persistent `first_screen_errors.json`, `second_screen_errors.json`, and
 cancer scopes, all batch context IDs, exact omitted/invalid context IDs when
 known, exception type and message, deferred pass, and resolution time. They do
 not contain article text, credentials, or gateway URLs.
+Second-screen failure packets also bind the exact R2 input digest, Responses API
+style, stage-protocol version, and strict-schema digest, so failures from the
+retired Chat Completions generation cannot be silently attached to new work.
 
 ## Effect-measure conversion
 

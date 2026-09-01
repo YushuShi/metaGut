@@ -166,6 +166,12 @@ def _response_cost_header(headers: Any) -> float | None:
     return None
 
 
+def _usage_value(container: Any, key: str, default: Any = None) -> Any:
+    if isinstance(container, dict):
+        return container.get(key, default)
+    return getattr(container, key, default)
+
+
 def _add_call(
     bucket: dict[str, Any],
     *,
@@ -215,13 +221,31 @@ def add_usage(
         raise ValueError("Every paid screening call must identify one exposure")
     model = str(usage.get("model") or "")
     canonical_pricing_model(model)
-    response_usage = getattr(response, "usage", None)
-    input_tokens = int(getattr(response_usage, "prompt_tokens", 0) or 0)
-    output_tokens = int(getattr(response_usage, "completion_tokens", 0) or 0)
-    prompt_details = getattr(response_usage, "prompt_tokens_details", None)
-    cached_input_tokens = int(getattr(prompt_details, "cached_tokens", 0) or 0)
-    completion_details = getattr(response_usage, "completion_tokens_details", None)
-    reasoning_tokens = int(getattr(completion_details, "reasoning_tokens", 0) or 0)
+    response_usage = _usage_value(response, "usage")
+    input_tokens = int(
+        _usage_value(response_usage, "input_tokens")
+        or _usage_value(response_usage, "prompt_tokens")
+        or 0
+    )
+    output_tokens = int(
+        _usage_value(response_usage, "output_tokens")
+        or _usage_value(response_usage, "completion_tokens")
+        or 0
+    )
+    input_details = (
+        _usage_value(response_usage, "input_tokens_details")
+        or _usage_value(response_usage, "prompt_tokens_details")
+    )
+    cached_input_tokens = int(
+        _usage_value(input_details, "cached_tokens", 0) or 0
+    )
+    output_details = (
+        _usage_value(response_usage, "output_tokens_details")
+        or _usage_value(response_usage, "completion_tokens_details")
+    )
+    reasoning_tokens = int(
+        _usage_value(output_details, "reasoning_tokens", 0) or 0
+    )
     calculated_cost = calculated_cost_usd(
         model, input_tokens, output_tokens, cached_input_tokens
     )

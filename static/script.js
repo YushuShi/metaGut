@@ -587,7 +587,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         try {
             const [expRes, synRes, configRes, diseaseRes] = await Promise.all([
-                fetch('/static/exposures.json'),
+                fetch('/api/exposures'),
                 fetch('/api/synonyms'),
                 fetch('/api/config'),
                 fetch('/api/disease-scopes')
