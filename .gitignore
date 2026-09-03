@@ -43,6 +43,18 @@ __pycache__/
 !/data/monthly_reports/all_history_through_2026-08-29/
 !/data/monthly_reports/bacterial_alias_delta_through_2026-08-29/
 
+# Claude/Gemini parallel review keeps reproducible metadata and receipts, but
+# raw verified PMC source bodies remain local.
+/data/claude_gemini_screening/**/verified_pmc_sources/**/article.xml
+/data/claude_gemini_screening/**/verified_pmc_sources/**/article.html
+/data/claude_gemini_screening/**/verified_pmc_sources/**/source.html
+/data/claude_gemini_screening/**/verified_pmc_sources/**/article.pdf
+/data/claude_gemini_screening/**/verified_pmc_sources/**/body.txt
+# The full selected-decision overlay is a deterministic local reconstruction
+# (hundreds of MB); its hashes, counts, conflicts, and disposition audit remain
+# in the small precedence manifest.
+/data/claude_gemini_screening/**/r1_selected_decisions.json
+
 # Local OS, editor, and test artifacts
 .DS_Store
 .vs/

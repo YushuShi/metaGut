@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "receipt_id": "e7ccc0803ed93cc0ee758ca39781a20532f0bce26797a31f1abf909029b4194f",
+  "requested_at": "2026-09-03T04:49:48.381793-04:00",
+  "received_at": "2026-09-03T04:50:32.317091-04:00",
+  "stage": "claude_r2",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "claude-opus-5",
+  "model_reported": "claude-opus-5",
+  "work_unit_key": "8151670a334f6dfb69f7b1fc91b8fe807ac6b43baf05bac0afead16f79c0d72e",
+  "dispatch_work_unit_key": "8151670a334f6dfb69f7b1fc91b8fe807ac6b43baf05bac0afead16f79c0d72e",
+  "attempt": 1,
+  "context_ids": [
+    "26918831|DIM|Stomach cancer",
+    "26922244|Red meat|Colorectal cancer",
+    "26922244|Whole-grain intake|Colorectal cancer",
+    "26929329|Capsaicin|Pancreatic cancer",
+    "26929329|Capsaicin|Pancreatic ductal adenocarcinoma",
+    "26934227|Linoleic acid|Liver and intrahepatic bile duct cancer",
+    "26934227|Linoleic acid|Liver hepatocellular carcinoma",
+    "26938296|Ceramides|Colorectal cancer",
+    "26946783|Alcohol|Liver and intrahepatic bile duct cancer",
+    "26946783|Alcohol|Liver hepatocellular carcinoma",
+    "26949387|Alcohol|Esophagus cancer",
+    "26949387|Alcohol|Esophagus squamous cell carcinoma"
+  ],
+  "exposure_weights": {
+    "Alcohol": 4,
+    "Capsaicin": 2,
+    "Ceramides": 1,
+    "DIM": 1,
+    "Linoleic acid": 2,
+    "Red meat": 1,
+    "Whole-grain intake": 1
+  },
+  "input_digest": "6c756535b98a06481aff339fefad29d235b385a4d0b3ae9828a289e01120a53e",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 11733,
+    "cached_input_tokens": 0,
+    "output_tokens": 4397,
+    "reasoning_tokens": 0
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.16859000000000002",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "model response omitted contexts: ['26938296|Ceramides|Colorectal cancer']",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "124b5edb-5e6d-42e6-a9a9-3465f2496cdc",
+    "x-litellm-model-id": "4d7a2985c303c2049ae4f7acb2e8b7373a3eca1696c6524d6e06f3f38a6ae9e9",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.16859000000000002"
+  },
+  "output_sha256": "fc189b9656fb70945cb75d5094e3821e7ee83ebb6c1f9f0de085dc2d16333025",
+  "output_text": "{\"results\":[{\"context_id\":\"26918831|DIM|Stomach cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-ANIMAL\",\"reason\":\"Exclusively gastric cancer cell-line and mouse xenograft experiments with no human incident cancer data.\",\"is_mendelian_randomization\":false,\"abstract_sufficient_for_meta\":false,\"exposure_classification_ambiguous\":false,\"missing_quantitative_fields\":[],\"needs_full_text\":false,\"extraction\":null,\"jbi\":null},{\"context_id\":\"26922244|Red meat|Colorectal cancer\",\"eligibility\":\"INCLUDE\",\"exclusion_code\":null,\"reason\":\"Case-control study in Brazil reporting red meat (beef, pork) intake and crude odds of sporadic colorectal adenocarcinoma.\",\"is_mendelian_randomization\":false,\"abstract_sufficient_for_meta\":false,\"exposure_classification_ambiguous\":true,\"missing_quantitative_fields\":[\"ci_lower\",\"ci_upper\",\"p_value_for_estimate\",\"adjusted_model\",\"unit_of_comparison\"],\"needs_full_text\":true,\"extraction\":{\"effect_size\":1.025,\"effect_type\":\"OR\",\"ci_lower\":null,\"ci_upper\":null,\"p_value\":null,\"total_n\":270,\"cases\":169,\"p_value_provenance\":null,\"ci_provenance\":null,\"comparison_type\":\"continuous intake reported from food frequency recall\",\"comparison_direction\":\"per_unit_increase\",\"comparison_group\":\"higher beef intake\",\"reference_group\":\"lower beef intake\",\"unit\":null,\"scale\":\"ratio\",\"adjusted_model\":\"crude (unadjusted odds ratios)\",\"subgroup\":\"beef intake\",\"stratum\":null,\"design\":\"case_control\",\"timing\":\"exposure assessed at/around diagnosis by food frequency recall\",\"continent\":\"South America\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Patients reported higher average intakes of beef (32.0 ± 1.8 versus 23.7 ± 1.6, P = 0.0069), chicken ..., and pork ...; These individuals had a 1.025, 1.069, and 1.121-fold increased risk of SCA. Crude odds ratios were calculated and given within 95 % confidence intervals.\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Unclear\",\"q2\":\"Unclear\",\"q3\":\"Unclear\",\"q4\":\"Unclear\",\"q5\":\"Yes\",\"q6\":\"No\",\"q7\":\"No\",\"q8\":\"Yes\",\"q9\":\"Unclear\",\"q10\":\"No\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":20,\"grade\":\"Fair\"}},{\"context_id\":\"26922244|Whole-grain intake|Colorectal cancer\",\"eligibility\":\"INCLUDE\",\"exclusion_code\":null,\"reason\":\"Same case-control study reports whole-grain consumption comparison between colorectal adenocarcinoma cases and controls (null finding).\",\"is_mendelian_randomization\":false,\"abstract_sufficient_for_meta\":false,\"exposure_classification_ambiguous\":true,\"missing_quantitative_fields\":[\"effect_size\",\"effect_type\",\"ci_lower\",\"ci_upper\",\"p_value\",\"unit_of_comparison\",\"adjusted_model\"],\"needs_full_text\":true,\"extraction\":{\"effect_size\":null,\"effect_type\":null,\"ci_lower\":null,\"ci_upper\":null,\"p_value\":null,\"total_n\":270,\"cases\":169,\"p_value_provenance\":null,\"ci_provenance\":null,\"comparison_type\":\"whole-grain intake reported by food frequency recall\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"higher whole-grain intake\",\"reference_group\":\"lower whole-grain intake\",\"unit\":null,\"scale\":null,\"adjusted_model\":\"crude (unadjusted)\",\"subgroup\":\"whole grains\",\"stratum\":null,\"design\":\"case_control\",\"timing\":\"exposure assessed at/around diagnosis by food frequency recall\",\"continent\":\"South America\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Similar consumption of fish, vegetables, fruits and whole grains was reported by patients and controls.\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Unclear\",\"q2\":\"Unclear\",\"q3\":\"Unclear\",\"q4\":\"Unclear\",\"q5\":\"Yes\",\"q6\":\"No\",\"q7\":\"No\",\"q8\":\"Yes\",\"q9\":\"Unclear\",\"q10\":\"No\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":20,\"grade\":\"Fair\"}},{\"context_id\":\"26929329|Capsaicin|Pancreatic cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-ANIMAL\",\"reason\":\"Preclinical genetic mouse model using capsaicin for sensory neuron ablation, with no human data.\",\"is_mendelian_randomization\":false,\"abstract_sufficient_for_meta\":false,\"exposure_classification_ambiguous\":false,\"missing_quantitative_fields\":[],\"needs_full_text\":false,\"extraction\":null,\"jbi\":null},{\"context_id\":\"26929329|Capsaicin|Pancreatic ductal adenocarcinoma\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-ANIMAL\",\"reason\":\"Exclusively mouse-model experiment of capsaicin-induced denervation in PDAC initiation, no human incident cancer results.\",\"is_mendelian_randomization\":false,\"abstract_sufficient_for_meta\":false,\"exposure_classification_ambiguous\":false,\"missing_quantitative_fields\":[],\"needs_full_text\":false,\"extraction\":null,\"jbi\":null},{\"context_id\":\"26934227|Linoleic acid|Liver and intrahepatic bile duct cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-ANIMAL\",\"reason\":\"Mechanistic mouse and cell study of linoleic acid effects on T lymphocytes; no human incident liver cancer analysis.\",\"is_mendelian_randomization\":false,\"abstract_sufficient_for_meta\":false,\"exposure_classification_ambiguous\":false,\"missing_quantitative_fields\":[],\"needs_full_text\":false,\"extraction\":null,\"jbi\":null},{\"context_id\":\"26934227|Linoleic acid|Liver hepatocellular carcinoma\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-ANIMAL\",\"reason\":\"Preclinical mechanistic study; human samples used only for molecular observations, without incident HCC risk estimates for linoleic acid.\",\"is_mendelian_randomization\":false,\"abstract_sufficient_for_meta\":false,\"exposure_classification_ambiguous\":false,\"missing_quantitative_fields\":[],\"needs_full_text\":false,\"extraction\":null,\"jbi\":null},{\"context_id\":\"26946783|Alcohol|Liver and intrahepatic bile duct cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-WRONG-OUTCOME\",\"reason\":\"Nationwide survey reporting HCC prevalence among admitted alcoholic cirrhosis patients rather than incident liver cancer.\",\"is_mendelian_randomization\":false,\"abstract_sufficient_for_meta\":false,\"exposure_classification_ambiguous\":false,\"missing_quantitative_fields\":[],\"needs_full_text\":false,\"extraction\":null,\"jbi\":null},{\"context_id\":\"26946783|Alcohol|Liver hepatocellular carcinoma\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-WRONG-OUTCOME\",\"reason\":\"Cross-sectional hospital survey of prevalent HCC in cirrhosis patients, with no incident cancer risk estimate for alcohol intake.\",\"is_mendelian_randomization\":false,\"abstract_sufficient_for_meta\":false,\"exposure_classification_ambiguous\":false,\"missing_quantitative_fields\":[],\"needs_full_text\":false,\"extraction\":null,\"jbi\":null},{\"context_id\":\"26949387|Alcohol|Esophagus cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-GENETIC-FOCUS\",\"reason\":\"Study focuses on XRCC1 Arg399Gln polymorphism and its interaction with alcohol, reporting only genotype-stratified results.\",\"is_mendelian_randomization\":false,\"abstract_sufficient_for_meta\":false,\"exposure_classification_ambiguous\":false,\"missing_quantitative_fields\":[],\"needs_full_text\":false,\"extraction\":null,\"jbi\":null},{\"context_id\":\"26949387|Alcohol|Esophagus squamous cell carcinoma\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-GENETIC-FOCUS\",\"reason\":\"Gene-alcohol interaction analysis of XRCC1 polymorphism without a population-wide alcohol effect estimate.\",\"is_mendelian_randomization\":false,\"abstract_sufficient_for_meta\":false,\"exposure_classification_ambiguous\":false,\"missing_quantitative_fields\":[],\"needs_full_text\":false,\"extraction\":null,\"jbi\":null}]}"
+}

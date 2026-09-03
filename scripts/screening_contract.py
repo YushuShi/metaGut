@@ -22,6 +22,17 @@ PMC_RECEIPT_SCHEMA_VERSION = 2
 PMC_HTML_RECEIPT_SCHEMA_VERSION = 1
 PMC_HTML_MINIMUM_BODY_PARAGRAPHS = 3
 RATIO_EFFECT_TYPES = frozenset({"OR", "RR", "IRR", "HR"})
+HR_EFFECT_TYPE_ALIASES = frozenset(
+    {
+        "shr",
+        "sub-hazard",
+        "subhazard",
+        "subdistribution hazard",
+        "sub-hazard ratio",
+        "subhazard ratio",
+        "subdistribution hazard ratio",
+    }
+)
 COMPARISON_DIRECTIONS = frozenset(
     {"higher_vs_lower", "lower_vs_higher", "per_unit_increase"}
 )
@@ -108,6 +119,26 @@ def normalized_text(value: Any) -> str | None:
     return text or None
 
 
+def normalized_effect_type(value: Any) -> str | None:
+    """Normalize supported ratio labels without substring guessing.
+
+    Models sometimes emit ``rate ratio`` for an incidence-rate ratio or an
+    exact subdistribution-hazard alias such as ``SHR`` for the HR family.
+    Match only the explicit allowlist. In particular, ``hazard rate ratio`` is
+    not accepted as IRR and near-miss SHR labels are not guessed.
+    """
+    text = normalized_text(value)
+    if text is None:
+        return None
+    exact_key = text.casefold()
+    if exact_key in HR_EFFECT_TYPE_ALIASES:
+        return "HR"
+    key = re.sub(r"[-\s]+", " ", text.casefold()).strip()
+    if key in {"rate ratio", "incidence rate ratio"}:
+        return "IRR"
+    return text.upper()
+
+
 def normalized_direction(value: Any) -> str | None:
     text = normalized_text(value)
     if text is None:
@@ -116,9 +147,11 @@ def normalized_direction(value: Any) -> str | None:
     aliases = {
         "higher_versus_lower": "higher_vs_lower",
         "highest_versus_lowest": "higher_vs_lower",
+        "highest_vs_lowest": "higher_vs_lower",
         "high_vs_low": "higher_vs_lower",
         "lower_versus_higher": "lower_vs_higher",
         "lowest_versus_highest": "lower_vs_higher",
+        "lowest_vs_highest": "lower_vs_higher",
         "low_vs_high": "lower_vs_higher",
         "per_unit": "per_unit_increase",
         "per_unit_increment": "per_unit_increase",
@@ -128,8 +161,9 @@ def normalized_direction(value: Any) -> str | None:
 
 def _normalize_identity_fields(extraction: Mapping[str, Any]) -> dict[str, Any]:
     normalized: dict[str, Any] = {}
-    effect_type = normalized_text(extraction.get("effect_type"))
-    normalized["effect_type"] = effect_type.upper() if effect_type else None
+    normalized["effect_type"] = normalized_effect_type(
+        extraction.get("effect_type")
+    )
     normalized["effect_size"] = finite_number(
         extraction.get("effect_size"), "effect_size", positive=True
     )
@@ -170,8 +204,8 @@ def estimate_bundle_digest(extraction: Mapping[str, Any]) -> str:
 
 
 def _validate_explicit_ratio_semantics(extraction: Mapping[str, Any]) -> None:
-    effect_type = normalized_text(extraction.get("effect_type"))
-    if not effect_type or effect_type.upper() not in RATIO_EFFECT_TYPES:
+    effect_type = normalized_effect_type(extraction.get("effect_type"))
+    if not effect_type or effect_type not in RATIO_EFFECT_TYPES:
         raise ValueError("effect_type is not a supported ratio effect")
     direction = normalized_direction(extraction.get("comparison_direction"))
     if direction not in COMPARISON_DIRECTIONS:

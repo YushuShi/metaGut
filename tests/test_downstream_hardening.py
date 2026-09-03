@@ -559,6 +559,46 @@ class CompletePmcContractTests(unittest.TestCase):
 
 
 class QuantitativeContractTests(unittest.TestCase):
+    def test_bare_rate_ratio_is_exactly_normalized_to_irr(self):
+        normalized = contract.normalize_and_apply_inversion(
+            canonical_extraction(effect_type="  rate   ratio  ")
+        )
+        self.assertEqual(normalized["effect_type"], "IRR")
+        with self.assertRaisesRegex(ValueError, "supported ratio"):
+            contract.normalize_and_apply_inversion(
+                canonical_extraction(effect_type="hazard rate ratio")
+            )
+
+    def test_exact_subdistribution_hazard_aliases_map_to_hr_only(self):
+        aliases = (
+            "SHR",
+            "sHR",
+            "sub-hazard",
+            "subhazard",
+            "subdistribution hazard",
+            "sub-hazard ratio",
+            "subhazard ratio",
+            "subdistribution hazard ratio",
+        )
+        for value in aliases:
+            with self.subTest(value=value):
+                normalized = contract.normalize_and_apply_inversion(
+                    canonical_extraction(effect_type=value)
+                )
+                self.assertEqual(normalized["effect_type"], "HR")
+        for value in ("adjusted SHR", "sub hazard ratio", "subdistribution HR"):
+            with self.subTest(near_miss=value):
+                with self.assertRaisesRegex(ValueError, "supported ratio"):
+                    contract.normalize_and_apply_inversion(
+                        canonical_extraction(effect_type=value)
+                    )
+
+    def test_highest_vs_lowest_direction_alias_is_canonical(self):
+        normalized = contract.normalize_and_apply_inversion(
+            canonical_extraction(comparison_direction="highest vs. lowest")
+        )
+        self.assertEqual(normalized["comparison_direction"], "higher_vs_lower")
+
     def test_inversion_is_explicit_reciprocal_and_idempotent(self):
         raw = {
             **canonical_extraction(),

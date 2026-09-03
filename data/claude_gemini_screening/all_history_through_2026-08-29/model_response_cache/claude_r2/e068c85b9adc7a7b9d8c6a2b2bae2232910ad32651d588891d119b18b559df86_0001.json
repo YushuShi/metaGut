@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "receipt_id": "318f4e8021955ecf85dcb7927113b5a84940205ac95328c30043d7bbd39137cd",
+  "requested_at": "2026-09-03T00:57:21.574412-04:00",
+  "received_at": "2026-09-03T00:58:12.467794-04:00",
+  "stage": "claude_r2",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "claude-opus-5",
+  "model_reported": "claude-opus-5",
+  "work_unit_key": "e068c85b9adc7a7b9d8c6a2b2bae2232910ad32651d588891d119b18b559df86",
+  "dispatch_work_unit_key": "e068c85b9adc7a7b9d8c6a2b2bae2232910ad32651d588891d119b18b559df86",
+  "attempt": 1,
+  "context_ids": [
+    "7260920|Vitamin C|Stomach cancer",
+    "7260931|Vitamin C|Colorectal cancer",
+    "7269452|Red meat|Stomach cancer",
+    "7275356|Caffeine|Liver and intrahepatic bile duct cancer",
+    "7278456|Vitamin C|Small intestine cancer",
+    "7284230|Dairy|Stomach cancer",
+    "7285004|Vegetable and seed oil intake|Pancreatic cancer",
+    "7304487|Fermented foods|Stomach cancer",
+    "7304487|Pickled vegetables|Stomach cancer",
+    "7304487|Vitamin C|Stomach cancer"
+  ],
+  "exposure_weights": {
+    "Caffeine": 1,
+    "Dairy": 1,
+    "Fermented foods": 1,
+    "Pickled vegetables": 1,
+    "Red meat": 1,
+    "Vegetable and seed oil intake": 1,
+    "Vitamin C": 4
+  },
+  "input_digest": "d85fbd41e935d2fa058b9078fa9618ee9a9e646e1f2416766ce1d2d09304ccd3",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 10626,
+    "cached_input_tokens": 0,
+    "output_tokens": 5197,
+    "reasoning_tokens": 0
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.18305500000000002",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "model response omitted contexts: ['7285004|Vegetable and seed oil intake|Pancreatic cancer']",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "4a293e6f-090e-44e8-a899-50cfeed307a9",
+    "x-litellm-model-id": "4d7a2985c303c2049ae4f7acb2e8b7373a3eca1696c6524d6e06f3f38a6ae9e9",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.18305500000000002"
+  },
+  "output_sha256": "57b82a43ca011bd954dcc9898cdda05010f3bb9c3b718bfbaf84ff8efa568473",
+  "output_text": "{\"results\":[{\"context_id\":\"7260920|Vitamin C|Stomach cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-DIAGNOSTIC-MECHANISTIC\",\"reason\":\"Single-volunteer biomarker experiment on urinary N-nitrosoproline excretion with no incident stomach cancer outcome.\",\"is_mendelian_randomization\":false,\"abstract_sufficient_for_meta\":false,\"exposure_classification_ambiguous\":false,\"missing_quantitative_fields\":[],\"needs_full_text\":false,\"extraction\":null,\"jbi\":null},{\"context_id\":\"7260931|Vitamin C|Colorectal cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-NONPRIMARY\",\"reason\":\"This is a study protocol describing planned methods without original results.\",\"is_mendelian_randomization\":false,\"abstract_sufficient_for_meta\":false,\"exposure_classification_ambiguous\":false,\"missing_quantitative_fields\":[],\"needs_full_text\":false,\"extraction\":null,\"jbi\":null},{\"context_id\":\"7269452|Red meat|Stomach cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-NO-TARGET-ESTIMATE\",\"reason\":\"Food-sample nitrosamine measurement study with no individual-level red meat exposure or incident stomach cancer estimate.\",\"is_mendelian_randomization\":false,\"abstract_sufficient_for_meta\":false,\"exposure_classification_ambiguous\":false,\"missing_quantitative_fields\":[],\"needs_full_text\":false,\"extraction\":null,\"jbi\":null},{\"context_id\":\"7275356|Caffeine|Liver and intrahepatic bile duct cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-ANIMAL\",\"reason\":\"Exclusively a long-term carcinogenicity experiment in Sprague-Dawley rats.\",\"is_mendelian_randomization\":false,\"abstract_sufficient_for_meta\":false,\"exposure_classification_ambiguous\":false,\"missing_quantitative_fields\":[],\"needs_full_text\":false,\"extraction\":null,\"jbi\":null},{\"context_id\":\"7278456|Vitamin C|Small intestine cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-ANIMAL\",\"reason\":\"Experimental chemical carcinogenesis study conducted only in rats.\",\"is_mendelian_randomization\":false,\"abstract_sufficient_for_meta\":false,\"exposure_classification_ambiguous\":false,\"missing_quantitative_fields\":[],\"needs_full_text\":false,\"extraction\":null,\"jbi\":null},{\"context_id\":\"7284230|Dairy|Stomach cancer\",\"eligibility\":\"INCLUDE\",\"eligibility_note\":null,\"exclusion_code\":null,\"reason\":\"Human correlational study of dietary nutrient intakes (including dairy fat and dairy protein) against population-based stomach cancer incidence rates in Hawaii.\",\"is_mendelian_randomization\":false,\"abstract_sufficient_for_meta\":false,\"exposure_classification_ambiguous\":true,\"missing_quantitative_fields\":[\"effect_size\",\"effect_type\",\"ci_lower\",\"ci_upper\",\"p_value\",\"cases\"],\"needs_full_text\":true,\"extraction\":{\"effect_size\":null,\"effect_type\":null,\"ci_lower\":null,\"ci_upper\":null,\"p_value\":null,\"total_n\":4657,\"cases\":null,\"p_value_provenance\":null,\"ci_provenance\":null,\"comparison_type\":\"correlation of group-level mean nutrient intake with cancer incidence rate\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"higher dairy fat/protein intake groups\",\"reference_group\":\"lower dairy fat/protein intake groups\",\"unit\":null,\"scale\":null,\"adjusted_model\":\"multiple regression controlling for sex\",\"subgroup\":\"stomach cancer\",\"stratum\":\"ethnic-sex-specific groups\",\"design\":\"ecological/cross-sectional correlation study\",\"timing\":\"dietary interviews 1977-1979 with corresponding cancer incidence rates\",\"continent\":\"North America (Hawaii, USA)\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Quantitative food-consumption histories were obtained, from which average daily intakes of fat (saturated, unsaturated, cholesterol, meat, dairy, fish, animal, vegetable and total), protein (animal, meat, fish, dairy and total)... significant positive associations were found for 6 of the cancer sites: ... stomach cancer with fat (fish only) and protein (fish only)\"},\"jbi\":{\"checklist_type\":\"cross_sectional\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Unclear\",\"q4\":\"Yes\",\"q5\":\"Unclear\",\"q6\":\"Unclear\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"NA\",\"q10\":\"NA\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":62.5,\"grade\":\"Moderate\"}},{\"context_id\":\"7304487|Fermented foods|Stomach cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-EXPOSURE-MISMATCH\",\"reason\":\"No fermented-food exposure category is assessed; only specific items (pickled vegetables, dried/salted fish, rice) are reported and cannot be taken as direct fermented-foods evidence.\",\"is_mendelian_randomization\":false,\"abstract_sufficient_for_meta\":false,\"exposure_classification_ambiguous\":false,\"missing_quantitative_fields\":[],\"needs_full_text\":false,\"extraction\":null,\"jbi\":null},{\"context_id\":\"7304487|Pickled vegetables|Stomach cancer\",\"eligibility\":\"INCLUDE\",\"exclusion_code\":null,\"reason\":\"Human study relating dietary pickled vegetable consumption to place-of-birth-specific stomach cancer incidence rates in Hawaii.\",\"is_mendelian_randomization\":false,\"abstract_sufficient_for_meta\":false,\"exposure_classification_ambiguous\":false,\"missing_quantitative_fields\":[\"effect_size\",\"effect_type\",\"ci_lower\",\"ci_upper\",\"p_value\",\"total_n\",\"cases\"],\"needs_full_text\":true,\"extraction\":{\"effect_size\":null,\"effect_type\":null,\"ci_lower\":null,\"ci_upper\":null,\"p_value\":null,\"total_n\":null,\"cases\":null,\"p_value_provenance\":null,\"ci_provenance\":null,\"comparison_type\":\"association of group-level pickled vegetable consumption with stomach cancer incidence\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"higher pickled vegetable consumption\",\"reference_group\":\"lower pickled vegetable consumption\",\"unit\":null,\"scale\":null,\"adjusted_model\":null,\"subgroup\":\"stomach cancer\",\"stratum\":\"Japanese and Caucasians in Hawaii by place of birth\",\"design\":\"ecological/descriptive correlation study\",\"timing\":\"dietary data compared with incidence rates\",\"continent\":\"North America (Hawaii, USA)\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Examination of dietary data in relation to the place-of-birth-specific incidence rates showed positive association of stomach cancer with consumption of rice, pickled vegetables, and dried/salted fish\"},\"jbi\":{\"checklist_type\":\"cross_sectional\",\"answers\":{\"q1\":\"Unclear\",\"q2\":\"Yes\",\"q3\":\"Unclear\",\"q4\":\"Yes\",\"q5\":\"No\",\"q6\":\"No\",\"q7\":\"Yes\",\"q8\":\"Unclear\",\"q9\":\"NA\",\"q10\":\"NA\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":37.5,\"grade\":\"Fair\"}},{\"context_id\":\"7304487|Vitamin C|Stomach cancer\",\"eligibility\":\"INCLUDE\",\"exclusion_code\":null,\"reason\":\"Human study reporting a negative association between vitamin C intake and stomach cancer incidence rates in Hawaii Japanese and Caucasians.\",\"is_mendelian_randomization\":false,\"abstract_sufficient_for_meta\":false,\"exposure_classification_ambiguous\":false,\"missing_quantitative_fields\":[\"effect_size\",\"effect_type\",\"ci_lower\",\"ci_upper\",\"p_value\",\"total_n\",\"cases\"],\"needs_full_text\":true,\"extraction\":{\"effect_size\":null,\"effect_type\":null,\"ci_lower\":null,\"ci_upper\":null,\"p_value\":null,\"total_n\":null,\"cases\":null,\"p_value_provenance\":null,\"ci_provenance\":null,\"comparison_type\":\"association of group-level vitamin C intake with stomach cancer incidence\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"higher vitamin C intake\",\"reference_group\":\"lower vitamin C intake\",\"unit\":null,\"scale\":null,\"adjusted_model\":null,\"subgroup\":\"stomach cancer\",\"stratum\":\"Japanese and Caucasians in Hawaii by place of birth\",\"design\":\"ecological/descriptive correlation study\",\"timing\":\"dietary data compared with incidence rates\",\"continent\":\"North America (Hawaii, USA)\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"a negative association with vitamin C intake... vitamin C may protect against the disease\"},\"jbi\":{\"checklist_type\":\"cross_sectional\",\"answers\":{\"q1\":\"Unclear\",\"q2\":\"Yes\",\"q3\":\"Unclear\",\"q4\":\"Yes\",\"q5\":\"No\",\"q6\":\"No\",\"q7\":\"Yes\",\"q8\":\"Unclear\",\"q9\":\"NA\",\"q10\":\"NA\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":37.5,\"grade\":\"Fair\"}}]}"
+}
