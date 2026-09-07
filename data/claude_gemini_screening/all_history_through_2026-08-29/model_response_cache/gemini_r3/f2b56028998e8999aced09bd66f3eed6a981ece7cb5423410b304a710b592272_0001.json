@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "receipt_id": "59ab08fbb7d680a023bc76e1c54820655a601c215f192bc1694dde816757783e",
+  "requested_at": "2026-09-03T21:42:26.625855-04:00",
+  "received_at": "2026-09-03T21:42:54.829423-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "f2b56028998e8999aced09bd66f3eed6a981ece7cb5423410b304a710b592272",
+  "dispatch_work_unit_key": "5f882640454b079f9dcb16132cc05d5fe20ddaf27414b624a7f7fef0e28ae5f4",
+  "attempt": 1,
+  "context_ids": [
+    "42135835|Processed meat intake|Stomach adenocarcinoma",
+    "42135835|Processed meat intake|Stomach cancer"
+  ],
+  "exposure_weights": {
+    "Processed meat intake": 2
+  },
+  "input_digest": "8b7fd0af6df62f7d7715d888ba2a01f9a9016a6629f5bce4f5c1aa660c8d9dd5",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 9031,
+    "cached_input_tokens": 0,
+    "output_tokens": 4150,
+    "reasoning_tokens": 2189
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.02233575",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: reference_group",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "cc4fafb9-ce2c-4f19-ac25-db042ae87cce",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.02233575"
+  },
+  "output_sha256": "90f52c1d5dd7c59783d2f4b041b60e9c5c99b38fd794346a26747b9f13d9e2e8",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"42135835|Processed meat intake|Stomach adenocarcinoma\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Eligible case-control study reporting adjusted odds ratios for processed meat intake and gastric adenocarcinoma risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"6e33edb7556f323c746479d017d0d0d01e80ebbde98a5ee57a30ad661a7d8693\",\n      \"extraction\": {\n        \"effect_size\": 1.53,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 1.09,\n        \"ci_upper\": 2.15,\n        \"p_value\": 0.015,\n        \"p_value_provenance\": {\n          \"exact\": true,\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"table reported p-value\",\n          \"supporting_text\": \"Table 2: Case vs. Control I Adjusted OR (95% IC) 1.53 (1.09–2.15) p-value 0.015\",\n          \"test\": \"logistic regression model\"\n        },\n        \"ci_provenance\": {\n          \"level\": 95,\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"reported confidence interval\",\n          \"supporting_text\": \"Table 2: Case vs. Control I Adjusted OR (95% IC) 1.53 (1.09–2.15)\",\n          \"method\": null\n        },\n        \"total_n\": 202.0,\n        \"cases\": 52.0,\n        \"comparison_type\": \"continuous per-increment\",\n        \"comparison_direction\": \"per_unit_increase\",\n        \"comparison_group\": \"per 10 g/day increase in processed meat intake\",\n        \"reference_group\": null,\n        \"unit\": \"10 g/day\",\n        \"scale\": \"ratio\",\n        \"adjusted_model\": \"multivariable logistic regression adjusted for sex, age, education, family history of cancer in first-degree relatives, tobacco smoking, alcohol consumption, BMI category, total energy intake, sodium intake, peptic ulcers, and H. pylori\",\n        \"subgroup\": null,\n        \"stratum\": \"Case vs. Control I (endoscopic controls)\",\n        \"design\": \"case-control\",\n        \"timing\": \"retrospective prediagnostic recall via validated 130-item FFQ\",\n        \"continent\": \"South America\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"Using Control I, each 10 g/day increase in processed meat consumption was associated with a 53% higher risk of GA (OR = 1.53; 95% CI: 1.09–2.15; p = 0.015).\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"No\",\n          \"q2\": \"No\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 80.0,\n        \"grade\": \"Good\"\n      }\n    },\n    {\n      \"context_id\": \"42135835|Processed meat intake|Stomach cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Eligible case-control study reporting adjusted odds ratios for processed meat intake and gastric cancer incidence.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"6e33edb7556f323c746479d017d0d0d01e80ebbde98a5ee57a30ad661a7d8693\",\n      \"extraction\": {\n        \"effect_size\": 1.53,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 1.09,\n        \"ci_upper\": 2.15,\n        \"p_value\": 0.015,\n        \"p_value_provenance\": {\n          \"exact\": true,\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"table reported p-value\",\n          \"supporting_text\": \"Table 2: Case vs. Control I Adjusted OR (95% IC) 1.53 (1.09–2.15) p-value 0.015\",\n          \"test\": \"logistic regression model\"\n        },\n        \"ci_provenance\": {\n          \"level\": 95,\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"reported confidence interval\",\n          \"supporting_text\": \"Table 2: Case vs. Control I Adjusted OR (95% IC) 1.53 (1.09–2.15)\",\n          \"method\": null\n        },\n        \"total_n\": 202.0,\n        \"cases\": 52.0,\n        \"comparison_type\": \"continuous per-increment\",\n        \"comparison_direction\": \"per_unit_increase\",\n        \"comparison_group\": \"per 10 g/day increase in processed meat intake\",\n        \"reference_group\": null,\n        \"unit\": \"10 g/day\",\n        \"scale\": \"ratio\",\n        \"adjusted_model\": \"multivariable logistic regression adjusted for sex, age, education, family history of cancer in first-degree relatives, tobacco smoking, alcohol consumption, BMI category, total energy intake, sodium intake, peptic ulcers, and H. pylori\",\n        \"subgroup\": null,\n        \"stratum\": \"Case vs. Control I (endoscopic controls)\",\n        \"design\": \"case-control\",\n        \"timing\": \"retrospective prediagnostic recall via validated 130-item FFQ\",\n        \"continent\": \"South America\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"Using Control I, each 10 g/day increase in processed meat consumption was associated with a 53% higher risk of GA (OR = 1.53; 95% CI: 1.09–2.15; p = 0.015).\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"No\",\n          \"q2\": \"No\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 80.0,\n        \"grade\": \"Good\"\n      }\n    }\n  ]\n}\n```"
+}

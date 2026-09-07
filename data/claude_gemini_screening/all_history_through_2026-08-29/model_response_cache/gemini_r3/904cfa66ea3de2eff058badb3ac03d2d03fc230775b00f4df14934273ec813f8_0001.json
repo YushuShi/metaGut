@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "e83b2a663948e66fdcb5d1d18a1833fd723db8c9cc5bdd9ccd8ed74adddc6fb8",
+  "requested_at": "2026-09-03T22:18:31.317658-04:00",
+  "received_at": "2026-09-03T22:18:50.308103-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "904cfa66ea3de2eff058badb3ac03d2d03fc230775b00f4df14934273ec813f8",
+  "dispatch_work_unit_key": "620702957c493490023dd33de0e9d4d9c6619b46707e7e06dc107e4a71942e17",
+  "attempt": 1,
+  "context_ids": [
+    "25336191|Betaine|Colorectal cancer",
+    "25336191|Choline|Colorectal cancer"
+  ],
+  "exposure_weights": {
+    "Betaine": 1,
+    "Choline": 1
+  },
+  "input_digest": "3a746bed550d322ff4e5d2777e5f40ab894132bae97d73a8ae1e195225e31f1f",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 9427,
+    "cached_input_tokens": 0,
+    "output_tokens": 3443,
+    "reasoning_tokens": 1675
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.0199815",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "R3 reaffirmation omitted estimate identity fields: total_n, cases",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "a2cc7027-112d-439b-bc6e-da1d6d20e2ff",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.0199815"
+  },
+  "output_sha256": "222352a6c4cf5010fa18524b898450b3fc3e8df36c3659899baf7f1dc572dd62",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"25336191|Betaine|Colorectal cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective nested case-control study (WHI-OS) reporting multivariable-adjusted OR and 95% CI for prediagnostic plasma betaine and incident colorectal cancer.\",\n      \"reaffirms_r2_estimate\": true,\n      \"r2_estimate_identity_digest\": \"d75cf48d0fcc387e861cf69133aab2554cd1c72919b996da778feca2b12152d3\",\n      \"extraction\": {\n        \"effect_size\": 0.68,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 0.47,\n        \"ci_upper\": 0.99,\n        \"p_value\": null,\n        \"p_value_provenance\": null,\n        \"ci_provenance\": {\n          \"level\": 95,\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"effect_estimate_CI\",\n          \"supporting_text\": \"women in the highest (vs. lowest) betaine quartile were at 32% lower CRC risk overall [OR (95% CI) highest vs. lowest quartile =0.68 (0.47–0.99); P-trend=0.01]\",\n          \"method\": \"Wald (assumed, conditional logistic regression)\"\n        },\n        \"comparison_type\": \"quartile\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"highest quartile of plasma betaine\",\n        \"reference_group\": \"lowest quartile of plasma betaine\",\n        \"unit\": null,\n        \"scale\": \"quartiles\",\n        \"adjusted_model\": \"multivariable-adjusted conditional logistic regression (matched on age, race/ethnicity, timing of baseline blood draw, enrollment date, hysterectomy status; adjusted for BMI, pack-years of smoking, physical activity, postmenopausal hormone therapy use, colonoscopy history, RBC folate, vitamin B12, PLP, homocysteine)\",\n        \"subgroup\": \"colorectal cancer overall\",\n        \"stratum\": \"postmenopausal women\",\n        \"design\": \"nested case-control\",\n        \"timing\": \"prediagnostic baseline plasma, mean 5.2 years follow-up\",\n        \"continent\": \"North America\",\n        \"exposure_measurement_type\": \"human_biospecimen\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"women in the highest (vs. lowest) betaine quartile were at 32% lower CRC risk overall [OR (95% CI) highest vs. lowest quartile =0.68 (0.47–0.99); P-trend=0.01]\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 100.0,\n        \"grade\": \"Good\"\n      }\n    },\n    {\n      \"context_id\": \"25336191|Choline|Colorectal cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective nested case-control study (WHI-OS) reporting multivariable-adjusted OR and 95% CI for prediagnostic plasma choline and incident rectal cancer.\",\n      \"reaffirms_r2_estimate\": true,\n      \"r2_estimate_identity_digest\": \"1be96b4a48b8167ea649ee5a2febe8c489f9b2a2493455f0917d4e59f2d61d59\",\n      \"extraction\": {\n        \"effect_size\": 2.44,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 0.93,\n        \"ci_upper\": 6.4,\n        \"p_value\": null,\n        \"p_value_provenance\": null,\n        \"ci_provenance\": {\n          \"level\": 95,\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"effect_estimate_CI\",\n          \"supporting_text\": \"In multivariable-adjusted analyses, women in the highest (vs. lowest) choline quartile were at an estimated 2.4 times greater risk of rectal cancer [ P -trend=0.08] ( Table 2 )\",\n          \"method\": \"Wald (assumed, conditional logistic regression)\"\n        },\n        \"comparison_type\": \"quartile\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"highest quartile of plasma choline\",\n        \"reference_group\": \"lowest quartile of plasma choline\",\n        \"unit\": null,\n        \"scale\": \"quartiles\",\n        \"adjusted_model\": \"multivariable-adjusted conditional logistic regression (matched on age, race/ethnicity, timing of baseline blood draw, enrollment date, hysterectomy status; adjusted for BMI, pack-years of smoking, physical activity, postmenopausal hormone therapy use, colonoscopy history, RBC folate, vitamin B12, PLP, homocysteine)\",\n        \"subgroup\": \"rectal cancer\",\n        \"stratum\": \"postmenopausal women\",\n        \"design\": \"nested case-control\",\n        \"timing\": \"prediagnostic baseline plasma, mean 5.2 years follow-up\",\n        \"continent\": \"North America\",\n        \"exposure_measurement_type\": \"human_biospecimen\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"In multivariable-adjusted analyses, women in the highest (vs. lowest) choline quartile were at an estimated 2.4 times greater risk of rectal cancer [ P -trend=0.08] ( Table 2 )\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 100.0,\n        \"grade\": \"Good\"\n      }\n    }\n  ]\n}\n```"
+}

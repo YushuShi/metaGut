@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "receipt_id": "b75fa8ac091a24afe1cfdd1247f804efe100ab2829e040f3f557f48ff9ccd096",
+  "requested_at": "2026-09-04T00:28:33.354671-04:00",
+  "received_at": "2026-09-04T00:28:45.278795-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "390aaf8810f054166ffb0b4886bef35f9e67ad88e86f9e348deb170a143249e8",
+  "dispatch_work_unit_key": "b3e811a9dd02abde5d7776f6b3a7a6e316d9c209358417aacf3e256de1bfe154",
+  "attempt": 4,
+  "context_ids": [
+    "36278251|Iron|Colorectal cancer"
+  ],
+  "exposure_weights": {
+    "Iron": 1
+  },
+  "input_digest": "0c49ab98f2985d9a45977e5a910587de4d0e89b38e67428e29ad19f56caee46a",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 8259,
+    "cached_input_tokens": 4077,
+    "output_tokens": 1796,
+    "reasoning_tokens": 867
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.010177275",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: total_n",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "a34b1925-8ca5-4ead-b9aa-ad00fd968a58",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.010177275"
+  },
+  "output_sha256": "d6980a36f83e30ed78bab1f756f4b0002ccf49ea9a54fdbe6154198a0947b114",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"36278251|Iron|Colorectal cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Nationwide prospective cohort study evaluating the association between serum ferritin levels and colorectal cancer incidence with fully adjusted multivariable Cox proportional hazards modeling.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"8a5edb7df542d1607a18de11b0609d864a6131b4df82e7ce3eb8647a4c990382\",\n      \"extraction\": {\n        \"effect_size\": 0.443,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.285,\n        \"ci_upper\": 0.687,\n        \"p_value\": 0.0026,\n        \"p_value_provenance\": {\n          \"exact\": false,\n          \"two_sided\": false,\n          \"same_estimate\": false,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"unclear_possibly_trend\",\n          \"supporting_text\": \"Q4: HR, 0.443 [95% CI, 0.285 to 0.687]; p = 0.0026\",\n          \"test\": \"Cox proportional hazards regression\"\n        },\n        \"ci_provenance\": {\n          \"level\": 95,\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"Wald\",\n          \"supporting_text\": \"Q4: HR, 0.443 [95% CI, 0.285 to 0.687]\",\n          \"method\": \"Cox proportional hazards model\"\n        },\n        \"comparison_type\": \"quartile\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"highest serum ferritin quartile (Q4, >=111.14 ng/mL)\",\n        \"reference_group\": \"lowest serum ferritin quartile (Q1, <36.33 ng/mL)\",\n        \"unit\": \"ng/mL\",\n        \"scale\": \"ratio\",\n        \"adjusted_model\": \"Model 3: age, sex, smoking, alcohol consumption, exercise, BMI, DM, and Hb level\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"design\": \"cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"Asia\",\n        \"exposure_measurement_type\": \"human_biospecimen\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"With additional adjustment for BMI, DM, and Hb level (Model 3), the adjusted HR was 0.443 (95% CI, 0.285 to 0.687).\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Unclear\",\n          \"q10\": \"Unclear\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 81.82,\n        \"grade\": \"Good\"\n      }\n    }\n  ]\n}\n```"
+}

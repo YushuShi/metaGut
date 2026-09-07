@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "receipt_id": "26ce5c34fdb419656d564090cc28a5ae79ed848a74b4342190415f3118d180c4",
+  "requested_at": "2026-09-03T21:39:14.512770-04:00",
+  "received_at": "2026-09-03T21:39:26.098506-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "fbabd759be99d906a098881677cab3324f50e9981e868606dfec3ab0d869120b",
+  "dispatch_work_unit_key": "8e5edce3df3143cee558563918d1e3290bb53a419b7de193cccce76a851e74f5",
+  "attempt": 1,
+  "context_ids": [
+    "40736699|Alcohol|Colorectal cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1
+  },
+  "input_digest": "46194b402758ddf7cedf5288bf7ce1d6bb7d0d3fab993203eb6be8e9cb1ec5a8",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 7385,
+    "cached_input_tokens": 0,
+    "output_tokens": 1511,
+    "reasoning_tokens": 809
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.011205",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: effect_size, comparison_group, reference_group",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "5b6a3a9e-b9ce-4d3d-a677-7d256adfd9ed",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.011205"
+  },
+  "output_sha256": "7f73cccbb18927155c256065f3ff73454b9599fc66d87f555c01a34fbcf98310",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"40736699|Alcohol|Colorectal cancer\",\n      \"status\": \"ELIGIBLE_NOT_POOLABLE\",\n      \"exclusion_code\": null,\n      \"reason\": \"The study evaluated post-screening changes in alcohol intake in relation to colorectal cancer incidence, but specific numerical risk estimates (HR and 95% CI) for alcohol intake and colorectal cancer incidence are not reported in the text.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"81d30b4e170eab0290915b5c94db3137633b902b9739a9373cc4145abd262ea8\",\n      \"extraction\": {\n        \"effect_size\": null,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": null,\n        \"ci_upper\": null,\n        \"p_value\": null,\n        \"p_value_provenance\": null,\n        \"ci_provenance\": null,\n        \"total_n\": 118396,\n        \"cases\": 537,\n        \"comparison_type\": \"change in alcohol intake after initial colonoscopy screening\",\n        \"comparison_direction\": \"per_unit_increase\",\n        \"comparison_group\": null,\n        \"reference_group\": null,\n        \"unit\": null,\n        \"scale\": null,\n        \"adjusted_model\": \"time-varying multivariable Cox regression stratified by cohort, age, calendar time, and adjusted for family history, routine physical exam, race, aspirin/NSAID use, pre-screening lifestyle score, and mutual adjustment for other lifestyle factors\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"post-screening follow-up (median 10.0 years)\",\n        \"continent\": \"North America\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"Changes in smoking and physical activity were associated with CRC and chronic diseases, whereas changes in weight, alcohol intake, and diet were associated with chronic diseases only.\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\"\n        },\n        \"score_percent\": 100.0,\n        \"grade\": \"Good\"\n      }\n    }\n  ]\n}\n```"
+}

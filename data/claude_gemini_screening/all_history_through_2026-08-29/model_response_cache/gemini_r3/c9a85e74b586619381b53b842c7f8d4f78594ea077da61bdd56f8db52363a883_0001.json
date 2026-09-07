@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "receipt_id": "3a26f1bfa88105b78c041677074a18882b73e76d40245ae2e82ad19318695b98",
+  "requested_at": "2026-09-03T22:31:58.090986-04:00",
+  "received_at": "2026-09-03T22:32:13.598040-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "c9a85e74b586619381b53b842c7f8d4f78594ea077da61bdd56f8db52363a883",
+  "dispatch_work_unit_key": "831412af8f56dc7502f8bcebfda21c17113faebc62595396ea8543e68d00bed4",
+  "attempt": 1,
+  "context_ids": [
+    "26631260|Legumes|Colorectal cancer"
+  ],
+  "exposure_weights": {
+    "Legumes": 1
+  },
+  "input_digest": "c26a97a64e8f6a1e1aaa8e611a63795868fdb039bae4f3bd750f9ac4c30e7429",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 10507,
+    "cached_input_tokens": 0,
+    "output_tokens": 2277,
+    "reasoning_tokens": 1864
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.016419000000000003",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "f7a9dfe6-7e53-4386-9b36-a63e729217a4",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.016419000000000003"
+  },
+  "output_sha256": "8576368ab3bfc3dd4c6d115ba0862c1beec6d8192e399e00c1918ea0c9b4d256",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"26631260|Legumes|Colorectal cancer\",\"status\":\"EXCLUDE\",\"exclusion_code\":\"S2-EXPOSURE-MISMATCH\",\"reason\":\"The study reports risk estimates only for individual legume items (lentils, white beans, green beans, and peas) rather than aggregate total legume consumption.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"ff76590debe6db5b24e5ee281bbd77a2ccbc3a9a84656414da954ef3e457dda1\",\"extraction\":{\"effect_size\":null,\"effect_type\":null,\"ci_lower\":null,\"ci_upper\":null,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":null,\"total_n\":501,\"cases\":220,\"comparison_type\":null,\"comparison_direction\":null,\"comparison_group\":null,\"reference_group\":null,\"unit\":null,\"scale\":null,\"adjusted_model\":null,\"subgroup\":null,\"stratum\":null,\"design\":\"case_control\",\"timing\":\"retrospective FFQ (past 12 months before diagnosis)\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Unclear\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":90.0,\"grade\":\"Good\"}}]}\n```",
+  "validated_results": [
+    {
+      "context_id": "26631260|Legumes|Colorectal cancer",
+      "pmid": "26631260",
+      "pmcid": "PMC5739185",
+      "published_date": "2016-09-01",
+      "title": "Consumption of Whole Grains, Refined Cereals, and Legumes and Its Association With Colorectal Cancer Among Jordanians.",
+      "authors": [
+        "Tayyem RF",
+        "Bawadi HA",
+        "Shehadah I",
+        "Agraib LM",
+        "Al-Awwad NJ",
+        "Heath DD",
+        "Bani-Hani KE"
+      ],
+      "journal": "Integrative cancer therapies",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/26631260/",
+      "exposure": "Legumes",
+      "cancer": "Colorectal cancer",
+      "outcome": "Incidence",
+      "catalog_source": "current",
+      "direct_search_context": true,
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "first_screen_reason": "The case-control study directly examines legume consumption and the risk of developing colorectal cancer.",
+      "eligibility": "INCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The study reports risk estimates only for individual legume items (lentils, white beans, green beans, and peas) rather than aggregate total legume consumption. This decision applies to Legumes and incident Colorectal cancer.",
+      "is_mendelian_randomization": false,
+      "abstract_sufficient_for_meta": false,
+      "abstract_sufficient_before_wald": false,
+      "exposure_classification_ambiguous": false,
+      "wald_confidence_interval_added_after_second_screen": false,
+      "wald_p_value_added_after_second_screen": false,
+      "missing_quantitative_fields": [
+        "ci_lower",
+        "ci_upper",
+        "effect_size",
+        "effect_type",
+        "p_value"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": null,
+      "jbi": null,
+      "metagut_gate_before_parallel_policy": false,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "full_text_status": "EXCLUDE",
+      "final_status": "EXCLUDE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "ff76590debe6db5b24e5ee281bbd77a2ccbc3a9a84656414da954ef3e457dda1",
+      "r3_estimate_source": null,
+      "full_text_characters_reviewed": 25232,
+      "pmc_source_status": "verified_full_text",
+      "pmc_source_sha256": "6d593dc51c0a80d6e552d84eadf1daf77a6a1b98e7b2dc9e8c6af3a58297b3cb",
+      "source_identifier": "PMC5739185",
+      "pmc_source_format": "jats_xml",
+      "pmc_source_receipt_digest": "4dd4d1f17e025dcad7016cbdc9a8398f8c596b9e6c377843eebb77fabbbc1fb3",
+      "pmc_source_raw_sha256": "b687c9fcca3f2df968bd3d4042f2a159c0fa16d9f01c0dd41029b7f925c74ac5",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "de7bc47efe33234aaf7576435b6f35f60fff282c2f967514c0a1b53361db9186"
+    }
+  ]
+}

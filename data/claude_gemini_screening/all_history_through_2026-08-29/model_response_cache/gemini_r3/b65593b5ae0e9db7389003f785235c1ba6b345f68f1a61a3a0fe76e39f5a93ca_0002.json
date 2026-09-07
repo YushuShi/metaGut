@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "3384693620b13e2a214c1cc72aaa1a38085b1babd52a26612c8e379cfbd9ae9d",
+  "requested_at": "2026-09-03T21:38:21.025004-04:00",
+  "received_at": "2026-09-03T21:38:35.599147-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "b65593b5ae0e9db7389003f785235c1ba6b345f68f1a61a3a0fe76e39f5a93ca",
+  "dispatch_work_unit_key": "d699ce41887c8412e5abe5c4d4f2c349176b4db47d0f25ce59889adc9df4ab48",
+  "attempt": 2,
+  "context_ids": [
+    "41248363|Alcohol|Esophagus cancer",
+    "41248363|Tea|Esophagus cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1,
+    "Tea": 1
+  },
+  "input_digest": "379d786c9d67612b3e04ee450a1e1445359e9483b5d34924cc44a8b93b5a8bc4",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 11131,
+    "cached_input_tokens": 0,
+    "output_tokens": 2437,
+    "reasoning_tokens": 1148
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.017487000000000003",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: total_n",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "3c0fb821-d4ce-42b2-9b66-a3cb89a35ab7",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.017487000000000003"
+  },
+  "output_sha256": "59700a8f30c49321eeb9ee7fc9e073220fe4d9f6ba8b27d61a9c932abb175ffb",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"41248363|Alcohol|Esophagus cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Hospital-based case-control study reporting adjusted odds ratio for alcohol use and incident oesophageal cancer.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"8c0cd9cde9f4459783058579cc78868592ca5ac0b8681da8c7391412308d2690\",\"extraction\":{\"effect_size\":0.4,\"effect_type\":\"OR\",\"ci_lower\":0.05,\"ci_upper\":3.08,\"p_value\":0.376,\"p_value_provenance\":{\"exact\":true,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"regression p-value\",\"supporting_text\":\"0.4 (0.05 to 3.08) 0.376\",\"test\":\"multilevel mixed-effect logistic regression\"},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"confidence interval\",\"supporting_text\":\"0.4 (0.05 to 3.08)\",\"method\":null},\"comparison_type\":\"binary (yes vs no)\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"alcohol use (yes)\",\"reference_group\":\"alcohol use (no)\",\"unit\":null,\"scale\":\"binary\",\"adjusted_model\":\"multilevel mixed-effect logistic regression adjusting for age, sex, education, occupation, tobacco use, smoking, hot tea consumption, chewing miraa, GERD history, gastritis history, PUD history, with county random intercept\",\"subgroup\":null,\"stratum\":null,\"design\":\"case_control\",\"timing\":\"retrospective medical records review\",\"continent\":\"Africa\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Table 4: Alcohol use Yes Adjusted OR (95% CI) 0.4 (0.05 to 3.08), P Value 0.376; n=423 (141 cases, 282 controls).\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"NA\",\"q3\":\"Yes\",\"q4\":\"No\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":88.89,\"grade\":\"Good\"}},{\"context_id\":\"41248363|Tea|Esophagus cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Hospital-based case-control study reporting adjusted odds ratio and p-value for hot tea consumption and incident oesophageal cancer.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"f9ec245c8924bca85385b5c8edc917806854a411a719729498652a166bcea06d\",\"extraction\":{\"effect_size\":59.87,\"effect_type\":\"OR\",\"ci_lower\":5.45,\"ci_upper\":657.35,\"p_value\":0.001,\"p_value_provenance\":{\"exact\":true,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"regression p-value\",\"supporting_text\":\"59.87 (5.45 to 657.35) 0.001\",\"test\":\"multilevel mixed-effect logistic regression\"},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"confidence interval\",\"supporting_text\":\"59.87 (5.45 to 657.35)\",\"method\":null},\"comparison_type\":\"binary (yes vs no)\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"hot tea consumption (yes)\",\"reference_group\":\"hot tea consumption (no)\",\"unit\":null,\"scale\":\"binary\",\"adjusted_model\":\"multilevel mixed-effect logistic regression adjusting for age, sex, education, occupation, tobacco use, smoking, alcohol use, chewing miraa, GERD history, gastritis history, PUD history, with county random intercept\",\"subgroup\":null,\"stratum\":null,\"design\":\"case_control\",\"timing\":\"retrospective medical records review\",\"continent\":\"Africa\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Table 4: Hot tea consumption Yes Adjusted OR (95% CI) 59.87 (5.45 to 657.35), P Value 0.001; n=423 (141 cases, 282 controls).\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"NA\",\"q3\":\"Yes\",\"q4\":\"No\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":88.89,\"grade\":\"Good\"}}]}\n```"
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "receipt_id": "ce5425a1426a100fb86001379affdfe347cc3665e1ead08c5b4b262b0d438df2",
+  "requested_at": "2026-09-03T23:10:24.784492-04:00",
+  "received_at": "2026-09-03T23:10:42.585617-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "4fcce2ce7fda711c10c81e6a85719533cb40a670974ad58adc1b79c4d78a5657",
+  "dispatch_work_unit_key": "82afa669c3452ec82a48c2da701455aee145c49b486aca74fa03304fd4ea99e3",
+  "attempt": 1,
+  "context_ids": [
+    "38752573|Dairy|Colorectal cancer",
+    "38752573|Ultra-processed food intake|Colorectal cancer",
+    "38752573|Yogurt|Colorectal cancer"
+  ],
+  "exposure_weights": {
+    "Dairy": 1,
+    "Ultra-processed food intake": 1,
+    "Yogurt": 1
+  },
+  "input_digest": "d11e80c8dc8cf0ab445ea84388b2077c950f4c44563d85a0ce0a433dfdb361df",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 17541,
+    "cached_input_tokens": 0,
+    "output_tokens": 2733,
+    "reasoning_tokens": 1441
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.0234045",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "R3 changed an estimate it claimed to reaffirm",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "8d57f277-6185-476f-a05b-3a39d95402a1",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.0234045"
+  },
+  "output_sha256": "d4f6fd58beebe6d1f63e0131b28c191c3969b671720d3781bc19d58324acf24a",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"38752573|Dairy|Colorectal cancer\",\n      \"status\": \"EXCLUDE\",\n      \"exclusion_code\": \"S2-EXPOSURE-MISMATCH\",\n      \"reason\": \"The study investigates overall ultra-processed food consumption and specific ultra-processed subgroups such as yogurt and dairy-based desserts, rather than total dairy intake.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"f4566a7f3f09c45ad4b35d4bb38deb47b2f34c65df02abede3ff091612eec0d4\",\n      \"extraction\": null,\n      \"jbi\": null\n    },\n    {\n      \"context_id\": \"38752573|Ultra-processed food intake|Colorectal cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort analysis of men in the HPFS provides fully adjusted hazard ratios for ultra-processed food consumption and incident colorectal cancer.\",\n      \"reaffirms_r2_estimate\": true,\n      \"r2_estimate_identity_digest\": \"ffc942725442ba84d221cddb462ac55ffa948042b4653f39941c74b902550f56\",\n      \"extraction\": {\n        \"effect_size\": 1.29,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 1.08,\n        \"ci_upper\": 1.53,\n        \"p_value\": null,\n        \"p_value_provenance\": null,\n        \"ci_provenance\": {\n          \"level\": 95,\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"confidence interval\",\n          \"supporting_text\": \"hazard ratio for highest versus lowest fifth 1.29, 95% confidence interval 1.08 to 1.53; P for trend=0.01\",\n          \"method\": null\n        },\n        \"total_n\": 46341,\n        \"cases\": 1294,\n        \"comparison_type\": \"quintile (fifth) of consumption\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"highest fifth of ultra-processed food consumption\",\n        \"reference_group\": \"lowest fifth of ultra-processed food consumption\",\n        \"unit\": null,\n        \"scale\": \"categorical quintiles\",\n        \"adjusted_model\": \"time-varying Cox proportional hazards adjusted for age, calendar year, race, family history of cancer, history of endoscopy, total alcohol intake, physical activity, smoking status and pack years, total caloric intake, and regular aspirin use\",\n        \"subgroup\": \"men (Health Professionals Follow-up Study)\",\n        \"stratum\": \"men\",\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prediagnostic, dietary intake assessed every 4 years, 24-28 years follow-up\",\n        \"continent\": \"North America\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"After multivariable adjustments, men who consumed ultra-processed foods in the highest fifth had a 29% higher risk of developing colorectal cancer than did those in the lowest fifth (hazard ratio 1.29, 95% confidence interval 1.08 to 1.53; P for trend=0.01) (table 2).\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 100.0,\n        \"grade\": \"Good\"\n      }\n    },\n    {\n      \"context_id\": \"38752573|Yogurt|Colorectal cancer\",\n      \"status\": \"EXCLUDE\",\n      \"exclusion_code\": \"S2-EXPOSURE-MISMATCH\",\n      \"reason\": \"The evaluated food group is a composite ultra-processed mixture of yogurt and dairy-based desserts (including frozen yogurt, sherbet, and ice cream), not isolated yogurt intake.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"940ddba44c0bbd3d3bd3f40ef2c7d1413f0dd9767031e2163477e8548d7068b5\",\n      \"extraction\": null,\n      \"jbi\": null\n    }\n  ]\n}\n```"
+}

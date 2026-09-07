@@ -1,3 +1,15 @@
+function numericInputValue(value) {
+    if (value === null || value === undefined || String(value).trim() === '') return '';
+    const number = Number(value);
+    return Number.isFinite(number) ? number.toFixed(3) : '';
+}
+
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[character]);
+}
+
 
 let currentStudies = [];
 let allStudies = []; // Store full dataset
@@ -27,6 +39,7 @@ function uiNumber(value) {
 }
 
 function cacheBustedAssetUrl(value) {
+    if (/^(data:|blob:)/.test(String(value || ''))) return value;
     const raw = String(value || '').replace(/^\/+/, '');
     const separator = raw.includes('?') ? '&' : '?';
     return `/${raw}${separator}ui_t=${Date.now()}`;
@@ -109,9 +122,21 @@ document.addEventListener('DOMContentLoaded', async () => {
         pooledPi: document.getElementById('pooled-pi'),
         pooledPowerPerGroup: document.getElementById('pooled-power-per-group')
     };
+    window.addEventListener('analysissettingsready', () => updateBaselineIncidence());
+    window.addEventListener('analysissettingschange', () => {
+        analysisSequence += 1; // Discard responses generated using earlier settings.
+        updateBaselineIncidence();
+        if (currentStudies.length) {
+            const selected = new Set(Array.from(document.querySelectorAll('.study-checkbox:checked')).map(el => el.dataset.index));
+            renderStudiesTable();
+            document.querySelectorAll('.study-checkbox').forEach(el => {if (!el.disabled) el.checked = selected.has(el.dataset.index);});
+            if (elements.updateBtn) {elements.updateBtn.disabled = false;elements.updateBtn.click();}
+        } else if (elements.loading && !elements.loading.classList.contains('hidden')) runAnalysis();
+    });
+
 
     function hasSelectedStudyRows() {
-        return Array.from(document.querySelectorAll('.study-checkbox')).some((checkbox) => checkbox.checked);
+        return Array.from(document.querySelectorAll('.study-checkbox')).some((checkbox) => checkbox.checked && !checkbox.disabled);
     }
 
     function clearAnalysisPlots() {
@@ -498,7 +523,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     window.addEventListener('metagut:languagechange', () => {
         const renderedCheckboxes = Array.from(document.querySelectorAll('.study-checkbox'));
         const selectedStudySnapshot = renderedCheckboxes.length
-            ? new Set(renderedCheckboxes.filter((checkbox) => checkbox.checked).map((checkbox) => (
+            ? new Set(renderedCheckboxes.filter((checkbox) => checkbox.checked && !checkbox.disabled).map((checkbox) => (
                 currentStudies[Number(checkbox.dataset.index)]
             )))
             : null;
@@ -839,7 +864,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (elements.selectAllCheckbox) {
         elements.selectAllCheckbox.addEventListener('change', (e) => {
             const checkboxes = document.querySelectorAll('.study-checkbox');
-            checkboxes.forEach(cb => cb.checked = e.target.checked);
+            checkboxes.forEach(cb => cb.checked = !cb.disabled && e.target.checked);
             if (!e.target.checked) {
                 pendingLocalePlotRefresh = false;
                 clearAnalysisPlots();
@@ -852,7 +877,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (e.target && e.target.classList.contains('study-checkbox')) {
             if (elements.selectAllCheckbox) {
                 const checkboxes = document.querySelectorAll('.study-checkbox');
-                const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
+                const checkedCount = Array.from(checkboxes).filter(cb => cb.checked && !cb.disabled).length;
                 elements.selectAllCheckbox.checked = checkedCount === checkboxes.length;
                 elements.selectAllCheckbox.indeterminate = checkedCount > 0 && checkedCount < checkboxes.length;
             }
@@ -913,7 +938,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             return;
         }
         const columns = [
-            'Row', 'Selected', 'Study', 'PMID', 'PMCID', 'Effect Type', 'Effect Size',
+            'Row', 'Include subexposures', 'Source Exposure', 'Selected', 'Study', 'PMID', 'PMCID', 'Effect Type', 'Effect Size',
             'Lower CI', 'Upper CI', 'Sample Size', 'Cases', 'Estimated Cases',
             'Quality Score', 'Verified', 'Exclusion Flags', 'Article', 'Comparison',
             'Design', 'Timing', 'Continent', 'Ethnicity', 'Exposure Measurement', 'Journal', 'Year', 'Link'
@@ -922,7 +947,9 @@ document.addEventListener('DOMContentLoaded', async () => {
             const checkbox = document.querySelector(`.study-checkbox[data-index="${index}"]`);
             return [
                 index + 1,
-                uiText(checkbox && checkbox.checked ? 'Yes' : 'No'),
+                window.includeSubexposures() ? 'Yes' : 'No',
+                study.subexposure_source || study.source_exposure || study.direct_exposure || study['Direct Exposure'] || '',
+                uiText(checkbox && checkbox.checked && !checkbox.disabled ? 'Yes' : 'No'),
                 study.Study,
                 studyIdentifier(study, 'PMID'),
                 studyIdentifier(study, 'PMCID'),
@@ -942,7 +969,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 localizedStudyValue(study.Timing, 'timing'),
                 localizedStudyValue(study.Continent, 'continent'),
                 localizedStudyValue(study.Ethnicity || study.ethnicity || 'Not reported', 'ethnicity'),
-                localizedStudyValue(study.exposure_measurement_type || 'unclear', 'exposure_measurement_type'),
+                study.exposure_measurement_overridden ? uiText('Dietary intake only') : localizedStudyValue(study.exposure_measurement_type || 'unclear', 'exposure_measurement_type'),
                 study.Journal,
                 study.Year,
                 study.Link
@@ -971,7 +998,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (elements.selectAllBtn) {
         elements.selectAllBtn.addEventListener('click', () => {
             const checkboxes = document.querySelectorAll('.study-checkbox');
-            checkboxes.forEach(cb => cb.checked = true);
+            checkboxes.forEach(cb => cb.checked = !cb.disabled);
             if (elements.selectAllCheckbox) {
                 elements.selectAllCheckbox.checked = true;
                 elements.selectAllCheckbox.indeterminate = false;
@@ -1117,7 +1144,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             const categoryRate = document.createElement('span');
             categoryRate.className = 'disease-option-rate';
-            categoryRate.textContent = `${formatLifetimeIncidence(scope.incidence_percent)}%`;
+            categoryRate.textContent = ''; // The reference risk depends on Analysis Settings.
 
             categoryButton.append(chevron, categoryLabel, categoryRate);
             siteContainer.appendChild(categoryButton);
@@ -1146,7 +1173,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
                     const childRate = document.createElement('span');
                     childRate.className = 'disease-option-rate';
-                    childRate.textContent = `${formatLifetimeIncidence(child.incidence_percent)}%`;
+                    childRate.textContent = ''; // The reference risk depends on Analysis Settings.
 
                     childButton.append(childLabel, childRate);
                     childButton.addEventListener('click', event => {
@@ -1217,17 +1244,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     function getBaselineRisk() {
-        if (!elements.pooledIncidence) return null;
-        const percent = parseFloat(elements.pooledIncidence.value);
-        if (!Number.isFinite(percent) || percent <= 0 || percent >= 100) return null;
-        return percent / 100;
+        return window.AnalysisSettings.p0();
     }
 
     function updateBaselineIncidence() {
-        if (!elements.pooledIncidence || !elements.disease) return;
-        const incidence = Number(elements.disease.dataset.incidencePercent);
-        elements.pooledIncidence.value = formatLifetimeIncidence(incidence);
-        applyResultMeasureTransformation();
+        window.AnalysisSettings.syncBaseline();
         updatePooledPowerAnalysis();
     }
 
@@ -1240,8 +1261,15 @@ document.addEventListener('DOMContentLoaded', async () => {
         elements.analyzeBtn.addEventListener('click', () => runAnalysis());
     }
 
+    let analysisSequence = 0;
+    window.addEventListener('subexposuremodechange', () => {
+        analysisSequence += 1;
+        if (currentStudies.length || !elements.loading.classList.contains('hidden')) runAnalysis();
+    });
+
     // Run Analysis Function
     async function runAnalysis() {
+        await window.AnalysisSettings.ready;
         const disease = selectedDiseaseValue();
         const exposure = selectedExposureValue();
         const outcome = elements.outcome.value;
@@ -1252,6 +1280,9 @@ document.addEventListener('DOMContentLoaded', async () => {
             return;
         }
 
+        const requestSequence = ++analysisSequence;
+        const requestMode = window.includeSubexposures();
+
         elements.loading.classList.remove('hidden');
         elements.results.classList.add('hidden');
         elements.errorMsg.classList.add('hidden');
@@ -1261,6 +1292,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
+                analysis_settings: window.AnalysisSettings.get(), include_subexposures: requestMode,
                     disease,
                     exposure,
                     outcome,
@@ -1277,6 +1309,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             } catch (jsonErr) {
                 // Ignore json parse error if not JSON
             }
+
+            if (requestSequence !== analysisSequence || requestMode !== window.includeSubexposures()) return;
 
             if (!response.ok) {
                 const errMsg = (data && data.error)
@@ -1303,10 +1337,13 @@ document.addEventListener('DOMContentLoaded', async () => {
 
                 // Auto-trigger Update Analysis so only selected studies are included
                 if (elements.updateBtn) {
-                    setTimeout(() => elements.updateBtn.click(), 500);
+                    setTimeout(() => {
+                        if (requestSequence === analysisSequence && requestMode === window.includeSubexposures()) elements.updateBtn.click();
+                    }, 500);
                 }
             }
         } catch (e) {
+            if (requestSequence !== analysisSequence || requestMode !== window.includeSubexposures()) return;
             elements.errorMsg.textContent = uiText(
                 'Error: {message}. Please check your connection and server status.',
                 { message: e.message }
@@ -1314,7 +1351,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             elements.errorMsg.classList.remove('hidden');
             console.error("Analyze error:", e);
         } finally {
-            elements.loading.classList.add('hidden');
+            if (requestSequence === analysisSequence) elements.loading.classList.add('hidden');
         }
     }
 
@@ -1325,7 +1362,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const selectedStudies = [];
 
             checkboxes.forEach((cb) => {
-                if (cb.checked) {
+                if (cb.checked && !cb.disabled) {
                     const idx = cb.getAttribute('data-index');
                     selectedStudies.push(currentStudies[idx]);
                 }
@@ -1339,12 +1376,15 @@ document.addEventListener('DOMContentLoaded', async () => {
             elements.updateBtn.textContent = uiText('Updating...');
             elements.updateBtn.disabled = true;
             const requestLocale = uiLocale();
+            const requestSequence = analysisSequence;
+            const requestMode = window.includeSubexposures();
 
             try {
                 const res = await fetch('/reanalyze', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
+                analysis_settings: window.AnalysisSettings.get(), include_subexposures: requestMode,
                         studies: selectedStudies,
                         disease: selectedDiseaseValue(),
                         exposure: selectedExposureValue(),
@@ -1355,6 +1395,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 });
 
                 const data = await res.json();
+                if (requestSequence !== analysisSequence || requestMode !== window.includeSubexposures()) return;
                 if (data.error) alert(uiText(data.error));
                 else if (!hasSelectedStudyRows()) {
                     pendingLocalePlotRefresh = false;
@@ -1372,6 +1413,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     );
                 }
             } catch (e) {
+                if (requestSequence !== analysisSequence || requestMode !== window.includeSubexposures()) return;
                 console.error("Update error:", e);
                 alert(uiText('Failed to update analysis.'));
             } finally {
@@ -1404,7 +1446,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             const rawCases = String(study['Cases'] !== undefined && study['Cases'] !== null ? study['Cases'] : '').replace(/,/g, '');
             const casesVal = parseInt(rawCases);
             
-            let estCasesVal = parseInt(study['Estimated Cases']);
+            delete study['Estimated Cases'];
+            let estCasesVal = NaN; // Recompute against the current finite-interval baseline.
             if (isNaN(estCasesVal)) {
                 const totalN = parseInt(String(study.Participants || study['Sample Size'] || '').replace(/,/g, ''));
                 if (!isNaN(totalN)) {
@@ -1415,18 +1458,22 @@ document.addEventListener('DOMContentLoaded', async () => {
                     }
                 }
             }
+            if (!Number.isFinite(estCasesVal)) delete study['Estimated Cases'];
             const finalCasesVal = !isNaN(casesVal) ? casesVal : (!isNaN(estCasesVal) ? estCasesVal : NaN);
-            const isARR = (study['Effect Type'] || '').toUpperCase() === 'ARR';
+            const displayOnly = study.subexposure_pooling_selected === false || study.ui_display_only === true || String(study['Quality Score'] || '').toLowerCase() === 'fair';
+            const eligibleQuality = ['good', 'moderate'].includes(String(study['Quality Score'] || '').toLowerCase());
+            const isARR = false;
             const minCases = elements.filterMinCases ? (parseInt(elements.filterMinCases.value) || 0) : 50;
-            const eligibleByDefault = !isARR && !isNaN(finalCasesVal) && finalCasesVal > minCases;
+            const eligibleByDefault = !displayOnly && eligibleQuality && !isNaN(finalCasesVal) && finalCasesVal > minCases;
             const isChecked = selectedStudySnapshot instanceof Set
-                ? (selectedStudySnapshot.has(study) ? 'checked' : '')
+                ? (!displayOnly && selectedStudySnapshot.has(study) ? 'checked' : '')
                 : (eligibleByDefault ? 'checked' : '');
 
             // Build Exclusion Reason Title
             let unselectedReason = "";
             if (!isChecked) {
-                if (isARR) unselectedReason = uiText('Excluded: Effect type is ARR');
+                if (displayOnly) unselectedReason = study.subexposure_pooling_reason || study.ui_display_reason || 'Eligible; JBI Fair — shown for review, not pooled';
+                else if (!eligibleQuality) unselectedReason = 'Not pooled: JBI rating is below Moderate';
                 else if (isNaN(finalCasesVal)) unselectedReason = uiText('Excluded: Cases not specified or invalid');
                 else if (finalCasesVal <= minCases) {
                     const isEst = isNaN(casesVal);
@@ -1463,9 +1510,11 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <td style="text-align: center; padding: 0.75rem; vertical-align: middle;">
                     <button class="expand-btn" data-index="${index}" style="background: none; border: none; color: var(--primary); padding: 0; cursor: pointer; font-size: 1.1rem; width: 100%; display: flex; align-items: center; justify-content: center; transition: transform 0.2s;" onclick="window.toggleStudyDetails(${index}, this)">▶</button>
                 </td>
-                <td><input type="checkbox" class="study-checkbox" data-index="${index}" ${isChecked}></td>
+                <td><input type="checkbox" class="study-checkbox" data-index="${index}" ${isChecked} ${displayOnly ? 'disabled' : ''} title="${unselectedReason}"></td>
                 <td>${index + 1}</td>
                 <td title="${unselectedReason}">
+                    ${displayOnly ? (String(study['Quality Score'] || '').toLowerCase() === 'fair' ? '<small style="display:block">Eligible · JBI Fair · not pooled</small>' : '<small style="display:block">Overlapping estimate · not pooled</small>') : ''}
+                    ${study.subexposure_inherited ? `<small style="display:block">Subexposure: ${study.subexposure_source}</small>` : ''}
                     <a href="${study.Link}" target="_blank" class="notranslate" translate="no" style="color: var(--primary); text-decoration: none; font-weight: 800;">
                         ${(() => {
                             let parts = study.Study.split(' ');
@@ -1486,23 +1535,23 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <td>
                     <div style="display: flex; flex-direction: column; gap: 2px;">
                         <div style="display: flex; align-items: center; gap: 2px;">
-                            <span class="notranslate" translate="no" style="font-size: 0.7em; min-width: 20px;">${study['Effect Type'] || 'OR'}</span>
-                            <input type="number" step="0.001" value="${parseFloat(study['Effect Size'] || 1).toFixed(3)}" 
+                            <span class="notranslate" translate="no" style="font-size: 0.7em; min-width: 20px;">${study['Effect Type'] || 'NA'}</span>
+                            <input type="number" step="0.001" value="${numericInputValue(study['Effect Size'])}" placeholder="NA"
                                    style="width: 60px; font-size: 0.8em;"
                                    onchange="currentStudies[${index}]['Effect Size'] = parseFloat(this.value)">
                         </div>
                         ${(() => {
                             const es = parseFloat(study['Effect Size']);
-                            const type = (study['Effect Type'] || 'OR').toUpperCase();
+                            const type = window.AnalysisSettings.measure(study['Effect Type']);
                             if (!isNaN(es)) {
                                 const p0 = getBaselineRisk();
                                 if (p0 === null) return '';
-                                const pctText = (p0 * 100).toFixed(1).replace('.0', '') + '%';
+                                const pctText = Number.isFinite(p0) ? (p0 * 100).toFixed(4) + '%' : 'unavailable; identity approximation';
                                 if (type === 'OR' || type === 'ODDS RATIO') {
-                                    const rr = es / (1 - p0 + (p0 * es));
+                                    const rr = window.AnalysisSettings.convert(es, 'OR', 'RR', p0);
                                     return `<div style="font-size: 0.65em; color: #777; padding-left: 2px;" title="${uiText('Estimated Relative Risk (assuming {risk} baseline risk)', { risk: pctText })}">${uiText('Est. RR:')} <span class="notranslate" translate="no">${rr.toFixed(3)}</span></div>`;
                                 } else if (type === 'HR' || type === 'HAZARD RATIO') {
-                                    const rr = (1 / p0) * (1 - Math.exp(es * Math.log(1 - p0)));
+                                    const rr = window.AnalysisSettings.convert(es, type, 'RR', p0);
                                     return `<div style="font-size: 0.65em; color: #777; padding-left: 2px;" title="${uiText('Estimated Relative Risk (assuming {risk} baseline risk)', { risk: pctText })}">${uiText('Est. RR:')} <span class="notranslate" translate="no">${rr.toFixed(3)}</span></div>`;
                                 }
                             }
@@ -1512,8 +1561,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                 </td>
                 <td>
                     <div style="display: flex; gap: 2px;">
-                        <input type="number" step="0.001" value="${parseFloat(study['Lower CI'] || 0.5).toFixed(3)}" style="width: 50px; font-size: 0.8em;" onchange="currentStudies[${index}]['Lower CI'] = parseFloat(this.value)">
-                        <input type="number" step="0.001" value="${parseFloat(study['Upper CI'] || 1.5).toFixed(3)}" style="width: 50px; font-size: 0.8em;" onchange="currentStudies[${index}]['Upper CI'] = parseFloat(this.value)">
+                        <input type="number" step="0.001" value="${numericInputValue(study['Lower CI'])}" placeholder="NA" style="width: 50px; font-size: 0.8em;" onchange="currentStudies[${index}]['Lower CI'] = parseFloat(this.value)">
+                        <input type="number" step="0.001" value="${numericInputValue(study['Upper CI'])}" placeholder="NA" style="width: 50px; font-size: 0.8em;" onchange="currentStudies[${index}]['Upper CI'] = parseFloat(this.value)">
                     </div>
                 </td>
                 <td>
@@ -1540,7 +1589,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                                         const row = cb ? cb.closest('tr') : null;
                                         if(cb){
                                             const shouldCheck = !isNaN(finalVal) && finalVal > minC;
-                                            cb.checked = shouldCheck;
+                                            cb.checked = !cb.disabled && shouldCheck;
                                             if(row){ row.style.opacity = shouldCheck ? '' : '0.6'; row.style.backgroundColor = shouldCheck ? '' : 'rgba(200,200,200,0.15)'; }
                                         }
                                     })(this, ${index})">
@@ -1567,12 +1616,14 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <td class="notranslate" translate="no" style="font-size: 0.75em;" title="${unselectedReason}">${study.Reference || '-'}</td>
                 <td style="font-size: 0.75em;" title="${unselectedReason}">
                     <b>${uiText('Context:')}</b> ${localizedStudyValue(study.comparison_type, 'comparison_type')}<br>
+                    ${(study.direction_imputed || study.effect_direction_imputed || study.comparison_direction_imputed || study.comparison_type_imputed || study.reference_category_imputed) ? '<span title="Default higher/yes versus lower/no direction assumed under the review protocol" style="font-size:.75em;color:#805300">Direction imputed</span><br>' : ''}
+                    ${study.effect_size_imputed ? '<span style="font-size:.75em">Estimate imputed from CI</span><br>' : ''}
                     <b>${uiText('Design:')}</b> ${localizedStudyValue(study.Design, 'design')}<br>
                     <b>${uiText('Timing:')}</b> ${localizedStudyValue(study.Timing, 'timing')}<br>
                     <b>${uiText('Location:')}</b> ${localizedStudyValue(study.Continent, 'continent')}<br>
                     <b>${uiText('Ethnicity:')}</b> ${localizedStudyValue(study.Ethnicity || study.ethnicity || 'Not reported', 'ethnicity')}<br>
                     <b>${uiText('Exposure quantification:')}</b><br>
-                    <select onchange="currentStudies[${index}]['exposure_measurement_type'] = this.value; (function(selectEl) {
+                    <select ${study.exposure_measurement_overridden ? 'disabled title="User-approved exposure classification; original source method is retained in the evidence record."' : ''} onchange="currentStudies[${index}]['exposure_measurement_type'] = this.value; (function(selectEl) {
                         const val = selectEl.value;
                         if (val === 'dietary_intake') selectEl.style.color = '#2e7d32';
                         else if (val === 'human_biospecimen') selectEl.style.color = 'var(--primary)';
@@ -1586,9 +1637,10 @@ document.addEventListener('DOMContentLoaded', async () => {
                         })()
                     }">
                         <option value="unclear" ${(!study.exposure_measurement_type || study.exposure_measurement_type === 'unclear') ? 'selected' : ''}>${uiText('Unclear')}</option>
-                        <option value="dietary_intake" ${study.exposure_measurement_type === 'dietary_intake' ? 'selected' : ''}>${uiText('Dietary')}</option>
+                        <option value="dietary_intake" ${study.exposure_measurement_type === 'dietary_intake' ? 'selected' : ''}>${uiText(study.exposure_measurement_overridden ? 'Dietary intake only' : 'Dietary')}</option>
                         <option value="human_biospecimen" ${study.exposure_measurement_type === 'human_biospecimen' ? 'selected' : ''}>${uiText('Biospecimen')}</option>
                     </select>
+                    ${study.exposure_measurement_overridden ? `<br><small title="Original source classification retained">Project classification · source: ${escapeHtml(String(study.exposure_measurement_type_original || 'not specified'))}</small>` : ''}
                 </td>
                 <td class="notranslate" translate="no" style="font-size: 0.75em;" title="${unselectedReason}">${study.Journal || '-'}</td>
                 <td class="notranslate" translate="no" style="font-size: 0.75em;" title="${unselectedReason}">${study.Year || '-'}</td>
@@ -1689,7 +1741,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const res = await fetch('/verify', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ pmid, study_data: study, disease, exposure, outcome })
+                body: JSON.stringify({ include_subexposures: window.includeSubexposures(), pmid, study_data: study, disease, exposure, outcome })
             });
             if (res.ok) {
                 const data = await res.json();
@@ -1722,7 +1774,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const res = await fetch('/exclude', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ pmid, study_data: currentStudies.find(s => String(s.PMID) === String(pmid)), disease, exposure, outcome })
+                body: JSON.stringify({ include_subexposures: window.includeSubexposures(), pmid, study_data: currentStudies.find(s => String(s.PMID) === String(pmid)), disease, exposure, outcome })
             });
             if (res.ok) {
                 const data = await res.json();
@@ -1816,6 +1868,17 @@ document.addEventListener('DOMContentLoaded', async () => {
         elements.lastUpdated.textContent = isNaN(date.getTime()) ? ts : date.toLocaleString(uiLocale());
     }
     function updateResultsUI(data, analysisContext = null, studyCount = null, plotLocale = null) {
+        data = window.AnalysisSettings.receive(data);
+        // A Fair-only scope must clear the previous scope's pooled result.
+        lastHeadlineData = null;
+        lastHeadlineStudyCount = null;
+        clearAnalysisPlots();
+        if (elements.headlineResult) elements.headlineResult.classList.add('hidden');
+        if (elements.heterogeneityStats) elements.heterogeneityStats.classList.add('hidden');
+        if (elements.resultsInterpretation) {
+            elements.resultsInterpretation.textContent = '';
+            elements.resultsInterpretation.style.display = 'none';
+        }
         if (elements.forestPlot) {
             if (data.plot_url) {
                 elements.forestPlot.src = cacheBustedAssetUrl(data.plot_url);
@@ -1838,7 +1901,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         if (data.headline && elements.headlineResult) {
             if (analysisContext) lastAnalysisContext = { ...analysisContext };
-            lastHeadlineStudyCount = studyCount
+            lastHeadlineStudyCount = data.pooled_study_count || studyCount
                 || data.headline.study_count
                 || data.headline.k
                 || currentStudies.length;
@@ -1859,7 +1922,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             lastHeadlineData = JSON.parse(JSON.stringify(data.headline));
             if (elements.displayMeasure) {
                 // Reset to RR whenever new data is loaded
-                elements.displayMeasure.value = 'RR';
+                elements.displayMeasure.value = window.AnalysisSettings.get().effect_measure;
             }
             applyResultMeasureTransformation();
 
@@ -1915,7 +1978,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                             const tr = document.createElement('tr');
                             tr.innerHTML = `
                                 <td class="notranslate" translate="no">${res.omitted}</td>
-                                <td style="color: ${res.is_significant ? 'var(--primary)' : '#666'}">
+                                <td data-loo-significant="${Boolean(res.is_significant)}" style="color: ${res.is_significant ? 'var(--primary)' : '#666'}">
                                     ${(res.pooled_es !== undefined && res.pooled_es !== null) ? res.pooled_es.toFixed(2) : '-'} (${(res.ci_low !== undefined && res.ci_low !== null) ? res.ci_low.toFixed(2) : '-'}, ${(res.ci_upp !== undefined && res.ci_upp !== null) ? res.ci_upp.toFixed(2) : '-'})
                                 </td>
                             `;
@@ -1945,149 +2008,29 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     function applyResultMeasureTransformation() {
         if (!lastHeadlineData || !elements.pooledEs || !elements.pooledCi) return;
-
-        let measure = elements.displayMeasure ? elements.displayMeasure.value : 'RR';
-        const p0 = getBaselineRisk();
-        if (measure !== 'RR' && p0 === null) {
-            measure = 'RR';
-            if (elements.displayMeasure) elements.displayMeasure.value = 'RR';
-        }
-        let es = parseFloat(lastHeadlineData.pooled_es);
-        let low = parseFloat(lastHeadlineData.ci_low);
-        let upp = parseFloat(lastHeadlineData.ci_upp);
-        let pi_low = lastHeadlineData.pi_low !== undefined && lastHeadlineData.pi_low !== null ? parseFloat(lastHeadlineData.pi_low) : null;
-        let pi_upp = lastHeadlineData.pi_upp !== undefined && lastHeadlineData.pi_upp !== null ? parseFloat(lastHeadlineData.pi_upp) : null;
-
-        let label = uiText('Pooled Relative Risk (RR)');
-
-        if (measure === 'OR') {
-            label = uiText('Pooled Odds Ratio (OR)');
-            es = (es * (1 - p0)) / (1 - es * p0);
-            low = (low * (1 - p0)) / (1 - low * p0);
-            upp = (upp * (1 - p0)) / (1 - upp * p0);
-            if (pi_low !== null) pi_low = (pi_low * (1 - p0)) / (1 - pi_low * p0);
-            if (pi_upp !== null) pi_upp = (pi_upp * (1 - p0)) / (1 - pi_upp * p0);
-        } else if (measure === 'HR') {
-            label = uiText('Pooled Hazard Ratio (HR)');
-            es = Math.log(1 - p0 * es) / Math.log(1 - p0);
-            low = Math.log(1 - p0 * low) / Math.log(1 - p0);
-            upp = Math.log(1 - p0 * upp) / Math.log(1 - p0);
-            if (pi_low !== null) pi_low = Math.log(1 - p0 * pi_low) / Math.log(1 - p0);
-            if (pi_upp !== null) pi_upp = Math.log(1 - p0 * pi_upp) / Math.log(1 - p0);
-        }
-
-        // Update UI
-        if (elements.pooledLabel) elements.pooledLabel.textContent = label;
-        elements.pooledEs.textContent = isNaN(es) ? uiText('N/A') : es.toFixed(2);
-        elements.pooledCi.textContent = `${isNaN(low) ? uiText('N/A') : low.toFixed(2)}, ${isNaN(upp) ? uiText('N/A') : upp.toFixed(2)}`;
+        const measure = window.AnalysisSettings.get().effect_measure;
+        const convert = value => window.AnalysisSettings.convert(value, 'RR', measure);
+        const es = convert(lastHeadlineData.pooled_es), low = convert(lastHeadlineData.ci_low), upp = convert(lastHeadlineData.ci_upp);
+        const pi_low = convert(lastHeadlineData.pi_low), pi_upp = convert(lastHeadlineData.pi_upp);
+        const fmt = value => Number.isFinite(value) ? value.toFixed(2) : 'N/A';
+        const label = {RR:'Pooled Relative Risk (RR)',HR:'Pooled Hazard Ratio (HR)',OR:'Pooled Odds Ratio (OR)'}[measure];
+        if (elements.pooledLabel) elements.pooledLabel.textContent = uiText(label);
+        elements.pooledEs.textContent = fmt(es);
+        elements.pooledCi.textContent = `${fmt(low)}, ${fmt(upp)}`;
         if (elements.piContainer && elements.pooledPi) {
-            if (pi_low !== null && pi_upp !== null && !isNaN(pi_low) && !isNaN(pi_upp)) {
-                elements.pooledPi.textContent = `${pi_low.toFixed(2)}, ${pi_upp.toFixed(2)}`;
-                elements.piContainer.style.display = 'inline';
-            } else {
-                elements.piContainer.style.display = 'none';
-            }
+            elements.pooledPi.textContent = `${fmt(pi_low)}, ${fmt(pi_upp)}`;
+            elements.piContainer.style.display = Number.isFinite(pi_low) && Number.isFinite(pi_upp) ? 'inline' : 'none';
         }
-
-        renderHeadlineInterpretation(measure, es);
-        renderResultsInterpretation(measure, es, low, upp);
-        renderFunnelInterpretation();
-
-        // Keep pooled power analysis in sync
+        if (typeof renderHeadlineInterpretation === 'function') renderHeadlineInterpretation(measure,es,low,upp);
+        else if (elements.interpretation) elements.interpretation.textContent = `${measure}: ${fmt(es)} (95% CI ${fmt(low)}–${fmt(upp)}).`;
+        if (typeof renderResultsInterpretation === 'function') renderResultsInterpretation(measure,es,low,upp);
+        else if (elements.resultsInterpretation) elements.resultsInterpretation.textContent = `Pooled ${measure} ${fmt(es)} (95% CI ${fmt(low)}–${fmt(upp)}), using the reference risk and conversion assumptions in Settings.`;
+        if (typeof renderFunnelInterpretation === 'function') renderFunnelInterpretation();
         updatePooledPowerAnalysis();
     }
 
     function updatePooledPowerAnalysis() {
-        if (!lastHeadlineData || !elements.pooledPowerAnalysis) return;
-        
-        const p1 = parseFloat(elements.pooledIncidence.value) / 100.0;
-        
-        // Determine primaryRR based on user selection
-        const effectSelection = elements.powerEffect ? elements.powerEffect.value : 'pooled';
-        let primaryRR;
-        let effectSelectionText = "";
-        if (effectSelection === 'lower') {
-            primaryRR = parseFloat(lastHeadlineData.ci_low);
-            effectSelectionText = uiText(' (Lower 95% CI)');
-        } else if (effectSelection === 'upper') {
-            primaryRR = parseFloat(lastHeadlineData.ci_upp);
-            effectSelectionText = uiText(' (Upper 95% CI)');
-        } else if (effectSelection === 'pi_lower') {
-            primaryRR = parseFloat(lastHeadlineData.pi_low);
-            effectSelectionText = uiText(' (Lower 95% PI)');
-        } else if (effectSelection === 'pi_upper') {
-            primaryRR = parseFloat(lastHeadlineData.pi_upp);
-            effectSelectionText = uiText(' (Upper 95% PI)');
-        } else {
-            primaryRR = parseFloat(lastHeadlineData.pooled_es);
-        }
-        
-        if ((effectSelection === 'pi_lower' && lastHeadlineData.pi_low == null) || 
-            (effectSelection === 'pi_upper' && lastHeadlineData.pi_upp == null)) {
-            elements.pooledPowerAnalysis.classList.remove('hidden');
-            if (elements.pooledPowerEsText) elements.pooledPowerEsText.textContent = uiText('N/A') + effectSelectionText;
-            if (elements.pooledPowerNTotal) elements.pooledPowerNTotal.textContent = uiText('N/A (≥3 studies required)');
-            if (elements.pooledPowerPerGroup) elements.pooledPowerPerGroup.textContent = "";
-            if (elements.pooledPowerCases) elements.pooledPowerCases.textContent = "-";
-            return;
-        }
-
-        if (isNaN(primaryRR) || isNaN(p1) || p1 <= 0 || p1 >= 1) {
-            elements.pooledPowerAnalysis.classList.remove('hidden');
-            if (elements.pooledPowerEsText) {
-                elements.pooledPowerEsText.textContent = isNaN(primaryRR) ? uiText('N/A') : primaryRR.toFixed(2) + effectSelectionText;
-            }
-            if (elements.pooledPowerNTotal) elements.pooledPowerNTotal.textContent = uiText('Enter baseline incidence');
-            if (elements.pooledPowerPerGroup) elements.pooledPowerPerGroup.textContent = "";
-            if (elements.pooledPowerCases) elements.pooledPowerCases.textContent = "-";
-            return;
-        }
-
-        elements.pooledPowerAnalysis.classList.remove('hidden');
-        if (elements.pooledPowerEsText) elements.pooledPowerEsText.textContent = primaryRR.toFixed(2) + effectSelectionText;
-
-        // Alpha, Power, Sides
-        const alpha = elements.powerAlpha ? parseFloat(elements.powerAlpha.value) : 0.05;
-        const power = elements.powerValue ? parseFloat(elements.powerValue.value) : 0.80;
-        const sides = elements.powerSides ? parseInt(elements.powerSides.value) : 2;
-        
-        if (elements.alphaTextDisplay) elements.alphaTextDisplay.textContent = alpha;
-        if (elements.powerTextDisplay) elements.powerTextDisplay.textContent = uiText('{power}% power', { power: (power * 100).toFixed(0) });
-        if (elements.sidesTextDisplay) elements.sidesTextDisplay.textContent = uiText(sides === 1 ? 'one-sided' : 'two-sided');
-        
-        const p2 = p1 * primaryRR;
-        const zAlpha = getZ(1 - alpha / sides);
-        const zBeta = getZ(power);
-        const pBar = (p1 + p2) / 2.0;
-        const qBar = 1.0 - pBar;
-        const diff = p1 - p2;
-
-        if (Math.abs(diff) < 1e-8) {
-            elements.pooledPowerNTotal.textContent = uiText('N/A (RR=1.0)');
-            if (elements.pooledPowerPerGroup) elements.pooledPowerPerGroup.textContent = "";
-            elements.pooledPowerCases.textContent = "-";
-            return;
-        }
-
-        const arms = elements.powerArms ? parseInt(elements.powerArms.value) : 2;
-        let total_n, expected_cases, per_group_text = "";
-        
-        if (arms === 2) {
-            const n_per_group = Math.pow(zAlpha * Math.sqrt(2 * pBar * qBar) + zBeta * Math.sqrt(p1 * (1 - p1) + p2 * (1 - p2)), 2) / Math.pow(diff, 2);
-            total_n = Math.ceil(n_per_group) * 2;
-            expected_cases = Math.ceil(total_n * pBar);
-            per_group_text = uiText('({count} per group)', { count: uiNumber(Math.ceil(n_per_group)) });
-        } else {
-            // Single arm formula
-            const n_single = Math.pow(zAlpha * Math.sqrt(p1 * (1 - p1)) + zBeta * Math.sqrt(p2 * (1 - p2)), 2) / Math.pow(diff, 2);
-            total_n = Math.ceil(n_single);
-            expected_cases = Math.ceil(total_n * p2);
-            per_group_text = uiText('(single arm)');
-        }
-
-        if (elements.pooledPowerNTotal) elements.pooledPowerNTotal.textContent = uiNumber(total_n);
-        if (elements.pooledPowerPerGroup) elements.pooledPowerPerGroup.textContent = per_group_text;
-        if (elements.pooledPowerCases) elements.pooledPowerCases.textContent = uiNumber(expected_cases);
+        window.AnalysisSettings.power(elements, lastHeadlineData);
     }
 
     // --- Tab Switching Logic (Removed as only one tab remains) ---

@@ -49,7 +49,10 @@ from scripts.screening_usage import (
     reconcile_usage_from_ledger,
     snapshot_usage,
 )
+from scripts import pdf_only_r3_policy as pdf_only_policy
 from scripts import reclassification_review
+from scripts import poolability_policy
+from scripts import dietary_only_policy as dietary
 from scripts.pmc_pdf_contract import (
     PmcPdfContractError,
     validate_and_extract_pmc_pdf,
@@ -558,6 +561,9 @@ def configured_screening_model(
     return default_model
 
 
+SECOND_SCREEN_INSTRUCTIONS += poolability_policy.PROMPT + dietary.PROMPT
+FULL_TEXT_INSTRUCTIONS += poolability_policy.PROMPT + dietary.PROMPT
+
 def screening_gateway_profile(stage: str) -> dict[str, float | int]:
     """Return an isolated copy of the fail-fast transport profile for a stage."""
     if stage not in SCREENING_GATEWAY_PROFILES:
@@ -817,7 +823,7 @@ def _canonicalize_include_extraction(item: dict[str, Any], stage: str) -> None:
     if not isinstance(extraction, Mapping):
         raise RuntimeError(f"{stage} INCLUDE result lacks an extraction object")
     try:
-        normalized = normalize_and_apply_inversion(extraction)
+        normalized = (normalize_effective_extraction(extraction) if extraction.get("poolability_policy_version") else normalize_and_apply_inversion(extraction))
     except ValueError as exc:
         raise RuntimeError(
             f"{stage} extraction is invalid for {item.get('context_id')}: {exc}"
@@ -898,6 +904,9 @@ def _validate_second_result(
     _canonicalize_include_extraction(mutable, "second")
     if item.get("jbi") != normalise_jbi(item.get("jbi")):
         raise RuntimeError("Second-screen JBI is not canonical")
+    if not (item.get("extraction") or {}).get("poolability_policy_version"):
+        from scripts import monthly_evidence_update_pre_policy_20260905 as legacy
+        return legacy._validate_second_result(item, expected, first_item)
     missing = important_missing_fields(item.get("extraction"))
     if item.get("missing_quantitative_fields") != missing:
         raise RuntimeError("Second-screen missing-field list is stale")
@@ -1039,6 +1048,12 @@ def _validate_packet_seal(
     expected_context_ids: set[str],
     progress: bool,
 ) -> None:
+    if stage != "first" and packet.get("prompt_contract_digest") != prompt_contract_digest(stage):
+        from scripts import monthly_evidence_update_pre_policy_20260905 as legacy
+        # Validate the frozen source seals; a new extraction policy cannot erase
+        # accepted machine receipts or completed first/second rounds.
+        if packet.get("prompt_contract_digest") == legacy.prompt_contract_digest(stage):
+            return legacy._validate_packet_seal(packet, stage=stage, results=results, expected_context_ids=expected_context_ids, progress=progress)
     if packet.get("schema_version") != SCREENING_PACKET_SCHEMA_VERSION:
         raise RuntimeError(f"{stage} packet schema is stale")
     if packet.get("semantic_contract_version") != SEMANTIC_CONTRACT_VERSION:
@@ -1298,6 +1313,14 @@ def full_text_source_manifest(
     texts: dict[str, str] = {}
     manifest: dict[str, dict[str, Any]] = {}
     for pmcid, pmid in sorted(requirements.items()):
+        policy_receipt = pdf_only_policy.load_pdf_only_source(
+            full_text_dir, pmcid=pmcid, pmid=pmid,
+            identity=(expected_identities or {}).get(pmcid),
+        )
+        if policy_receipt is not None:
+            texts[pmcid] = ''
+            manifest[pmcid] = policy_receipt
+            continue
         xml_path = full_text_dir / f"{pmcid}.xml"
         html_path = full_text_dir / f"{pmcid}.html"
         pdf_path = full_text_dir / f"{pmcid}.pdf"
@@ -1367,66 +1390,35 @@ def full_text_source_manifest(
     return texts, manifest
 
 
+def normalize_effective_extraction(extraction: Any) -> dict[str, Any]:
+    """Complete an effective copy without changing the sealed source bundle."""
+    raw = dict(extraction or {})
+    if raw.get("inversion_applied") is True:
+        # Validate the recorded inversion before completing any new uncertainty.
+        if not raw.get("poolability_policy_version"):
+            normalize_and_apply_inversion(raw)
+        values = poolability_policy.normalize(raw)
+    else:
+        values = poolability_policy.normalize(raw)
+        p = poolability_policy.number(values.get("p_value"))
+        if p is None or not 0 < p <= 1:
+            if values.get("p_value") is not None:
+                values["reported_p_value_not_used"] = values["p_value"]
+            values["p_value"] = None
+            values = poolability_policy.normalize(values)
+        values = normalize_and_apply_inversion(values)
+    values["estimate_identity_digest"] = estimate_identity_digest(values)
+    values["estimate_bundle_digest"] = estimate_bundle_digest(values)
+    return values
+
+
 def important_missing_fields(extraction: Any) -> list[str]:
-    """Return missing or invalid critical fields requiring full-text rescue."""
-    values = extraction if isinstance(extraction, dict) else {}
-    issues = [
-        field
-        for field in IMPORTANT_FULL_TEXT_FIELDS
-        if values.get(field) is None or values.get(field) == ""
-    ]
-
-    def finite_number(field: str) -> float | None:
-        value = values.get(field)
-        if isinstance(value, bool) or value is None or value == "":
-            return None
-        try:
-            number = float(value)
-        except (TypeError, ValueError):
-            return None
-        return number if math.isfinite(number) else None
-
-    effect_type = str(values.get("effect_type") or "").strip().upper()
-    if effect_type and effect_type not in POOLABLE_RATIO_EFFECT_TYPES:
-        issues.append("effect_type")
-
-    effect = finite_number("effect_size")
-    lower = finite_number("ci_lower")
-    upper = finite_number("ci_upper")
-    for field, number in (
-        ("effect_size", effect),
-        ("ci_lower", lower),
-        ("ci_upper", upper),
-    ):
-        supplied = values.get(field)
-        if supplied is not None and supplied != "" and (number is None or number <= 0):
-            issues.append(field)
-    if (
-        effect is not None
-        and lower is not None
-        and upper is not None
-        and not (0 < lower <= effect <= upper and lower < upper)
-    ):
-        issues.extend(("ci_lower", "ci_upper"))
-
-    total_n = finite_number("total_n")
-    cases = finite_number("cases")
-    if values.get("total_n") is not None and values.get("total_n") != "" and (
-        total_n is None or total_n <= 0
-    ):
-        issues.append("total_n")
-    if values.get("cases") is not None and values.get("cases") != "" and (
-        cases is None
-        or cases <= 0
-        or (total_n is not None and cases > total_n)
-    ):
-        issues.append("cases")
-    p_value = finite_number("p_value")
-    if values.get("p_value") is not None and values.get("p_value") != "" and (
-        p_value is None or not 0 < p_value <= 1
-    ):
-        issues.append("p_value")
-    return sorted(set(issues))
+    """Current effective gate: N, ratio estimate and one usable uncertainty path."""
+    try:
+        values = normalize_effective_extraction(extraction)
+    except (ValueError, OverflowError):
+        return ["invalid_quantitative_bundle"]
+    return poolability_policy.issues(values)
 
 
 def requires_full_text(
@@ -1448,7 +1440,6 @@ def requires_full_text(
     return bool(
         important_missing_fields(extraction)
         or grade == "Fair"
-        or exposure_classification_ambiguous
     )
 
 
@@ -5481,37 +5472,8 @@ def discard_unsafe_quantitative_bundle(extraction: Any) -> dict[str, Any]:
 
 
 def has_poolable_effect_and_uncertainty(extraction: Any) -> bool:
-    """Return whether a finite ratio estimate has coherent 95% uncertainty."""
-    if not isinstance(extraction, dict):
-        return False
-    try:
-        values = normalize_and_apply_inversion(extraction)
-    except ValueError:
-        return False
-    if values != extraction:
-        return False
-    if values.get("estimate_identity_digest") != estimate_identity_digest(values):
-        return False
-    if values.get("estimate_bundle_digest") != estimate_bundle_digest(values):
-        return False
-    if not validate_wald_derivation_binding(values):
-        return False
-    effect_type = values.get("effect_type")
-    if not isinstance(effect_type, str):
-        return False
-    if effect_type.strip().upper() not in POOLABLE_RATIO_EFFECT_TYPES:
-        return False
-    numeric_values = []
-    for field in ("effect_size", "ci_lower", "ci_upper"):
-        value = values.get(field)
-        if isinstance(value, bool) or not isinstance(value, (int, float)):
-            return False
-        number = float(value)
-        if not math.isfinite(number) or number <= 0:
-            return False
-        numeric_values.append(number)
-    effect, lower, upper = numeric_values
-    return lower < upper and lower <= effect <= upper
+    """Require sample size and a coherent ratio/Wald interval after completion."""
+    return not important_missing_fields(extraction)
 
 
 def is_poolable(extraction: Any, jbi: Any) -> bool:
@@ -5588,6 +5550,10 @@ def validate_full_text_screen_packet(
     *,
     progress: bool = False,
 ) -> dict[str, dict[str, Any]]:
+    if packet.get("prompt_contract_digest") != prompt_contract_digest("full_text"):
+        from scripts import monthly_evidence_update_pre_policy_20260905 as legacy
+        if packet.get("prompt_contract_digest") == legacy.prompt_contract_digest("full_text"):
+            return legacy.validate_full_text_screen_packet(second_packet, packet, progress=progress)
     if not screen_packet_is_reusable(dict(packet), "full_text"):
         raise RuntimeError("Full-text packet has invalid protocol/model usage")
     all_expected = expected_full_text_contexts(second_packet)
@@ -5638,6 +5604,10 @@ def validate_full_text_screen_packet(
         _validate_reason(item, "full_text")
         pmcid = str(item.get("pmcid") or "").upper()
         receipt = source_manifest.get(pmcid)
+        if isinstance(receipt, Mapping) and receipt.get("status") == pdf_only_policy.STATUS:
+            pdf_only_policy.validate_exclusion_result(item, source, receipt)
+            by_context[cid] = item
+            continue
         if not isinstance(receipt, Mapping) or receipt.get("status") != "full_text":
             raise RuntimeError("Full-text result lacks a verified source receipt")
         if item.get("pmc_source_status") != "full_text" or (
@@ -5694,6 +5664,7 @@ def validate_full_text_screen_packet(
                 str(item.get("exposure") or ""),
             )
             for item in expected.values()
+            if source_manifest[str(item.get("pmcid") or "").upper()].get("status") != pdf_only_policy.STATUS
         }
         if packet.get("pmc_articles", 0) != len(expected_pmcids):
             raise RuntimeError("Full-text PMC article count is invalid")
@@ -6084,7 +6055,7 @@ def second_screen(output_dir: Path, batch_size: int = 8, force: bool = False) ->
                         invalid_reasons[cid] = str(exc)
                         continue
                     try:
-                        extraction = normalize_and_apply_inversion(extraction)
+                        extraction = normalize_effective_extraction(extraction)
                     except ValueError as exc:
                         quantitative_bundle_discarded = True
                         quantitative_bundle_validation_error = str(exc)
@@ -7182,7 +7153,7 @@ def full_text_review(output_dir: Path, force: bool = False) -> dict[str, Any]:
         else None
     )
     existing_has_verified_luna_reviews = all(
-        item.get("pmc_source_status") == "full_text"
+        item.get("pmc_source_status") in {"full_text", pdf_only_policy.STATUS}
         and not item.get("manual_adjudication")
         for item in existing_packet.get("results", [])
     )
@@ -7220,7 +7191,7 @@ def full_text_review(output_dir: Path, force: bool = False) -> dict[str, Any]:
         and not manual_exclusions
         and existing_has_verified_luna_reviews
         and all(
-            item.get("status") == "full_text"
+            item.get("status") in {"full_text", pdf_only_policy.STATUS}
             for item in cached_source_manifest.values()
         )
     ):
@@ -7288,7 +7259,21 @@ def full_text_review(output_dir: Path, force: bool = False) -> dict[str, Any]:
             expected_identities={pmcid: source_identities[pmcid]},
         )
         if existing_verified is not None:
-            return 0
+            receipt = existing_verified[1][pmcid]
+            if receipt.get("source_format") != "pmc_pdf":
+                return 0  # Complete HTML/JATS always takes precedence.
+        # This stage is reached only after the completed-packet reuse gate.
+        # A cached PDF never authorizes a new model review. Explicit, exact-
+        # identity frozen stubs may establish the zero-call policy exclusion;
+        # otherwise retry the official text routes and keep failures unresolved.
+        for suffix, source_format in (("source.html", "html"), ("html", "html"),
+                                      ("jats_rejected.xml", "xml"), ("xml", "xml")):
+            source = full_text_dir / f"{pmcid}.{suffix}"
+            if source.is_file() and pdf_only_policy.persist_pdf_only_source(
+                full_text_dir, source.read_bytes(), source_format, pmcid=pmcid,
+                pmid=source_requirements[pmcid], identity=source_identities[pmcid],
+            ) is not None:
+                return 0
         source_requests = 0
         try:
             xml_bytes, request_count = fetch_pmc_full_text(pmcid)
@@ -7302,6 +7287,11 @@ def full_text_review(output_dir: Path, force: bool = False) -> dict[str, Any]:
                 )
             except ValueError as exc:
                 jats_error = one_line(exc)
+                if pdf_only_policy.persist_pdf_only_source(
+                    full_text_dir, xml_bytes, "xml", pmcid=pmcid,
+                    pmid=source_requirements[pmcid], identity=source_identities[pmcid],
+                ) is not None:
+                    return source_requests
                 if not (
                     "must have exactly one direct body" in jats_error
                     or "direct main-article body is incomplete" in jats_error
@@ -7317,12 +7307,20 @@ def full_text_review(output_dir: Path, force: bool = False) -> dict[str, Any]:
                     source_requests += html_exc.request_count
                     raise
                 source_requests += html_request_count
-                receipt = persist_verified_pmc_html_source(
-                    full_text_dir,
-                    pmcid=pmcid,
-                    pmid=source_requirements[pmcid],
-                    html_bytes=html_bytes,
-                )
+                try:
+                    receipt = persist_verified_pmc_html_source(
+                        full_text_dir,
+                        pmcid=pmcid,
+                        pmid=source_requirements[pmcid],
+                        html_bytes=html_bytes,
+                    )
+                except ValueError:
+                    if pdf_only_policy.persist_pdf_only_source(
+                        full_text_dir, html_bytes, "html", pmcid=pmcid,
+                        pmid=source_requirements[pmcid], identity=source_identities[pmcid],
+                    ) is not None:
+                        return source_requests
+                    raise
                 fallback_records[pmcid] = {
                     "pmcid": pmcid,
                     "pmid": source_requirements[pmcid],
@@ -7402,7 +7400,8 @@ def full_text_review(output_dir: Path, force: bool = False) -> dict[str, Any]:
                 "model": model_name,
                 "policy": (
                     "No Luna R3 call begins until every gated context has a "
-                    "receipt-bound complete official PMC source."
+                    "receipt-bound complete official PMC text or an auditable "
+                    "zero-call PDF-only user-policy exclusion."
                 ),
                 "ncbi_requests_this_run": ncbi_requests,
                 "failure_count": len(retrieval_failures),
@@ -7444,7 +7443,7 @@ def full_text_review(output_dir: Path, force: bool = False) -> dict[str, Any]:
             "reason": "Verified complete PMC article text was not retrieved.",
         }
         for pmcid, status in source_status.items()
-        if status != "full_text"
+        if status not in {"full_text", pdf_only_policy.STATUS}
     ]
     if retrieval_failures:
         save_json(
@@ -7476,7 +7475,10 @@ def full_text_review(output_dir: Path, force: bool = False) -> dict[str, Any]:
         ),
     )
 
-    client, model = configure_cornell("full_text")
+    reviewable_contexts = [item for item in contexts
+                           if source_status[str(item["pmcid"]).upper()] == "full_text"]
+    # A policy-only stage must not configure or invoke the model client.
+    client, model = configure_cornell("full_text") if reviewable_contexts else (None, model_name)
     progress_packet = {} if force else load_json(progress_path, {})
     progress_lineage_matches = bool(
         progress_packet
@@ -7513,6 +7515,11 @@ def full_text_review(output_dir: Path, force: bool = False) -> dict[str, Any]:
         ).items()
         if context_id in expected_context_ids
     }
+
+    for item in contexts:
+        pmcid = str(item["pmcid"]).upper()
+        if source_status[pmcid] == pdf_only_policy.STATUS:
+            results_by_context[item["context_id"]] = pdf_only_policy.exclusion_result(item, source_manifest[pmcid])
 
     def checkpoint_full_text() -> dict[str, Any]:
         failure_audit = resolve_screening_failures(
@@ -7647,7 +7654,7 @@ def full_text_review(output_dir: Path, force: bool = False) -> dict[str, Any]:
                         )
                         extraction, estimate_source = merge_r3_estimate_bundle(
                             expected[cid].get("extraction") or {},
-                            item.get("extraction"),
+                            item.get("extraction") if reaffirmed else poolability_policy.normalize(item.get("extraction")),
                             reaffirms_r2_estimate=reaffirmed,
                             claimed_r2_identity_digest=item.get(
                                 "r2_estimate_identity_digest"
@@ -7655,6 +7662,7 @@ def full_text_review(output_dir: Path, force: bool = False) -> dict[str, Any]:
                         )
                     except ValueError:
                         continue
+                    extraction = normalize_effective_extraction(extraction)
                     jbi = normalise_jbi(item.get("jbi"))
                     wald_item = {"extraction": extraction}
                     add_wald_confidence_interval(wald_item)
@@ -7705,6 +7713,7 @@ def full_text_review(output_dir: Path, force: bool = False) -> dict[str, Any]:
         (pmcid, str(context.get("exposure") or ""))
         for pmcid, article_contexts in contexts_by_pmcid.items()
         for context in article_contexts
+        if source_status[pmcid] == "full_text"
     }
     for pmcid, article_contexts in sorted(contexts_by_pmcid.items()):
         contexts_by_exposure: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -8699,9 +8708,8 @@ def _source_provenance(
 ) -> dict[str, Any]:
     row["screen_layer"] = layer
     row["source_stage"] = layer
-    row["source_model"] = configured_screening_model(
-        "full_text" if layer == "full_text" else layer
-    )
+    row["source_model"] = (None if source.get("decision_origin") == "user_source_format_policy"
+                           else configured_screening_model("full_text" if layer == "full_text" else layer))
     row["candidate_metadata_digest"] = digest_json(
         _candidate_final_metadata(candidate)
     )
@@ -9312,7 +9320,7 @@ def study_row(item: dict[str, Any]) -> dict[str, Any]:
         measurement_type = "human_biospecimen"
     else:
         measurement_type = "unclear"
-    return {
+    row = {
         "Study": f"{first_author} et al. ({year_match.group(0) if year_match else 'Unknown'}) [PMID: {item.get('pmid')}]",
         "PMID": str(item.get("pmid")),
         "Effect Size": effect,
@@ -9328,7 +9336,18 @@ def study_row(item: dict[str, Any]) -> dict[str, Any]:
         "SE": se,
         "Sample Size": extraction.get("total_n"),
         "Cases": extraction.get("cases"),
-        "Estimated Cases": None,
+        "Estimated Cases": extraction.get("estimated_cases"),
+        "Estimated Cases Method": extraction.get("estimated_cases_method"),
+        "comparison_direction": extraction.get("comparison_direction"),
+        "comparison_direction_imputed": bool(extraction.get("comparison_direction_imputed")),
+        "comparison_type_imputed": bool(extraction.get("comparison_type_imputed")),
+        "reference_category_imputed": bool(extraction.get("reference_category_imputed")),
+        "comparison_imputation_method": extraction.get("comparison_imputation_method"),
+        "ci_level_imputed": bool(extraction.get("ci_level_imputed")),
+        "effect_size_imputed": bool(extraction.get("effect_size_imputed")),
+        "effect_adjusted": bool(extraction.get("effect_adjusted")),
+        "poolability_policy_version": extraction.get("poolability_policy_version"),
+        "policy_derivations": extraction.get("policy_derivations") or [],
         "Design": extraction.get("design"),
         "Timing": extraction.get("timing"),
         "Continent": extraction.get("continent"),
@@ -9360,6 +9379,9 @@ def study_row(item: dict[str, Any]) -> dict[str, Any]:
             "inherited_exposure_memberships"
         ) or [],
     }
+
+    row.update({field: extraction[field] for field in dietary.AUDIT_FIELDS if field in extraction})
+    return dietary.apply_row(row, item.get("exposure"))
 
 
 def _apply_to_saved_results_nontransactional(output_dir: Path) -> dict[str, Any]:
@@ -10199,7 +10221,7 @@ def _validate_reclassification_final_lineage(
     for context, item in actual_full_contexts.items():
         expected = expected_full_contexts[context]
         if (
-            item.get("pmc_source_status") != "full_text"
+            item.get("pmc_source_status") not in {"full_text", pdf_only_policy.STATUS}
             or item.get("manual_adjudication")
             or str(item.get("pmcid") or "") != str(expected.get("pmcid") or "")
         ):
@@ -10207,7 +10229,7 @@ def _validate_reclassification_final_lineage(
                 f"Conditional Luna review lacks verified PMC lineage for {context}"
             )
     usage = full_packet.get("usage") or {}
-    if expected_full_contexts and int(usage.get("calls") or 0) <= 0:
+    if any(item.get("pmc_source_status") == "full_text" for item in actual_full_contexts.values()) and int(usage.get("calls") or 0) <= 0:
         raise RuntimeError(
             "Conditional Luna gate contexts have no recorded model call"
         )
@@ -10227,7 +10249,7 @@ def _validate_reclassification_final_lineage(
         raise RuntimeError("A required conditional-Luna PMC artifact is missing")
     source_manifest = expected_sources[1]
     if any(
-        item.get("status") != "full_text"
+        item.get("status") not in {"full_text", pdf_only_policy.STATUS}
         for item in source_manifest.values()
     ):
         raise RuntimeError(
@@ -10263,7 +10285,11 @@ def _validate_reclassification_final_lineage(
             "Final packet does not contain one disposition for every Sol-included context"
         )
     for context in expected_full_contexts:
-        if final_contexts[context].get("pmc_source_status") != "full_text":
+        final_item = final_contexts[context]
+        if final_item.get("pmc_source_status") == pdf_only_policy.STATUS:
+            pmcid = str(expected_full_contexts[context].get("pmcid") or "").upper()
+            pdf_only_policy.validate_exclusion_result(final_item, expected_full_contexts[context], source_manifest[pmcid])
+        elif final_item.get("pmc_source_status") != "full_text":
             raise RuntimeError(
                 f"Final disposition bypasses conditional Luna PMC review for {context}"
             )
@@ -10879,10 +10905,20 @@ def apply_revision_authoritative_results(
 def apply_screened_results(output_dir: Path) -> dict[str, Any]:
     candidates = load_json(output_dir / "candidates.json", {})
     if candidates.get("run_mode") == "included_reclassification":
-        return apply_reclassification_results(output_dir)
-    if candidates.get("revision_aware"):
-        return apply_revision_authoritative_results(output_dir)
-    return apply_to_saved_results(output_dir)
+        applied = apply_reclassification_results(output_dir)
+    elif candidates.get("revision_aware"):
+        applied = apply_revision_authoritative_results(output_dir)
+    else:
+        applied = apply_to_saved_results(output_dir)
+    from project_fair_ui import project_packet
+    source_path = output_dir / "final_screening.json"
+    fair_report = project_packet(load_json(source_path, {}), CACHE_DIR,
+                                 row_builder=study_row, source_path=source_path)
+    save_json(output_dir / "fair_ui_projection.json", fair_report)
+    if CACHE_DIR.resolve() == (REPO_ROOT / "Cached_results").resolve():
+        from scripts.build_subexposure_outputs import refresh_saved_views
+        refresh_saved_views()
+    return applied
 
 
 def _live_stage_usage(

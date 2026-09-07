@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "receipt_id": "5e4b57291338b53f0bfe438e9f24ac3d1d8f9455f1227b2406f168b89f785398",
+  "requested_at": "2026-09-03T21:29:33.918282-04:00",
+  "received_at": "2026-09-03T21:29:49.160137-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "8defb139341185405a89d7811cd5937a9a7429ab30a94e101af5f11c9074030c",
+  "dispatch_work_unit_key": "5abd8830bd39358fa045d18ad4f60076dfa5b6f1d1663143ab54abc36c8808bf",
+  "attempt": 1,
+  "context_ids": [
+    "38569909|Alcohol|Esophagus cancer",
+    "38569909|Alcohol|Esophagus squamous cell carcinoma"
+  ],
+  "exposure_weights": {
+    "Alcohol": 2
+  },
+  "input_digest": "0e0b5c95e104f4de666d5fa0994a9c028f421bfd7c64397013666c5fb2e77fda",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 8987,
+    "cached_input_tokens": 0,
+    "output_tokens": 2532,
+    "reasoning_tokens": 1155
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.01623525",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "p_value must be a finite number or null",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "b7877b5a-551c-442b-a6b9-0a45a14751be",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.01623525"
+  },
+  "output_sha256": "b9612ec55ee67581c314fd31753d144439aac3538884128fa446d9a1b35340c5",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"38569909|Alcohol|Esophagus cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Eligible case-control study evaluating the association between alcohol consumption and esophageal squamous cell carcinoma risk, reporting an adjusted odds ratio with 95% CI and p-value.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"d47f591864561151ba0e79db61a09073c18618ba61a5a3647518664bd06ec3cc\",\"extraction\":{\"effect_size\":4.65,\"effect_type\":\"OR\",\"ci_lower\":2.88,\"ci_upper\":7.52,\"p_value\":\"<0.001\",\"p_value_provenance\":{\"exact\":false,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"p-value for multivariate regression\",\"supporting_text\":\"History of alcohol consumption: Odds ratio 4.65, 95% CI 2.880-7.520, p value <0.001\",\"test\":\"multivariate regression analysis\"},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"CI for adjusted odds ratio\",\"supporting_text\":\"Table 2: History of alcohol consumption Odds ratio 4.65, 95% CI 2.880-7.520, p value <0.001\",\"method\":null},\"comparison_type\":\"drinkers vs non-drinkers\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"history of alcohol consumption\",\"reference_group\":\"no history of alcohol consumption\",\"unit\":null,\"scale\":\"categorical\",\"adjusted_model\":\"BMI<20 kg/m2, history of smoking, history of cancer other than ESCC, gastric mucosal atrophy (C2 or higher), DM, HT, DL\",\"subgroup\":null,\"stratum\":null,\"design\":\"case-control\",\"timing\":\"retrospective\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"A multivariate analysis showed that alcohol consumption, smoking, and multi-organ cancer were significantly more common in the ESCC group... History of alcohol consumption: Odds ratio 4.65 (95% CI: 2.880-7.520, p < 0.001).\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Unclear\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":90.0,\"grade\":\"Good\"}},{\"context_id\":\"38569909|Alcohol|Esophagus squamous cell carcinoma\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Eligible case-control study specifically evaluating alcohol consumption history and esophageal squamous cell carcinoma risk with fully adjusted odds ratio and uncertainty.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"b8558034bff946dd8f562c3e4a86c629301ec3c3795dd4546c7f4298dd4bb251\",\"extraction\":{\"effect_size\":4.65,\"effect_type\":\"OR\",\"ci_lower\":2.88,\"ci_upper\":7.52,\"p_value\":\"<0.001\",\"p_value_provenance\":{\"exact\":false,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"p-value for multivariate regression\",\"supporting_text\":\"Table 2: History of alcohol consumption Odds ratio 4.65, 95% CI 2.880-7.520, p value <0.001\",\"test\":\"multivariate regression analysis\"},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"CI for adjusted odds ratio\",\"supporting_text\":\"Table 2: History of alcohol consumption Odds ratio 4.65, 95% CI 2.880-7.520, p value <0.001\",\"method\":null},\"comparison_type\":\"drinkers vs non-drinkers\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"history of alcohol consumption\",\"reference_group\":\"no history of alcohol consumption\",\"unit\":null,\"scale\":\"categorical\",\"adjusted_model\":\"BMI<20 kg/m2, history of smoking, history of cancer other than ESCC, gastric mucosal atrophy (C2 or higher), DM, HT, DL\",\"subgroup\":null,\"stratum\":null,\"design\":\"case-control\",\"timing\":\"retrospective\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"A multivariate analysis showed that alcohol consumption, smoking, and multi-organ cancer were significantly more common in the ESCC group... History of alcohol consumption: Odds ratio 4.65 (95% CI: 2.880-7.520, p < 0.001).\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Unclear\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":90.0,\"grade\":\"Good\"}}]}\n```"
+}

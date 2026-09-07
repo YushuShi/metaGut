@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "50c62a274c55ec382d681bbeba605f841ddd5f63e9bfb3bcf7fecdd62fb2fd07",
+  "requested_at": "2026-09-03T22:49:34.486976-04:00",
+  "received_at": "2026-09-03T22:49:52.568013-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "3afac9255c063a85fea21e77b0f059afb9e5b1f00883a37e63baefb3067c9baa",
+  "dispatch_work_unit_key": "3264bcd536d4a28c92a3215b7950907290cc389886537aace0b0c637e80daa21",
+  "attempt": 2,
+  "context_ids": [
+    "32565782|Processed meat intake|Stomach cancer",
+    "32565782|Red meat|Stomach cancer"
+  ],
+  "exposure_weights": {
+    "Processed meat intake": 1,
+    "Red meat": 1
+  },
+  "input_digest": "f1e9c3465a1cfef0b0f025972864c9ff6b61124c4ccb65d3cc62eaff37c164f8",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 9103,
+    "cached_input_tokens": 0,
+    "output_tokens": 3076,
+    "reasoning_tokens": 1465
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.01836225",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "R3 reaffirmation omitted estimate identity fields: total_n, cases",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "3eb15a62-c376-488b-84c2-e65f7e05f694",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.01836225"
+  },
+  "output_sha256": "94f41f805fafdb5c1352a5d5ab277b54cf05350972831333c994e458270fa9d2",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"32565782|Processed meat intake|Stomach cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Hospital-based matched case-control study reporting adjusted odds ratio of incident gastric cancer for high processed meat consumption.\",\n      \"reaffirms_r2_estimate\": true,\n      \"r2_estimate_identity_digest\": \"f86c6694ddb32b68a13d27cc193b393fc385930277f03a8d7b4276fa17558fa6\",\n      \"extraction\": {\n        \"effect_size\": 3.99,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 0.9,\n        \"ci_upper\": 17.66,\n        \"p_value\": null,\n        \"p_value_provenance\": null,\n        \"ci_provenance\": {\n          \"level\": 95,\n          \"two_sided\": false,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"adjusted odds ratio interval\",\n          \"supporting_text\": \"respondents who had a high consumption of processed meat compared to moderate/low consumption (AOR = 3.99, 95% CI: 0.90-17.66)\",\n          \"method\": null\n        },\n        \"comparison_type\": \"categorical high vs moderate/low intake\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"high consumption of processed meat\",\n        \"reference_group\": \"moderate/low consumption of processed meat\",\n        \"unit\": null,\n        \"scale\": \"ratio\",\n        \"adjusted_model\": \"backward stepwise conditional logistic regression, multivariable adjusted\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"design\": \"matched hospital-based case-control\",\n        \"timing\": \"retrospective dietary recall via semi-structured food frequency questionnaire\",\n        \"continent\": \"Asia\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"After adjusting the confounding factors in the multivariable conditional logistic regression model (Table 2), respondents who had a high consumption of processed meat compared to moderate/low consumption (AOR = 3.99, 95% CI: 0.90-17.66)\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 100.0,\n        \"grade\": \"Good\"\n      }\n    },\n    {\n      \"context_id\": \"32565782|Red meat|Stomach cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Hospital-based matched case-control study reporting crude odds ratio of incident gastric cancer for high red meat consumption.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"edc897fbf165d6389b37fd47d83233382fe5ae891581eb5873e51ca2e4d50231\",\n      \"extraction\": {\n        \"effect_size\": 4.8,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 2.41,\n        \"ci_upper\": 9.58,\n        \"p_value\": null,\n        \"p_value_provenance\": null,\n        \"ci_provenance\": {\n          \"level\": 95,\n          \"two_sided\": false,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"crude odds ratio interval\",\n          \"supporting_text\": \"consumption of high amounts of red meat compared to moderate/low amounts of red meat (COR = 4.80, 95% CI: 2.41-9.58)\",\n          \"method\": null\n        },\n        \"total_n\": 237.0,\n        \"cases\": 79.0,\n        \"comparison_type\": \"categorical high vs moderate/low intake\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"high consumption of red meat\",\n        \"reference_group\": \"moderate/low consumption of red meat\",\n        \"unit\": null,\n        \"scale\": \"ratio\",\n        \"adjusted_model\": null,\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"design\": \"matched hospital-based case-control\",\n        \"timing\": \"retrospective dietary recall via semi-structured food frequency questionnaire\",\n        \"continent\": \"Asia\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"In the bivariate conditional logistic regression model, several factors were more likely to have higher odds of suffering from gastric cancer: ... consumption of high amounts of red meat compared to moderate/low amounts of red meat (COR = 4.80, 95% CI: 2.41-9.58)\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 100.0,\n        \"grade\": \"Good\"\n      }\n    }\n  ]\n}\n```"
+}

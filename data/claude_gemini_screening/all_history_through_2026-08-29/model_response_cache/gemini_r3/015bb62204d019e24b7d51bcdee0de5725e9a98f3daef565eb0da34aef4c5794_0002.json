@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "receipt_id": "3d61351851f53d22f9a555dd8fd4f02af3846ca54eba1a48106bee0f33da41c3",
+  "requested_at": "2026-09-03T22:12:14.757236-04:00",
+  "received_at": "2026-09-03T22:12:40.000760-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "015bb62204d019e24b7d51bcdee0de5725e9a98f3daef565eb0da34aef4c5794",
+  "dispatch_work_unit_key": "365d317dedce9d6cbcd7d3f554304f64decabc2730ed74b9301a854c7f343253",
+  "attempt": 2,
+  "context_ids": [
+    "24023767|Calcium|Colorectal cancer",
+    "24023767|Dairy|Colorectal cancer",
+    "24023767|Fermented foods|Colorectal cancer"
+  ],
+  "exposure_weights": {
+    "Calcium": 1,
+    "Dairy": 1,
+    "Fermented foods": 1
+  },
+  "input_digest": "7e3739dea07a6f389c42f5e782c8d284f8992fca5dc471c299b57f1591c705b4",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 22248,
+    "cached_input_tokens": 0,
+    "output_tokens": 4107,
+    "reasoning_tokens": 2126
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.03208725",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "p_value must be a finite number or null",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "0dcebd4a-57f1-4250-96cf-f29dbf7a8fe0",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.03208725"
+  },
+  "output_sha256": "718de6d52461fe86109056ce1ad04b8db9c0b9ddecfb50e665a6698f821110ab",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"24023767|Calcium|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Large prospective EPIC cohort study with 4,513 colorectal cancer cases reporting multivariable-adjusted hazard ratios for dietary calcium intake and colorectal cancer incidence.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"e35900979324a533de591769a4be954664902c0082c385de34bb50e0e16e2827\",\"extraction\":{\"effect_size\":0.95,\"effect_type\":\"HR\",\"ci_lower\":0.91,\"ci_upper\":0.99,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"confidence_interval\",\"supporting_text\":\"Per 200 mg/day – calibrated: 0.95 (0.91–0.99)\",\"method\":\"bootstrap\"},\"total_n\":477122,\"cases\":4513,\"comparison_type\":\"continuous per-unit increment\",\"comparison_direction\":\"per_unit_increase\",\"comparison_group\":\"per 200 mg/day increment in dietary calcium\",\"reference_group\":\"calibrated baseline intake\",\"unit\":\"200 mg/day\",\"scale\":\"continuous\",\"adjusted_model\":\"Multivariable Cox regression adjusted for total energy, BMI, physical activity, smoking, education, contraceptive pill, MHT, menopausal status, alcohol, red/processed meat, fibre, and mutually for non-dairy calcium, stratified by age, sex, and centre\",\"subgroup\":null,\"stratum\":null,\"design\":\"prospective cohort\",\"timing\":\"baseline dietary assessment, mean follow-up 11.0 years\",\"continent\":\"Europe\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Dietary calcium was inversely associated with colorectal cancer risk (HR per 200 mg/day 0.95, 95% CI: 0.91-0.99); this association was limited to dairy sources of calcium only.\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"24023767|Dairy|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Prospective EPIC cohort providing multivariable-adjusted hazard ratios for total dairy product consumption and colorectal cancer incidence.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"57baaf8df8af822ce6870d8433d40d7e67a934c4c0ab8dcb7aa785dbc48d7d22\",\"extraction\":{\"effect_size\":0.77,\"effect_type\":\"HR\",\"ci_lower\":0.7,\"ci_upper\":0.86,\"p_value\":\"<0.001\",\"p_value_provenance\":{\"exact\":false,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"p-trend\",\"supporting_text\":\"P -trend <0.001\",\"test\":\"trend test\"},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"confidence_interval\",\"supporting_text\":\"Q5 (≥490 g/day) vs Q1 (<134 g/day): 0.77 (0.70–0.86)\",\"method\":null},\"total_n\":477122,\"cases\":4513,\"comparison_type\":\"quintiles\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"Q5 (≥490 g/day)\",\"reference_group\":\"Q1 (<134 g/day)\",\"unit\":\"g/day\",\"scale\":\"quintiles\",\"adjusted_model\":\"Multivariable Cox regression adjusted for total energy, BMI, physical activity, smoking, education, contraceptive pill, MHT, menopausal status, alcohol, red/processed meat, fibre, stratified by age, sex, and centre\",\"subgroup\":\"total dairy\",\"stratum\":null,\"design\":\"prospective cohort\",\"timing\":\"baseline dietary assessment, mean follow-up 11.0 years\",\"continent\":\"Europe\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Total dairy intake was significantly inversely associated to colorectal cancer risk (≥490 g/day vs. <134 g/day, HR 0.77, 95% CI: 0.70–0.86; P-trend <0.001).\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"24023767|Fermented foods|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Prospective EPIC cohort providing multivariable hazard ratios for yoghurt consumption (fermented dairy product) and colorectal cancer incidence.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"cb8547e02612ac6aad30b49e11e4ebacaa8603aeec07224ba72a459d6fed9c01\",\"extraction\":{\"effect_size\":0.9,\"effect_type\":\"HR\",\"ci_lower\":0.81,\"ci_upper\":0.99,\"p_value\":0.043,\"p_value_provenance\":{\"exact\":true,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"p-trend\",\"supporting_text\":\"P –trend 0.043\",\"test\":\"trend test\"},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"confidence_interval\",\"supporting_text\":\"Q4 (≥109 g/day) vs non-consumers: 0.90 (0.81–0.99)\",\"method\":null},\"total_n\":477122,\"cases\":4513,\"comparison_type\":\"categorical quartiles vs non-consumers\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"Q4 (≥109 g/day)\",\"reference_group\":\"non-consumers (0 g/day)\",\"unit\":\"g/day\",\"scale\":\"categorical\",\"adjusted_model\":\"Multivariable Cox regression adjusted for total energy, BMI, physical activity, smoking, education, contraceptive pill, MHT, menopausal status, alcohol, red/processed meat, fibre, stratified by age, sex, and centre\",\"subgroup\":\"yoghurt\",\"stratum\":null,\"design\":\"prospective cohort\",\"timing\":\"baseline dietary assessment, mean follow-up 11.0 years\",\"continent\":\"Europe\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Yoghurt intake was significantly inversely related to colorectal cancer risk in categorical models (≥109 g/day vs. non-consumers, HR 0.90, 95% CI: 0.81–0.99; P-trend = 0.043).\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

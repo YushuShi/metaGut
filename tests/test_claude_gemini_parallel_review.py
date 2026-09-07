@@ -385,6 +385,7 @@ class ClaudeGeminiParallelReviewTests(unittest.TestCase):
                 raise AssertionError("gateway must not be called")
 
         def write_pair(output, cache_changes=None, receipt_changes=None):
+            review.save_json(output / "active_dispatch.json", {"schema_version": 1, "process_id": None, "active_units": []})
             cache = {
                 **shared,
                 "output_text": output_text,
@@ -668,6 +669,58 @@ class ClaudeGeminiParallelReviewTests(unittest.TestCase):
                     review._reconcile_all_gateway_cache_receipts(output), 1
                 )
             self.assertTrue(review.audit_model_cache_acceptance(output)["consistent"])
+
+    def test_worker_may_reconcile_only_its_exact_current_dispatch_cache(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            output = root / "parallel"
+            record = gateway_cache_record()
+            cache_path = (
+                output
+                / "model_response_cache"
+                / "gemini_r3"
+                / f"{record['work_unit_key']}_0001.json"
+            )
+            review.save_json(cache_path, record)
+            review.save_json(
+                output / "gateway_receipts.json",
+                {
+                    "schema_version": 1,
+                    "receipt_count": 1,
+                    "receipts": [review._gateway_receipt_from_cache(record)],
+                },
+            )
+            review._write_active_dispatch(
+                output,
+                stage=record["stage"],
+                model=record["model_requested"],
+                units=[
+                    {
+                        "work_unit_key": record["dispatch_work_unit_key"],
+                        "context_ids": list(record["context_ids"]),
+                    }
+                ],
+            )
+            with patch.object(review, "COST_PATH", root / "ClaudeGeminiCost.txt"):
+                review._reconcile_gateway_cache_receipt(
+                    output,
+                    cache_path,
+                    record,
+                    allow_current_dispatch=True,
+                )
+
+            dispatch = review.load_json(output / "active_dispatch.json", {})
+            dispatch["active_units"][0]["context_ids"] = ["different-context"]
+            review.save_json(output / "active_dispatch.json", dispatch)
+            with self.assertRaisesRegex(
+                review.OperationalProblem, "live parallel-review writer"
+            ), patch.object(review, "COST_PATH", root / "ClaudeGeminiCost.txt"):
+                review._reconcile_gateway_cache_receipt(
+                    output,
+                    cache_path,
+                    record,
+                    allow_current_dispatch=True,
+                )
 
     def test_pdf_pow_cookie_and_solution_are_not_retained(self):
         challenge = {"algorithm": "sha256", "difficulty": 1, "nonce": "public"}
@@ -1034,7 +1087,7 @@ class ClaudeGeminiParallelReviewTests(unittest.TestCase):
         )
         self.assertTrue(missing["needs_full_text"])
         self.assertFalse(missing["full_text_eligible"])
-        self.assertIn("ci_lower", missing["parallel_r3_gate_reasons"][0])
+        self.assertIn("invalid_quantitative_bundle", missing["parallel_r3_gate_reasons"][0])
 
     def test_sealed_r2_recomputes_gate_and_defers_malformed_pmcid(self):
         context_id = "1|Vitamin B6|Colorectal cancer"
@@ -1663,6 +1716,31 @@ class ClaudeGeminiParallelReviewTests(unittest.TestCase):
                 workers=1,
             )
 
+    def test_exact_budget_rejection_stops_single_worker_replacements(self):
+        attempted = []
+        errors = []
+        budget_error = review.InfrastructureBudgetExhausted(
+            "claude_r2 gateway budget exhausted before model execution: "
+            "Error code: 429 - {'error': {'message': 'Budget has been exceeded! "
+            "Current cost: 1000.3, Max budget: 1000.0', "
+            "'type': 'budget_exceeded', 'code': '429'}}"
+        )
+
+        def process(unit):
+            attempted.append(unit)
+            raise budget_error
+
+        stopped = review._run_units(
+            [1, 2, 3],
+            process,
+            lambda _key, _results: self.fail("unexpected success"),
+            lambda unit, error: errors.append((unit, error)),
+            workers=1,
+        )
+        self.assertTrue(stopped)
+        self.assertEqual(attempted, [1])
+        self.assertEqual([unit for unit, _error in errors], [1])
+
     def test_problem_resolution_uses_context_coverage_not_batch_key(self):
         contexts = [
             "1|Vitamin B6|Colorectal cancer",
@@ -2016,6 +2094,136 @@ class ClaudeGeminiParallelReviewTests(unittest.TestCase):
         self.assertNotIn("AbCd", migrated["budget"]["error"])
         self.assertEqual(
             migrated["rate"]["failure_type"], "model_or_validation_failure"
+        )
+
+    def test_budget_failure_migration_is_idempotent_after_later_retry(self):
+        exact = (
+            "claude_r2 gateway call failed: Error code: 429 - {'error': "
+            "{'message': 'Budget has been exceeded! Current cost: 1000.3, "
+            "Max budget: 1000.0', 'type': 'budget_exceeded', 'code': '429'}}"
+        )
+        row = {
+            "work_unit_key": "budget-then-retried",
+            "context_ids": ["1|Vitamin B6|Colorectal cancer"],
+            "error": exact,
+            "failure_type": "model_or_validation_failure",
+        }
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            review.save_json(
+                output / "screening_problem_ledger.json",
+                {
+                    "schema_version": 1,
+                    "unresolved_count": 1,
+                    "unresolved": [dict(row)],
+                    "events": [{"event": "unresolved", **dict(row)}],
+                },
+            )
+            review.migrate_budget_exhaustion_deferrals(output)
+            review.save_json(
+                output / "gateway_receipts.json",
+                {
+                    "schema_version": 1,
+                    "receipt_count": 1,
+                    "receipts": [
+                        {
+                            "work_unit_key": "budget-then-retried",
+                            "dispatch_work_unit_key": "budget-then-retried",
+                            "validation_status": "valid",
+                            "scientific_result_accepted": True,
+                        }
+                    ],
+                },
+            )
+
+            result = review.migrate_budget_exhaustion_deferrals(output)
+            ledger = review.load_json(output / "screening_problem_ledger.json", {})
+
+        self.assertEqual(result["migrated_unresolved_units"], 1)
+        self.assertEqual(
+            ledger["unresolved"][0]["billing_status"],
+            "not_billed_rejected_pre_response_budget_exhausted_no_gateway_receipt",
+        )
+
+    def test_unclassified_budget_failure_with_artifact_still_fails_closed(self):
+        exact = (
+            "claude_r2 gateway call failed: Error code: 429 - {'error': "
+            "{'message': 'Budget has been exceeded! Current cost: 1000.3, "
+            "Max budget: 1000.0', 'type': 'budget_exceeded', 'code': '429'}}"
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            review.save_json(
+                output / "screening_problem_ledger.json",
+                {
+                    "schema_version": 1,
+                    "unresolved_count": 1,
+                    "unresolved": [
+                        {
+                            "work_unit_key": "ambiguous-budget",
+                            "context_ids": ["1|Vitamin B6|Colorectal cancer"],
+                            "error": exact,
+                            "failure_type": "model_or_validation_failure",
+                        }
+                    ],
+                    "events": [],
+                },
+            )
+            review.save_json(
+                output / "gateway_receipts.json",
+                {
+                    "schema_version": 1,
+                    "receipt_count": 1,
+                    "receipts": [{"work_unit_key": "ambiguous-budget"}],
+                },
+            )
+            with self.assertRaisesRegex(
+                RuntimeError, "durable gateway artifact"
+            ):
+                review.migrate_budget_exhaustion_deferrals(output)
+
+    def test_source_verification_failure_is_decision_free_and_migratable(self):
+        error = (
+            "No verified official full text for PMC123/123: "
+            "jats=identity mismatch | html=identity mismatch | pdf=identity mismatch"
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            direct = review._problem_classification(
+                output,
+                "source-unit",
+                review.SourceVerificationProblem(error),
+            )
+            row = {
+                "work_unit_key": "source-unit",
+                "stage": "gemini_r3",
+                "context_ids": ["123|Vitamin B6|Colorectal cancer"],
+                "error": error,
+                "failure_type": "model_or_validation_failure",
+                "billing_status": "no_gateway_receipt_source_or_predispatch_failure",
+                "disposition": "unresolved_operational_problem_not_exclusion",
+            }
+            review.save_json(
+                output / "screening_problem_ledger.json",
+                {
+                    "schema_version": 2,
+                    "unresolved_count": 1,
+                    "unresolved": [dict(row)],
+                    "events": [{"event": "unresolved", **dict(row)}],
+                },
+            )
+            migrated = review.migrate_source_verification_failures(output)
+            ledger = review.load_json(output / "screening_problem_ledger.json", {})
+
+        self.assertEqual(direct["failure_type"], "source_verification_failure")
+        self.assertEqual(
+            direct["disposition"], "decision_free_source_deferral_not_exclusion"
+        )
+        self.assertEqual(migrated["migrated_unresolved_units"], 1)
+        self.assertEqual(migrated["migrated_historical_events"], 1)
+        self.assertEqual(
+            ledger["unresolved"][0]["failure_type"],
+            "source_verification_failure",
         )
 
 

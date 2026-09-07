@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "receipt_id": "75b484a2479345709603ed2c6f284dac64090a0c6fc85c792ee8f64a3e600d06",
+  "requested_at": "2026-09-03T22:07:12.378868-04:00",
+  "received_at": "2026-09-03T22:07:36.744070-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "a43c91bf3c45b42a485c93dae9e26f6b8a7d98bedf8f019419831dd299db2b61",
+  "dispatch_work_unit_key": "78028801c97089a51206edf807e7670188948361c4a0f2c19baf1178d45ed9eb",
+  "attempt": 1,
+  "context_ids": [
+    "21411310|Folic acid|Pancreatic cancer",
+    "21411310|Pyridoxal 5′-phosphate (PLP)|Pancreatic cancer",
+    "21411310|Vitamin B12|Pancreatic cancer",
+    "21411310|Vitamin B2|Pancreatic cancer"
+  ],
+  "exposure_weights": {
+    "Folic acid": 1,
+    "Pyridoxal 5′-phosphate (PLP)": 1,
+    "Vitamin B12": 1,
+    "Vitamin B2": 1
+  },
+  "input_digest": "01242ff266084100eaeff042b5e53b47e1705ba880d53c105460dde2f4d621d5",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 9120,
+    "cached_input_tokens": 0,
+    "output_tokens": 4238,
+    "reasoning_tokens": 2450
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.022732500000000003",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: total_n",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "c7c4e454-df8a-4d2c-a47e-58d53f36dd04",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.022732500000000003"
+  },
+  "output_sha256": "aa0e69d224d0cd82d39165964df75913978252633a9811b56fb7b9927d69c253",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"21411310|Folic acid|Pancreatic cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Eligible nested case-control study within EPIC providing fully adjusted odds ratios for plasma folate quintiles and incident pancreatic cancer risk.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"774248e8ef1d6fa660b0dd7ce5afd32df967570f21d1ef4228d51a5020323665\",\"extraction\":{\"effect_size\":0.8,\"effect_type\":\"OR\",\"ci_lower\":0.5,\"ci_upper\":1.4,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"while no clear association was observed for the 5 th vs. 1 st quintile (OR=0.8, 95% CI=0.5–1.4)\",\"method\":\"conditional logistic regression\"},\"comparison_type\":\"quintiles\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"5th quintile\",\"reference_group\":\"1st quintile\",\"unit\":\"plasma concentration quintiles\",\"scale\":\"ratio\",\"adjusted_model\":\"conditional logistic regression matched by center, gender, age at blood collection, date and time at blood collection, fasting status; adjusted for education, smoking status, cotinine plasma concentration, baseline alcohol drinking, BMI, and self-reported diabetes\",\"subgroup\":null,\"stratum\":\"men and women combined\",\"design\":\"nested case-control within prospective cohort\",\"timing\":\"prediagnostic blood samples, mean follow-up 9.6 years\",\"continent\":\"Europe\",\"exposure_measurement_type\":\"human_biospecimen\",\"needs_inversion\":false,\"supporting_text\":\"Plasma folate tended to have a U-shaped dose-response relationship with pancreatic cancer risk: comparing the 4 th to the 1 st quintile, an inverse association was observed (OR=0.5, 95% CI=0.3–0.8), while no clear association was observed for the 5 th vs. 1 st quintile (OR=0.8, 95% CI=0.5–1.4).\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"21411310|Pyridoxal 5′-phosphate (PLP)|Pancreatic cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Eligible nested case-control study within EPIC providing fully adjusted odds ratios for plasma PLP increments and incident pancreatic cancer risk.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"0a08f334bd3999e2626094ef8c5f64a40b5dfe97c61f622e48e77de2d6717196\",\"extraction\":{\"effect_size\":0.8,\"effect_type\":\"OR\",\"ci_lower\":0.7,\"ci_upper\":1.0,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"Plasma PLP was inversely associated with pancreatic cancer in women (for each quintile increment, OR=0.8, 95% CI=0.7–1.0)\",\"method\":\"conditional logistic regression\"},\"comparison_type\":\"per quintile increment\",\"comparison_direction\":\"per_unit_increase\",\"comparison_group\":\"per quintile increment\",\"reference_group\":\"baseline quintile\",\"unit\":\"quintile increment\",\"scale\":\"linear\",\"adjusted_model\":\"conditional logistic regression matched by center, gender, age at blood collection, date and time at blood collection, fasting status; adjusted for education, smoking status, cotinine plasma concentration, baseline alcohol drinking, BMI, and self-reported diabetes\",\"subgroup\":null,\"stratum\":\"women\",\"design\":\"nested case-control within prospective cohort\",\"timing\":\"prediagnostic blood samples, mean follow-up 9.6 years\",\"continent\":\"Europe\",\"exposure_measurement_type\":\"human_biospecimen\",\"needs_inversion\":false,\"supporting_text\":\"Plasma PLP was inversely associated with pancreatic cancer in women (for each quintile increment, OR=0.8, 95% CI=0.7–1.0) but not in men (OR=1.1, 95% CI=0.9–1.2); however, the test for heterogeneity between men and women was not statistically significant (p for heterogeneity=0.6).\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"21411310|Vitamin B12|Pancreatic cancer\",\"status\":\"EXCLUDE\",\"exclusion_code\":\"S2-NO-TARGET-ESTIMATE\",\"reason\":\"No quantitative effect estimate or confidence interval for plasma cobalamin (vitamin B12) is reported in the available article text or tables.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"0a08f334bd3999e2626094ef8c5f64a40b5dfe97c61f622e48e77de2d6717196\",\"extraction\":null,\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"21411310|Vitamin B2|Pancreatic cancer\",\"status\":\"EXCLUDE\",\"exclusion_code\":\"S2-NO-TARGET-ESTIMATE\",\"reason\":\"No quantitative effect estimate or confidence interval for plasma riboflavin or FMN (vitamin B2) is reported in the available article text or tables.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"0a08f334bd3999e2626094ef8c5f64a40b5dfe97c61f622e48e77de2d6717196\",\"extraction\":null,\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

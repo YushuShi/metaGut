@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "cd1cdfebbaeb7da5766a5c61179a14b478ea31b61996ff04903d31f4c8b02c61",
+  "requested_at": "2026-09-03T21:30:13.400536-04:00",
+  "received_at": "2026-09-03T21:30:29.654095-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "0a4a40d8dffa4238deef26cbfc66ae0cf5bff1de2dbe71ddf82488f4229bf387",
+  "dispatch_work_unit_key": "e84f8ae068670253f15ac7c2310972cb2f0fd645e5b8c8057d0f494dd5efb581",
+  "attempt": 1,
+  "context_ids": [
+    "39770991|Vitamin B2|Stomach cancer",
+    "39770991|Vitamin B6|Stomach cancer"
+  ],
+  "exposure_weights": {
+    "Vitamin B2": 1,
+    "Vitamin B6": 1
+  },
+  "input_digest": "51099b46cdc68dbefac734c1748418b2f3cbc43367321ba0d557fa139c7e6c2d",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 10878,
+    "cached_input_tokens": 0,
+    "output_tokens": 2886,
+    "reasoning_tokens": 1452
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.018981",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: total_n",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "b201b50a-ae4e-479f-93a6-70ec0cffe616",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.018981"
+  },
+  "output_sha256": "a68bf48436c075b8f8b9852c9434c7c569a829c7bc2c35b1f59dde35f77cb953",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"39770991|Vitamin B2|Stomach cancer\",\"status\":\"ELIGIBLE_NOT_POOLABLE\",\"exclusion_code\":null,\"reason\":\"The study evaluated dietary vitamin B2 intake in relation to gastric cancer risk and reported a null association, but specific numerical effect estimates and confidence intervals for vitamin B2 were not provided in the article text.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"065b76a789253c85b6367da3ff84fda9f03430e847e08acda0af230e95ccadee\",\"extraction\":{\"effect_size\":null,\"effect_type\":null,\"ci_lower\":null,\"ci_upper\":null,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":null,\"total_n\":4177,\"cases\":1182,\"comparison_type\":\"quintiles and per-SD increment of dietary intake\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"highest quintile of dietary vitamin B2 intake\",\"reference_group\":\"lowest quintile of dietary vitamin B2 intake\",\"unit\":null,\"scale\":null,\"adjusted_model\":\"unconditional logistic regression adjusted for age, sex, education level, BMI, alcohol consumption, family history of cancer, smoking status, history of diabetes, coffee drinking, total energy intake, enrollment periods, blood groups, and H. pylori status\",\"subgroup\":null,\"stratum\":\"overall\",\"design\":\"case-control\",\"timing\":\"pre-diagnostic dietary assessment via semi-quantitative FFQ\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"A null association between vitamin B 2 intake and gastric cancer risk was observed (Table 2).\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"39770991|Vitamin B6|Stomach cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Eligible hospital-based case-control study providing fully adjusted odds ratios and 95% confidence intervals for dietary vitamin B6 intake and gastric cancer incidence with Good methodological quality.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"5d2a14de1930515f4a61c6d8c9d1c15021b708e159e22381e97c888e3b89f635\",\"extraction\":{\"effect_size\":0.46,\"effect_type\":\"OR\",\"ci_lower\":0.33,\"ci_upper\":0.63,\"p_value\":0.001,\"p_value_provenance\":{\"exact\":false,\"two_sided\":true,\"same_estimate\":false,\"same_model\":true,\"same_stratum\":true,\"kind\":\"trend_test\",\"supporting_text\":\"Overall, vitamins B 1 (OR per-SD increment = 0.83, 95% CI: 0.78–0.89 P trend < 0.001) and B 6 (OR per-SD increment = 0.88, 95% CI: 0.81–0.94; P trend < 0.001) were associated with a reduced risk of gastric cancer.\",\"test\":\"linear trend across quintiles\"},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"Wald\",\"supporting_text\":\"Similarly, the ORs (95% CIs) of gastric cancer for quintiles 2, 3, 4, and 5 of the vitamin B 6 intake were 0.53 (0.42–0.66), 0.54 (0.42–0.70), 0.61 (0.46–0.81), and 0.46 (0.33–0.63), respectively, compared with the lowest quintile.\",\"method\":\"unconditional logistic regression\"},\"comparison_type\":\"quintile 5 versus quintile 1 of dietary vitamin B6 intake\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"highest quintile (Q5) of dietary vitamin B6 intake\",\"reference_group\":\"lowest quintile (Q1) of dietary vitamin B6 intake\",\"unit\":null,\"scale\":\"quintile\",\"adjusted_model\":\"unconditional logistic regression adjusted for age, sex, education level, BMI, alcohol consumption, family history of cancer, smoking status, history of diabetes, coffee drinking, total energy intake, enrollment periods, blood groups, and H. pylori status\",\"subgroup\":null,\"stratum\":\"overall\",\"design\":\"case-control\",\"timing\":\"pre-diagnostic dietary assessment via semi-quantitative FFQ\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Similarly, the ORs (95% CIs) of gastric cancer for quintiles 2, 3, 4, and 5 of the vitamin B 6 intake were 0.53 (0.42–0.66), 0.54 (0.42–0.70), 0.61 (0.46–0.81), and 0.46 (0.33–0.63), respectively, compared with the lowest quintile.\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

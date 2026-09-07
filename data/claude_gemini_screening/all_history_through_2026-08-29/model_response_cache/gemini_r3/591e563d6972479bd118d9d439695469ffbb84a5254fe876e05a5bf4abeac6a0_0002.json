@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "3d28ad46a787dd4eeaf9c4ad5ad05754e9de6a4b33d96efcb2fe7ab63d134ebe",
+  "requested_at": "2026-09-03T22:19:52.752217-04:00",
+  "received_at": "2026-09-03T22:20:33.314909-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "591e563d6972479bd118d9d439695469ffbb84a5254fe876e05a5bf4abeac6a0",
+  "dispatch_work_unit_key": "e0b9dc6f2107e488775cc099042486da33fd742ee4fc0483275d3960e9309777",
+  "attempt": 2,
+  "context_ids": [
+    "25763533|Caffeine|Colorectal cancer",
+    "25763533|Vitamin E|Colorectal cancer"
+  ],
+  "exposure_weights": {
+    "Caffeine": 1,
+    "Vitamin E": 1
+  },
+  "input_digest": "e22460eeadaf0bb9b42937c9dc5adb302e7eb2b1b4ac603217953c7df41831aa",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 15525,
+    "cached_input_tokens": 0,
+    "output_tokens": 6849,
+    "reasoning_tokens": 5469
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.0373275",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "R3 changed an estimate it claimed to reaffirm",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "c89febd1-cea1-4c8e-86d5-705369a50dbe",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.0373275"
+  },
+  "output_sha256": "80f7bc34b75e74a8b52d6e141ac6aca7a548fa943ccc94eda86291481953a1dd",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"25763533|Caffeine|Colorectal cancer\",\n      \"status\": \"EXCLUDE\",\n      \"exclusion_code\": \"S2-NO-TARGET-ESTIMATE\",\n      \"reason\": \"The full text does not report a multivariable target effect estimate (OR/RR/HR) with confidence intervals for dietary caffeine intake.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"be863284a3faf60ff318d67d634d04555e72b6cb9fd91d49a7585913a9676790\",\n      \"extraction\": {\n        \"effect_size\": null,\n        \"effect_type\": null,\n        \"ci_lower\": null,\n        \"ci_upper\": null,\n        \"p_value\": null,\n        \"p_value_provenance\": null,\n        \"ci_provenance\": null,\n        \"total_n\": null,\n        \"cases\": null,\n        \"comparison_type\": null,\n        \"comparison_direction\": null,\n        \"comparison_group\": null,\n        \"reference_group\": null,\n        \"unit\": null,\n        \"scale\": null,\n        \"adjusted_model\": null,\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"design\": null,\n        \"timing\": null,\n        \"continent\": null,\n        \"exposure_measurement_type\": \"unclear\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 100.0,\n        \"grade\": \"Good\"\n      }\n    },\n    {\n      \"context_id\": \"25763533|Vitamin E|Colorectal cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Case-control study reporting a multivariable-adjusted odds ratio for dietary vitamin E intake and colorectal cancer risk.\",\n      \"reaffirms_r2_estimate\": true,\n      \"r2_estimate_identity_digest\": \"323598851b314b925c0ae29adb3f5c2a35d2efce6402311b561e8bfcfd43cae4\",\n      \"extraction\": {\n        \"effect_size\": 0.002,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 0.0003,\n        \"ci_upper\": 0.011,\n        \"p_value\": null,\n        \"p_value_provenance\": null,\n        \"ci_provenance\": {\n          \"level\": 95,\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"reported\",\n          \"supporting_text\": \"95% CI: 0.0003–0.011\",\n          \"method\": null\n        },\n        \"total_n\": 417.0,\n        \"cases\": 169.0,\n        \"comparison_type\": \"quartile\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Q3 (third quartile of vitamin E intake)\",\n        \"reference_group\": \"Q1 (lowest quartile of vitamin E intake)\",\n        \"unit\": \"mg/day\",\n        \"scale\": \"quartile\",\n        \"adjusted_model\": \"energy-adjusted and multivariable logistic regression adjusted for age, gender, BMI, physical activity, family history of CRC, education attainment, household income, marital status and tobacco use\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"design\": \"case-control\",\n        \"timing\": \"retrospective dietary recall (past year)\",\n        \"continent\": \"Asia\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"Vitamin E intake showed significant protective effect against CRC with OR = 0.02 and 95% CI: 0.0003–0.011, (Table 4)\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 100.0,\n        \"grade\": \"Good\"\n      }\n    }\n  ]\n}\n```"
+}

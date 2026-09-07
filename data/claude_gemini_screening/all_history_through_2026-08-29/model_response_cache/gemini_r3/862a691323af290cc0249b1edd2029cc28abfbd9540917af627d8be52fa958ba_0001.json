@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "32680eda2d07134c7233c895befe774c558c1ce6f25242abffec0c38e30b9864",
+  "requested_at": "2026-09-03T22:59:10.717135-04:00",
+  "received_at": "2026-09-03T22:59:23.524892-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "862a691323af290cc0249b1edd2029cc28abfbd9540917af627d8be52fa958ba",
+  "dispatch_work_unit_key": "9fc730e43823e9856d98fde5814b8b64e9a025d9a0f78f472db36ba41ac86f81",
+  "attempt": 1,
+  "context_ids": [
+    "32856608|Calcium|Liver and intrahepatic bile duct cancer",
+    "32856608|Vitamin D|Liver and intrahepatic bile duct cancer"
+  ],
+  "exposure_weights": {
+    "Calcium": 1,
+    "Vitamin D": 1
+  },
+  "input_digest": "b20226f2290f2f93e2c57e5a0c4491fdec834d34bbfa00fe28fdf79960b95ca4",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 9133,
+    "cached_input_tokens": 0,
+    "output_tokens": 2172,
+    "reasoning_tokens": 961
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.01499475",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "R3 changed an estimate it claimed to reaffirm",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "d00b658e-13e2-4050-9418-f3c575a40ea8",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.01499475"
+  },
+  "output_sha256": "a114d884e3d83e1e3621d53efa6d2f678d3164ae5ceec2fc8d606b0cc0fb4b46",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"32856608|Calcium|Liver and intrahepatic bile duct cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Prospective nested case-control study reporting multivariable-adjusted odds ratios for prediagnostic serum calcium levels and incident primary liver cancer.\",\"reaffirms_r2_estimate\":true,\"r2_estimate_identity_digest\":\"42ddd1e7d8bb81f38c95fcb9775aa4b1f7aa86b767b8a51ad45504f3e9f2d480\",\"extraction\":{\"effect_size\":1.92,\"effect_type\":\"OR\",\"ci_lower\":1.34,\"ci_upper\":2.76,\"p_value\":null,\"total_n\":1287.0,\"cases\":226.0,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":false,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":null,\"supporting_text\":\"(OR=1.92, 95%CI=1.34–2.76)\",\"method\":null},\"comparison_type\":\"category (high vs medium serum calcium)\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"high serum calcium\",\"reference_group\":\"medium serum calcium\",\"unit\":null,\"scale\":\"categorical\",\"adjusted_model\":\"multivariable adjusted logistic regression (age, gender, BMI, smoking, drinking, trial, HBsAg, anti-HBc, anti-HCV)\",\"subgroup\":null,\"stratum\":null,\"design\":\"nested case-control within prospective cohort\",\"timing\":\"prediagnostic baseline serum, 22 years of follow-up\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"human_biospecimen\",\"needs_inversion\":false,\"supporting_text\":\"In the fully adjusted model 4, compared with the medium group, subjects with low calcium (OR=1.48, 95%CI=1.01–2.17) or high calcium (OR=1.92, 95%CI=1.34–2.76) had higher risks of primary liver cancer\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"32856608|Vitamin D|Liver and intrahepatic bile duct cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Prospective nested case-control study reporting multivariable-adjusted odds ratios for prediagnostic serum 25(OH)D concentrations and incident primary liver cancer.\",\"reaffirms_r2_estimate\":true,\"r2_estimate_identity_digest\":\"5ee8dc1738d12e7dc283d3e0a90918d470b84eea8dfe80c6ed04468cfa439ed5\",\"extraction\":{\"effect_size\":0.54,\"effect_type\":\"OR\",\"ci_lower\":0.35,\"ci_upper\":0.82,\"p_value\":null,\"total_n\":1287.0,\"cases\":226.0,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":false,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":null,\"supporting_text\":\"(OR=0.54, 95%CI=0.35–0.82)\",\"method\":null},\"comparison_type\":\"category (high vs medium serum 25(OH)D)\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"high serum 25(OH)D\",\"reference_group\":\"medium serum 25(OH)D\",\"unit\":null,\"scale\":\"categorical\",\"adjusted_model\":\"multivariable adjusted logistic regression (age, gender, BMI, smoking, drinking, trial, HBsAg, anti-HBc, anti-HCV)\",\"subgroup\":null,\"stratum\":null,\"design\":\"nested case-control within prospective cohort\",\"timing\":\"prediagnostic baseline serum, 22 years of follow-up\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"human_biospecimen\",\"needs_inversion\":false,\"supporting_text\":\"those with high 25(OH)D (OR=0.54, 95%CI=0.35–0.82) had a reduced risk of primary liver cancer.\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

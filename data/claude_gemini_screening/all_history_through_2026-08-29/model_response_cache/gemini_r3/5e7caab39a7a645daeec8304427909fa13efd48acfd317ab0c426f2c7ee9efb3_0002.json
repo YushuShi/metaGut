@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "receipt_id": "6b7ccff9b5a647742fccecfda9e2b8dd5a331b2cc1c670737b0617024a68c40c",
+  "requested_at": "2026-09-03T21:55:02.894661-04:00",
+  "received_at": "2026-09-03T21:55:17.475519-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "5e7caab39a7a645daeec8304427909fa13efd48acfd317ab0c426f2c7ee9efb3",
+  "dispatch_work_unit_key": "338b2944bd0999831b7edf843e326629819ab8f14d05f8359f29aa10d648a4e6",
+  "attempt": 2,
+  "context_ids": [
+    "20333794|Alcohol|Esophagus cancer",
+    "20333794|Alcohol|Esophagus squamous cell carcinoma"
+  ],
+  "exposure_weights": {
+    "Alcohol": 2
+  },
+  "input_digest": "17f7d0e38988decac27424890e027e013cfb856be99b362d54391c365f8c3261",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 7776,
+    "cached_input_tokens": 0,
+    "output_tokens": 2395,
+    "reasoning_tokens": 1129
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.01481325",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: total_n",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "399c4f47-6eac-4d03-ac0c-56121dc93930",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.01481325"
+  },
+  "output_sha256": "06a228a321e8fde16ac66864367de84541c6e29a3e23a063cdaf29be734ed2ff",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"20333794|Alcohol|Esophagus cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Multi-center hospital-based case-control study reporting adjusted odds ratios for alcohol drinking and esophageal cancer in Taiwanese women.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"b0b8b2299834ac83c5a48c295ce73c974c9285fa0a680821a98012fd43b3c25b\",\"extraction\":{\"effect_size\":3.55,\"effect_type\":\"OR\",\"ci_lower\":1.03,\"ci_upper\":12.27,\"p_value\":0.0378,\"p_value_provenance\":{\"exact\":true,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"association\",\"supporting_text\":\"Table 1: Drinkers Adjusted OR 3.55 (1.03, 12.27), P-value 0.0378\",\"test\":null},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"association\",\"supporting_text\":\"Table 1: Adjusted OR (95% CI): 3.55 (1.03, 12.27)\",\"method\":null},\"comparison_type\":\"ever vs never drinking\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"drinkers\",\"reference_group\":\"non-drinkers\",\"unit\":null,\"scale\":\"ratio\",\"adjusted_model\":\"age, educational level, tea consumption, smoking status, areca chewing\",\"subgroup\":\"women\",\"stratum\":null,\"design\":\"case_control\",\"timing\":\"retrospective\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Compared to non-drinkers, drinkers had a 3.55-fold (95% CI: 1.03-12.27, P = 0.04) greater risk of developing ESCC (Table 1).\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"20333794|Alcohol|Esophagus squamous cell carcinoma\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Multi-center hospital-based case-control study reporting adjusted odds ratios for alcohol drinking and incident esophageal squamous cell carcinoma in Taiwanese women.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"cf2e5b8a85981658fe5544566ad2450c53d14c30a774df634dacd541e05b3707\",\"extraction\":{\"effect_size\":3.55,\"effect_type\":\"OR\",\"ci_lower\":1.03,\"ci_upper\":12.27,\"p_value\":0.0378,\"p_value_provenance\":{\"exact\":true,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"association\",\"supporting_text\":\"Table 1: Drinkers Adjusted OR 3.55 (1.03, 12.27), P-value 0.0378\",\"test\":null},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"association\",\"supporting_text\":\"Table 1: Adjusted OR (95% CI): 3.55 (1.03, 12.27)\",\"method\":null},\"comparison_type\":\"ever vs never drinking\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"drinkers\",\"reference_group\":\"non-drinkers\",\"unit\":null,\"scale\":\"ratio\",\"adjusted_model\":\"age, educational level, tea consumption, smoking status, areca chewing\",\"subgroup\":\"women with esophageal squamous cell carcinoma\",\"stratum\":null,\"design\":\"case_control\",\"timing\":\"retrospective\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Case patients consisted of women who were newly diagnosed and pathology-proven to have esophageal squamous cell carcinoma (ESCC)... Compared to non-drinkers, drinkers had a 3.55-fold (95% CI: 1.03-12.27, P = 0.04) greater risk of developing ESCC (Table 1).\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

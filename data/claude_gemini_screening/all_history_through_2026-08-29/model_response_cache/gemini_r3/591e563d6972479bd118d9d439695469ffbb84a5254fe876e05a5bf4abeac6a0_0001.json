@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "46363ad0ae63282db1a7835aee7773f0c962f9ca5d236c6def26c6666d35ff1a",
+  "requested_at": "2026-09-03T22:19:29.019577-04:00",
+  "received_at": "2026-09-03T22:19:50.584129-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "591e563d6972479bd118d9d439695469ffbb84a5254fe876e05a5bf4abeac6a0",
+  "dispatch_work_unit_key": "e0b9dc6f2107e488775cc099042486da33fd742ee4fc0483275d3960e9309777",
+  "attempt": 1,
+  "context_ids": [
+    "25763533|Caffeine|Colorectal cancer",
+    "25763533|Vitamin E|Colorectal cancer"
+  ],
+  "exposure_weights": {
+    "Caffeine": 1,
+    "Vitamin E": 1
+  },
+  "input_digest": "74db0f123d880977381f1a5a824ec0629ff1278942c9e56c4580e9875238476e",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 15494,
+    "cached_input_tokens": 0,
+    "output_tokens": 3707,
+    "reasoning_tokens": 2660
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.025521750000000003",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "confidence interval is incoherent with effect_size",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "dbd932a6-2a42-444a-b405-1d0e6b70c66c",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.025521750000000003"
+  },
+  "output_sha256": "d103e7dacf69778054ad297fd2d0b1c7f26aa631d89bc190869a7734f02fee04",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"25763533|Caffeine|Colorectal cancer\",\n      \"status\": \"EXCLUDE\",\n      \"exclusion_code\": \"S2-NO-TARGET-ESTIMATE\",\n      \"reason\": \"The full text does not report an odds ratio or risk estimate with confidence intervals for caffeine intake and colorectal cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"be863284a3faf60ff318d67d634d04555e72b6cb9fd91d49a7585913a9676790\",\n      \"extraction\": null,\n      \"jbi\": null\n    },\n    {\n      \"context_id\": \"25763533|Vitamin E|Colorectal cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Eligible case-control study reporting multivariable-adjusted odds ratios for dietary vitamin E intake and colorectal cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"323598851b314b925c0ae29adb3f5c2a35d2efce6402311b561e8bfcfd43cae4\",\n      \"extraction\": {\n        \"effect_size\": 0.02,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 0.0003,\n        \"ci_upper\": 0.011,\n        \"p_value\": null,\n        \"p_value_provenance\": null,\n        \"ci_provenance\": {\n          \"level\": 95,\n          \"two_sided\": null,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"reported\",\n          \"supporting_text\": \"Vitamin E intake showed significant protective effect against CRC with OR = 0.02 and 95% CI: 0.0003–0.011, ( Table 4 ).\",\n          \"method\": null\n        },\n        \"total_n\": 417,\n        \"cases\": 169,\n        \"comparison_type\": \"quantile\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Q3\",\n        \"reference_group\": \"Q1\",\n        \"unit\": \"mg\",\n        \"scale\": \"quartile\",\n        \"adjusted_model\": \"Adjusted for total energy intake, age, gender, BMI, physical activity (METs/week), family history (beyond the second degree) of CRC, education attainment, household income, marital status and tobacco use\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"design\": \"case_control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"Asia\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"Vitamin E (α-Tocopherol) (mg) Q1 OR 1; Q2 OR 0.05 (95% CI: 0.01–0.23); Q3 OR 0.02 (95% CI: 0.0003–0.011); Q4 OR -; p-Trend = 0.001\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 100.0,\n        \"grade\": \"Good\"\n      }\n    }\n  ]\n}\n```"
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "receipt_id": "a780d0da2e06ceae3ffd346c39403629792ea8839655a7c548a8c76e5bcbf95a",
+  "requested_at": "2026-09-03T22:03:51.641719-04:00",
+  "received_at": "2026-09-03T22:04:04.253035-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "e34d9946b866295f3ceca0ac475717b04e79794a432ad4dc2603f8c25ef75079",
+  "dispatch_work_unit_key": "a79ef9d86dae703216fc9bb55cbcdfc687fb94a24cd4a42fa1680d3c503132f0",
+  "attempt": 1,
+  "context_ids": [
+    "22044848|Iron|Esophagus cancer",
+    "22044848|Iron|Stomach cancer"
+  ],
+  "exposure_weights": {
+    "Iron": 2
+  },
+  "input_digest": "f9f2089683dd4d5fcb62aacf7734dbd1568c3caadb8d95ac7c60a28a5ca70883",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 6944,
+    "cached_input_tokens": 0,
+    "output_tokens": 2210,
+    "reasoning_tokens": 1049
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.0134955",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "R3 reaffirmation omitted estimate identity fields: total_n, cases",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "520e8b0b-a2f5-43c0-85af-62ab5580b1ea",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.0134955"
+  },
+  "output_sha256": "eda259e6fa3715a555dccb7767f4967169c025523ae87ce42f2823822a646f84",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"22044848|Iron|Esophagus cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Eligible population-based case-control study assessing the association between dietary heme iron intake and incident esophageal adenocarcinoma with usable effect estimates.\",\"reaffirms_r2_estimate\":true,\"r2_estimate_identity_digest\":\"dc38a3f630fd352da45a3eb09b144b630e5862fec2a90b96757f618104e0ef6a\",\"extraction\":{\"effect_size\":3.04,\"effect_type\":\"OR\",\"ci_lower\":1.2,\"ci_upper\":7.72,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"quartile contrast odds ratio\",\"supporting_text\":\"highest vs. lowest quartile OR=3.04, 95% CI: 1.20–7.72\",\"method\":\"Wald (assumed)\"},\"comparison_type\":\"quartile contrast\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"highest quartile (Q4) of heme iron intake from meat\",\"reference_group\":\"lowest quartile (Q1) of heme iron intake\",\"unit\":null,\"scale\":\"quartiles\",\"adjusted_model\":\"logistic regression adjusted for matching factors (gender, year of birth) and risk factors (smoking, alcohol, body mass index, total calories, nutrients)\",\"subgroup\":\"esophageal adenocarcinoma\",\"stratum\":null,\"design\":\"population-based case-control\",\"timing\":\"prediagnostic dietary recall\",\"continent\":\"North America\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"We observed an increased risk of esophageal cancer with increasing quartiles of heme and total iron from meat, with a stronger association for heme iron (highest vs. lowest quartile OR=3.04, 95% CI: 1.20–7.72 p-trend=0.01 (Table 2).\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"22044848|Iron|Stomach cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Eligible population-based case-control study evaluating intake of heme iron from meat and incidence of stomach adenocarcinoma with usable effect estimates.\",\"reaffirms_r2_estimate\":true,\"r2_estimate_identity_digest\":\"c4ead275a9d0a322d7ccdc6ba7596cede6950f723ae1e68ba2bc868b7758c1d9\",\"extraction\":{\"effect_size\":1.99,\"effect_type\":\"OR\",\"ci_lower\":1.0,\"ci_upper\":3.95,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"quartile contrast odds ratio\",\"supporting_text\":\"Risk of stomach cancer was elevated among those with higher intakes of heme iron (ORQ4 vs.Q1=1.99, 95% CI: 1.00-3.95)\",\"method\":\"Wald (assumed)\"},\"comparison_type\":\"quartile contrast\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"highest quartile (Q4) of heme iron intake from meat\",\"reference_group\":\"lowest quartile (Q1) of heme iron intake\",\"unit\":null,\"scale\":\"quartiles\",\"adjusted_model\":\"logistic regression adjusted for matching factors (gender, year of birth) and risk factors (education, smoking, alcohol, total calories, nutrients)\",\"subgroup\":\"gastric adenocarcinoma\",\"stratum\":null,\"design\":\"population-based case-control\",\"timing\":\"prediagnostic dietary recall\",\"continent\":\"North America\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Risk of stomach cancer was elevated about two-fold in all intake quartiles compared to the lowest for both heme and total iron from meat.\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

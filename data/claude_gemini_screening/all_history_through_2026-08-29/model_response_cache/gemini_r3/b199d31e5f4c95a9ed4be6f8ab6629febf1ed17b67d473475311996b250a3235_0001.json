@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "65fd4b4c12ea0197d8641d745fca135d0f74bba4d4f9464fe128397d874624b5",
+  "requested_at": "2026-09-03T21:14:55.662187-04:00",
+  "received_at": "2026-09-03T21:15:16.353707-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "b199d31e5f4c95a9ed4be6f8ab6629febf1ed17b67d473475311996b250a3235",
+  "dispatch_work_unit_key": "9746e956c79f02dc66c4c45b0558fa2830c0ec5c9c625f50eac84c1324191388",
+  "attempt": 1,
+  "context_ids": [
+    "36945038|Iron|Stomach cancer",
+    "36945038|Red meat|Stomach cancer"
+  ],
+  "exposure_weights": {
+    "Iron": 1,
+    "Red meat": 1
+  },
+  "input_digest": "fc48e5630c5b2d0d4325962277422c188f4e1834782d77982c34ee8629ca8304",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 10190,
+    "cached_input_tokens": 0,
+    "output_tokens": 2780,
+    "reasoning_tokens": 1602
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.0180675",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: total_n",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "dfa5f713-841e-4874-ba0b-b4a663017473",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.0180675"
+  },
+  "output_sha256": "62e01ad88049b64173915d21c7afee6c410ed45f2d654b8c5e909190116a9a56",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"36945038|Iron|Stomach cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Hospital-based case-control study providing multivariable-adjusted odds ratios for total iron intake and incident histopathologically confirmed gastric cancer.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"5c0571b4ec33930e9d03e11e494134337745b1f3c1defaba184e95eda9103c81\",\"extraction\":{\"effect_size\":0.54,\"effect_type\":\"OR\",\"ci_lower\":0.32,\"ci_upper\":0.92,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"Model B (95% CI) reference 0.60 (0.34–1.04) 0.54 (0.32–0.92) 0.02*\",\"method\":null},\"comparison_type\":\"tertile\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"T3 (highest tertile of total iron intake)\",\"reference_group\":\"T1 (lowest tertile of total iron intake)\",\"unit\":null,\"scale\":\"ratio\",\"adjusted_model\":\"Model B: adjusted for age, sex, education, smoking, alcohol, H. pylori infection, BMI\",\"subgroup\":null,\"stratum\":null,\"design\":\"case_control\",\"timing\":\"pre-diagnosis diet assessed by validated Diet History Questionnaire\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"After adjustment for all confounding variables, we found a lower risk of GC in the highest tertile of the total iron intake compared to the lowest tertile (OR = 0.54, 95% CI: 0.32–0.92, P trend = 0.02).\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Unclear\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":90.0,\"grade\":\"Good\"}},{\"context_id\":\"36945038|Red meat|Stomach cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Hospital-based case-control study providing multivariable-adjusted odds ratios for red meat intake and incident histopathologically confirmed gastric cancer.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"9bf9bc07dabaddcf86d579076020899a01e5be9b8ab92ef0d22ce5976efc40e8\",\"extraction\":{\"effect_size\":0.72,\"effect_type\":\"OR\",\"ci_lower\":0.43,\"ci_upper\":1.2,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"Red meat Model B (95% CI) reference 0.69 (0.40–1.19) 0.72 (0.43–1.20) 0.27\",\"method\":null},\"comparison_type\":\"tertile\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"T3 (highest tertile of red meat intake)\",\"reference_group\":\"T1 (lowest tertile of red meat intake)\",\"unit\":null,\"scale\":\"ratio\",\"adjusted_model\":\"Model B: adjusted for age, sex, education, smoking, alcohol, H. pylori infection, BMI\",\"subgroup\":null,\"stratum\":null,\"design\":\"case_control\",\"timing\":\"pre-diagnosis diet assessed by validated Diet History Questionnaire\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Table 3: Red meat Model B (95% CI) T1 reference, T2 0.69 (0.40–1.19), T3 0.72 (0.43–1.20), p-trend 0.27\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Unclear\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":90.0,\"grade\":\"Good\"}}]}\n```"
+}

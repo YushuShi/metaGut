@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "e5b040aee06b398c4aba7a8dafd71530db0307561bc35c40882acd6c4a6b4116",
+  "requested_at": "2026-09-03T21:55:30.468400-04:00",
+  "received_at": "2026-09-03T21:55:43.743902-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "22d6089b5e2fafe26a912d625fc563f674474fac75b445420441ef6f13db0d44",
+  "dispatch_work_unit_key": "962712a34561f0d8aefd3de4dcbbcee45395b9c998a044649ef450ed90939949",
+  "attempt": 1,
+  "context_ids": [
+    "20453203|Sugar-sweetened beverage intake|Colorectal cancer",
+    "20453203|Tea|Colorectal cancer"
+  ],
+  "exposure_weights": {
+    "Sugar-sweetened beverage intake": 1,
+    "Tea": 1
+  },
+  "input_digest": "a5e96be5544b434299e6b768f647a6106962d75c9017ddfc83a0c3f892fabd3c",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 18923,
+    "cached_input_tokens": 0,
+    "output_tokens": 2314,
+    "reasoning_tokens": 906
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.02286975",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "R3 reaffirmation omitted estimate identity fields: total_n, cases",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "667feac1-123b-4545-9584-ffddd7fe9337",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.02286975"
+  },
+  "output_sha256": "35d6d7e8422bcb2be547fdc8ecbfafe45d0f3e759082db1f6e239e38d9014ad0",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"20453203|Sugar-sweetened beverage intake|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Eligible pooled analysis of 13 prospective cohort studies reporting multivariable-adjusted relative risk of incident colon cancer for sugar-sweetened carbonated soft drink intake with good JBI quality.\",\"reaffirms_r2_estimate\":true,\"r2_estimate_identity_digest\":\"b400400ba27a1196db16293983befc9c132af9495ff609c8bac7134ee44bc5bb\",\"extraction\":{\"effect_size\":0.94,\"effect_type\":\"RR\",\"ci_lower\":0.66,\"ci_upper\":1.32,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"effect_estimate_ci\",\"supporting_text\":\"For sugar-sweetened carbonated soft drink consumption, the pooled multivariable relative risk comparing consumption greater than 550 g/d (about 18 oz) to nonconsumers was 0.94 (95% CI = 0.66 to 1.32, P trend = .91). All statistical tests were two-sided.\",\"method\":\"random-effects pooling of study-specific Cox proportional hazards estimates\"},\"comparison_type\":\"category\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\">550 g/d sugar-sweetened carbonated soft drinks (~18 oz)\",\"reference_group\":\"nonconsumers\",\"unit\":\"g/d\",\"scale\":\"categorical intake\",\"adjusted_model\":\"pooled multivariable Cox proportional hazards models (random-effects pooling) adjusted for education, smoking, height, BMI, physical activity, family history of colorectal cancer, NSAID use, multivitamin use, red meat, total milk, alcohol, dietary folate, total energy, and in women oral contraceptive use and postmenopausal hormone use; stratified by age and questionnaire return year\",\"subgroup\":\"colon cancer\",\"stratum\":null,\"design\":\"pooled analysis of prospective cohort studies\",\"timing\":\"baseline dietary assessment, follow-up 6-20 years\",\"continent\":\"North America; Europe\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"For sugar-sweetened carbonated soft drink consumption, the pooled multivariable relative risk comparing consumption greater than 550 g/d (about 18 oz) to nonconsumers was 0.94 (95% CI = 0.66 to 1.32, P trend = .91).\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"20453203|Tea|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Eligible pooled analysis of prospective cohort studies reporting multivariable-adjusted relative risk of incident colon cancer for high tea intake with good JBI quality.\",\"reaffirms_r2_estimate\":true,\"r2_estimate_identity_digest\":\"974aa96572df94b98529cd2ff899e42aff01bfbf1cbe084c442f230853fe8f31\",\"extraction\":{\"effect_size\":1.28,\"effect_type\":\"RR\",\"ci_lower\":1.02,\"ci_upper\":1.61,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"effect_estimate_ci\",\"supporting_text\":\"tea consumption greater than 900 g/d (about four 8-oz cups)... 1.28 (95% CI = 1.02 to 1.61, P trend = .01). All statistical tests were two-sided.\",\"method\":\"random-effects pooling of study-specific Cox proportional hazards estimates\"},\"comparison_type\":\"category\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\">900 g/d tea (about four 8-oz cups)\",\"reference_group\":\"nonconsumers\",\"unit\":\"g/d\",\"scale\":\"categorical intake\",\"adjusted_model\":\"pooled multivariable Cox proportional hazards models (random-effects pooling) adjusted for education, smoking, height, BMI, physical activity, family history of colorectal cancer, NSAID use, multivitamin use, red meat, total milk, alcohol, dietary folate, total energy, and in women oral contraceptive use and postmenopausal hormone use; stratified by age and questionnaire return year\",\"subgroup\":\"colon cancer\",\"stratum\":null,\"design\":\"pooled analysis of prospective cohort studies\",\"timing\":\"baseline dietary assessment, follow-up 6-20 years\",\"continent\":\"North America; Europe\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Tea consumption was associated with a modestly higher risk of colon cancer (pooled multivariable RR = 1.28, 95% CI = 1.02 to 1.61, comparing >900 g/d [about four 8-oz cups or 0.9 L] vs nondrinkers; P trend = .01).\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

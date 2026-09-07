@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "receipt_id": "01e776560417eb0ba36772caa6d7a9278b10831d8b976fd2e7d55d0bc1d4acc7",
+  "requested_at": "2026-09-03T21:53:31.367499-04:00",
+  "received_at": "2026-09-03T21:53:53.139867-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "39011cf3e2cd9fd6de12112aa7baa7c6cefbe3103b924e696d46672dd6f440dd",
+  "dispatch_work_unit_key": "19fe18a00fba2ef94bb58273fb0f3a51d2cdf2029c7d4cb0079d65168aed047a",
+  "attempt": 1,
+  "context_ids": [
+    "19423533|Dairy|Colorectal cancer",
+    "19423533|Legumes|Colorectal cancer",
+    "19423533|Whole-grain intake|Colorectal cancer"
+  ],
+  "exposure_weights": {
+    "Dairy": 1,
+    "Legumes": 1,
+    "Whole-grain intake": 1
+  },
+  "input_digest": "79a36c6362b5fad4a68edb9fb74cf91ee5bf3262ad68fc4e13037962b2ffa0cd",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 10019,
+    "cached_input_tokens": 0,
+    "output_tokens": 3641,
+    "reasoning_tokens": 2076
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.021168",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: effect_size",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "6f246da5-09c3-4f60-8671-bbdb095162f8",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.021168"
+  },
+  "output_sha256": "e30802e750a43483604a4e70b3b9fc37fba5915f49ea89e1834cfc3176b6b168",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"19423533|Dairy|Colorectal cancer\",\"status\":\"ELIGIBLE_NOT_POOLABLE\",\"exclusion_code\":null,\"reason\":\"Population-based case-control study evaluated dairy intake and rectal cancer risk, but numeric effect estimates and confidence intervals for dairy food groups are not presented in the text.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"1760ec76eaa1ce9f64b1bc50c68bc80424f216f4cf6cc03b8548644936fc3c80\",\"extraction\":{\"effect_size\":null,\"effect_type\":\"OR\",\"ci_lower\":null,\"ci_upper\":null,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":null,\"total_n\":1904.0,\"cases\":945.0,\"comparison_type\":\"highest vs lowest quartile of intake\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"highest quartile of dairy intake\",\"reference_group\":\"lowest quartile of dairy intake\",\"unit\":null,\"scale\":null,\"adjusted_model\":\"adjusted for age, sex, education, income, BMI 1 year ago, physical activity, family history of CRC, NSAID use, and total energy intake with offset term for randomized recruitment\",\"subgroup\":\"non-Hispanic Whites\",\"stratum\":\"rectal cancer\",\"design\":\"case_control\",\"timing\":\"retrospective\",\"continent\":\"North America\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Conversely, fruit, dark green vegetables, deep yellow vegetables, other starchy vegetables, other vegetables, dairy foods, fish, and poultry were significantly associated with reduced risk for rectal cancer.\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"19423533|Legumes|Colorectal cancer\",\"status\":\"ELIGIBLE_NOT_POOLABLE\",\"exclusion_code\":null,\"reason\":\"Population-based case-control study evaluated dry beans and peas/legumes and rectal cancer risk, but numeric effect estimates and confidence intervals for the legume food group alone are not reported in the text.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"02072d2a38c834537780bfa0e5f0e60293351152e6e6bbe7c05d12bec03cd120\",\"extraction\":{\"effect_size\":null,\"effect_type\":\"OR\",\"ci_lower\":null,\"ci_upper\":null,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":null,\"total_n\":1904.0,\"cases\":945.0,\"comparison_type\":\"highest vs lowest quartile of intake\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"highest quartile of legume intake\",\"reference_group\":\"lowest quartile of legume intake\",\"unit\":null,\"scale\":null,\"adjusted_model\":\"adjusted for age, sex, education, income, BMI 1 year ago, physical activity, family history of CRC, NSAID use, and total energy intake with offset term for randomized recruitment\",\"subgroup\":\"African-Americans\",\"stratum\":\"rectal cancer\",\"design\":\"case_control\",\"timing\":\"retrospective\",\"continent\":\"North America\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"The third factor in African Americans had strong loadings of nuts, beans and peas, and milk/yogurt, and was labeled 'Legumes/Dairy' ... an inverse dose-response for the Legumes/Dairy patterns (p<0.0001).\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"19423533|Whole-grain intake|Colorectal cancer\",\"status\":\"ELIGIBLE_NOT_POOLABLE\",\"exclusion_code\":null,\"reason\":\"Population-based case-control study evaluated whole grains and rectal cancer risk, but quantitative risk estimates and confidence intervals for the whole-grain food group alone are not presented in the text.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"d665b78995a174e0c696fe68a064051926f7d78fe5e5570cf9d749fe35f28351\",\"extraction\":{\"effect_size\":null,\"effect_type\":\"OR\",\"ci_lower\":null,\"ci_upper\":null,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":null,\"total_n\":1904.0,\"cases\":945.0,\"comparison_type\":\"highest vs lowest quartile of intake\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"highest quartile of whole-grain intake\",\"reference_group\":\"lowest quartile of whole-grain intake\",\"unit\":null,\"scale\":null,\"adjusted_model\":\"adjusted for age, sex, education, income, BMI 1 year ago, physical activity, family history of CRC, NSAID use, and total energy intake with offset term for randomized recruitment\",\"subgroup\":\"non-Hispanic Whites\",\"stratum\":\"rectal cancer\",\"design\":\"case_control\",\"timing\":\"retrospective\",\"continent\":\"North America\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"For the food group analysis, we examined the following U.S. Department of Agriculture (USDA) pyramid food groups: total grains, whole grains, non-whole grains... For Whites, high intakes of non-whole grains and white potatoes were significantly positively associated with rectal cancer risk.\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

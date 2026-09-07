@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "receipt_id": "475aaec520c108bcbfecfc1a0726e6a6c884a977e3057744628c2d8deb7fdc71",
+  "requested_at": "2026-09-03T22:00:46.140685-04:00",
+  "received_at": "2026-09-03T22:01:02.694814-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "4e67f145c3e3060f364fbea062c3ad01b76869c701578cf43e12c898fff82ca3",
+  "dispatch_work_unit_key": "e853d33385e5ac963a00328e6ca44c8a1cce948cdd125e69701a3005313e2ce4",
+  "attempt": 1,
+  "context_ids": [
+    "20820901|Multivitamin|Colorectal cancer",
+    "20820901|Vitamin A|Colorectal cancer",
+    "20820901|Vitamin C|Colorectal cancer",
+    "20820901|Vitamin E|Colorectal cancer"
+  ],
+  "exposure_weights": {
+    "Multivitamin": 1,
+    "Vitamin A": 1,
+    "Vitamin C": 1,
+    "Vitamin E": 1
+  },
+  "input_digest": "3f78ff16c4c45d04f899f4ad81cbc367e324bd6d2451e709e8f943c2d4b75f4d",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 12208,
+    "cached_input_tokens": 0,
+    "output_tokens": 2950,
+    "reasoning_tokens": 669
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.0202185",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "R3 reaffirmation omitted estimate identity fields: total_n, cases",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "bdfe89ed-1309-4c04-853f-787402b2b063",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.0202185"
+  },
+  "output_sha256": "39c015a0689011e8bef9901fec4784b3a4e59900608c461b89890d397a0495c1",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"20820901|Multivitamin|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Pooled prospective cohort study evaluating multivitamin use and incident colon cancer with fully adjusted relative risk and confidence interval.\",\"reaffirms_r2_estimate\":true,\"r2_estimate_identity_digest\":\"03a833028c07af2955ec8494ee1ff6b868ef9127f3ea8ca0aceecc1ba46e4dad\",\"extraction\":{\"effect_size\":0.88,\"effect_type\":\"RR\",\"ci_lower\":0.81,\"ci_upper\":0.96,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"Multivitamin use was significantly inversely associated with colon cancer risk (RR = 0.88, 95% CI: 0.81-0.96)\",\"method\":\"unclear\"},\"comparison_type\":\"use vs non-use\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"multivitamin users\",\"reference_group\":\"non-users\",\"unit\":null,\"scale\":\"categorical\",\"adjusted_model\":\"multivariate pooled random-effects model\",\"subgroup\":null,\"stratum\":null,\"design\":\"pooled analysis of prospective cohort studies\",\"timing\":\"prediagnostic (7-20 years follow-up)\",\"continent\":\"North America; Europe\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Multivitamin use was significantly inversely associated with colon cancer risk (RR = 0.88, 95% CI: 0.81-0.96). Among 676,141 men and women, 5,454 colon cancer cases were identified.\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"20820901|Vitamin A|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Pooled prospective cohort analysis evaluating total vitamin A intake and incident colon cancer risk with fully adjusted relative risk and confidence interval.\",\"reaffirms_r2_estimate\":true,\"r2_estimate_identity_digest\":\"3e471ad1991687b8196907b4943562c7bdd7f430ca99c94510d345e0dd378b75\",\"extraction\":{\"effect_size\":0.88,\"effect_type\":\"RR\",\"ci_lower\":0.76,\"ci_upper\":1.02,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"the pooled multivariate RRs (95% CI) were 0.88 (0.76-1.02, >4,000 vs. ≤ 1,000 μg/day) for vitamin A\",\"method\":\"unclear\"},\"comparison_type\":\"highest vs lowest intake category (food and supplements)\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\">4,000 μg/day\",\"reference_group\":\"≤1,000 μg/day\",\"unit\":\"μg/day\",\"scale\":\"categorical\",\"adjusted_model\":\"multivariate pooled random-effects model\",\"subgroup\":\"total intake (food plus supplements)\",\"stratum\":null,\"design\":\"pooled analysis of prospective cohort studies\",\"timing\":\"prediagnostic (7-20 years follow-up)\",\"continent\":\"North America; Europe\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"For intakes from food and supplements (total), the pooled multivariate RRs (95% CI) were 0.88 (0.76-1.02, >4,000 vs. ≤ 1,000 μg/day) for vitamin A\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"20820901|Vitamin C|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Pooled prospective cohort analysis evaluating total vitamin C intake and incident colon cancer risk with fully adjusted relative risk and confidence interval.\",\"reaffirms_r2_estimate\":true,\"r2_estimate_identity_digest\":\"d050430a3f5d255997795a867172775b6452a73ce37a12188c9e40aa4025cbc3\",\"extraction\":{\"effect_size\":0.81,\"effect_type\":\"RR\",\"ci_lower\":0.71,\"ci_upper\":0.92,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"0.81 (0.71-0.92, >600 vs. ≤ 100 mg/day) for vitamin C\",\"method\":\"unclear\"},\"comparison_type\":\"highest vs lowest intake category (food and supplements)\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\">600 mg/day\",\"reference_group\":\"≤100 mg/day\",\"unit\":\"mg/day\",\"scale\":\"categorical\",\"adjusted_model\":\"multivariate pooled random-effects model\",\"subgroup\":\"total intake (food plus supplements)\",\"stratum\":null,\"design\":\"pooled analysis of prospective cohort studies\",\"timing\":\"prediagnostic (7-20 years follow-up)\",\"continent\":\"North America; Europe\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"For intakes from food and supplements (total), the pooled multivariate RRs (95% CI) were ... 0.81 (0.71-0.92, >600 vs. ≤ 100 mg/day) for vitamin C\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"20820901|Vitamin E|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Pooled prospective cohort analysis evaluating total vitamin E intake and incident colon cancer risk with fully adjusted relative risk and confidence interval.\",\"reaffirms_r2_estimate\":true,\"r2_estimate_identity_digest\":\"649d6f1df6aeb850e5535cac32ab26f028c4af4acc0340f907ce39ac965932b4\",\"extraction\":{\"effect_size\":0.78,\"effect_type\":\"RR\",\"ci_lower\":0.66,\"ci_upper\":0.92,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"0.78 (0.66-0.92, > 200 vs. ≤ 6 mg/day) for vitamin E\",\"method\":\"unclear\"},\"comparison_type\":\"highest vs lowest intake category (food and supplements)\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\">200 mg/day\",\"reference_group\":\"≤6 mg/day\",\"unit\":\"mg/day\",\"scale\":\"categorical\",\"adjusted_model\":\"multivariate pooled random-effects model\",\"subgroup\":\"total intake (food plus supplements)\",\"stratum\":null,\"design\":\"pooled analysis of prospective cohort studies\",\"timing\":\"prediagnostic (7-20 years follow-up)\",\"continent\":\"North America; Europe\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"For intakes from food and supplements (total), the pooled multivariate RRs (95% CI) were ... 0.78 (0.66-0.92, > 200 vs. ≤ 6 mg/day) for vitamin E\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

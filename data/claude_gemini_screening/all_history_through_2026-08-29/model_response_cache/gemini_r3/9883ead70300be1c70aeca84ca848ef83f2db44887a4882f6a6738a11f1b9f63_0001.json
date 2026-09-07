@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "084a7c1a59b209ca86199ba450763436f685ac3ef6c6d4fe3fc472c52299884e",
+  "requested_at": "2026-09-03T22:51:24.596433-04:00",
+  "received_at": "2026-09-03T22:51:44.690983-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "9883ead70300be1c70aeca84ca848ef83f2db44887a4882f6a6738a11f1b9f63",
+  "dispatch_work_unit_key": "ddb5946247961041da0630be9c724e215e1c0d1ed7515431f4e1f4094a62d523",
+  "attempt": 1,
+  "context_ids": [
+    "32963075|Pickled vegetables|Stomach cancer",
+    "32963075|Tea|Stomach cancer"
+  ],
+  "exposure_weights": {
+    "Pickled vegetables": 1,
+    "Tea": 1
+  },
+  "input_digest": "6e62ef80932de65c56680bad6870516c24f31e54e84ba333a1ad606cb2ed7f8c",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 12458,
+    "cached_input_tokens": 0,
+    "output_tokens": 3469,
+    "reasoning_tokens": 2076
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.022352249999999997",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "p_value must be a finite number or null",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "2913c2fe-0b01-41f8-ab8b-0c5017cd0854",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.022352249999999997"
+  },
+  "output_sha256": "c04214392736ef26d6501e3b2c236d641b871811c449e40030cd3a20badc8a51",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"32963075|Pickled vegetables|Stomach cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Hospital-based 1:1 matched case-control study reporting a multivariable-adjusted odds ratio for pickled vegetable intake and gastric cancer incidence.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"e59006e01a961f4f5ee37659a328bb627d333819e2bd465d869e53cd358d6250\",\"extraction\":{\"effect_size\":4.05,\"effect_type\":\"OR\",\"ci_lower\":2.01,\"ci_upper\":8.03,\"p_value\":\"<0.001\",\"p_value_provenance\":{\"exact\":false,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"Table 7: Pickled vegetables beta 1.39, SE 0.35, Wald 15.44, P value <0.001, OR 4.05, 95% CI 2.01-8.03\",\"test\":\"Wald\"},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"Table 7: 95% CI 2.01-8.03\",\"method\":\"Wald\"},\"total_n\":360,\"cases\":180,\"comparison_type\":\"categorical\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"regular consumption\",\"reference_group\":\"never or seldom consumption\",\"unit\":null,\"scale\":null,\"adjusted_model\":\"hot food, onion or garlic, fresh fruit, pickled vegetables, tea consumption, often feel troubled, PG I, PG I/II ratio\",\"subgroup\":null,\"stratum\":null,\"design\":\"case_control\",\"timing\":\"retrospective\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Table 7: Pickled vegetables OR 4.05, 95% CI 2.01-8.03, P <0.001; Discussion: 'This study also found that regular pickle intake (seven or more times per week) increased the risk of gastric cancer (OR=4.05; 95% CI: 2.01-8.02).'\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"32963075|Tea|Stomach cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Hospital-based 1:1 matched case-control study reporting a multivariable-adjusted odds ratio for tea consumption and gastric cancer incidence.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"e59006e01a961f4f5ee37659a328bb627d333819e2bd465d869e53cd358d6250\",\"extraction\":{\"effect_size\":0.26,\"effect_type\":\"OR\",\"ci_lower\":0.1,\"ci_upper\":0.67,\"p_value\":\"0.005\",\"p_value_provenance\":{\"exact\":true,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"Table 7: Tea consumption beta -1.35, SE 0.49, Wald 7.77, P value 0.005, OR 0.26, 95% CI 0.10-0.67\",\"test\":\"Wald\"},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"Table 7: 95% CI 0.10-0.67\",\"method\":\"Wald\"},\"total_n\":360,\"cases\":180,\"comparison_type\":\"binary\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"tea consumers (drinking tea at least once a week for >6 months)\",\"reference_group\":\"non-consumers\",\"unit\":null,\"scale\":null,\"adjusted_model\":\"hot food, onion or garlic, fresh fruit, pickled vegetables, tea consumption, often feel troubled, PG I, PG I/II ratio\",\"subgroup\":null,\"stratum\":null,\"design\":\"case_control\",\"timing\":\"retrospective\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Table 7: Tea consumption OR 0.26, 95% CI 0.10-0.67, P = 0.005; Discussion: 'In this study, results showed that drinking tea lowered the risk of gastric cancer (OR=0.26, 95% CI: 0.10-0.67)'\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

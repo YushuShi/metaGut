@@ -138,11 +138,10 @@ def _use_plain_log_ticks(axis: Any) -> None:
     axis.xaxis.set_minor_formatter(NullFormatter())
 
 
+from scripts.exposure_taxonomy import CATEGORY_MEMBERS, CATEGORY_COLORS, exposure_category as _canonical_category
+
 def exposure_category(slug: str) -> str:
-    return next(
-        (category for category, members in CATEGORY_MEMBERS.items() if slug in members),
-        "Other",
-    )
+    return _canonical_category(slug, REPO_ROOT)
 
 
 def _numeric(frame: pd.DataFrame, column: str) -> pd.Series:
@@ -180,6 +179,12 @@ def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool) -> d
     frame = pd.DataFrame(payload.get("studies", []))
     if frame.empty:
         return None
+    # Parent memberships are display projections, never independent studies.
+    if "hierarchy_inherited" in frame:
+        selected = frame.get("subexposure_pooling_selected", pd.Series(False, index=frame.index)).eq(True)
+        frame = frame.loc[~frame["hierarchy_inherited"].fillna(False).astype(bool) | selected].copy()
+    if "subexposure_pooling_selected" in frame:
+        frame = frame.loc[frame["subexposure_pooling_selected"].ne(False)].copy()
     if dietary:
         measurement = frame.get(
             "exposure_measurement_type", pd.Series("", index=frame.index)
@@ -298,13 +303,14 @@ def _forest_caption(
     disease: str,
     locale: str,
     interval_truncated: bool = False,
+    has_significant: bool = False,
 ) -> str:
     disease_text = disease_label(disease, locale)
     association_key = "inverse_caption" if direction == "protective" else "positive_caption"
     parts = [
         plot_text(association_key, locale, disease=disease_text),
         plot_text("pooled_marker_caption", locale),
-        plot_text("significant_caption", locale),
+        *([plot_text("significant_caption", locale)] if has_significant else []),
         plot_text("nonsignificant_caption", locale),
         plot_text("prediction_interval_caption", locale),
     ]
@@ -579,7 +585,9 @@ def forest_plot(
         fig.text(
             0.02,
             0.012,
-            _forest_caption(direction, disease, locale, interval_truncated),
+            _forest_caption(direction, disease, locale, interval_truncated,
+                            has_significant=any((row["upper CI RR"] < 1 or row["lower CI RR"] > 1)
+                                                and x_min <= row["Pooled RR"] <= x_max for row in rows)),
             ha="left",
             va="bottom",
             fontsize=6.8,

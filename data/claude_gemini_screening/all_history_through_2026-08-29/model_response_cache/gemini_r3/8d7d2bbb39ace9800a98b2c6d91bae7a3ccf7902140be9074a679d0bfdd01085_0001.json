@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "receipt_id": "e832805d89f9b22e12839bb00cc5487caace7f49973d6e61632cf6a00b78d601",
+  "requested_at": "2026-09-03T22:37:50.159106-04:00",
+  "received_at": "2026-09-03T22:38:12.203892-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "8d7d2bbb39ace9800a98b2c6d91bae7a3ccf7902140be9074a679d0bfdd01085",
+  "dispatch_work_unit_key": "d1582422454f203048e44baed98ff7ecb0ff6118642ba4b9dc31fe1474a7807f",
+  "attempt": 1,
+  "context_ids": [
+    "30454012|Alcohol|Esophagus cancer",
+    "30454012|Antioxidants|Esophagus cancer",
+    "30454012|Total dietary fiber intake|Esophagus cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1,
+    "Antioxidants": 1,
+    "Total dietary fiber intake": 1
+  },
+  "input_digest": "a8858fed43b3aba2723eb5e907c1fde44f5afdfed889ede30e57da62a461326d",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 16470,
+    "cached_input_tokens": 0,
+    "output_tokens": 3600,
+    "reasoning_tokens": 1953
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.0258525",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "R3 changed an estimate it claimed to reaffirm",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "1078a1ce-3f14-4133-bba8-cd0eae10fb3c",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.0258525"
+  },
+  "output_sha256": "cded447c43d8b1636ada0683f7d12933e35dd64836b747ed89ffb1ee38ed89de",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"30454012|Alcohol|Esophagus cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Hospital-based case-control study providing multivariable-adjusted odds ratio for high-risk alcohol consumption and incident oesophageal carcinoma.\",\"reaffirms_r2_estimate\":true,\"r2_estimate_identity_digest\":\"e5d683edaa899ddff22f72b257ccaa6f82f8e67a78a4c7ed865f6ea1adb5bd7c\",\"extraction\":{\"effect_size\":11.7,\"effect_type\":\"OR\",\"ci_lower\":2.8,\"ci_upper\":49.4,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":false,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"confidence interval\",\"supporting_text\":\"High risk drinking ... Adjusted OR (95% CI): 11.7 (2.8–49.4)\",\"method\":null},\"total_n\":245,\"cases\":49,\"comparison_type\":\"category\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"'high risk' alcohol drinking\",\"reference_group\":\"not high-risk alcohol drinking\",\"unit\":null,\"scale\":\"categorical\",\"adjusted_model\":\"multivariable logistic regression adjusted for confounders\",\"subgroup\":null,\"stratum\":null,\"design\":\"case_control\",\"timing\":\"retrospective\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"High risk drinking: Adjusted OR (95% CI) = 11.7 (2.8–49.4)\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Unclear\",\"q2\":\"No\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":80.0,\"grade\":\"Good\"}},{\"context_id\":\"30454012|Antioxidants|Esophagus cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Hospital-based case-control study reporting multivariable-adjusted odds ratio for antioxidant consumption and incident oesophageal carcinoma.\",\"reaffirms_r2_estimate\":true,\"r2_estimate_identity_digest\":\"321a0afb232d925dfa244bcda995a57dd1bde5ee398ed4b7976081ac06fe9851\",\"extraction\":{\"effect_size\":0.14285714285714285,\"effect_type\":\"OR\",\"ci_lower\":0.044444444444444446,\"ci_upper\":0.45454545454545453,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":false,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"confidence interval\",\"supporting_text\":\"Anti-oxidants Sub-optimal ... Adjusted OR (95% CI): 7.0 (2.2–22.5)\",\"method\":null},\"total_n\":245,\"cases\":49,\"comparison_type\":\"category\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"optimal antioxidant consumption\",\"reference_group\":\"sub-optimal antioxidant consumption\",\"unit\":null,\"scale\":\"categorical\",\"adjusted_model\":\"multivariable logistic regression adjusted for confounders\",\"subgroup\":null,\"stratum\":null,\"design\":\"case_control\",\"timing\":\"retrospective\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Anti-oxidants Sub-optimal vs Optimal: Adjusted OR (95% CI) = 7.0 (2.2–22.5), inverted for higher vs lower exposure.\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Unclear\",\"q2\":\"No\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":80.0,\"grade\":\"Good\"}},{\"context_id\":\"30454012|Total dietary fiber intake|Esophagus cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Hospital-based case-control study reporting multivariable-adjusted odds ratio for dietary fibre consumption and incident oesophageal carcinoma.\",\"reaffirms_r2_estimate\":true,\"r2_estimate_identity_digest\":\"02c27b2831b294b8d119d537a52ecf7d372bc43efe6acc0ae1dd1ea6d5246c62\",\"extraction\":{\"effect_size\":0.27932960893854747,\"effect_type\":\"OR\",\"ci_lower\":0.08130081300813008,\"ci_upper\":0.9090909090909091,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":false,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"confidence interval\",\"supporting_text\":\"Dietary fibre Sub-optimal ... Adjusted OR (95% CI): 3.58 (1.1–12.3)\",\"method\":null},\"total_n\":245,\"cases\":49,\"comparison_type\":\"category\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"optimal dietary fibre consumption\",\"reference_group\":\"sub-optimal dietary fibre consumption\",\"unit\":null,\"scale\":\"categorical\",\"adjusted_model\":\"multivariable logistic regression adjusted for confounders\",\"subgroup\":null,\"stratum\":null,\"design\":\"case_control\",\"timing\":\"retrospective\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Dietary fibre Sub-optimal vs Optimal: Adjusted OR (95% CI) = 3.58 (1.1–12.3), inverted for higher vs lower exposure.\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Unclear\",\"q2\":\"No\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":80.0,\"grade\":\"Good\"}}]}\n```"
+}

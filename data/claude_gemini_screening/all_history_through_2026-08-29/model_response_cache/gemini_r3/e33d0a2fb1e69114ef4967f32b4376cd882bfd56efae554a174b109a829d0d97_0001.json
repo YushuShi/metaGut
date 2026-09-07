@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "receipt_id": "cf3d0227bd537defd9d4d110907cb7cf6e1fa361b189f84b9b24015eae04e286",
+  "requested_at": "2026-09-03T21:35:54.654625-04:00",
+  "received_at": "2026-09-03T21:36:19.132379-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "e33d0a2fb1e69114ef4967f32b4376cd882bfd56efae554a174b109a829d0d97",
+  "dispatch_work_unit_key": "2caad24d353b5485c6e8301d8bb31a113a3e72b48e3d8b76fcc1bc81862dec0a",
+  "attempt": 1,
+  "context_ids": [
+    "40879960|Glucosamine|Colorectal cancer",
+    "40879960|Glucosamine|Esophagus cancer"
+  ],
+  "exposure_weights": {
+    "Glucosamine": 2
+  },
+  "input_digest": "8327dff2d82d102b0002faa9ec4c13f9a0e41ffb9590d745f64ec7eb49252a9f",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 12939,
+    "cached_input_tokens": 0,
+    "output_tokens": 4418,
+    "reasoning_tokens": 3021
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.02627175",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "R3 changed an estimate it claimed to reaffirm",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "a19750cd-0b33-4f6e-80f9-5a73baac9d6b",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.02627175"
+  },
+  "output_sha256": "167df4d129361265191a48c5fdae81d32c8e80c65310e634b7c29fe33416f5ca",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"40879960|Glucosamine|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Propensity score-matched prospective cohort study reporting an inverse association between regular glucosamine use and colorectal cancer incidence (HR 0.86, 95% CI 0.78-0.94).\",\"reaffirms_r2_estimate\":true,\"r2_estimate_identity_digest\":\"e7b724e28c8b607634633a533020932e635e92e9d5802bb447462617eeffcdcb\",\"extraction\":{\"effect_size\":0.86,\"effect_type\":\"HR\",\"ci_lower\":0.78,\"ci_upper\":0.94,\"p_value\":0.001,\"p_value_provenance\":{\"exact\":true,\"two_sided\":null,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"a 14% lower risk of colorectal cancer (HR = 0.86, 95%CI: 0.78–0.94, P = 0.001)\",\"test\":\"Cox proportional hazards model\"},\"ci_provenance\":{\"level\":95,\"two_sided\":null,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"HR = 0.86, 95%CI: 0.78–0.94\",\"method\":null},\"total_n\":105050.0,\"cases\":null,\"comparison_type\":\"regular glucosamine users vs non-users\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"regular glucosamine users\",\"reference_group\":\"non-users\",\"unit\":null,\"scale\":\"ratio\",\"adjusted_model\":\"Cox proportional hazards model after 1:1 propensity score matching\",\"subgroup\":null,\"stratum\":null,\"design\":\"prospective cohort\",\"timing\":\"baseline supplement use, median 13.78 years follow-up\",\"continent\":\"Europe\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"During a median follow-up of 13.78 years, we found that regular use of glucosamine was related to significant lower risk of several health outcomes... a 14% lower risk of colorectal cancer (HR = 0.86, 95%CI: 0.78–0.94, P = 0.001).\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"40879960|Glucosamine|Esophagus cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Propensity score-matched prospective cohort study reporting an inverse association between regular glucosamine use and esophageal cancer incidence (HR 0.73, 95% CI 0.58-0.92).\",\"reaffirms_r2_estimate\":true,\"r2_estimate_identity_digest\":\"72c6ee78c269fffcaa7b5e4cb400cd37652e5e1bbf56f3df78c0f0aabf3a9068\",\"extraction\":{\"effect_size\":0.73,\"effect_type\":\"HR\",\"ci_lower\":0.58,\"ci_upper\":0.92,\"p_value\":0.007,\"p_value_provenance\":{\"exact\":true,\"two_sided\":null,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"a 27% decreased risk of esophageal cancer (HR = 0.73, 95%CI: 0.58–0.92, P = 0.007)\",\"test\":\"Cox proportional hazards model\"},\"ci_provenance\":{\"level\":95,\"two_sided\":null,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"HR = 0.73, 95%CI: 0.58–0.92\",\"method\":null},\"total_n\":105050.0,\"cases\":null,\"comparison_type\":\"regular glucosamine users vs non-users\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"regular glucosamine users\",\"reference_group\":\"non-users\",\"unit\":null,\"scale\":\"binary\",\"adjusted_model\":\"Cox proportional hazards model after 1:1 propensity score matching\",\"subgroup\":null,\"stratum\":null,\"design\":\"prospective cohort\",\"timing\":\"baseline supplement use, median 13.78 years follow-up\",\"continent\":\"Europe\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"During a median follow-up of 13.78 years, we found that regular use of glucosamine was related to significant lower risk of several health outcomes... a 27% decreased risk of esophageal cancer (HR = 0.73, 95%CI: 0.58–0.92, P = 0.007).\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

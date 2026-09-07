@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "42e29ea7246a7bcc0f533dbdae337cc0a4f91536fe7ea03735805fa22103e25f",
+  "requested_at": "2026-09-03T22:58:36.664245-04:00",
+  "received_at": "2026-09-03T22:58:56.305703-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "5ed962ffff8d9423b69486a4efe6c7c75fff85e8be1a198cab8a255b01650f8c",
+  "dispatch_work_unit_key": "3ec22628fce0c5319562a74f848212af955fe360946fb73415cf425e497896c4",
+  "attempt": 2,
+  "context_ids": [
+    "34737258|Total dietary fiber intake|Liver and intrahepatic bile duct cancer",
+    "34737258|Whole-grain intake|Liver and intrahepatic bile duct cancer"
+  ],
+  "exposure_weights": {
+    "Total dietary fiber intake": 1,
+    "Whole-grain intake": 1
+  },
+  "input_digest": "efcfab7019ea92ca5271d7f21205bf7336e0476aae84fd803e8e0ac8fa3dd1db",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 15699,
+    "cached_input_tokens": 0,
+    "output_tokens": 3156,
+    "reasoning_tokens": 1479
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.02360925",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "R3 changed an estimate it claimed to reaffirm",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "f49f288b-bc39-4766-9e33-20511e49b9f1",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.02360925"
+  },
+  "output_sha256": "5ac75d1d2a27c33c4f6390305c73fc652b254cdb13c80714a854c4323419c959",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"34737258|Total dietary fiber intake|Liver and intrahepatic bile duct cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study reporting fully adjusted hazard ratio for incident liver cancer by quintiles of total dietary fiber intake.\",\n      \"reaffirms_r2_estimate\": true,\n      \"r2_estimate_identity_digest\": \"937df25eb976eb19faf263639f7fd98d5f0f1ce3466a4ceee1b86d6620bbcfa8\",\n      \"extraction\": {\n        \"effect_size\": 0.69,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.53,\n        \"ci_upper\": 0.9,\n        \"p_value\": null,\n        \"p_value_provenance\": null,\n        \"ci_provenance\": {\n          \"level\": 95,\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"reported\",\n          \"supporting_text\": \"Model 2: 0.69 (0.53,0.90)\",\n          \"method\": \"Wald (assumed)\"\n        },\n        \"total_n\": 485717.0,\n        \"cases\": 940.0,\n        \"comparison_type\": \"quintile 5 vs quintile 1\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"highest quintile of dietary fiber intake\",\n        \"reference_group\": \"lowest quintile of dietary fiber intake\",\n        \"unit\": null,\n        \"scale\": \"quintile\",\n        \"adjusted_model\": \"Model 2: stratified by sex, adjusted for age, education, race, BMI, alcohol, smoking, physical activity, history of diabetes, total energy intake\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"baseline dietary assessment (1995-1996) with follow-up through 2011\",\n        \"continent\": \"North America\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"Total dietary fiber intake was associated with 31% risk reduction (HR Q5 vs. Q1 = 0.69, 0.53–0.90, P trend < 0.001) (Table 2).\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Unclear\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 90.9,\n        \"grade\": \"Good\"\n      }\n    },\n    {\n      \"context_id\": \"34737258|Whole-grain intake|Liver and intrahepatic bile duct cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study reporting fully adjusted hazard ratio for incident liver cancer by quintiles of whole grain intake.\",\n      \"reaffirms_r2_estimate\": true,\n      \"r2_estimate_identity_digest\": \"58d6d9e7a828b913d86ccb0325097612b76bacf5054a37005afb144cf722b070\",\n      \"extraction\": {\n        \"effect_size\": 0.78,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.63,\n        \"ci_upper\": 0.96,\n        \"p_value\": null,\n        \"p_value_provenance\": null,\n        \"ci_provenance\": {\n          \"level\": 95,\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"reported\",\n          \"supporting_text\": \"Model 2: 0.78 (0.63, 0.96)\",\n          \"method\": \"Wald (assumed)\"\n        },\n        \"total_n\": 485717.0,\n        \"cases\": 940.0,\n        \"comparison_type\": \"quintile 5 vs quintile 1\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"highest quintile of whole grain intake\",\n        \"reference_group\": \"lowest quintile of whole grain intake\",\n        \"unit\": null,\n        \"scale\": \"quintile\",\n        \"adjusted_model\": \"Model 2: stratified by sex, adjusted for age, education, race, BMI, alcohol, smoking, physical activity, history of diabetes, total energy intake\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"baseline dietary assessment (1995-1996) with follow-up through 2011\",\n        \"continent\": \"North America\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"Whole grain intake was associated with a 22% risk reduction of liver cancer (HR Q5 vs. Q1 = 0.78, 95% CI: 0.63–0.96, P trend = 0.01) after multivariable adjustment.\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Unclear\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 90.9,\n        \"grade\": \"Good\"\n      }\n    }\n  ]\n}\n```"
+}

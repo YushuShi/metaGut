@@ -12,6 +12,7 @@ from statsmodels.stats.meta_analysis import CombineResults, combine_effects
 import forestplot
 from openai import OpenAI
 import json
+from scripts import dietary_only_policy as dietary
 from google import genai
 from functools import lru_cache, partial
 from matplotlib import font_manager
@@ -234,6 +235,7 @@ EGGERS_FEWER_THAN_TEN_MESSAGE = (
 
 RATIO_EFFECT_TYPES = frozenset({"OR", "RR", "IRR", "HR"})
 _EFFECT_TYPE_ALIASES = {
+    "AOR": "OR", "ARR": "RR", "AHR": "HR", "ADJUSTED OR": "OR", "ADJUSTED RR": "RR", "ADJUSTED HR": "HR",
     "ODDS RATIO": "OR",
     "RISK RATIO": "RR",
     "RELATIVE RISK": "RR",
@@ -707,6 +709,8 @@ def generate_baujat_plot(
     outcome="Incidence",
     exclude_meta=False,
     locale="en",
+    plot_output_root="static",
+    plot_url_prefix="static",
 ):
     """
     Generates a Baujat plot to identify studies contributing to heterogeneity and influence.
@@ -765,7 +769,7 @@ def generate_baujat_plot(
     
     safe_exposure = re.sub(r'[^a-zA-Z0-9]+', '_', exposure.lower()).strip('_')
     # Create exposure subfolder
-    exposure_dir = os.path.join("static", safe_exposure)
+    exposure_dir = os.path.join(plot_output_root, safe_exposure)
     os.makedirs(exposure_dir, exist_ok=True)
 
     path = os.path.join(
@@ -793,7 +797,7 @@ def get_analysis_data(
     """
     Main entry point for web app. Returns a dict with results.
     """
-    if baseline_risk_for_disease(disease) is None:
+    if baseline_risk_for_disease(disease) is None and not settings_active():
         return {"error": f"Unsupported digestive cancer scope: {disease}"}
 
     # Normalise display name for known acronyms (e.g. bcaas -> BCAAs)
@@ -924,6 +928,8 @@ def perform_meta_analysis(
     screening_stats=None,
     generate_plots=True,
     locale="en",
+    plot_output_root="static",
+    plot_url_prefix="static",
 ):
     """
     Performs random-effects meta-analysis on the provided DataFrame.
@@ -931,10 +937,21 @@ def perform_meta_analysis(
     if df_all is None:
         df_all = df_clean
 
+    if 'subexposure_pooling_selected' in df_clean.columns:
+        df_clean = df_clean.loc[df_clean['subexposure_pooling_selected'].ne(False)].copy()
+    # JBI Fair is shown in the study table, but never contributes to pooling.
+    if 'ui_display_only' in df_clean.columns:
+        df_clean = df_clean.loc[~df_clean['ui_display_only'].fillna(False).astype(bool)].copy()
+    if 'Quality Score' in df_clean.columns:
+        df_clean = df_clean.loc[df_clean['Quality Score'].astype(str).str.lower().ne('fair')].copy()
+
     # Defense in depth: even legacy/saved frames must not return or pool MR,
     # genetic-proxy, or genotype-interaction estimates.
     df_all = filter_ineligible_study_designs(df_all)
     df_clean = filter_ineligible_study_designs(df_clean)
+    if 'hierarchy_inherited' in df_clean.columns:
+        selected_child = df_clean.get('subexposure_pooling_selected', pd.Series(False, index=df_clean.index)).eq(True) & df_clean.get('include_subexposures', pd.Series('no', index=df_clean.index)).eq('yes')
+        df_clean = df_clean.loc[~df_clean['hierarchy_inherited'].fillna(False).astype(bool) | selected_child].copy()
     if df_clean.empty:
         return {"error": "No conventional non-genetic evidence was identified."}
 
@@ -958,7 +975,7 @@ def perform_meta_analysis(
     # Meta-Analysis
     # Log transformation logic (using Estimated RR for pooling)
     p0 = baseline_risk_for_disease(disease)
-    if p0 is None:
+    if p0 is None and not settings_active():
         return {"error": f"Unsupported digestive cancer scope: {disease}"}
 
     # Convert the estimate and both confidence bounds through the same public
@@ -999,6 +1016,7 @@ def perform_meta_analysis(
 
     df_clean['log_SE'] = df_clean.apply(calc_log_se, axis=1)
     df_clean['var'] = df_clean['log_SE'] ** 2
+    capture_pooling_rows(df_clean)
     
     # Set index to Study for better summary labels
     # Set index to Study for better summary labels
@@ -1066,6 +1084,7 @@ def perform_meta_analysis(
                     return None
 
             headline = {
+                 "canonical_rr": {"pooled_es": float(pooled_es), "ci_low": float(pooled_lower), "ci_upp": float(pooled_upper), "pi_low": float(pi_lower) if "pi_lower" in locals() and pi_lower is not None else None, "pi_upp": float(pi_upper) if "pi_upper" in locals() and pi_upper is not None else None},
                  "pooled_es": sanitize(pooled_es),
                  "ci_low": sanitize(pooled_lower),
                  "ci_upp": sanitize(pooled_upper),
@@ -1221,9 +1240,11 @@ def perform_meta_analysis(
                             outcome=outcome,
                             exclude_meta=exclude_meta,
                             locale=locale,
+                            plot_output_root=plot_output_root,
+                            plot_url_prefix=plot_url_prefix,
                         )
                         if baujat_path:
-                            baujat_url = f"{baujat_path}?t=" + str(np.random.randint(0,10000))
+                            baujat_url = f"{plot_url_prefix}/{safe_exposure}/{os.path.basename(baujat_path)}?t=" + str(np.random.randint(0,10000))
                             print(f"DEBUG Baujat: Generated at {baujat_path}")
                     except Exception as e:
                         print(f"Baujat plot generation failed (non-fatal): {e}")
@@ -1246,7 +1267,8 @@ def perform_meta_analysis(
                         return None
                         
                 headline = {
-                    "pooled_es": sanitize(pooled_es),
+                    "canonical_rr": {"pooled_es": float(pooled_es), "ci_low": float(pooled_lower), "ci_upp": float(pooled_upper), "pi_low": float(pi_lower) if "pi_lower" in locals() and pi_lower is not None else None, "pi_upp": float(pi_upper) if "pi_upper" in locals() and pi_upper is not None else None},
+                 "pooled_es": sanitize(pooled_es),
                     "ci_low": sanitize(pooled_lower),
                     "ci_upp": sanitize(pooled_upper),
                     "pi_low": sanitize(pi_lower),
@@ -1360,7 +1382,7 @@ def perform_meta_analysis(
 
                     if generate_plots:
                         # Create exposure subfolder
-                        exposure_dir = os.path.join("static", safe_exposure)
+                        exposure_dir = os.path.join(plot_output_root, safe_exposure)
                         os.makedirs(exposure_dir, exist_ok=True)
                         plot_path = os.path.join(exposure_dir, forest_filename)
                         forest_ax.figure.savefig(plot_path, bbox_inches='tight')
@@ -1419,7 +1441,7 @@ def perform_meta_analysis(
                     funnel_ax.legend()
 
                     if generate_plots:
-                        exposure_dir = os.path.join("static", safe_exposure)
+                        exposure_dir = os.path.join(plot_output_root, safe_exposure)
                         os.makedirs(exposure_dir, exist_ok=True)
                         funnel_path = os.path.join(exposure_dir, funnel_filename)
                         fig.savefig(funnel_path, bbox_inches='tight')
@@ -1434,6 +1456,13 @@ def perform_meta_analysis(
         # Gracefully handle missing columns (like 'Sample Size' or 'Cases' if regex/llm both missed them)
         cols_to_keep = ['Study', 'PMID', 'Effect Size', 'Lower CI', 'Upper CI', 'Population', 'Reference', 'Authors', 'Journal', 'Year', 'Link', 'Effect Type', 'SE', 'Sample Size', 'Cases', 'Estimated Cases', 'Design', 'Timing', 'Continent', 'Stage', 'Quality %', 'Quality Score', 'comparison_type', 'JBI', 'exposure_measurement_type', 'exposure_measurement_supporting_text', 'extraction_supporting_text']
         
+        provenance_fields = ['include_subexposures', 'subexposure_source', 'subexposure_inherited', 'subexposure_projection_id', 'subexposure_pooling_selected', 'subexposure_pooling_reason', 'ui_display_only', 'ui_projection_version', 'ui_display_reason', 'screening_status', 'context_id', 'hierarchy_inherited', 'effect_record_id', 'direct_exposure', 'inherited_exposure_memberships', 'comparison_direction', 'comparison_direction_imputed', 'comparison_type_imputed', 'reference_category_imputed', 'comparison_imputation_method', 'ci_level_imputed', 'effect_size_imputed', 'effect_adjusted', 'poolability_policy_version', 'policy_derivations', 'Estimated Cases Method']
+        provenance_fields.extend(dietary.AUDIT_FIELDS)
+        cols_to_keep.extend(provenance_fields)
+        for field in provenance_fields:
+            if field not in df_all.columns:
+                df_all[field] = False if field.endswith('_imputed') else None
+
         # Ensure columns exist in df_all
         for col in cols_to_keep:
             if col not in df_all.columns:
@@ -1457,8 +1486,8 @@ def perform_meta_analysis(
             "effect_size_conversion": {
                 "target_measure": "RR",
                 "disease_scope": disease,
-                "baseline_lifetime_risk": float(p0),
-                "baseline_lifetime_risk_percent": float(p0 * 100),
+                "baseline_lifetime_risk": float(p0) if p0 is not None else None,
+                "baseline_lifetime_risk_percent": float(p0 * 100) if p0 is not None else None,
                 "baseline_source": "digestive_cancer_types.csv: 50:50 lifetime risk (%)",
                 "or_to_rr_formula": "OR / (1 - p0 + p0 * OR)",
                 "hr_to_rr_formula": "(1 - (1 - p0) ** HR) / p0",
@@ -1466,12 +1495,12 @@ def perform_meta_analysis(
             },
             "plot_locale": locale,
             "plot_url": (
-                f"static/{safe_exposure}/{forest_filename}?t="
+                f"{plot_url_prefix}/{safe_exposure}/{forest_filename}?t="
                 + str(np.random.randint(0,10000))
                 if generate_plots and forest_generated else None
             ),
             "funnel_plot_url": (
-                f"static/{safe_exposure}/{funnel_filename}?t="
+                f"{plot_url_prefix}/{safe_exposure}/{funnel_filename}?t="
                 + str(np.random.randint(0,10000))
                 if generate_plots and funnel_generated else None
             ),
@@ -2432,7 +2461,7 @@ def extract_data(articles, exclude_meta=False, exposure_keyword=None, disease_ke
         if last_abstract_debug:
             print(last_abstract_debug[:200])
             
-    return pd.DataFrame(data)
+    return pd.DataFrame([dietary.apply_row(row, exposure_keyword) for row in data])
             
 def add_estimated_cases_to_row(row, disease_keyword):
     # Check if Cases is empty or not a number
@@ -2441,16 +2470,16 @@ def add_estimated_cases_to_row(row, disease_keyword):
     if raw_cases is not None:
         try:
             # Clean string like '1,200' to 1200
-            clean_cases = int(str(raw_cases).replace(',', '').strip())
-        except ValueError:
+            clean_cases = int(float(str(raw_cases).replace(',', '').strip()))
+        except (ValueError, TypeError, OverflowError):
             pass
             
     sample_size = row.get("Sample Size")
     clean_n = None
     if sample_size is not None:
         try:
-            clean_n = int(str(sample_size).replace(',', '').strip())
-        except ValueError:
+            clean_n = int(float(str(sample_size).replace(',', '').strip()))
+        except (ValueError, TypeError, OverflowError):
             pass
 
     estimated_cases = None
@@ -3001,7 +3030,7 @@ def extract_data_llm(articles, exclude_meta=False, exposure_keyword=None, diseas
     screening_stats["after_prefilter"] = len(filtered_articles)
     screening_stats["prefilter_skip"] = skip_counts
     screening_stats["extracted"] = len(data)
-    return pd.DataFrame(data), screening_stats
+    return pd.DataFrame([dietary.apply_row(row, exposure_keyword) for row in data]), screening_stats
 
 def extract_info_gemini(client, model_name, abstract, title, disease, exposure, outcome):
     """
@@ -3446,3 +3475,8 @@ def screen_article_relevance_llm(
 
 if __name__ == "__main__":
     main()
+
+
+# Live requests use explicit finite-interval settings; offline workflows retain their API.
+from analysis_settings_backend import configure_meta_analysis, capture_pooling_rows, settings_active
+configure_meta_analysis(globals())

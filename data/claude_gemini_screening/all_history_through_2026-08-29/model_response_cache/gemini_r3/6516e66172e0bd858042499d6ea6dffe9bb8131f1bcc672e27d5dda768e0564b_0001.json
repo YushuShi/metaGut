@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "7e73fe4e0391277e3c93abf0465773d0d7ae37b23d1de6a551ff13a80578aee8",
+  "requested_at": "2026-09-03T21:16:10.867595-04:00",
+  "received_at": "2026-09-03T21:16:35.853591-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "6516e66172e0bd858042499d6ea6dffe9bb8131f1bcc672e27d5dda768e0564b",
+  "dispatch_work_unit_key": "879cc1495c9425fcbcc59d31978eb423597ffc96b621f26d9554bd496433a4fd",
+  "attempt": 1,
+  "context_ids": [
+    "30822653|Processed meat intake|Colorectal cancer",
+    "30822653|Red meat|Colorectal cancer"
+  ],
+  "exposure_weights": {
+    "Processed meat intake": 1,
+    "Red meat": 1
+  },
+  "input_digest": "3122068c747e7863a81c7cb0f44aacb3866e94de84903dc81cb4a5fb15f5c8a4",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 12542,
+    "cached_input_tokens": 0,
+    "output_tokens": 4158,
+    "reasoning_tokens": 3037
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.024999",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: total_n",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "f20a3894-e7b2-4d67-b55e-d9fda024740d",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.024999"
+  },
+  "output_sha256": "6d608666c95aadd2c1e1aca0b16e118c5a39dbc9f6e5a21981c9726d9f9e43d4",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"30822653|Processed meat intake|Colorectal cancer\",\"status\":\"ELIGIBLE_NOT_POOLABLE\",\"exclusion_code\":null,\"reason\":\"Processed meat intake was evaluated in relation to colon and rectal cancer incidence in the Iowa Women's Health Study cohort, but no quantitative effect estimates or confidence intervals were reported in the text.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"dba7061199635b85c6b4d703f9eb9fb992a75273fb685f6c8ddacaf07c8b51ef\",\"extraction\":{\"effect_size\":null,\"effect_type\":null,\"ci_lower\":null,\"ci_upper\":null,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":null,\"total_n\":34708.0,\"cases\":null,\"comparison_type\":null,\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":null,\"reference_group\":null,\"unit\":\"g/day\",\"scale\":null,\"adjusted_model\":\"Cox proportional hazards regression\",\"subgroup\":null,\"stratum\":null,\"design\":\"prospective cohort\",\"timing\":\"prediagnostic baseline FFQ, follow-up 1986-2011\",\"continent\":\"North America\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Processed meat intakes were not associated with risk of colon or rectal cancer.\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"30822653|Red meat|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Prospective cohort analysis reported a multivariable-adjusted hazard ratio and 95% confidence interval for highest versus lowest quintile of red meat intake and incident colon cancer.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"70a0d7335cb118f19d60afea80e4a4bde12b2a760d4112edc623a37d2c07909a\",\"extraction\":{\"effect_size\":1.18,\"effect_type\":\"HR\",\"ci_lower\":1.01,\"ci_upper\":1.37,\"p_value\":0.04,\"p_value_provenance\":{\"exact\":true,\"two_sided\":true,\"same_estimate\":false,\"same_model\":true,\"same_stratum\":true,\"kind\":\"p-trend\",\"supporting_text\":\"Relatively high intakes of red meat were associated with increased colon cancer risk (HR Q5vsQ1 =1.18, 95%CI:1.01–137; p-trend=0.04)\",\"test\":\"trend test\"},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"text\",\"supporting_text\":\"HR Q5vsQ1 =1.18, 95%CI:1.01–137\",\"method\":\"Cox proportional hazards regression\"},\"comparison_type\":\"quintiles\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"Q5\",\"reference_group\":\"Q1\",\"unit\":\"g/day\",\"scale\":\"quintiles\",\"adjusted_model\":\"Cox proportional hazards regression adjusted for age and mutually adjusted for dietary nitrate or nitrite\",\"subgroup\":\"colon cancer\",\"stratum\":null,\"design\":\"prospective cohort\",\"timing\":\"prediagnostic baseline FFQ, follow-up 1986-2011\",\"continent\":\"North America\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Relatively high intakes of red meat were associated with increased colon cancer risk (HR Q5vsQ1 =1.18, 95%CI:1.01–137; p-trend=0.04), but associations for rectal cancer were not statistically significant ( Table 4 ).\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

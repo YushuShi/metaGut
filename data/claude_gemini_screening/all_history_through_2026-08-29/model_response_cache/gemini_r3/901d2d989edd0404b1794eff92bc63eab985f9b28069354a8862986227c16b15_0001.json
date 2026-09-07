@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "receipt_id": "40257ac3ca3732d66c67a87d6653a1de9a520170e8ad27b085ac293f277f08a9",
+  "requested_at": "2026-09-03T21:28:51.366542-04:00",
+  "received_at": "2026-09-03T21:29:05.805097-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "901d2d989edd0404b1794eff92bc63eab985f9b28069354a8862986227c16b15",
+  "dispatch_work_unit_key": "fbeaf9341636b81c3aeb5783936e76b1c86a9b4bc5ae2a64e5c3b7acf9d51d8a",
+  "attempt": 1,
+  "context_ids": [
+    "39037332|Magnesium|Liver and intrahepatic bile duct cancer",
+    "39037332|Magnesium|Liver hepatocellular carcinoma"
+  ],
+  "exposure_weights": {
+    "Magnesium": 2
+  },
+  "input_digest": "32a0d9874ebe29a19e43c98bac11013c9667b962b0fa8871ade2c23ca46b6ea9",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 10595,
+    "cached_input_tokens": 0,
+    "output_tokens": 2622,
+    "reasoning_tokens": 1272
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.017778750000000003",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "R3 reaffirmation omitted estimate identity fields: total_n, cases",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "793f9c5f-aec3-4007-9265-7dbe1ff0fc7f",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.017778750000000003"
+  },
+  "output_sha256": "7bd44ec13017ad43f17b79fc6a024e4727d266782cbeee8ce0dfe1e6cb4428d8",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"39037332|Magnesium|Liver and intrahepatic bile duct cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Prospective cohort study reporting an inverse association between blood magnesium sufficiency vs deficiency and risk of incident hepatocellular carcinoma in patients with cirrhosis.\",\"reaffirms_r2_estimate\":true,\"r2_estimate_identity_digest\":\"311c914bfb3bd0347a285885613508e5cd56bd035bd5c5ad7997de6cface1263\",\"extraction\":{\"effect_size\":0.5181347150259068,\"effect_type\":\"HR\",\"ci_lower\":0.30303030303030304,\"ci_upper\":0.8928571428571428,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported confidence interval\",\"supporting_text\":\"Magnesium deficiency (<1.70 mg/dL; N = 158) was associated with a higher risk of HCC (HR = 1.93; 95% CI, 1.12-3.30) compared with magnesium sufficiency\",\"method\":\"Wald (assumed)\"},\"comparison_type\":\"blood magnesium deficiency vs sufficiency\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"blood magnesium >=1.70 mg/dL\",\"reference_group\":\"blood magnesium <1.70 mg/dL\",\"unit\":\"mg/dL\",\"scale\":\"categorical\",\"adjusted_model\":\"Cox model adjusted for age, sex, race, lifestyles, BMI, type 2 diabetes, MELD score, hepatitis infection\",\"subgroup\":\"patients with liver cirrhosis\",\"stratum\":null,\"design\":\"prospective cohort (Mass General Brigham Biobank)\",\"timing\":\"baseline blood measurement before cancer diagnosis\",\"continent\":\"North America\",\"exposure_measurement_type\":\"human_biospecimen\",\"needs_inversion\":false,\"supporting_text\":\"During a median follow-up period of 4.26 years, 109 patients developed HCC. Magnesium deficiency (<1.70 mg/dL; N = 158) was associated with a higher risk of HCC (HR = 1.93; 95% CI, 1.12-3.30) compared with magnesium sufficiency (≥1.70 mg/dL; N = 1282).\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"39037332|Magnesium|Liver hepatocellular carcinoma\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Prospective cohort study evaluating blood magnesium levels and incidence of hepatocellular carcinoma among liver cirrhosis patients with fully adjusted Cox models.\",\"reaffirms_r2_estimate\":true,\"r2_estimate_identity_digest\":\"311c914bfb3bd0347a285885613508e5cd56bd035bd5c5ad7997de6cface1263\",\"extraction\":{\"effect_size\":0.5181347150259068,\"effect_type\":\"HR\",\"ci_lower\":0.30303030303030304,\"ci_upper\":0.8928571428571428,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported confidence interval\",\"supporting_text\":\"Magnesium deficiency (<1.70 mg/dL; N = 158) was associated with a higher risk of HCC (HR = 1.93; 95% CI, 1.12-3.30)\",\"method\":\"Wald (assumed)\"},\"comparison_type\":\"blood magnesium deficiency vs sufficiency\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"blood magnesium >=1.70 mg/dL\",\"reference_group\":\"blood magnesium <1.70 mg/dL\",\"unit\":\"mg/dL\",\"scale\":\"categorical\",\"adjusted_model\":\"Cox model adjusted for age, sex, race, lifestyles, BMI, type 2 diabetes, MELD score, hepatitis infection\",\"subgroup\":\"patients with liver cirrhosis\",\"stratum\":null,\"design\":\"prospective cohort (Mass General Brigham Biobank)\",\"timing\":\"baseline blood measurement before cancer diagnosis\",\"continent\":\"North America\",\"exposure_measurement_type\":\"human_biospecimen\",\"needs_inversion\":false,\"supporting_text\":\"109 patients developed HCC. Magnesium deficiency (<1.70 mg/dL) was associated with a higher risk of HCC (HR = 1.93; 95% CI, 1.12-3.30) compared with magnesium sufficiency (≥1.70 mg/dL).\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

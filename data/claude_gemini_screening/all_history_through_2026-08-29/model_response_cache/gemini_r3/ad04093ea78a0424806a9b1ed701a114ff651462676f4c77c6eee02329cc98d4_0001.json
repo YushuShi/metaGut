@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "receipt_id": "63a57b620a9b736ca5c0508146866e9eaf878923099a314ac5a0b733bc0940f2",
+  "requested_at": "2026-09-03T22:55:06.875834-04:00",
+  "received_at": "2026-09-03T22:55:39.519123-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "ad04093ea78a0424806a9b1ed701a114ff651462676f4c77c6eee02329cc98d4",
+  "dispatch_work_unit_key": "40e83a0f8be4c5550e5f67bc631a77d4cffdc7850dd97a8a04bcc9e94233f21b",
+  "attempt": 1,
+  "context_ids": [
+    "34041438|Alcohol|Colorectal cancer",
+    "34041438|Red meat|Colorectal cancer",
+    "34041438|Total dietary fiber intake|Colorectal cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1,
+    "Red meat": 1,
+    "Total dietary fiber intake": 1
+  },
+  "input_digest": "c72f0b429c8b39cebf4bf154d353834ffc629714f3e2e492c50fda9b7a15f1b2",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 17037,
+    "cached_input_tokens": 0,
+    "output_tokens": 6132,
+    "reasoning_tokens": 4169
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.035772750000000006",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: total_n",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "171d2442-65e0-4c3c-a681-a10d3fa5a7de",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.035772750000000006"
+  },
+  "output_sha256": "677eb5ff70a99332486708309b8ea4143e6ac5c6ee6a88ce6ca2ded7bb9bfaa1",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"34041438|Alcohol|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Pooled case-control study provides a multivariable-adjusted odds ratio for heavier alcohol use and incident early-onset colorectal cancer.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"bfd3063cbf25b9373015f96017d3a0c9afd7cd3f22329c389c5380b9a8280874\",\"extraction\":{\"effect_size\":1.25,\"effect_type\":\"OR\",\"ci_lower\":1.04,\"ci_upper\":1.5,\"p_value\":0.02,\"p_value_provenance\":{\"exact\":true,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"p_value\",\"supporting_text\":\"Alcohol use, >28 g/d ... OR (95% CI) = 1.25 (1.04 to 1.50), P = .02\",\"test\":null},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"Wald\",\"supporting_text\":\"Alcohol use, >28 g/d ... OR (95% CI) = 1.25 (1.04 to 1.50)\",\"method\":\"unclear\"},\"comparison_type\":\"category\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\">28 g/day\",\"reference_group\":\"1-28 g/day\",\"unit\":\"g/day\",\"scale\":\"ratio\",\"adjusted_model\":\"multivariable logistic regression adjusted for age, sex, study, family history, total energy consumption, and all 16 nongenetic risk factors\",\"subgroup\":\"early-onset (<50 years) colorectal cancer\",\"stratum\":\"age <50 years\",\"design\":\"case_control\",\"timing\":\"retrospective\",\"continent\":\"Multiple/unclear\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"In multivariable models, early-onset CRC was associated with ... heavier alcohol use (>28 g/day of alcohol; OR = 1.25, 95% CI = 1.04 to 1.50).\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"34041438|Red meat|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Pooled case-control study provides a multivariable-adjusted odds ratio for greater red meat intake and incident early-onset colorectal cancer.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"38b6cde99f1f214b5f97a5695d8b9bddb6169d6595f8b801f179155a275477e1\",\"extraction\":{\"effect_size\":1.1,\"effect_type\":\"OR\",\"ci_lower\":1.04,\"ci_upper\":1.16,\"p_value\":0.001,\"p_value_provenance\":{\"exact\":false,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"p_value\",\"supporting_text\":\"Greater red meat intake, servings/d ... OR (95% CI) = 1.10 (1.04 to 1.16), P < .001\",\"test\":null},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"Wald\",\"supporting_text\":\"Greater red meat intake, servings/d ... OR (95% CI) = 1.10 (1.04 to 1.16)\",\"method\":\"unclear\"},\"comparison_type\":\"continuous\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"higher intake quartile\",\"reference_group\":\"lower intake quartile\",\"unit\":\"servings/day\",\"scale\":\"ratio\",\"adjusted_model\":\"multivariable logistic regression adjusted for age, sex, study, family history, total energy consumption, and all 16 nongenetic risk factors\",\"subgroup\":\"early-onset (<50 years) colorectal cancer\",\"stratum\":\"age <50 years\",\"design\":\"case_control\",\"timing\":\"retrospective\",\"continent\":\"Multiple/unclear\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"In multivariable models, early-onset CRC was associated with ... greater red meat intake (OR = 1.10, 95% CI = 1.04 to 1.16).\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"34041438|Total dietary fiber intake|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Pooled case-control study provides a multivariable-adjusted odds ratio for dietary fiber intake and incident early-onset colorectal cancer.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"56c80c5f59f0941421e6efcadfdf0477f6e00677045ac11b3b80cbf06be14951\",\"extraction\":{\"effect_size\":1.11,\"effect_type\":\"OR\",\"ci_lower\":1.0,\"ci_upper\":1.23,\"p_value\":0.06,\"p_value_provenance\":{\"exact\":true,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"p_value\",\"supporting_text\":\"Lower total fiber intake, g/d ... OR (95% CI) = 1.11 (1.00 to 1.23), P = .06\",\"test\":null},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"Wald\",\"supporting_text\":\"Lower total fiber intake, g/d ... OR (95% CI) = 1.11 (1.00 to 1.23)\",\"method\":\"unclear\"},\"comparison_type\":\"continuous\",\"comparison_direction\":\"lower_vs_higher\",\"comparison_group\":\"lower intake quartile\",\"reference_group\":\"higher intake quartile\",\"unit\":\"g/day\",\"scale\":\"ratio\",\"adjusted_model\":\"multivariable logistic regression adjusted for age, sex, study, family history, total energy consumption, and all 16 nongenetic risk factors\",\"subgroup\":\"early-onset (<50 years) colorectal cancer\",\"stratum\":\"age <50 years\",\"design\":\"case_control\",\"timing\":\"retrospective\",\"continent\":\"Multiple/unclear\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":true,\"supporting_text\":\"Lower total fiber intake, g/d: OR = 1.11, 95% CI = 1.00 to 1.23, P = .06 in multivariable model for early-onset colorectal cancer.\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

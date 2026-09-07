@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "receipt_id": "355e9c6afb1a8e729bd6d1c45eb658c5c1a98162f9d45557e0b5bab49ecd1a68",
+  "requested_at": "2026-09-03T22:38:17.321714-04:00",
+  "received_at": "2026-09-03T22:38:29.004058-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "d1e8b162e6e23412e9c3510a9b779bc4a9a4d0a2e482ce9a43ad36951d419dc9",
+  "dispatch_work_unit_key": "e343ea8298f8b38e2bd6d04c03dcde6e91b90b36743b314d9e5d9eee0c3aa9d5",
+  "attempt": 1,
+  "context_ids": [
+    "26135329|Iron|Stomach adenocarcinoma",
+    "26135329|Iron|Stomach cancer"
+  ],
+  "exposure_weights": {
+    "Iron": 2
+  },
+  "input_digest": "d2ef0bbd6e471f63dec525f9f0795d3196efc4132bf9211f95679d2093e02982",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 9199,
+    "cached_input_tokens": 0,
+    "output_tokens": 2003,
+    "reasoning_tokens": 746
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.0144105",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "R3 changed an estimate it claimed to reaffirm",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "ede9e248-3f73-416c-8816-20b1100a1b82",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.0144105"
+  },
+  "output_sha256": "1ba68786cb2e9cea9f2f49a892fa293cf99e5a71f4a2f05b7600019dc3ac55a8",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"26135329|Iron|Stomach adenocarcinoma\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Prospective nested case-control study within EPIC evaluating prediagnostic iron biomarkers and incident gastric adenocarcinoma risk.\",\"reaffirms_r2_estimate\":true,\"r2_estimate_identity_digest\":\"6a0a53c515a5c47472affd60caace1340ce6c27050206427cdb5219035455bcd\",\"extraction\":{\"effect_size\":0.8,\"effect_type\":\"OR\",\"ci_lower\":0.72,\"ci_upper\":0.88,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":false,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"confidence interval\",\"supporting_text\":\"Using ferritin as a continuous variable (in the log2 scale), the observed OR was 0.80 (95% CI=0.72-0.88)\",\"method\":null},\"total_n\":1356.0,\"cases\":456.0,\"comparison_type\":\"continuous per log2 increment in serum ferritin (body iron stores)\",\"comparison_direction\":\"per_unit_increase\",\"comparison_group\":\"higher serum ferritin (per log2 increment)\",\"reference_group\":\"lower serum ferritin\",\"unit\":\"log2 increment of serum ferritin\",\"scale\":\"log2\",\"adjusted_model\":\"multivariable conditional logistic regression adjusted for educational level, cigarette smoking, and heme iron intake, matched on centre, sex, age at baseline, and date of blood collection\",\"subgroup\":\"gastric adenocarcinoma (overall)\",\"stratum\":null,\"design\":\"nested case-control within prospective cohort (EPIC)\",\"timing\":\"prediagnostic serum, average follow-up through 2010\",\"continent\":\"Europe\",\"exposure_measurement_type\":\"human_biospecimen\",\"needs_inversion\":false,\"supporting_text\":\"Using ferritin as a continuous variable (in the log2 scale), the observed OR was 0.80 (95% CI=0.72-0.88), indicating a 20% decrease in risk of gastric cancer for each doubling of the concentration of ferritin (ng/mL).\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"26135329|Iron|Stomach cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Prospective nested case-control study within EPIC evaluating prediagnostic iron status biomarkers and incident gastric cancer risk.\",\"reaffirms_r2_estimate\":true,\"r2_estimate_identity_digest\":\"23652c3bd6afb8e07b3f5c106d728b79ff4c811ab01de6b903b21fb5de357b78\",\"extraction\":{\"effect_size\":0.8,\"effect_type\":\"OR\",\"ci_lower\":0.72,\"ci_upper\":0.88,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":false,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"confidence interval\",\"supporting_text\":\"Using ferritin as a continuous variable (in the log2 scale), the observed OR was 0.80 (95% CI=0.72-0.88)\",\"method\":null},\"total_n\":1356.0,\"cases\":456.0,\"comparison_type\":\"continuous per log2 increment in serum ferritin (body iron stores)\",\"comparison_direction\":\"per_unit_increase\",\"comparison_group\":\"higher serum ferritin (per log2 increment)\",\"reference_group\":\"lower serum ferritin\",\"unit\":\"log2 increment of serum ferritin\",\"scale\":\"log2\",\"adjusted_model\":\"multivariable conditional logistic regression adjusted for educational level, cigarette smoking, and heme iron intake, matched on centre, sex, age at baseline, and date of blood collection\",\"subgroup\":\"overall gastric cancer\",\"stratum\":null,\"design\":\"nested case-control within prospective cohort (EPIC)\",\"timing\":\"prediagnostic serum, average follow-up through 2010\",\"continent\":\"Europe\",\"exposure_measurement_type\":\"human_biospecimen\",\"needs_inversion\":false,\"supporting_text\":\"Using ferritin as a continuous variable (in the log2 scale), the observed OR was 0.80 (95% CI=0.72-0.88), indicating a 20% decrease in risk of gastric cancer for each doubling of the concentration of ferritin (ng/mL).\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

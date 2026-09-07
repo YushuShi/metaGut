@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "receipt_id": "e14df87bf49714dc7fcb8c5bf8e9d0bdf8bef5aa9a4609f7737ac06406668a78",
+  "requested_at": "2026-09-03T21:51:41.096028-04:00",
+  "received_at": "2026-09-03T21:52:04.930647-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "563011b7d2ab35de30754c346bc9e28283a2022d5d956a93071ea17694dbd924",
+  "dispatch_work_unit_key": "389601b1ea390474b2684f70ef5c7f19e6303a45b27de7836138118074684723",
+  "attempt": 1,
+  "context_ids": [
+    "19326432|Vitamin E|Esophagus adenocarcinoma",
+    "19326432|Vitamin E|Esophagus cancer",
+    "19326432|Vitamin E|Esophagus squamous cell carcinoma",
+    "19326432|Vitamin E|Stomach cancer"
+  ],
+  "exposure_weights": {
+    "Vitamin E": 4
+  },
+  "input_digest": "df0e2eae4fe58d1b523eeaa3caf9f88cf7a4cf68b85cfa95eb53e522302debfd",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 10230,
+    "cached_input_tokens": 0,
+    "output_tokens": 3727,
+    "reasoning_tokens": 1716
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.02164875",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: total_n",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "d0e91e98-0b60-4b81-9892-e2a9c5e16e5d",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.02164875"
+  },
+  "output_sha256": "df904ad5a9a5f8ce222b8512fd96e122d2aa03635aa3ab4237cd2c3699fe11d2",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"19326432|Vitamin E|Esophagus adenocarcinoma\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Prospective cohort study reporting fully adjusted hazard ratio and 95% CI for dietary alpha-tocopherol and incident esophageal adenocarcinoma risk.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"125038a2e53c61fabf7d707330e6950806dce0d39a79a8b94336cd05a9bfc51d\",\"extraction\":{\"effect_size\":1.05,\"effect_type\":\"HR\",\"ci_lower\":1.0,\"ci_upper\":1.11,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"confidence_interval\",\"supporting_text\":\"A borderline significantly increased risk of EAC was seen in the fully adjusted continuous model, 1.05 (1.00–1.11), and a non-significant but monotonically increasing risk was seen across quartiles.\",\"method\":\"Wald\"},\"comparison_type\":\"continuous dietary alpha-tocopherol intake\",\"comparison_direction\":\"per_unit_increase\",\"comparison_group\":\"higher dietary alpha-tocopherol intake\",\"reference_group\":\"lower dietary alpha-tocopherol intake\",\"unit\":\"1.17 mg/day\",\"scale\":\"ratio\",\"adjusted_model\":\"Cox proportional hazards model adjusted for age, sex, smoking status and dose, education, physical activity, alcohol consumption, body mass index, race, total calories, and supplemental vitamin E intake\",\"subgroup\":\"esophageal adenocarcinoma\",\"stratum\":null,\"design\":\"prospective cohort\",\"timing\":\"baseline dietary questionnaire before diagnosis\",\"continent\":\"North America\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"A borderline significantly increased risk of EAC was seen in the fully adjusted continuous model, 1.05 (1.00–1.11), and a non-significant but monotonically increasing risk was seen across quartiles.\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"19326432|Vitamin E|Esophagus cancer\",\"status\":\"EXCLUDE\",\"exclusion_code\":\"S2-NO-TARGET-ESTIMATE\",\"reason\":\"The study reports subtype-specific estimates for esophageal squamous cell carcinoma and esophageal adenocarcinoma separately without an overall combined esophageal cancer risk estimate.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"edda92050922caa45e4ece9498c794c709644a64afb34bf1c78de3f2534d50ee\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"19326432|Vitamin E|Esophagus squamous cell carcinoma\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Prospective cohort study reporting fully adjusted hazard ratio and 95% CI for dietary alpha-tocopherol intake and esophageal squamous cell carcinoma incidence.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"c86196117ee00eb6027c3fae4c336981a2f963e9eebb8c920e71d6d13deeed21\",\"extraction\":{\"effect_size\":0.9,\"effect_type\":\"HR\",\"ci_lower\":0.81,\"ci_upper\":0.99,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"confidence_interval\",\"supporting_text\":\"When analyzed as a continuous variable, dietary α-tocopherol (per increase of 1.17 mg/day, or half the interquartile range) showed significant inverse associations with ESCC risk... The HR (95% CI) for the fully adjusted model was 0.90 (0.81–0.99)\",\"method\":\"Wald\"},\"comparison_type\":\"continuous dietary alpha-tocopherol intake\",\"comparison_direction\":\"per_unit_increase\",\"comparison_group\":\"higher dietary alpha-tocopherol intake\",\"reference_group\":\"lower dietary alpha-tocopherol intake\",\"unit\":\"1.17 mg/day\",\"scale\":\"ratio\",\"adjusted_model\":\"Cox proportional hazards model adjusted for age, sex, smoking status and dose, education, physical activity, alcohol consumption, body mass index, race, total calories, and supplemental vitamin E intake\",\"subgroup\":\"esophageal squamous cell carcinoma\",\"stratum\":null,\"design\":\"prospective cohort\",\"timing\":\"baseline dietary questionnaire before diagnosis\",\"continent\":\"North America\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"When analyzed as a continuous variable, dietary α-tocopherol (per increase of 1.17 mg/day, or half the interquartile range) showed significant inverse associations with ESCC risk, both in the age- and sex-adjusted model and in the fully adjusted model. The HR (95% CI) for the fully adjusted model was 0.90 (0.81–0.99)\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"19326432|Vitamin E|Stomach cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Prospective cohort study evaluating supplemental vitamin E intake and incident gastric noncardia adenocarcinoma risk with fully adjusted hazard ratios and 95% CIs.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"9e9e157c9ce5d032baed0e31fa70f75dc264b8cab3c0a2536cabb21747219693\",\"extraction\":{\"effect_size\":0.92,\"effect_type\":\"HR\",\"ci_lower\":0.85,\"ci_upper\":1.0,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"confidence_interval\",\"supporting_text\":\"An increase of 71 mg/day (half the interquartile range) in supplemental vitamin E had an hazard ratio (95% confidence interval) of 0.92 (0.85-1.00)\",\"method\":\"Wald\"},\"comparison_type\":\"continuous supplemental vitamin E intake\",\"comparison_direction\":\"per_unit_increase\",\"comparison_group\":\"higher supplemental vitamin E intake\",\"reference_group\":\"lower supplemental vitamin E intake\",\"unit\":\"71 mg/day\",\"scale\":\"ratio\",\"adjusted_model\":\"Cox proportional hazards model adjusted for age, sex, smoking status and dose, education, physical activity, alcohol consumption, body mass index, race, and total calories\",\"subgroup\":\"gastric noncardia adenocarcinoma\",\"stratum\":null,\"design\":\"prospective cohort\",\"timing\":\"baseline dietary questionnaire before diagnosis\",\"continent\":\"North America\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"In contrast, supplementary Vitamin E intake appeared to reduce the risk of GNCA in both the continuous and categorical models... An increase of 71 mg/day (half the interquartile range) in supplemental vitamin E had an hazard ratio (95% confidence interval) of 0.92 (0.85-1.00)\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

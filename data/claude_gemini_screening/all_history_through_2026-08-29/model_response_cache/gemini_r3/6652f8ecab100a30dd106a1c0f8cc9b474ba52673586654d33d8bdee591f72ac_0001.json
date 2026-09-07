@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "617c8c7e65894afff975352727ff8c03484cc2ff6c62e97cb7b4867176135f3f",
+  "requested_at": "2026-09-03T22:42:26.191585-04:00",
+  "received_at": "2026-09-03T22:42:45.455947-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "6652f8ecab100a30dd106a1c0f8cc9b474ba52673586654d33d8bdee591f72ac",
+  "dispatch_work_unit_key": "977633c7811ac82b14e6c57844b612ee94170dd923f055ec60ddfcdd64eca358",
+  "attempt": 1,
+  "context_ids": [
+    "29404576|Alcohol|Esophagus cancer",
+    "29404576|Tea|Esophagus cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1,
+    "Tea": 1
+  },
+  "input_digest": "aef8fe19d6aa8a61ed763baf6161ab461eb16814275f29246569af4859735664",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 8561,
+    "cached_input_tokens": 0,
+    "output_tokens": 2875,
+    "reasoning_tokens": 1970
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.017202",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: total_n",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "bc2a5062-cf56-4729-8a2c-c4b675a9316d",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.017202"
+  },
+  "output_sha256": "cbd510baec6a322b71edcd3d27ccd9de2bd18b26fb5a80a3d0b234c89666a6d9",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"29404576|Alcohol|Esophagus cancer\",\"status\":\"EXCLUDE\",\"exclusion_code\":\"S2-NO-TARGET-ESTIMATE\",\"reason\":\"The full text does not report an independent, separable effect estimate for alcohol consumption alone on esophageal cancer incidence, presenting only joint categories and interaction analyses with tea temperature.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"e95cb6b6275d4ac08bfc13f6808b6fe23a358aef4d039c27433b500c86fe3b17\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"29404576|Tea|Esophagus cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Prospective cohort study reporting multivariable-adjusted hazard ratios for tea temperature preference and esophageal cancer incidence in a large Chinese cohort.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"84ca62e8df3bbdd77246e4a95e33667c002f05cd0228e9a59ca68d0d32118e89\",\"extraction\":{\"effect_size\":1.55,\"effect_type\":\"HR\",\"ci_lower\":1.19,\"ci_upper\":2.02,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":false,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"confidence interval\",\"supporting_text\":\"Compared with men consuming tea less than weekly, the HRs (95% CIs) for EC were 1.17 (0.91, 1.50), 1.30 (1.05, 1.59), and 1.55 (1.19, 2.02) for those daily consumers whose preferred tea temperature was warm, hot, and burning hot, respectively.\",\"method\":null},\"comparison_type\":\"categorical tea temperature preference among daily consumers\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"daily consumers preferring burning hot tea\",\"reference_group\":\"consuming tea less than weekly\",\"unit\":null,\"scale\":\"categorical\",\"adjusted_model\":\"multivariable Cox model adjusted for age, study area, education, marital status, household income, tobacco smoking, alcohol consumption, physical activity, intakes of red meat, fresh fruits and vegetables, and preserved vegetables, body mass index, and family history of cancer\",\"subgroup\":\"men\",\"stratum\":null,\"design\":\"cohort\",\"timing\":\"prospective cohort baseline 2004-2008 with follow-up to December 31, 2015\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"In the multivariable-adjusted model of the male participants, daily tea consumption was associated with increased EC risk, with higher risk seen in participants who reported preferring hotter tea (Table 1)... Compared with men consuming tea less than weekly, the HRs (95% CIs) for EC were 1.17 (0.91, 1.50), 1.30 (1.05, 1.59), and 1.55 (1.19, 2.02) for those daily consumers whose preferred tea temperature was warm, hot, and burning hot, respectively.\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

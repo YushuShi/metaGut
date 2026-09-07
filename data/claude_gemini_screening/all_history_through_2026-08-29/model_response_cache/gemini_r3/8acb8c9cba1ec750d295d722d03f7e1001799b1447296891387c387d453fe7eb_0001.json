@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "receipt_id": "3c393312984cb9c6877dd07aaa96030a9cf4a5a9ccf1b530e02b0697f43890fb",
+  "requested_at": "2026-09-03T23:31:18.629513-04:00",
+  "received_at": "2026-09-03T23:31:39.191307-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "8acb8c9cba1ec750d295d722d03f7e1001799b1447296891387c387d453fe7eb",
+  "dispatch_work_unit_key": "0fa3ca46422f7ff2486396326ea5767de7e0baa07e205c8cb36c98a42fd6c101",
+  "attempt": 1,
+  "context_ids": [
+    "39779669|Calcium|Colorectal cancer"
+  ],
+  "exposure_weights": {
+    "Calcium": 1
+  },
+  "input_digest": "00eb92435e67193b5d85bbd7389964907550d178be1df201eb6702b83be5666f",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 17028,
+    "cached_input_tokens": 0,
+    "output_tokens": 3519,
+    "reasoning_tokens": 2407
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.02596725",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "p_value must be a finite number or null",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "ffc780f6-4a18-4ece-a1ad-108c9cf868a0",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.02596725"
+  },
+  "output_sha256": "6318a52c83b7ea32e3bf2a4e4d30cfeae0d230c78bcbf62f400b1e40a4eb713f",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"39779669|Calcium|Colorectal cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study of 542,778 UK women demonstrating a statistically significant inverse association between dietary calcium intake and colorectal cancer incidence (RR 0.83, 95% CI 0.77-0.89 per 300 mg/day).\",\n      \"reaffirms_r2_estimate\": true,\n      \"r2_estimate_identity_digest\": \"206447550746827eafd6bad5fbbab9971de720208136630a90038de455738c53\",\n      \"extraction\": {\n        \"effect_size\": 0.83,\n        \"effect_type\": \"RR\",\n        \"ci_lower\": 0.77,\n        \"ci_upper\": 0.89,\n        \"p_value\": \"<0.000001\",\n        \"p_value_provenance\": {\n          \"exact\": false,\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"Cox model p-value\",\n          \"supporting_text\": \"an inverse association for calcium (RR per 300 mg/day = 0.83, 95% CI 0.77–0.89, p < 0.000001)\",\n          \"test\": \"Cox proportional hazards regression\"\n        },\n        \"ci_provenance\": {\n          \"level\": 95,\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"Wald\",\n          \"supporting_text\": \"RR per 300 mg/day = 0.83, 95% CI 0.77–0.89\",\n          \"method\": \"Cox proportional hazards regression\"\n        },\n        \"total_n\": 542778.0,\n        \"cases\": 12251.0,\n        \"comparison_type\": \"continuous per-unit increase in calcium intake\",\n        \"comparison_direction\": \"per_unit_increase\",\n        \"comparison_group\": \"higher calcium intake\",\n        \"reference_group\": \"lower calcium intake\",\n        \"unit\": \"300 mg/day\",\n        \"scale\": \"continuous\",\n        \"adjusted_model\": \"stratified by year of birth, date of completion of the dietary survey, and region of residence; adjusted for area-based deprivation, education, body mass index, height, strenuous exercise, dietary energy intake, alcohol, smoking, HRT use, and family history of bowel cancer\",\n        \"subgroup\": null,\n        \"stratum\": \"women\",\n        \"design\": \"prospective cohort\",\n        \"timing\": \"pre-diagnostic dietary assessment\",\n        \"continent\": \"Europe\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"Of these 17 dietary factors, alcohol and calcium intakes had the strongest associations (based on lowest p value) with colorectal cancer risk; with a positive association for alcohol (relative risk [RR] per 20 g/day = 1.15, 95% confidence interval [CI] 1.09–1.20, p < 0.0000001) and an inverse association for calcium (RR per 300 mg/day = 0.83, 95% CI 0.77–0.89, p < 0.000001).\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 100.0,\n        \"grade\": \"Good\"\n      }\n    }\n  ]\n}\n```"
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "receipt_id": "5ced6a0504e54ae83d699ecedc89b5d99711c5170d7214213e933042d1b2ff11",
+  "requested_at": "2026-09-03T22:16:06.491535-04:00",
+  "received_at": "2026-09-03T22:16:25.686900-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "a3201620c4530cbaa369fd21d9619f4cfa64810a462cf7f33f9a5c6210cebcb9",
+  "dispatch_work_unit_key": "d9062a91fa8c0afbd85090d3eb47d48b20ae8877f8d442ded888d9ed13a032ec",
+  "attempt": 1,
+  "context_ids": [
+    "24500448|Alcohol|Esophagus adenocarcinoma",
+    "24500448|Alcohol|Esophagus cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 2
+  },
+  "input_digest": "b0d7548be698b72db8b426332c79a35b0075747879fddba74f1772977832dcf8",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 10662,
+    "cached_input_tokens": 0,
+    "output_tokens": 3374,
+    "reasoning_tokens": 1890
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.020649",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: total_n",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "15ac752c-481f-447d-a9fc-a753bfc0059b",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.020649"
+  },
+  "output_sha256": "2698979fe06c77917730f639486c081879f7c6688f365774854dc47891034897",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"24500448|Alcohol|Esophagus adenocarcinoma\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Prospective cohort study reporting incident esophageal adenocarcinoma risk associated with alcohol intake with multivariable hazard ratio and 95% confidence interval.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"55610b843c04e7085bfbb383d9e89b3920b36d4fbbf47c00260ffdce8422fc88\",\"extraction\":{\"effect_size\":0.51,\"effect_type\":\"HR\",\"ci_lower\":0.29,\"ci_upper\":0.88,\"p_value\":0.02,\"p_value_provenance\":{\"exact\":true,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"effect_estimate_p_value\",\"supporting_text\":\"Alcohol intake of 7 units/week or more, compared to less, was inversely associated with risk (HR 0.51, 95 % CI 0.29–0.88, p = 0.02)\",\"test\":\"Cox proportional hazards regression\"},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"effect_estimate_CI\",\"supporting_text\":\"Alcohol intake of 7 units/week or more, compared to less, was inversely associated with risk (HR 0.51, 95 % CI 0.29–0.88, p = 0.02)\",\"method\":\"Cox proportional hazards regression\"},\"comparison_type\":\"category\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"≥7 units/week\",\"reference_group\":\"<7 units/week\",\"unit\":\"units/week\",\"scale\":\"ratio\",\"adjusted_model\":\"Cox regression adjusted for age and gender at recruitment\",\"subgroup\":null,\"stratum\":null,\"design\":\"prospective cohort\",\"timing\":\"baseline exposure (1993-1997), follow-up to December 2008\",\"continent\":\"Europe\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Alcohol intake of 7 units/week or more, compared to less, was inversely associated with risk (HR 0.51, 95 % CI 0.29–0.88, p = 0.02), with inverse associations in both sexes (men HR 0.54, 95 % CI 0.30–0.96 & women HR 0.31, 95 % CI 0.04–2.44).\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"24500448|Alcohol|Esophagus cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Prospective cohort study reporting incident esophageal cancer (adenocarcinoma subtype) risk associated with alcohol intake with multivariable hazard ratio and 95% confidence interval.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"7af8064423a3fa963bdb0fea9af5f71b651730c263f30600f2212465d8f5957e\",\"extraction\":{\"effect_size\":0.51,\"effect_type\":\"HR\",\"ci_lower\":0.29,\"ci_upper\":0.88,\"p_value\":0.02,\"p_value_provenance\":{\"exact\":true,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"effect_estimate_p_value\",\"supporting_text\":\"Alcohol intake of 7 units/week or more, compared to less, was inversely associated with risk (HR 0.51, 95 % CI 0.29–0.88, p = 0.02)\",\"test\":\"Cox proportional hazards regression\"},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"effect_estimate_CI\",\"supporting_text\":\"Alcohol intake of 7 units/week or more, compared to less, was inversely associated with risk (HR 0.51, 95 % CI 0.29–0.88, p = 0.02)\",\"method\":\"Cox proportional hazards regression\"},\"comparison_type\":\"category\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"≥7 units/week\",\"reference_group\":\"<7 units/week\",\"unit\":\"units/week\",\"scale\":\"ratio\",\"adjusted_model\":\"Cox regression adjusted for age and gender at recruitment\",\"subgroup\":\"adenocarcinoma\",\"stratum\":null,\"design\":\"prospective cohort\",\"timing\":\"baseline exposure (1993-1997), follow-up to December 2008\",\"continent\":\"Europe\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Alcohol intake of 7 units/week or more, compared to less, was inversely associated with risk (HR 0.51, 95 % CI 0.29–0.88, p = 0.02), with inverse associations in both sexes (men HR 0.54, 95 % CI 0.30–0.96 & women HR 0.31, 95 % CI 0.04–2.44).\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

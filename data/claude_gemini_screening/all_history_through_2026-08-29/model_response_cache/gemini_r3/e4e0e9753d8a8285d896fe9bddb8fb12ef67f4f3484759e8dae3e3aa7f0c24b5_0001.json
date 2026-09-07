@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "17dca95869b0ebc2979211579294cf67898210ea8a23104c9d19ce3a523e26ed",
+  "requested_at": "2026-09-03T21:20:08.561255-04:00",
+  "received_at": "2026-09-03T21:20:26.154577-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "e4e0e9753d8a8285d896fe9bddb8fb12ef67f4f3484759e8dae3e3aa7f0c24b5",
+  "dispatch_work_unit_key": "e3b53619156fd8a016e758998aee94afe886f3c68870b9aaf65df7451997456f",
+  "attempt": 1,
+  "context_ids": [
+    "37543963|Betaine|Colorectal cancer",
+    "37543963|Folic acid|Colorectal cancer"
+  ],
+  "exposure_weights": {
+    "Betaine": 1,
+    "Folic acid": 1
+  },
+  "input_digest": "1f091e184d0230fa3a793d628b63b9b5f24b8f260dc5f5baaa4419a27be9f6f4",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 14174,
+    "cached_input_tokens": 0,
+    "output_tokens": 3465,
+    "reasoning_tokens": 1996
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.02362425",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "p_value must be a finite number or null",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "9387a600-7bef-44ac-8c73-87a67b70f78b",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.02362425"
+  },
+  "output_sha256": "5c4d5a5a7817c2a5d9bcb743c4e1332b0686ebf3e9d9769342a8ea601423c332",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"37543963|Betaine|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Eligible case-control study evaluating dietary betaine intake and colorectal cancer risk with usable adjusted odds ratio and confidence interval.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"e59006e01a961f4f5ee37659a328bb627d333819e2bd465d869e53cd358d6250\",\"extraction\":{\"effect_size\":0.27,\"effect_type\":\"OR\",\"ci_lower\":0.16,\"ci_upper\":0.47,\"p_value\":\"<0.001\",\"p_value_provenance\":{\"exact\":false,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"table_or_text\",\"supporting_text\":\"After further adjustment for folate, high intake of betaine and total choline remained associated with a reduced risk of CRC (Model II including folate as a covariate ... for betaine, OR T3 vs T1 = 0.27, 95% CI 0.16–0.47, p < 0.001)\",\"test\":null},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"table_or_text\",\"supporting_text\":\"for betaine, OR T3 vs T1 = 0.27, 95% CI 0.16–0.47, p < 0.001\",\"method\":null},\"total_n\":616,\"cases\":308,\"comparison_type\":\"tertile comparison\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"T3 (> 170.0 mg/d)\",\"reference_group\":\"T1 (< 119.0 mg/d)\",\"unit\":\"mg/d\",\"scale\":\"categorical\",\"adjusted_model\":\"conditional logistic regression adjusted for age, sex, body mass index, energy intake, physical exercise level, smoking status and intensity, alcohol intake, Deprivation Index, Predictive Risk Modelling, and folate\",\"subgroup\":null,\"stratum\":null,\"design\":\"case_control\",\"timing\":\"dietary information collected at recruitment (pre-screening behavior)\",\"continent\":\"Europe\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"After further adjustment for folate, high intake of betaine and total choline remained associated with a reduced risk of CRC (Model II including folate as a covariate ... for betaine, OR T3 vs T1 = 0.27, 95% CI 0.16–0.47, p < 0.001).\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"37543963|Folic acid|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Eligible case-control study evaluating dietary folate intake and colorectal cancer risk with usable multivariable-adjusted odds ratio and confidence interval.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"81192a3ed859ed97876a4439a24dcea64a95441e1aaa4830b0dc65ba364df62a\",\"extraction\":{\"effect_size\":0.95,\"effect_type\":\"OR\",\"ci_lower\":0.45,\"ci_upper\":2.03,\"p_value\":0.903,\"p_value_provenance\":{\"exact\":true,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"table_or_text\",\"supporting_text\":\"Table 1: Folate T3 Model III OR (95% CI) = 0.95(0.45–2.03), p = 0.903\",\"test\":null},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"table_or_text\",\"supporting_text\":\"Table 1: Folate T3 Model III OR (95% CI) = 0.95(0.45–2.03)\",\"method\":null},\"total_n\":616,\"cases\":308,\"comparison_type\":\"tertile comparison\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"T3 (> 298.0 µg/d)\",\"reference_group\":\"T1 (< 238.0 µg/d)\",\"unit\":\"µg/d\",\"scale\":\"categorical\",\"adjusted_model\":\"conditional logistic regression adjusted for age, sex, body mass index, energy intake, physical exercise level, smoking status and intensity, alcohol intake, Deprivation Index, Predictive Risk Modelling, and all other one-carbon metabolism nutrients (Model III)\",\"subgroup\":null,\"stratum\":null,\"design\":\"case_control\",\"timing\":\"dietary information collected at recruitment (pre-screening behavior)\",\"continent\":\"Europe\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Table 1 shows for Folate T3 vs T1: Model III OR 0.95 (95% CI 0.45–2.03), p = 0.903.\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

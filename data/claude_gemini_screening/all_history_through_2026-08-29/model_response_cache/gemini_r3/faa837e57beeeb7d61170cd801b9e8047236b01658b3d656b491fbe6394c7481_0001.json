@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "receipt_id": "b4fffe74dfd3b931324ec2438a492df2c74e300bbec4be68b358668ccfdaa96b",
+  "requested_at": "2026-09-03T21:18:08.617880-04:00",
+  "received_at": "2026-09-03T21:18:25.171566-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "faa837e57beeeb7d61170cd801b9e8047236b01658b3d656b491fbe6394c7481",
+  "dispatch_work_unit_key": "53183f2ff132d815a861129b1ac4b1efeab877273a0514ad96c0aea5a2ba0b63",
+  "attempt": 1,
+  "context_ids": [
+    "37407836|Calcium|Colorectal cancer",
+    "37407836|Dairy|Colorectal cancer",
+    "37407836|Dietary protein intake|Colorectal cancer"
+  ],
+  "exposure_weights": {
+    "Calcium": 1,
+    "Dairy": 1,
+    "Dietary protein intake": 1
+  },
+  "input_digest": "5d75cabee3819011156e077967935f40b4350190ac81036fd44e7c106e4e9480",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 20760,
+    "cached_input_tokens": 0,
+    "output_tokens": 3162,
+    "reasoning_tokens": 1070
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.0274275",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: total_n",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "bf8f3018-2030-45fe-ac08-ac2cd7ffef35",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.0274275"
+  },
+  "output_sha256": "eeeb504e4880a2be52cfe2d002d7824af1f791d6ab749671b258a47af60628a8",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"37407836|Calcium|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Prospective cohort study reporting multivariable-adjusted hazard ratios for dietary calcium intake and incident colorectal cancer.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"aa91c14d858cc4c99d070dfc970808ac162f4e0ece3b97fd96801eecec6c0a3b\",\"extraction\":{\"effect_size\":0.71,\"effect_type\":\"HR\",\"ci_lower\":0.58,\"ci_upper\":0.86,\"p_value\":0.004,\"p_value_provenance\":{\"exact\":true,\"two_sided\":true,\"same_estimate\":false,\"same_model\":true,\"same_stratum\":true,\"kind\":\"p-trend\",\"supporting_text\":\"Total dietary calcium Fully adjusted model Q4 vs Q1: 0.71 (0.58–0.86), P-trend: 0.004\",\"test\":\"likelihood ratio test / trend test across categories\"},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"Wald\",\"supporting_text\":\"Cox proportional hazards regressions were used to estimate hazard ratios (HRs) and 95% CIs\",\"method\":\"Wald\"},\"comparison_type\":\"quartile\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"Quartile 4 (highest intake)\",\"reference_group\":\"Quartile 1 (lowest intake)\",\"unit\":\"mg/day\",\"scale\":\"ratio\",\"adjusted_model\":\"Multivariable Cox regression adjusted for age, sex, region, height, physical activity, Townsend deprivation index, education, employment, smoking, alcohol, ethnicity, diabetes, BMI, total energy, red/processed meat, MHT use, and NSAID use\",\"subgroup\":null,\"stratum\":null,\"design\":\"prospective cohort\",\"timing\":\"pre-diagnostic; median 9.4 years follow-up\",\"continent\":\"Europe\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Total dietary calcium Fully adjusted model: Q1 1 (ref), Q2 0.89 (0.76–1.06), Q3 0.85 (0.72–1.01), Q4 0.71 (0.58–0.86), P-trend = 0.004.\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"37407836|Dairy|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Prospective cohort study reporting multivariable-adjusted hazard ratios for dairy protein intake and incident colorectal cancer.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"db21e398a8241af40b764f8e149d7073008f6df3cb15d1ebc2c55099b78e5188\",\"extraction\":{\"effect_size\":0.8,\"effect_type\":\"HR\",\"ci_lower\":0.67,\"ci_upper\":0.94,\"p_value\":0.001,\"p_value_provenance\":{\"exact\":true,\"two_sided\":true,\"same_estimate\":false,\"same_model\":true,\"same_stratum\":true,\"kind\":\"p-trend\",\"supporting_text\":\"Protein from dairy products Fully adjusted model Q4 vs Q1: 0.80 (0.67–0.94), P-trend: 0.001\",\"test\":\"likelihood ratio test / trend test across categories\"},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"Wald\",\"supporting_text\":\"Cox proportional hazards regressions were used to estimate hazard ratios (HRs) and 95% CIs\",\"method\":\"Wald\"},\"comparison_type\":\"quartile\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"Quartile 4 (% energy from dairy protein)\",\"reference_group\":\"Quartile 1 (% energy from dairy protein)\",\"unit\":\"% of energy\",\"scale\":\"ratio\",\"adjusted_model\":\"Multivariable Cox regression adjusted for age, sex, region, height, physical activity, Townsend deprivation index, education, employment, smoking, alcohol, ethnicity, diabetes, BMI, total energy, red/processed meat, MHT use, and NSAID use\",\"subgroup\":null,\"stratum\":null,\"design\":\"prospective cohort\",\"timing\":\"pre-diagnostic; median 9.4 years follow-up\",\"continent\":\"Europe\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Protein from dairy products Fully adjusted model: Q1 1 (ref), Q2 0.91 (0.78–1.06), Q3 0.88 (0.75–1.03), Q4 0.80 (0.67–0.94), P-trend = 0.001.\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"37407836|Dietary protein intake|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Prospective cohort study reporting fully multivariable-adjusted hazard ratios for total dietary protein intake and incident colorectal cancer.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"6c70c7ca4e6d0cd341a361b90256b6de7b3293c67b5bbe00594bf4d61b8dec0a\",\"extraction\":{\"effect_size\":0.99,\"effect_type\":\"HR\",\"ci_lower\":0.83,\"ci_upper\":1.18,\"p_value\":0.37,\"p_value_provenance\":{\"exact\":true,\"two_sided\":true,\"same_estimate\":false,\"same_model\":true,\"same_stratum\":true,\"kind\":\"p-trend\",\"supporting_text\":\"Total protein intake Fully adjusted model Q4 vs Q1: 0.99 (0.83–1.18), P-trend: 0.37\",\"test\":\"likelihood ratio test / trend test across categories\"},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"Wald\",\"supporting_text\":\"Cox proportional hazards regressions were used to estimate hazard ratios (HRs) and 95% CIs\",\"method\":\"Wald\"},\"comparison_type\":\"quartile\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"Quartile 4 (% energy from total protein)\",\"reference_group\":\"Quartile 1 (% energy from total protein)\",\"unit\":\"% of energy\",\"scale\":\"ratio\",\"adjusted_model\":\"Multivariable Cox regression adjusted for age, sex, region, height, physical activity, Townsend deprivation index, education, employment, smoking, alcohol, ethnicity, diabetes, BMI, total energy, red/processed meat, MHT use, and NSAID use\",\"subgroup\":null,\"stratum\":null,\"design\":\"prospective cohort\",\"timing\":\"pre-diagnostic; median 9.4 years follow-up\",\"continent\":\"Europe\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Total protein intake Fully adjusted model: Q1 1 (ref), Q2 1.13 (0.96–1.32), Q3 1.00 (0.85–1.18), Q4 0.99 (0.83–1.18), P-trend = 0.37.\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

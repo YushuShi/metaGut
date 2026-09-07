@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "receipt_id": "08a816de52db5d0963989ced50209d9173273ad7d3675aa04ae0b1318159c78a",
+  "requested_at": "2026-09-03T22:18:14.972826-04:00",
+  "received_at": "2026-09-03T22:18:37.484731-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "409d36fd5a22905fc9e259b6767ecbb3f72048681d4227bf7f15f7ffe3b4eac9",
+  "dispatch_work_unit_key": "875adf666778df83469a3cc376dd8824b84dc813ecf5184dbe1f2205e2156540",
+  "attempt": 2,
+  "context_ids": [
+    "25421419|Total dietary fiber intake|Esophagus cancer",
+    "25421419|Total dietary fiber intake|Esophagus squamous cell carcinoma"
+  ],
+  "exposure_weights": {
+    "Total dietary fiber intake": 2
+  },
+  "input_digest": "c7d2a7a9a01740b0b76c9d28aefb337884a9372dd6fe7b840b3f54d826326297",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 15061,
+    "cached_input_tokens": 0,
+    "output_tokens": 3921,
+    "reasoning_tokens": 2747
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.025999500000000002",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "p_value must be a finite number or null",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "b38f7df4-c1fb-423a-b3c5-a3cbe62af798",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.025999500000000002"
+  },
+  "output_sha256": "9ca6f1bb653f961c7aee1a4d5b66835ef2290896b5129531d1b857a333e88eff",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"25421419|Total dietary fiber intake|Esophagus cancer\",\n      \"status\": \"EXCLUDE\",\n      \"exclusion_code\": \"S2-NO-TARGET-ESTIMATE\",\n      \"reason\": \"The study does not report an overall combined esophageal cancer risk estimate, presenting results only by histologic subtype (EAC, EGJAC, and ESCC).\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"672ef12d056d07b2f41cb3b5a2480290b286faa8963db2e39e9385c70ef10591\",\n      \"extraction\": null,\n      \"jbi\": null\n    },\n    {\n      \"context_id\": \"25421419|Total dietary fiber intake|Esophagus squamous cell carcinoma\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Population-based case-control study provides fully adjusted odds ratios and 95% confidence intervals for dietary fiber intake and esophageal squamous cell carcinoma risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"36c44298b96433c8f64c1a2333d2d98568ff4781294bf6072f5800adaaffb28d\",\n      \"extraction\": {\n        \"effect_size\": 0.38,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 0.23,\n        \"ci_upper\": 0.63,\n        \"p_value\": \"<.0001\",\n        \"p_value_provenance\": {\n          \"exact\": false,\n          \"two_sided\": true,\n          \"same_estimate\": false,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"trend\",\n          \"supporting_text\": \"P-trend <.0001\",\n          \"test\": \"likelihood ratio test for trend\"\n        },\n        \"ci_provenance\": {\n          \"level\": \"95%\",\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"reported\",\n          \"supporting_text\": \"Table 3: Fiber (g/day) Q4 OR, (95% CI): 0.38 (0.23-0.63)\",\n          \"method\": \"multivariable unconditional logistic regression\"\n        },\n        \"total_n\": 1717,\n        \"cases\": 227,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Q4: median 41 g/day (range 36-74)\",\n        \"reference_group\": \"Q1: median 21 g/day (range 7-25)\",\n        \"unit\": \"g/day\",\n        \"scale\": \"ratio\",\n        \"adjusted_model\": \"multivariable model adjusted for age, sex, education, BMI, smoking (pack years), physical activity, lifetime mean alcohol intake, non-steroidal anti-inflammatory drug (NSAID) use, total fruit intake (except for fiber intake), red meat, processed meat, and total energy\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"design\": \"case-control\",\n        \"timing\": \"retrospective dietary recall (1 year before diagnosis/recruitment)\",\n        \"continent\": \"Oceania\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"Table 3: ESCC Fiber (g/day) Q1: 1.0 (ref), Q4: 0.38 (0.23-0.63), P-trend <.0001\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 100,\n        \"grade\": \"Good\"\n      }\n    }\n  ]\n}\n```"
+}

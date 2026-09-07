@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "receipt_id": "213c2fd50a57a4062abee5d5b3cbc0be243c5c8f502d83cd1bf4b2268cfca620",
+  "requested_at": "2026-09-03T23:18:00.831853-04:00",
+  "received_at": "2026-09-03T23:18:24.327640-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "ffc2c6c137fa5ecfae52dced0bad4d79703dbd071c0c563436c5744befb1a227",
+  "dispatch_work_unit_key": "67e235775a40e523bb2625672ad824fe2a02dd2e1bed9fb3c8a65b1006abc3cc",
+  "attempt": 1,
+  "context_ids": [
+    "37457194|Dairy|Stomach cancer"
+  ],
+  "exposure_weights": {
+    "Dairy": 1
+  },
+  "input_digest": "823377b1748901d6d87f7977fcbf38448860f6a2bfb9056c0744110e1d91a965",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 16086,
+    "cached_input_tokens": 0,
+    "output_tokens": 3358,
+    "reasoning_tokens": 3194
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.024657",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "3a93d87a-233e-48ff-93e7-34dd1545bb45",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.024657"
+  },
+  "output_sha256": "bc827a723635791eb985bfc449000be2a36f1f76cc9f770b340568f5e1e97144",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"37457194|Dairy|Stomach cancer\",\"status\":\"EXCLUDE\",\"exclusion_code\":\"S2-EXPOSURE-MISMATCH\",\"reason\":\"The study reports risk estimates only for individual dairy items (such as milk, yogurt, and cheese) without evaluating total dairy intake as a direct exposure.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"6dbc81582a9c3c3ab571ff4fcd14f96c66811550fe1c897fd5039db5aa48c375\",\"extraction\":null,\"jbi\":null}]}\n```",
+  "validated_results": [
+    {
+      "context_id": "37457194|Dairy|Stomach cancer",
+      "pmid": "37457194",
+      "pmcid": "PMC10345672",
+      "published_date": "2023-07-01",
+      "title": "Meat and dairy products intake is associated with gastric cancer: Case-control study findings.",
+      "authors": [
+        "Tayyem RF",
+        "Nawaiseh H",
+        "Al-Awwad N",
+        "Al-Jaberi T",
+        "Hushki A",
+        "Allehdan S"
+      ],
+      "journal": "Food science & nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/37457194/",
+      "exposure": "Dairy",
+      "cancer": "Stomach cancer",
+      "outcome": "Incidence",
+      "catalog_source": "current",
+      "direct_search_context": true,
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "first_screen_reason": "This case-control study directly evaluates milk, buttermilk, and other dairy intake in relation to gastric cancer risk.",
+      "eligibility": "INCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The study reports risk estimates only for individual dairy items (such as milk, yogurt, and cheese) without evaluating total dairy intake as a direct exposure. This decision applies to Dairy and incident Stomach cancer.",
+      "is_mendelian_randomization": false,
+      "abstract_sufficient_for_meta": true,
+      "abstract_sufficient_before_wald": true,
+      "exposure_classification_ambiguous": true,
+      "wald_confidence_interval_added_after_second_screen": false,
+      "wald_p_value_added_after_second_screen": false,
+      "missing_quantitative_fields": [
+        "p_value"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": null,
+      "jbi": null,
+      "metagut_gate_before_parallel_policy": false,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "full_text_status": "EXCLUDE",
+      "final_status": "EXCLUDE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "6dbc81582a9c3c3ab571ff4fcd14f96c66811550fe1c897fd5039db5aa48c375",
+      "r3_estimate_source": null,
+      "full_text_characters_reviewed": 35969,
+      "pmc_source_status": "verified_full_text",
+      "pmc_source_sha256": "80eab3b137def9e53d94b708589a5ca4a695c093d52594c24bebd41433373fd5",
+      "source_identifier": "PMC10345672",
+      "pmc_source_format": "jats_xml",
+      "pmc_source_receipt_digest": "14b92b4978d77c8baddcf8c87690d67d692361fefa0ed3fec4282cd4db351b65",
+      "pmc_source_raw_sha256": "fcf1b9f081d7e305ee5f58b62898df77309bd395ba84cada8ea3ada605eb9278",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "5cfe574b94f30e7804f0b21e39b271d54696e41fe8c0fd56b1ed20efa7f53670"
+    }
+  ]
+}

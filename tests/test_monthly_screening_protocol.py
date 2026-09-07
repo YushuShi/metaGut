@@ -178,13 +178,13 @@ class ScreeningCriteriaTests(unittest.TestCase):
             monthly.requires_full_text("INCLUDE", extraction, {"grade": "Good"}, True)
         )
 
-    def test_p_value_and_case_count_boundaries_are_strict(self):
+    def test_optional_p_and_cases_do_not_block_a_valid_ci(self):
         zero_p = {**self.complete_extraction, "p_value": 0}
         one_p = {**self.complete_extraction, "p_value": 1}
         zero_cases = {**self.complete_extraction, "cases": 0}
-        self.assertIn("p_value", monthly.important_missing_fields(zero_p))
+        self.assertNotIn("p_value", monthly.important_missing_fields(zero_p))
         self.assertNotIn("p_value", monthly.important_missing_fields(one_p))
-        self.assertIn("cases", monthly.important_missing_fields(zero_cases))
+        self.assertNotIn("cases", monthly.important_missing_fields(zero_cases))
 
     def test_unsafe_bundle_discard_is_atomic_and_non_poolable(self):
         fallback = monthly.discard_unsafe_quantitative_bundle(
@@ -680,7 +680,7 @@ class ScreeningCriteriaTests(unittest.TestCase):
             self.assertEqual(result["eligibility"], "EXCLUDE")
             self.assertEqual(result["exclusion_code"], "S2-BENIGN-ONLY")
 
-    def test_second_screen_discards_invalid_quantitative_bundle_but_keeps_decision(self):
+    def test_second_screen_preserves_coherent_ci_when_optional_p_is_bounded(self):
         with TemporaryDirectory() as temporary:
             output_dir = Path(temporary)
             cid = "303|Tomato|Colorectal cancer"
@@ -811,24 +811,13 @@ class ScreeningCriteriaTests(unittest.TestCase):
                 "The cohort directly evaluates Tomato and incident Colorectal cancer.",
             )
             self.assertEqual(result["jbi"]["grade"], "Good")
-            self.assertTrue(
-                result["quantitative_bundle_discarded_after_validation"]
-            )
-            self.assertIn(
-                "p_value must be a finite number or null",
-                result["quantitative_bundle_validation_error"],
-            )
-            self.assertIsNone(result["extraction"]["effect_size"])
-            self.assertIsNone(result["extraction"]["p_value"])
+            self.assertFalse(result.get("quantitative_bundle_discarded_after_validation", False))
+            self.assertEqual(result["extraction"]["effect_size"], 0.84)
+            self.assertEqual(result["extraction"]["reported_p_value_not_used"], "p-trend < 0.05")
+            self.assertIsNotNone(result["extraction"]["p_value"])
             self.assertEqual(result["extraction"]["design"], "cohort")
-            self.assertFalse(result["abstract_sufficient_before_wald"])
-            self.assertFalse(result["abstract_sufficient_for_meta"])
-            self.assertIn("effect_size", result["missing_quantitative_fields"])
-            self.assertIn("p_value", result["missing_quantitative_fields"])
-            self.assertTrue(result["needs_full_text"])
-            self.assertFalse(
-                monthly.has_poolable_effect_and_uncertainty(result["extraction"])
-            )
+            self.assertFalse(result["needs_full_text"])
+            self.assertTrue(monthly.has_poolable_effect_and_uncertainty(result["extraction"]))
 
 
 class ExposureFilterTests(unittest.TestCase):

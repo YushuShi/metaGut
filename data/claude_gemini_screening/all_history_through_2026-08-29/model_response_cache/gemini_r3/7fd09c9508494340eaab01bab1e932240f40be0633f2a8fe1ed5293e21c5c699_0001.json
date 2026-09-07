@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "receipt_id": "da74d441357e001d3193e8df719e7102b77b53c6e54e669abf97ac713472bc97",
+  "requested_at": "2026-09-03T23:00:04.932750-04:00",
+  "received_at": "2026-09-03T23:00:19.427086-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "7fd09c9508494340eaab01bab1e932240f40be0633f2a8fe1ed5293e21c5c699",
+  "dispatch_work_unit_key": "faf1e4b943e61d5635297f167490581204a93690f9c8a4298d1f81b9f02bfdb3",
+  "attempt": 1,
+  "context_ids": [
+    "34882716|Alcohol|Liver and intrahepatic bile duct cancer",
+    "34882716|Alcohol|Liver hepatocellular carcinoma"
+  ],
+  "exposure_weights": {
+    "Alcohol": 2
+  },
+  "input_digest": "a1307a12a8abf091b43fc63c0c820a90fa835eb943935a28b3169eea89a1cd96",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 15150,
+    "cached_input_tokens": 0,
+    "output_tokens": 2349,
+    "reasoning_tokens": 575
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.02017125",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: total_n",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "4281b566-fa94-4ae1-80d2-3689f5ce0ec2",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.02017125"
+  },
+  "output_sha256": "7ba70345b21051eed4816dbaa2cfc195d06371f0a14943659ab93d07f9599ecb",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"34882716|Alcohol|Liver and intrahepatic bile duct cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Eligible matched case-control study assessing the association between alcohol consumption and hepatocellular carcinoma among patients with type 2 diabetes.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"ab6775adc5e0c1c1ddb65d62b3a62f9ac5824c2cfe0a79223687f27209143887\",\n      \"extraction\": {\n        \"effect_size\": 4.08,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 1.81,\n        \"ci_upper\": 9.22,\n        \"p_value\": 0.001,\n        \"p_value_provenance\": {\n          \"exact\": true,\n          \"two_sided\": null,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"multivariable logistic regression p-value\",\n          \"supporting_text\": \"History of alcohol consumption Yes AOR = 4.08 95%CI 1.81–9.22 p-value 0.001\",\n          \"test\": \"Wald test\"\n        },\n        \"ci_provenance\": {\n          \"level\": 95,\n          \"two_sided\": null,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"adjusted odds ratio confidence interval\",\n          \"supporting_text\": \"History of alcohol consumption Yes AOR = 4.08 95%CI 1.81–9.22\",\n          \"method\": null\n        },\n        \"comparison_type\": \"binary\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"history of alcohol consumption (yes)\",\n        \"reference_group\": \"no history of alcohol consumption (no)\",\n        \"unit\": null,\n        \"scale\": \"ratio\",\n        \"adjusted_model\": \"multiple logistic regression with backward likelihood ratio method adjusted for sociodemographic, clinical, medication, and biochemical variables\",\n        \"subgroup\": \"type 2 diabetes patients\",\n        \"stratum\": null,\n        \"design\": \"case_control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"Asia\",\n        \"exposure_measurement_type\": \"unclear\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"Table 2: History of alcohol consumption Yes: AOR 4.08, 95% CI 1.81–9.22, p-value 0.001\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Unclear\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Unclear\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 80.0,\n        \"grade\": \"Good\"\n      }\n    },\n    {\n      \"context_id\": \"34882716|Alcohol|Liver hepatocellular carcinoma\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Eligible matched case-control study reporting adjusted odds ratio and 95% CI for alcohol consumption and hepatocellular carcinoma risk in type 2 diabetes mellitus.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"ab6775adc5e0c1c1ddb65d62b3a62f9ac5824c2cfe0a79223687f27209143887\",\n      \"extraction\": {\n        \"effect_size\": 4.08,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 1.81,\n        \"ci_upper\": 9.22,\n        \"p_value\": 0.001,\n        \"p_value_provenance\": {\n          \"exact\": true,\n          \"two_sided\": null,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"multivariable logistic regression p-value\",\n          \"supporting_text\": \"History of alcohol consumption Yes AOR = 4.08 95%CI 1.81–9.22 p-value 0.001\",\n          \"test\": \"Wald test\"\n        },\n        \"ci_provenance\": {\n          \"level\": 95,\n          \"two_sided\": null,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"adjusted odds ratio confidence interval\",\n          \"supporting_text\": \"History of alcohol consumption Yes AOR = 4.08 95%CI 1.81–9.22\",\n          \"method\": null\n        },\n        \"comparison_type\": \"binary\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"history of alcohol consumption (yes)\",\n        \"reference_group\": \"no history of alcohol consumption (no)\",\n        \"unit\": null,\n        \"scale\": \"ratio\",\n        \"adjusted_model\": \"multiple logistic regression with backward likelihood ratio method adjusted for sociodemographic, clinical, medication, and biochemical variables\",\n        \"subgroup\": \"type 2 diabetes patients\",\n        \"stratum\": null,\n        \"design\": \"case_control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"Asia\",\n        \"exposure_measurement_type\": \"unclear\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"Table 2: History of alcohol consumption Yes: AOR 4.08, 95% CI 1.81–9.22, p-value 0.001\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Unclear\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Unclear\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 80.0,\n        \"grade\": \"Good\"\n      }\n    }\n  ]\n}\n```"
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "receipt_id": "d3d0501133aa2456e240b66718ba1581769118565fed108b29f36ec08a85acb9",
+  "requested_at": "2026-09-03T21:57:00.110422-04:00",
+  "received_at": "2026-09-03T21:57:20.734534-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "ad2662dcba716cc08ac192be744bdd41ecf24ce8f654e0600123bac61956e881",
+  "dispatch_work_unit_key": "efcf36695c63dad2c3cf5d589cf3521bfe8cdb7e1eb3f65c1a7f0654f6fe0d0c",
+  "attempt": 1,
+  "context_ids": [
+    "14648711|Alcohol|Colorectal cancer",
+    "14648711|Folic acid|Colorectal cancer",
+    "14648711|Processed meat intake|Colorectal cancer",
+    "14648711|Red meat|Colorectal cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1,
+    "Folic acid": 1,
+    "Processed meat intake": 1,
+    "Red meat": 1
+  },
+  "input_digest": "7e730fe08cc7d0aa5267067b0d6b9b5be7a438ba1dc97b1fb991ee5512295fe0",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 18828,
+    "cached_input_tokens": 0,
+    "output_tokens": 3879,
+    "reasoning_tokens": 1570
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.02866725",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: reference_group",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "c3df7b0c-2ce1-43eb-8bb0-c29482a9382b",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.02866725"
+  },
+  "output_sha256": "011897a1646ed34515fca10e50fdbe734583b705ccd70e9f7b5d11f7be19dcca",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"14648711|Alcohol|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Prospective cohort study reporting multivariable-adjusted relative risk for alcohol intake in relation to colorectal cancer incidence.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"f456c979df18e7d8ee8536d1549558dec8e87f656e28baac642a4c33e78b4174\",\"extraction\":{\"effect_size\":1.05,\"effect_type\":\"RR\",\"ci_lower\":1.03,\"ci_upper\":1.06,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95.0,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"table\",\"supporting_text\":\"Table III: Alcohol (per 5 grams) 1.05 (1.03, 1.06)\",\"method\":null},\"total_n\":134365,\"cases\":1478,\"comparison_type\":\"continuous\",\"comparison_direction\":\"per_unit_increase\",\"comparison_group\":\"per 5 grams increase\",\"reference_group\":null,\"unit\":\"grams/day\",\"scale\":\"continuous\",\"adjusted_model\":\"multivariate polytomous logistic regression (age, gender, family history, height, BMI, physical activity, folate, beef/pork/lamb, processed meat, calcium, pack-years smoking before age 30, history of endoscopy)\",\"subgroup\":null,\"stratum\":null,\"design\":\"prospective cohort\",\"timing\":\"prediagnostic; NHS 1980-2000, HPFS 1986-2000\",\"continent\":\"North America\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Table III: Alcohol (per 5 grams) 1.05 (1.03, 1.06)\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"14648711|Folic acid|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Prospective cohort study reporting multivariable-adjusted relative risk for total folate intake in relation to colorectal cancer incidence.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"422ed55d0ef16a3978953d981b7f8486ec4d3a827e07406dc700f1db0cb633de\",\"extraction\":{\"effect_size\":0.83,\"effect_type\":\"RR\",\"ci_lower\":0.7,\"ci_upper\":0.97,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95.0,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"table\",\"supporting_text\":\"Table III: Total folate (per 100 mcg) 0.83 (0.70, 0.97)\",\"method\":null},\"total_n\":134365,\"cases\":1478,\"comparison_type\":\"continuous\",\"comparison_direction\":\"per_unit_increase\",\"comparison_group\":\"per 100 mcg increase\",\"reference_group\":null,\"unit\":\"mcg/day\",\"scale\":\"continuous\",\"adjusted_model\":\"multivariate polytomous logistic regression (age, gender, family history, height, BMI, physical activity, alcohol, beef/pork/lamb, processed meat, calcium, pack-years smoking before age 30, history of endoscopy)\",\"subgroup\":null,\"stratum\":null,\"design\":\"prospective cohort\",\"timing\":\"prediagnostic; NHS 1980-2000, HPFS 1986-2000\",\"continent\":\"North America\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Table III: Total folate (per 100 mcg) 0.83 (0.70, 0.97)\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"14648711|Processed meat intake|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Prospective cohort study reporting multivariable-adjusted relative risk for processed meat intake in relation to colorectal cancer incidence.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"422ed55d0ef16a3978953d981b7f8486ec4d3a827e07406dc700f1db0cb633de\",\"extraction\":{\"effect_size\":1.2,\"effect_type\":\"RR\",\"ci_lower\":1.06,\"ci_upper\":1.37,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95.0,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"table\",\"supporting_text\":\"Table III: Servings of processed meat (one additional serving per week) 1.20 (1.06, 1.37)\",\"method\":null},\"total_n\":134365,\"cases\":1478,\"comparison_type\":\"continuous\",\"comparison_direction\":\"per_unit_increase\",\"comparison_group\":\"per 1 serving/week increase\",\"reference_group\":null,\"unit\":\"servings/week\",\"scale\":\"continuous\",\"adjusted_model\":\"multivariate polytomous logistic regression (age, gender, family history, height, BMI, physical activity, folate, beef/pork/lamb, alcohol, calcium, pack-years smoking before age 30, history of endoscopy)\",\"subgroup\":null,\"stratum\":null,\"design\":\"prospective cohort\",\"timing\":\"prediagnostic; NHS 1980-2000, HPFS 1986-2000\",\"continent\":\"North America\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Table III: Servings of processed meat (one additional serving per week) 1.20 (1.06, 1.37)\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"14648711|Red meat|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Prospective cohort study reporting multivariable-adjusted relative risk for beef, pork, or lamb consumption in relation to colorectal cancer incidence.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"422ed55d0ef16a3978953d981b7f8486ec4d3a827e07406dc700f1db0cb633de\",\"extraction\":{\"effect_size\":1.12,\"effect_type\":\"RR\",\"ci_lower\":0.99,\"ci_upper\":1.27,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95.0,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"table\",\"supporting_text\":\"Table III: Servings of beef, pork or lamb (one additional serving per week) 1.12 (0.99, 1.27)\",\"method\":null},\"total_n\":134365,\"cases\":1478,\"comparison_type\":\"continuous\",\"comparison_direction\":\"per_unit_increase\",\"comparison_group\":\"per 1 serving/week increase\",\"reference_group\":null,\"unit\":\"servings/week\",\"scale\":\"continuous\",\"adjusted_model\":\"multivariate polytomous logistic regression (age, gender, family history, height, BMI, physical activity, folate, processed meat, alcohol, calcium, pack-years smoking before age 30, history of endoscopy)\",\"subgroup\":null,\"stratum\":null,\"design\":\"prospective cohort\",\"timing\":\"prediagnostic; NHS 1980-2000, HPFS 1986-2000\",\"continent\":\"North America\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Table III: Servings of beef, pork or lamb (one additional serving per week) 1.12 (0.99, 1.27)\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

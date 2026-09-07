@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "receipt_id": "753f653d56f02ceef4e34440feac1ffd4d8848c2e1ac4cf56eb05945c06f5038",
+  "requested_at": "2026-09-03T21:18:46.024246-04:00",
+  "received_at": "2026-09-03T21:19:07.879595-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "3b8396988d49e05125047d6eade5aa0c632f7eed89735af5ba60585fd0e64823",
+  "dispatch_work_unit_key": "285ee88998405ace197df56307d18f7e60b98341de03a9d6b5ea5133507c8197",
+  "attempt": 1,
+  "context_ids": [
+    "37121551|Plant-based diet|Liver and intrahepatic bile duct cancer",
+    "37121551|Plant-based diet|Liver hepatocellular carcinoma"
+  ],
+  "exposure_weights": {
+    "Plant-based diet": 2
+  },
+  "input_digest": "e06974401d25f6d7f5a274cc28572ff24d9688eb509774b9f61afdbdbda6f85a",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 14264,
+    "cached_input_tokens": 0,
+    "output_tokens": 3492,
+    "reasoning_tokens": 1715
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.023793",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "R3 reaffirmation omitted estimate identity fields: total_n, cases",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "aeb39fc6-1812-4437-a269-debc1a28043b",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.023793"
+  },
+  "output_sha256": "a4367d56d8a6d2d59c5fc140bfeff5c2d07752fdf7fb24ee2da712e89979936c",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"37121551|Plant-based diet|Liver and intrahepatic bile duct cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Large prospective multiethnic cohort study reporting fully adjusted hazard ratios for plant-based diet index and risk of incident hepatocellular carcinoma with high methodological quality.\",\n      \"reaffirms_r2_estimate\": true,\n      \"r2_estimate_identity_digest\": \"3c9a026790ce812e9b336339806a40123bddfc5a1d2d9ed0825c327e9d7b88d0\",\n      \"extraction\": {\n        \"effect_size\": 0.82,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.71,\n        \"ci_upper\": 0.94,\n        \"p_value\": null,\n        \"p_value_provenance\": null,\n        \"ci_provenance\": {\n          \"level\": 95,\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"confidence interval\",\n          \"supporting_text\": \"Multivariate-adjusted HR (95% CI) per 10-point increase was 0.82 (0.71–0.94) for PDI\",\n          \"method\": null\n        },\n        \"comparison_type\": \"continuous per-unit increase in plant-based diet index\",\n        \"comparison_direction\": \"per_unit_increase\",\n        \"comparison_group\": \"higher overall plant-based diet index (PDI)\",\n        \"reference_group\": \"lower PDI\",\n        \"unit\": \"10-point increase in index score\",\n        \"scale\": \"ratio\",\n        \"adjusted_model\": \"Cox model adjusted for race and ethnicity, sex, age at cohort entry, family history of liver cancer, history of diabetes, BMI, cigarette smoking, alcohol consumption, and total energy intake\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"design\": \"prospective cohort (Multiethnic Cohort Study)\",\n        \"timing\": \"prediagnostic baseline FFQ, mean 19.6 y follow-up\",\n        \"continent\": \"North America\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"During a mean follow-up of 19.6 y, 722 incident HCC cases were identified. Multivariate-adjusted HR (95% CI) per 10-point increase was 0.82 (0.71–0.94) for PDI, 0.84 (0.74–0.96) for hPDI, and 1.08 (0.95–1.23) for uPDI.\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 100.0,\n        \"grade\": \"Good\"\n      }\n    },\n    {\n      \"context_id\": \"37121551|Plant-based diet|Liver hepatocellular carcinoma\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Large prospective cohort study providing multivariable-adjusted hazard ratios for plant-based diet index and incident hepatocellular carcinoma.\",\n      \"reaffirms_r2_estimate\": true,\n      \"r2_estimate_identity_digest\": \"3c9a026790ce812e9b336339806a40123bddfc5a1d2d9ed0825c327e9d7b88d0\",\n      \"extraction\": {\n        \"effect_size\": 0.82,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.71,\n        \"ci_upper\": 0.94,\n        \"p_value\": null,\n        \"p_value_provenance\": null,\n        \"ci_provenance\": {\n          \"level\": 95,\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"confidence interval\",\n          \"supporting_text\": \"Multivariate-adjusted HR (95% CI) per 10-point increase was 0.82 (0.71–0.94) for PDI\",\n          \"method\": null\n        },\n        \"comparison_type\": \"continuous per-unit increase in plant-based diet index\",\n        \"comparison_direction\": \"per_unit_increase\",\n        \"comparison_group\": \"higher overall plant-based diet index (PDI)\",\n        \"reference_group\": \"lower PDI\",\n        \"unit\": \"10-point increase in index score\",\n        \"scale\": \"ratio\",\n        \"adjusted_model\": \"Cox model adjusted for race and ethnicity, sex, age at cohort entry, family history of liver cancer, history of diabetes, BMI, cigarette smoking, alcohol consumption, and total energy intake\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"design\": \"prospective cohort (Multiethnic Cohort Study)\",\n        \"timing\": \"prediagnostic baseline FFQ, mean 19.6 y follow-up\",\n        \"continent\": \"North America\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"During a mean follow-up of 19.6 y, 722 incident HCC cases were identified. Multivariate-adjusted HR (95% CI) per 10-point increase was 0.82 (0.71–0.94) for PDI, 0.84 (0.74–0.96) for hPDI, and 1.08 (0.95–1.23) for uPDI.\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 100.0,\n        \"grade\": \"Good\"\n      }\n    }\n  ]\n}\n```"
+}

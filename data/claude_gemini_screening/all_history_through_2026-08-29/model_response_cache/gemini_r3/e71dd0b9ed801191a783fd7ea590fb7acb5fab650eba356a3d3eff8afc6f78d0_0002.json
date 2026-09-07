@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "receipt_id": "4ea1b57b485b39c20cfdebbfc0909267fecebe9b346f6c00b2066f520bfdb2d0",
+  "requested_at": "2026-09-03T23:04:47.019246-04:00",
+  "received_at": "2026-09-03T23:05:12.307278-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "e71dd0b9ed801191a783fd7ea590fb7acb5fab650eba356a3d3eff8afc6f78d0",
+  "dispatch_work_unit_key": "22bcd78cf14e0a3d5a08313edc25b782583db6f727fbf3519ab8b4c8d78f3a92",
+  "attempt": 2,
+  "context_ids": [
+    "35513801|Dairy|Colorectal cancer",
+    "35513801|Dairy|Liver and intrahepatic bile duct cancer"
+  ],
+  "exposure_weights": {
+    "Dairy": 2
+  },
+  "input_digest": "781a7a9ece2a2c831f5b1f64a68d8c4fea6253aa916e9c9d523bd2d7b7db1589",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 13630,
+    "cached_input_tokens": 0,
+    "output_tokens": 3347,
+    "reasoning_tokens": 2134
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.022773750000000002",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "R3 reaffirmation omitted estimate identity fields: total_n, cases",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "434671b5-cbca-44d2-bc1e-ed5272d8192f",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.022773750000000002"
+  },
+  "output_sha256": "ac7052ab387531f3265203eae9c7f40f83886ad6271788b2ee83af7eb63d5244",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"35513801|Dairy|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Prospective cohort study reporting multivariable-adjusted hazard ratios for dairy consumption and incident colorectal cancer with good methodological quality.\",\"reaffirms_r2_estimate\":true,\"r2_estimate_identity_digest\":\"d84ccf14b936a6f00c0e7212b86635605942330789ade5d5b49b9af321f80eff\",\"extraction\":{\"effect_size\":1.08,\"effect_type\":\"HR\",\"ci_lower\":1.0,\"ci_upper\":1.17,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":false,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"confidence_interval\",\"supporting_text\":\"No significant associations were observed for colorectal cancer (n = 3350, 1.08 [1.00-1.17])\",\"method\":null},\"comparison_type\":\"continuous per-unit increase in usual dairy consumption\",\"comparison_direction\":\"per_unit_increase\",\"comparison_group\":\"higher usual dairy consumption\",\"reference_group\":\"lower usual dairy consumption\",\"unit\":\"50 g/day\",\"scale\":\"multiplicative\",\"adjusted_model\":\"Cox regression stratified by age-at-risk, sex and region; adjusted for cancer family history, education, income, alcohol intake, smoking, physical activity, soy and fresh fruit intake, and body mass index\",\"subgroup\":null,\"stratum\":null,\"design\":\"prospective cohort\",\"timing\":\"baseline diet with mean 10.8-year follow-up\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"adjusted HRs per 50 g/day usual consumption ... No significant associations were observed for colorectal cancer (n = 3350, 1.08 [1.00-1.17])\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"35513801|Dairy|Liver and intrahepatic bile duct cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Prospective cohort study reporting multivariable-adjusted hazard ratios for dairy consumption and incident liver cancer with good methodological quality.\",\"reaffirms_r2_estimate\":true,\"r2_estimate_identity_digest\":\"20958777f29883dc5207afdf32625a3a7f16ff08d0157009b890438664c6030d\",\"extraction\":{\"effect_size\":1.12,\"effect_type\":\"HR\",\"ci_lower\":1.02,\"ci_upper\":1.22,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":false,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"confidence_interval\",\"supporting_text\":\"adjusted HRs per 50 g/day usual consumption being ... 1.12 (1.02-1.22) ... for ... liver cancer (n = 3191)\",\"method\":null},\"comparison_type\":\"continuous per-unit increase in usual dairy consumption\",\"comparison_direction\":\"per_unit_increase\",\"comparison_group\":\"higher usual dairy consumption\",\"reference_group\":\"lower usual dairy consumption\",\"unit\":\"50 g/day\",\"scale\":\"multiplicative\",\"adjusted_model\":\"Cox regression stratified by age-at-risk, sex and region; adjusted for cancer family history, education, income, alcohol intake, smoking, physical activity, soy and fresh fruit intake, and body mass index\",\"subgroup\":null,\"stratum\":null,\"design\":\"prospective cohort\",\"timing\":\"baseline diet with mean 10.8-year follow-up\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"significant positive associations of dairy consumption with risks of total and certain site-specific cancers, with adjusted HRs per 50 g/day usual consumption being 1.07 (95% CI 1.04-1.10), 1.12 (1.02-1.22) ... for total cancer, liver cancer (n = 3191)\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

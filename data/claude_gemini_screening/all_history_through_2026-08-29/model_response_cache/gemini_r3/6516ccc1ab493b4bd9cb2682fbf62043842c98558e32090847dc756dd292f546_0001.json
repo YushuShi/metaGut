@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "84b1bd5b33415a3bf69a5ab05ba141eea96e1d9a2b2a5b797e6f0c4609fa3dc1",
+  "requested_at": "2026-09-03T22:26:42.379700-04:00",
+  "received_at": "2026-09-03T22:27:12.162369-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "6516ccc1ab493b4bd9cb2682fbf62043842c98558e32090847dc756dd292f546",
+  "dispatch_work_unit_key": "c540b2cca84272e680eda30da08442e0e26e465e44d72b46318167da93860a22",
+  "attempt": 1,
+  "context_ids": [
+    "25559553|Alcohol|Colorectal cancer",
+    "25559553|Plant-based diet|Colorectal cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1,
+    "Plant-based diet": 1
+  },
+  "input_digest": "d6bd246a857b007d207efa9dd9f5759ba8a5f83db852044c5bdbcdba4174a94d",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 8609,
+    "cached_input_tokens": 0,
+    "output_tokens": 4322,
+    "reasoning_tokens": 2625
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.02266425",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "needs_inversion=true requires explicit lower_vs_higher direction",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "dbe037e8-f59c-4f5a-a02a-a73760d08384",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.02266425"
+  },
+  "output_sha256": "866c44f3375053620a7faa5990de43dec4c482bb16dc0befe9679b200f469e20",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"25559553|Alcohol|Colorectal cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study reporting multivariable-adjusted hazard ratio and 95% CI for alcohol recommendation concordance score and colorectal cancer incidence.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"e59006e01a961f4f5ee37659a328bb627d333819e2bd465d869e53cd358d6250\",\n      \"extraction\": {\n        \"effect_size\": 0.29,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.15,\n        \"ci_upper\": 0.56,\n        \"p_value\": null,\n        \"p_value_provenance\": null,\n        \"ci_provenance\": {\n          \"level\": 95,\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"reported confidence interval\",\n          \"supporting_text\": \"HR 0.29, 95 % CI 0.15–0.56\",\n          \"method\": null\n        },\n        \"total_n\": 2983,\n        \"cases\": 63,\n        \"comparison_type\": \"per unit increment in alcohol recommendation concordance score\",\n        \"comparison_direction\": \"per_unit_increase\",\n        \"comparison_group\": \"higher alcohol recommendation concordance score (lower alcohol intake)\",\n        \"reference_group\": \"lower alcohol recommendation concordance score\",\n        \"unit\": \"1 unit increment in score\",\n        \"scale\": \"score points\",\n        \"adjusted_model\": \"age, sex, smoking, preexisting conditions (cardiovascular disease and diabetes)\",\n        \"subgroup\": null,\n        \"stratum\": \"colorectal cancer\",\n        \"design\": \"prospective cohort\",\n        \"timing\": \"exposure assessed in 1991, follow-up 1991-2008\",\n        \"continent\": \"North America\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": true,\n        \"supporting_text\": \"For every unit increment in the score for alcohol, 76 and 71 % lower colorectal cancer risk was observed in age-adjusted (HR 0.24, 95 % CI 0.12–0.45) and multivariable-adjusted (HR 0.29, 95 % CI 0.15–0.56) models, respectively.\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 100.0,\n        \"grade\": \"Good\"\n      }\n    },\n    {\n      \"context_id\": \"25559553|Plant-based diet|Colorectal cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study reporting multivariable-adjusted hazard ratio and 95% CI for non-starchy plant food subcomponent score and incident colorectal cancer.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"e29dc55d51377945cfb6a00116105415e0377242bad04213ad3ed3086b6e3d58\",\n      \"extraction\": {\n        \"effect_size\": 0.44,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.22,\n        \"ci_upper\": 0.88,\n        \"p_value\": null,\n        \"p_value_provenance\": null,\n        \"ci_provenance\": {\n          \"level\": 95,\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"reported confidence interval\",\n          \"supporting_text\": \"HR 0.44, 95 % CI 0.22–0.88\",\n          \"method\": null\n        },\n        \"total_n\": 2983,\n        \"cases\": 63,\n        \"comparison_type\": \"per unit increment in non-starchy plant foods (fruits, vegetables, legumes) subcomponent score\",\n        \"comparison_direction\": \"per_unit_increase\",\n        \"comparison_group\": \"higher plant food subcomponent score\",\n        \"reference_group\": \"lower plant food subcomponent score\",\n        \"unit\": \"1 unit increment in subcomponent score\",\n        \"scale\": \"score points\",\n        \"adjusted_model\": \"age, sex, smoking, preexisting conditions (cardiovascular disease and diabetes)\",\n        \"subgroup\": \"participants who consume starchy vegetables\",\n        \"stratum\": \"colorectal cancer\",\n        \"design\": \"prospective cohort\",\n        \"timing\": \"exposure assessed in 1991, incident cancers 1991-2008\",\n        \"continent\": \"North America\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"Sufficient intakes of non-starchy plant foods among starchy vegetable consumers were associated with 66 % lower colorectal cancer risk for every unit increment in this subcomponent score (HR 0.44, 95 % CI 0.22–0.88).\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 100.0,\n        \"grade\": \"Good\"\n      }\n    }\n  ]\n}\n```"
+}

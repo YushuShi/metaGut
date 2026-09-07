@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "receipt_id": "17f4d109671b41df0d741301b365d133f077989e4a67048d5e0205038207f2af",
+  "requested_at": "2026-09-03T21:34:48.003371-04:00",
+  "received_at": "2026-09-03T21:34:58.429709-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "0412a4f55516b68b83e62d072c703ecf98864f06f093aefb6bfae386186ebd70",
+  "dispatch_work_unit_key": "cd8d0b57c9e3459db9ada07d478d7e172d18d47ea7354712f40741ab288ef30f",
+  "attempt": 1,
+  "context_ids": [
+    "7251635|Alcohol|Esophagus cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1
+  },
+  "input_digest": "4addcbac82c00100e9532c284567f5b071728f5cf12951aeb3092e416bbbfb19",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 6546,
+    "cached_input_tokens": 0,
+    "output_tokens": 1405,
+    "reasoning_tokens": 1185
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.01017825",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "b0286c99-d586-4f11-a1a5-8b4a2c62f59b",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.01017825"
+  },
+  "output_sha256": "4642c061358de6bca3c52515befedc004bf9a9d82a01f4cf2c9771bd79d4fe12",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"7251635|Alcohol|Esophagus cancer\",\n      \"status\": \"EXCLUDE\",\n      \"exclusion_code\": \"S2-NO-TARGET-ESTIMATE\",\n      \"reason\": \"The study only reports relative risks for joint exposure categories of alcohol combined with smoking (e.g., bidi and alcohol, cigarette and alcohol) and does not provide an independent effect estimate for alcohol consumption alone.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"8be4713e02ddc41ecd3d7f8788f1113b5f43c9da0ba86379e0e99138b1d1b041\",\n      \"extraction\": null,\n      \"jbi\": null\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "7251635|Alcohol|Esophagus cancer",
+      "pmid": "7251635",
+      "pmcid": "PMC12253154",
+      "published_date": "1981",
+      "title": "Oesophageal cancer in India.",
+      "authors": [
+        "Jussawalla DJ"
+      ],
+      "journal": "Journal of cancer research and clinical oncology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/7251635/",
+      "exposure": "Alcohol",
+      "cancer": "Esophagus cancer",
+      "outcome": "Incidence",
+      "catalog_source": "current",
+      "direct_search_context": true,
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "first_screen_reason": "The article directly studies alcohol drinking among high-risk factors associated with esophageal cancer.",
+      "eligibility": "INCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "The study only reports relative risks for joint exposure categories of alcohol combined with smoking (e.g., bidi and alcohol, cigarette and alcohol) and does not provide an independent effect estimate for alcohol consumption alone. This decision applies to Alcohol and incident Esophagus cancer.",
+      "is_mendelian_randomization": false,
+      "abstract_sufficient_for_meta": false,
+      "abstract_sufficient_before_wald": false,
+      "exposure_classification_ambiguous": true,
+      "wald_confidence_interval_added_after_second_screen": false,
+      "wald_p_value_added_after_second_screen": false,
+      "missing_quantitative_fields": [
+        "adjusted_model",
+        "cases",
+        "ci_lower",
+        "ci_upper",
+        "comparison_type",
+        "effect_size",
+        "effect_type",
+        "p_value",
+        "total_n"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": null,
+      "jbi": null,
+      "metagut_gate_before_parallel_policy": false,
+      "parallel_r3_gate_reasons": [
+        "JBI remains Fair after Claude R2",
+        "important quantitative evidence remains missing or invalid: adjusted_model, cases, ci_lower, ci_upper, comparison_type, effect_size, effect_type, p_value, total_n"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "full_text_status": "EXCLUDE",
+      "final_status": "EXCLUDE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "8be4713e02ddc41ecd3d7f8788f1113b5f43c9da0ba86379e0e99138b1d1b041",
+      "r3_estimate_source": null,
+      "full_text_characters_reviewed": 14452,
+      "pmc_source_status": "verified_full_text",
+      "pmc_source_sha256": "b3cd3b3fe44bcfd599ff5271bbb7c25f57b400b82f3c8a0ed78692211b97eb03",
+      "source_identifier": "PMC12253154",
+      "pmc_source_format": "pmc_pdf",
+      "pmc_source_receipt_digest": "131cf8540174c9889bb314bb254985285a8a10221a709016a91aa8741793743a",
+      "pmc_source_raw_sha256": "87105db541728eb94803b7428076d6e700b79170d5dfa097ce181fef622e02cd",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "d52d77a20122eaeb87fee6f00ef85fac8638dc6be6efb0283538984567f04ef0"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "f038934133652bb80cf484d5f095b094790fb0125d2eeacad3d9a04e509b2058",
+  "requested_at": "2026-09-03T22:44:41.383694-04:00",
+  "received_at": "2026-09-03T22:45:08.279790-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "604eb98abc6302d364134c1112fd4f393cfd5522d92edae0d96717e33526497d",
+  "dispatch_work_unit_key": "507a673034b45e017564961dbe2959a0f0495cbf080100dec3982ee6401e9349",
+  "attempt": 2,
+  "context_ids": [
+    "30909684|Green tea|Stomach cancer",
+    "30909684|Pickled vegetables|Stomach cancer"
+  ],
+  "exposure_weights": {
+    "Green tea": 1,
+    "Pickled vegetables": 1
+  },
+  "input_digest": "c5723e5820f9c56e523535348e01a7c01f2ee53059cadec3be05e16d6a5c69c3",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 12786,
+    "cached_input_tokens": 0,
+    "output_tokens": 4295,
+    "reasoning_tokens": 2799
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.025695750000000003",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: total_n",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "2c3128f3-2b3c-4025-a95f-fe1878213f46",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.025695750000000003"
+  },
+  "output_sha256": "df3a81e5720224041df3999943f8e577e37db1162b8643d6bb04b3218d6f3fed",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"30909684|Green tea|Stomach cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Population-based case-control study reporting a fully adjusted odds ratio for green tea consumption and gastric cancer incidence.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"f1086d852086ec836d759cdcbe95bb80073d06eb03e0f014cb217e44ed8f4e1f\",\"extraction\":{\"effect_size\":0.3436426116838488,\"effect_type\":\"OR\",\"ci_lower\":0.1631321370309951,\"ci_upper\":0.7246376811594204,\"p_value\":0.005,\"p_value_provenance\":{\"exact\":true,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"p-value for adjusted OR\",\"supporting_text\":\"Table 2: Green tea intake No vs Yes OR2 = 2.91 (1.38-6.13), p = 0.005\",\"test\":\"logistic regression\"},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"confidence interval\",\"supporting_text\":\"Table 2: Green tea intake No vs Yes OR2 (95% CI) = 2.91 (1.38-6.13)\",\"method\":null},\"comparison_type\":\"categorical (regular green tea drinking vs no regular green tea drinking)\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"Regular green tea drinking (Yes)\",\"reference_group\":\"No regular green tea drinking (No)\",\"unit\":null,\"scale\":\"ratio\",\"adjusted_model\":\"Adjusted for body mass index, H. pylori infection, family history of gastric cancer, and chronic atrophic gastritis\",\"subgroup\":null,\"stratum\":null,\"design\":\"case_control\",\"timing\":\"prediagnostic (recalled habitual intake)\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Table 2: Green tea intake No vs Yes OR2 = 2.91 (95% CI: 1.38-6.13), p = 0.005; text: Compared to those regularly drink green tea, patients did not have this dietary habit had nearly 3-fold increased GC risk (adjusted OR=2.91, 95% CI: 1.38-6.13). Standardized to higher vs lower intake.\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"30909684|Pickled vegetables|Stomach cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Population-based case-control study reporting a fully adjusted odds ratio for consumption of pickled vegetables 30 years ago and gastric cancer incidence.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"91233efaf3dc1628919db7664fa54bc3244542a72aed7d02f5c2d28258e622ba\",\"extraction\":{\"effect_size\":2.857142857142857,\"effect_type\":\"OR\",\"ci_lower\":1.5873015873015872,\"ci_upper\":5.0,\"p_value\":0.001,\"p_value_provenance\":{\"exact\":false,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"p-value for adjusted OR\",\"supporting_text\":\"Table 2: Consumption of pickled vegetable 30 years ago No vs Yes OR2 = 0.35 (0.20-0.63), p < 0.001\",\"test\":\"logistic regression\"},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"confidence interval\",\"supporting_text\":\"Table 2: Consumption of pickled vegetable 30 years ago No vs Yes OR2 (95% CI) = 0.35 (0.20-0.63)\",\"method\":null},\"comparison_type\":\"categorical (consumed pickled vegetables 30 years ago vs did not consume)\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"Consumed pickled vegetables 30 years ago (Yes)\",\"reference_group\":\"Did not consume pickled vegetables 30 years ago (No)\",\"unit\":null,\"scale\":\"ratio\",\"adjusted_model\":\"Adjusted for body mass index, H. pylori infection, family history of gastric cancer, and chronic atrophic gastritis\",\"subgroup\":null,\"stratum\":null,\"design\":\"case_control\",\"timing\":\"prediagnostic (recalled past intake)\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Table 2: Consumption of pickled vegetable 30 years ago No vs Yes OR2 = 0.35 (95% CI: 0.20-0.63), p < 0.001. Standardized to higher vs lower intake (Yes vs No: OR=2.86, 95% CI: 1.59-5.00).\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

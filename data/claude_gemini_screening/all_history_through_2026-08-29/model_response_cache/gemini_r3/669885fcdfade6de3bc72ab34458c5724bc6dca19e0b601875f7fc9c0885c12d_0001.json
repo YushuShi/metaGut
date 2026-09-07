@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "receipt_id": "11f71296635a0bddcc8c50392506ec223a9d13f8a342e0c2f5be00ea8aa77cf0",
+  "requested_at": "2026-09-03T21:30:07.294334-04:00",
+  "received_at": "2026-09-03T21:30:16.296995-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "669885fcdfade6de3bc72ab34458c5724bc6dca19e0b601875f7fc9c0885c12d",
+  "dispatch_work_unit_key": "bc360837cf01f2be16fd8205ed2b6b3850f1223f3f6763e7c55df0e4afb6aba8",
+  "attempt": 1,
+  "context_ids": [
+    "39727676|Alcohol|Colorectal cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1
+  },
+  "input_digest": "4b872362a377dfe4f0f87a68d42a32b7f0e8c3d15177d90005c7bc0b7aa41358",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 10070,
+    "cached_input_tokens": 0,
+    "output_tokens": 1373,
+    "reasoning_tokens": 1159
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.01270125",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "7b7a2560-ad5e-45eb-9efc-90af26903cfd",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.01270125"
+  },
+  "output_sha256": "fa011208cd74a4852a44446b60adbd9231ac5f659caa8860a13538dfaf4647b5",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"39727676|Alcohol|Colorectal cancer\",\n      \"status\": \"EXCLUDE\",\n      \"exclusion_code\": \"S2-NO-TARGET-ESTIMATE\",\n      \"reason\": \"The study compares alcohol consumption frequency between colorectal cancer cases and matched controls but does not report an effect estimate (e.g., OR, RR, HR) or confidence interval for alcohol.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"d735405e98ddaf08612ed7f88ddbe64dd6923c3be78977d28a0cd03ce4578c1f\",\n      \"extraction\": null,\n      \"jbi\": null\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "39727676|Alcohol|Colorectal cancer",
+      "pmid": "39727676",
+      "pmcid": "PMC11674726",
+      "published_date": "2024-11-25",
+      "title": "Key Risk Factors, Sex Differences, and the Influence of High-Intensity Exercise on Colorectal Carcinogenesis: A 10-Year Cohort Study Based on 1,120,377 Individuals from the NHISS Data.",
+      "authors": [
+        "Jee H"
+      ],
+      "journal": "Current oncology (Toronto, Ont.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39727676/",
+      "exposure": "Alcohol",
+      "cancer": "Colorectal cancer",
+      "outcome": "Incidence",
+      "catalog_source": "current",
+      "direct_search_context": true,
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "first_screen_reason": "This original cohort study identifies alcohol consumption among factors associated with colorectal cancer incidence.",
+      "eligibility": "INCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "The study compares alcohol consumption frequency between colorectal cancer cases and matched controls but does not report an effect estimate (e.g., OR, RR, HR) or confidence interval for alcohol. This decision applies to Alcohol and incident Colorectal cancer.",
+      "is_mendelian_randomization": false,
+      "abstract_sufficient_for_meta": false,
+      "abstract_sufficient_before_wald": false,
+      "exposure_classification_ambiguous": true,
+      "wald_confidence_interval_added_after_second_screen": false,
+      "wald_p_value_added_after_second_screen": false,
+      "missing_quantitative_fields": [
+        "ci_lower",
+        "ci_upper",
+        "comparison_direction",
+        "comparison_group",
+        "comparison_type",
+        "effect_size",
+        "effect_type",
+        "p_value",
+        "reference_group"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": null,
+      "jbi": null,
+      "metagut_gate_before_parallel_policy": false,
+      "parallel_r3_gate_reasons": [
+        "JBI remains Fair after Claude R2",
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, comparison_direction, comparison_group, comparison_type, effect_size, effect_type, p_value, reference_group"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "full_text_status": "EXCLUDE",
+      "final_status": "EXCLUDE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "d735405e98ddaf08612ed7f88ddbe64dd6923c3be78977d28a0cd03ce4578c1f",
+      "r3_estimate_source": null,
+      "full_text_characters_reviewed": 32325,
+      "pmc_source_status": "verified_full_text",
+      "pmc_source_sha256": "e88e48119b1f38510238025d875e2fc284d6c88092e641fc1d648f0df6189687",
+      "source_identifier": "PMC11674726",
+      "pmc_source_format": "jats_xml",
+      "pmc_source_receipt_digest": "789f98617e816fcf364a62e210e0f735ddff26cffc14d74e3375232502a3b559",
+      "pmc_source_raw_sha256": "18e4bcfb0cbea3e2ae4cd7b9c4516506f3cbbd1b9d8689818dbcc8cfd9914741",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "d4481869a9c1cf9c5d057b3a20f4f8ed6f82674d9bd8c2064b05d104b29b9162"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "1ec20cac473e184de7a65b559cc0f835cbaa354be1f71dba84d44cb88c4f6c69",
+  "requested_at": "2026-09-03T21:53:20.856960-04:00",
+  "received_at": "2026-09-03T21:53:37.734281-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "a127b3efc10c824001187bd660aa6d472880671b9654bc8c5ed61450d801cdad",
+  "dispatch_work_unit_key": "774f8a81876e2c492e5dcaa5d680d7aef279e7238975a38f601aef365150e17e",
+  "attempt": 1,
+  "context_ids": [
+    "19350634|Kimchi|Stomach cancer",
+    "19350634|Soy|Stomach cancer"
+  ],
+  "exposure_weights": {
+    "Kimchi": 1,
+    "Soy": 1
+  },
+  "input_digest": "9c3fbaaf7e37ec3e47180e2cb883ae3c171f5e0af746fdb128c0d9009cfdc66c",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 10192,
+    "cached_input_tokens": 0,
+    "output_tokens": 2928,
+    "reasoning_tokens": 1664
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.018624",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: total_n",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "0cd6f0f2-87c8-4f7d-a51c-da5a35690894",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.018624"
+  },
+  "output_sha256": "eb1f76261ee939194466b56aa9280ee1661130f76f5f8ad80b823055b1934090",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"19350634|Kimchi|Stomach cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Hospital-based case-control study evaluating high vs. low kimchi intake and gastric cancer incidence with full-text multivariable-matched OR and 95% CI.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"cdcb21c4f4bf42ca555793cdc63c0698053937393b86da55ee3ca16db5837d6b\",\"extraction\":{\"effect_size\":3.27,\"effect_type\":\"OR\",\"ci_lower\":2.44,\"ci_upper\":4.37,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":false,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"confidence interval\",\"supporting_text\":\"The odds ratios were 3.27 (95% CI 2.44-4.37), 1.96 (95% CI 1.50-2.58), and 1.63 (95% CI 1.24-2.14) for high intakes of kimchi, stews, and soybean paste, respectively.\",\"method\":null},\"comparison_type\":\"high vs low intake\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"high kimchi intake (> median)\",\"reference_group\":\"low kimchi intake (<= median)\",\"unit\":null,\"scale\":\"ratio\",\"adjusted_model\":\"matched on age and sex; energy-adjusted intake using Willett residual method\",\"subgroup\":null,\"stratum\":null,\"design\":\"case-control\",\"timing\":\"retrospective\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"The odds ratios were 3.27 (95% CI 2.44-4.37), 1.96 (95% CI 1.50-2.58), and 1.63 (95% CI 1.24-2.14) for high intakes of kimchi, stews, and soybean paste, respectively.\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"19350634|Soy|Stomach cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Hospital-based case-control study evaluating high vs. low soybean paste intake and gastric cancer incidence with full-text multivariable-matched OR and 95% CI.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"591dcd99a2e94f5e95ba0a5b1cee58ec7c0321264c5df8ef912ce2d70430cb05\",\"extraction\":{\"effect_size\":1.63,\"effect_type\":\"OR\",\"ci_lower\":1.24,\"ci_upper\":2.14,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":false,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"confidence interval\",\"supporting_text\":\"The odds ratios were 3.27 (95% CI 2.44-4.37), 1.96 (95% CI 1.50-2.58), and 1.63 (95% CI 1.24-2.14) for high intakes of kimchi, stews, and soybean paste, respectively.\",\"method\":null},\"comparison_type\":\"high vs low intake\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"high soybean paste intake (> median)\",\"reference_group\":\"low soybean paste intake (<= median)\",\"unit\":null,\"scale\":\"ratio\",\"adjusted_model\":\"matched on age and sex; energy-adjusted intake using Willett residual method\",\"subgroup\":null,\"stratum\":null,\"design\":\"case-control\",\"timing\":\"retrospective\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"The odds ratios were 3.27 (95% CI 2.44-4.37), 1.96 (95% CI 1.50-2.58), and 1.63 (95% CI 1.24-2.14) for high intakes of kimchi, stews, and soybean paste, respectively.\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "receipt_id": "ab0f5ebdf026451cd2eb8d0ec608851b76e9b5c30c641bec2f831c2399804a83",
+  "requested_at": "2026-09-04T00:25:17.649834-04:00",
+  "received_at": "2026-09-04T00:25:34.328502-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "e635c624988cef76d11be79d7e4af2a51b3268655e5298b86703dd84cef7a7ed",
+  "dispatch_work_unit_key": "43a98a9d7671658b6f806a274e32e720aa289501a759cd86527a6aee0db26b0e",
+  "attempt": 2,
+  "context_ids": [
+    "35592289|Vitamin A|Colorectal cancer"
+  ],
+  "exposure_weights": {
+    "Vitamin A": 1
+  },
+  "input_digest": "9f82cb2f840718591154c6c46052c8adf8c56d373ef84f2d375fa3a3bfd22974",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 13357,
+    "cached_input_tokens": 0,
+    "output_tokens": 2530,
+    "reasoning_tokens": 1857
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.019505250000000002",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "confidence interval is incoherent with effect_size",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "06007fbb-02de-4b4d-adfe-b29dd21724fc",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.019505250000000002"
+  },
+  "output_sha256": "5db2c01f8c3a7a0a414cd81746032d3f0590cd078dfac5827c2e505ffc6ed35c",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"35592289|Vitamin A|Colorectal cancer\",\"status\":\"ELIGIBLE_NOT_POOLABLE\",\"exclusion_code\":null,\"reason\":\"The study evaluates dietary vitamin A and colorectal cancer risk, but the reported multivariable effect estimates have degenerate confidence intervals due to rounding (OR 1.01, 95% CI 1.01-1.01), rendering the quantitative data unusable for meta-analysis.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"13379c6250a7e7caa71ca6bcc22981d964b19f0defe2e0b04ec3c54b00b893ca\",\"extraction\":{\"effect_size\":1.01,\"effect_type\":\"OR\",\"ci_lower\":1.01,\"ci_upper\":1.01,\"p_value\":0.001,\"p_value_provenance\":{\"exact\":false,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported association p-value\",\"supporting_text\":\"Vitamin A Model 4 OR (CI 95%) 1.01 (1.01–1.01), p-Value .001\",\"test\":\"binary logistic regression\"},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported confidence interval\",\"supporting_text\":\"Vitamin A Model 4 OR (CI 95%) 1.01 (1.01–1.01)\",\"method\":\"logistic regression\"},\"comparison_type\":\"continuous dietary intake\",\"comparison_direction\":\"per_unit_increase\",\"comparison_group\":null,\"reference_group\":null,\"unit\":\"mcg/day\",\"scale\":\"continuous\",\"adjusted_model\":\"Model 4: adjusted for sex, age, sleep, smoking, alcohol consumption, and BMI\",\"subgroup\":null,\"stratum\":null,\"design\":\"case-control\",\"timing\":\"dietary intake assessed by 168-item FFQ during face-to-face interview\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Table 4: Logistic regression of the association between colorectal cancer and dietary intakes; Vitamin A Model 4: 1.01 (1.01–1.01), p = .001\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Unclear\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":90.0,\"grade\":\"Good\"}}]}\n```"
+}

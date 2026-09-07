@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "receipt_id": "188944449afa7cdc4015cc70749b84af01d268e3618f5eca25587be4773fbd0f",
+  "requested_at": "2026-09-03T21:28:26.823074-04:00",
+  "received_at": "2026-09-03T21:29:10.133176-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "b5e4c81bf03d7f05ad8419fcf0ba4da6b954ad9730eedda0028b9d880a2770a1",
+  "dispatch_work_unit_key": "179842bf9fffc823d9cb5c4db92b505d9c63fbba89e07722d451fc665ba7c0dd",
+  "attempt": 1,
+  "context_ids": [
+    "39544331|Calcium|Colorectal cancer",
+    "39544331|Iron|Colorectal cancer",
+    "39544331|Vitamin D|Colorectal cancer"
+  ],
+  "exposure_weights": {
+    "Calcium": 1,
+    "Iron": 1,
+    "Vitamin D": 1
+  },
+  "input_digest": "0e8f06ff6416e1cd6e9fdbfaabb057c065f602c8ced3d0a0eade43deffa08caa",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 11585,
+    "cached_input_tokens": 0,
+    "output_tokens": 7489,
+    "reasoning_tokens": 5477
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.0367725",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: comparison_group, reference_group",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "340c31b1-6eac-43d8-92c2-59a79d98542f",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.0367725"
+  },
+  "output_sha256": "d80577f883504b86a127bc4fa16a96bc75f61baa98c6b59b06ff49f486d0feb2",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"39544331|Calcium|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Hospital-based case-control study reporting adjusted odds ratio and 95% confidence interval for serum calcium and colorectal cancer risk.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"54d4cfe6420d846b256851c319677ff9f0dd04339999c78faac5cd539956dce4\",\"extraction\":{\"effect_size\":1.497,\"effect_type\":\"OR\",\"ci_lower\":1.041,\"ci_upper\":2.153,\"p_value\":0.029,\"p_value_provenance\":{\"exact\":true,\"two_sided\":false,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"logistic regression p-value\",\"supporting_text\":\"Calcium P value = 0.029\",\"test\":\"Wald test\"},\"ci_provenance\":{\"level\":\"95%\",\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"confidence interval\",\"supporting_text\":\"Calcium Exp (B) = 1.497, 95% CI = 1.041 - 2.153\",\"method\":\"Wald\"},\"total_n\":1300,\"cases\":650,\"comparison_type\":\"continuous\",\"comparison_direction\":\"per_unit_increase\",\"comparison_group\":null,\"reference_group\":null,\"unit\":\"mg/dL\",\"scale\":\"continuous\",\"adjusted_model\":\"multivariate stepwise logistic regression including intestinal inflammation, nausea/vomiting, stomach pain, nargileh/hookah use, uric acids, bilirubin, cigarette smoke, processed foods, vitamin D deficiency, and ferritin\",\"subgroup\":null,\"stratum\":null,\"design\":\"case-control\",\"timing\":\"retrospective\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"human_biospecimen\",\"needs_inversion\":false,\"supporting_text\":\"Table 4: Calcium Regression coefficients = 0.404, SE = 0.185, Wald value = 4.746, P value = 0.029, Exp (B) = 1.497, 95% CI = 1.041 - 2.153.\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"No\",\"q2\":\"No\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Unclear\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":70.0,\"grade\":\"Moderate\"}},{\"context_id\":\"39544331|Iron|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Hospital-based case-control study reporting multivariable odds ratio and 95% confidence interval for serum ferritin (iron biomarker) and colorectal cancer risk.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"e59006e01a961f4f5ee37659a328bb627d333819e2bd465d869e53cd358d6250\",\"extraction\":{\"effect_size\":1.015,\"effect_type\":\"OR\",\"ci_lower\":1.006,\"ci_upper\":1.024,\"p_value\":0.001,\"p_value_provenance\":{\"exact\":true,\"two_sided\":false,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"logistic regression p-value\",\"supporting_text\":\"Ferritin P value = 0.001\",\"test\":\"Wald test\"},\"ci_provenance\":{\"level\":\"95%\",\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"confidence interval\",\"supporting_text\":\"Ferritin Exp (B) = 1.015, 95% CI = 1.006 - 1.024\",\"method\":\"Wald\"},\"total_n\":1300,\"cases\":650,\"comparison_type\":\"continuous\",\"comparison_direction\":\"per_unit_increase\",\"comparison_group\":null,\"reference_group\":null,\"unit\":\"µg/L\",\"scale\":\"continuous\",\"adjusted_model\":\"multivariate stepwise logistic regression including intestinal inflammation, nausea/vomiting, stomach pain, nargileh/hookah use, uric acids, bilirubin, cigarette smoke, processed foods, calcium, and vitamin D deficiency\",\"subgroup\":null,\"stratum\":null,\"design\":\"case-control\",\"timing\":\"retrospective\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"human_biospecimen\",\"needs_inversion\":false,\"supporting_text\":\"Table 4: Ferritin Regression coefficients = 0.150, SE = 0.050, Wald value = 10.423, P value = 0.001, Exp (B) = 1.015, 95% CI = 1.006 - 1.024.\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"No\",\"q2\":\"No\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Unclear\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":70.0,\"grade\":\"Moderate\"}},{\"context_id\":\"39544331|Vitamin D|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Hospital-based case-control study reporting multivariable odds ratio and 95% confidence interval for serum vitamin D deficiency status and colorectal cancer risk.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"e59006e01a961f4f5ee37659a328bb627d333819e2bd465d869e53cd358d6250\",\"extraction\":{\"effect_size\":1.083,\"effect_type\":\"OR\",\"ci_lower\":1.058,\"ci_upper\":1.109,\"p_value\":0.001,\"p_value_provenance\":{\"exact\":true,\"two_sided\":false,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"logistic regression p-value\",\"supporting_text\":\"Vitamin D deficiency P value = 0.001\",\"test\":\"Wald test\"},\"ci_provenance\":{\"level\":\"95%\",\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"confidence interval\",\"supporting_text\":\"Vitamin D deficiency Exp (B) = 1.083, 95% CI = 1.058 - 1,109\",\"method\":\"Wald\"},\"total_n\":1300,\"cases\":650,\"comparison_type\":\"continuous\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"vitamin D deficiency\",\"reference_group\":\"normal vitamin D\",\"unit\":\"mmol/L\",\"scale\":\"continuous\",\"adjusted_model\":\"multivariate stepwise logistic regression including intestinal inflammation, nausea/vomiting, stomach pain, nargileh/hookah use, uric acids, bilirubin, cigarette smoke, processed foods, calcium, and ferritin\",\"subgroup\":null,\"stratum\":null,\"design\":\"case-control\",\"timing\":\"retrospective\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"human_biospecimen\",\"needs_inversion\":true,\"supporting_text\":\"Table 4: Vitamin D deficiency Regression coefficients = 0.080, SE = 0.012, Wald value = 45.177, P value = 0.001, Exp (B) = 1.083, 95% CI = 1.058 - 1,109.\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"No\",\"q2\":\"No\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Unclear\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":70.0,\"grade\":\"Moderate\"}}]}\n```"
+}

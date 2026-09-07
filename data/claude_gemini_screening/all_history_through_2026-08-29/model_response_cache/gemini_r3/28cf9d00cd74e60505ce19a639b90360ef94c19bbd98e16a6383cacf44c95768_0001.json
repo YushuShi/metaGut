@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "782326ae4697bb8ed6c3161438f2188134cf9302096b259f998dff4fbfca4d2c",
+  "requested_at": "2026-09-03T21:21:27.598290-04:00",
+  "received_at": "2026-09-03T21:21:41.644615-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "28cf9d00cd74e60505ce19a639b90360ef94c19bbd98e16a6383cacf44c95768",
+  "dispatch_work_unit_key": "72f9fe528459e30be5580c1202948cb298f4db77eba20d022f52c483b77dee63",
+  "attempt": 1,
+  "context_ids": [
+    "38278865|Alcohol|Colorectal cancer",
+    "38278865|Whole-grain intake|Colorectal cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1,
+    "Whole-grain intake": 1
+  },
+  "input_digest": "efc9f331f081ecf2b40a94bc7c1d0f396173f7af06702f5a1786c7f9e7014c12",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 17942,
+    "cached_input_tokens": 0,
+    "output_tokens": 2584,
+    "reasoning_tokens": 1375
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.0231465",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: reference_group",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "ee29e522-d2c4-4315-bd3d-2c178c465d51",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.0231465"
+  },
+  "output_sha256": "73d62952a913c511faae93273f8f086739708a539a2027cc4496d00477e8b56e",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"38278865|Alcohol|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Eligible prospective nested case-control study providing fully adjusted odds ratios for total alcohol intake and colorectal cancer risk.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"1df8080a30cf60c814e23dd70eda5d62a051e24cf99054fe6fe8177c554cff75\",\"extraction\":{\"effect_size\":1.04,\"effect_type\":\"OR\",\"ci_lower\":0.94,\"ci_upper\":1.16,\"p_value\":0.43,\"p_value_provenance\":{\"exact\":true,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"Total alcohol OR (95% CI) 1.04 (0.94–1.16), P = 0.43\",\"test\":\"conditional logistic regression\"},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"95% CI 0.94–1.16\",\"method\":\"reported\"},\"total_n\":1532,\"cases\":766,\"comparison_type\":\"continuous\",\"comparison_direction\":\"per_unit_increase\",\"comparison_group\":\"per 1 SD increase\",\"reference_group\":null,\"unit\":\"1 SD (g/day)\",\"scale\":\"continuous\",\"adjusted_model\":\"adjusted for BMI, smoking, physical activity, education, and total energy intake\",\"subgroup\":null,\"stratum\":null,\"design\":\"nested case-control\",\"timing\":\"prospective\",\"continent\":\"Europe\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Total alcohol OR 1.04 (95% CI 0.94–1.16), P = 0.43 per 1 standard deviation increase in g/day.\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"38278865|Whole-grain intake|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Eligible prospective nested case-control study reporting multivariable-adjusted odds ratios for wholegrain intake and colorectal cancer risk.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"1df8080a30cf60c814e23dd70eda5d62a051e24cf99054fe6fe8177c554cff75\",\"extraction\":{\"effect_size\":0.93,\"effect_type\":\"OR\",\"ci_lower\":0.83,\"ci_upper\":1.04,\"p_value\":0.22,\"p_value_provenance\":{\"exact\":true,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"Wholegrain OR (95% CI) 0.93 (0.83–1.04), P = 0.22\",\"test\":\"conditional logistic regression\"},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"95% CI 0.83–1.04\",\"method\":\"reported\"},\"total_n\":1532,\"cases\":766,\"comparison_type\":\"continuous\",\"comparison_direction\":\"per_unit_increase\",\"comparison_group\":\"per 1 SD increase\",\"reference_group\":null,\"unit\":\"1 SD (g/day)\",\"scale\":\"continuous\",\"adjusted_model\":\"adjusted for BMI, smoking, physical activity, education, total energy intake, and alcohol\",\"subgroup\":null,\"stratum\":null,\"design\":\"nested case-control\",\"timing\":\"prospective\",\"continent\":\"Europe\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Wholegrain OR 0.93 (95% CI 0.83–1.04), P = 0.22 per 1 standard deviation increase in g/day.\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

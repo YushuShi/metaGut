@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "receipt_id": "f0d558b014903e03563f4391e8a66f5cab0dc79de243ee6a2e4f7baff316d3bd",
+  "requested_at": "2026-09-03T21:17:10.558452-04:00",
+  "received_at": "2026-09-03T21:17:21.553478-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "1aab1c8ef7c5e6ab1fcc7c202389e4dea83da51cc86530ce16b5de13350ccad4",
+  "dispatch_work_unit_key": "4fbcab5c96f4b065604fb34d6a53552e8849b73baf7500df26069c1813ce5e19",
+  "attempt": 1,
+  "context_ids": [
+    "37127344|Alcohol|Stomach cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1
+  },
+  "input_digest": "f9699c2e6da727f6aa0a0dd104f268b4deb6c42cbef582d9e1593d8e3c1cd941",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 7726,
+    "cached_input_tokens": 0,
+    "output_tokens": 1541,
+    "reasoning_tokens": 1384
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.01157325",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "3b1941bc-3d02-4961-be81-ed228a9d3ec3",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.01157325"
+  },
+  "output_sha256": "e7ac3b1dab1cd454c38cf86573a4d7f8fa61199a4bcba7d595a6a3a756aa8c7d",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"37127344|Alcohol|Stomach cancer\",\"status\":\"EXCLUDE\",\"exclusion_code\":\"S2-NO-TARGET-ESTIMATE\",\"reason\":\"The full text does not report usable quantitative risk estimates or confidence intervals for alcohol consumption and gastric cancer incidence.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"9761b6233c7c6af5705b2363027f21d8dbc2509af8c6a1cf10b29cb66bb59a00\",\"extraction\":null,\"jbi\":null}]}\n```",
+  "validated_results": [
+    {
+      "context_id": "37127344|Alcohol|Stomach cancer",
+      "pmid": "37127344",
+      "pmcid": "PMC10327681",
+      "published_date": "2023-06-30",
+      "title": "Constant Association between Low High-Density Lipoprotein Cholesterol and Gastric Cancer Regardless of Site.",
+      "authors": [
+        "Nam SY",
+        "Jeong J",
+        "Jeon SW"
+      ],
+      "journal": "Journal of obesity & metabolic syndrome",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/37127344/",
+      "exposure": "Alcohol",
+      "cancer": "Stomach cancer",
+      "outcome": "Incidence",
+      "catalog_source": "current",
+      "direct_search_context": true,
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "first_screen_reason": "The study reports alcohol drinking as an epidemiologic factor associated with gastric cancer occurrence.",
+      "eligibility": "INCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "The full text does not report usable quantitative risk estimates or confidence intervals for alcohol consumption and gastric cancer incidence. This decision applies to Alcohol and incident Stomach cancer.",
+      "is_mendelian_randomization": false,
+      "abstract_sufficient_for_meta": false,
+      "abstract_sufficient_before_wald": false,
+      "exposure_classification_ambiguous": true,
+      "wald_confidence_interval_added_after_second_screen": false,
+      "wald_p_value_added_after_second_screen": false,
+      "missing_quantitative_fields": [
+        "ci_lower",
+        "ci_upper",
+        "effect_size",
+        "p_value"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": null,
+      "jbi": null,
+      "metagut_gate_before_parallel_policy": false,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "full_text_status": "EXCLUDE",
+      "final_status": "EXCLUDE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "9761b6233c7c6af5705b2363027f21d8dbc2509af8c6a1cf10b29cb66bb59a00",
+      "r3_estimate_source": null,
+      "full_text_characters_reviewed": 19434,
+      "pmc_source_status": "verified_full_text",
+      "pmc_source_sha256": "ae7afc988f3cdd18aa158e53a8b1bb9ea58700668b5546ae95c4fd228315c013",
+      "source_identifier": "PMC10327681",
+      "pmc_source_format": "jats_xml",
+      "pmc_source_receipt_digest": "5a9e771fa0a21d1c39666bf3eeb34134004ce9ef059d4655dfe062275b1524bc",
+      "pmc_source_raw_sha256": "ac81f02575bc476011e2dfbe2bf619ab22cddade554516c78cba34bb6d86bc43",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "28be9d30f63b79fe1b69ad19cd42ca47542016f00be8d755cbd1196f9d1c6d80"
+    }
+  ]
+}

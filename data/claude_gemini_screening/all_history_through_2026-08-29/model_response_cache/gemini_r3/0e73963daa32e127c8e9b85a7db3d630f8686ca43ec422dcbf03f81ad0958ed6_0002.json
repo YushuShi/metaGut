@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "945006d35e1b1b3c902fe8e5523d9d544a5b87695ff49dadf5124d061f472b48",
+  "requested_at": "2026-09-03T23:11:52.277051-04:00",
+  "received_at": "2026-09-03T23:12:09.514519-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "0e73963daa32e127c8e9b85a7db3d630f8686ca43ec422dcbf03f81ad0958ed6",
+  "dispatch_work_unit_key": "81ff709c60245be0a5598bc24a7f32a7316fb9e15dc9c4ca44ea20baf11c793e",
+  "attempt": 2,
+  "context_ids": [
+    "36249109|Dairy|Stomach cancer",
+    "36249109|Processed meat intake|Stomach cancer"
+  ],
+  "exposure_weights": {
+    "Dairy": 1,
+    "Processed meat intake": 1
+  },
+  "input_digest": "4a9e819dad1bf22a1d43113b20f8c0bb1760594309f4f4c8ab9b4cb8650d6040",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 8020,
+    "cached_input_tokens": 0,
+    "output_tokens": 2859,
+    "reasoning_tokens": 1717
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.01673625",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: total_n",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "216e9bf2-25af-4342-9988-bf477a1ba4ba",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.01673625"
+  },
+  "output_sha256": "5a937011318aeff9489f92bb4f0d48c7a052f13d2610f68fb0284bb00d33b61c",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"36249109|Dairy|Stomach cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Population-based case-control study reporting adjusted odds ratio and 95% confidence interval for dairy products and gastric adenocarcinoma incidence.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"3c9adf8ce879c9580ce858f2083b50cd5e6eb9cf0b2c8612311c274401199926\",\"extraction\":{\"effect_size\":2.5,\"effect_type\":\"OR\",\"ci_lower\":1.4,\"ci_upper\":4.3,\"p_value\":null,\"total_n\":258,\"cases\":121,\"p_value_provenance\":{\"exact\":false,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"P <0.001\",\"test\":\"logistic regression\"},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"2.5 (1.4, 4.3)\",\"method\":\"unconditional logistic regression\"},\"comparison_type\":\"quartiles of consumption\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"highest quartile of dairy product intake\",\"reference_group\":\"lowest quartile of dairy product intake\",\"unit\":null,\"scale\":null,\"adjusted_model\":\"adjusted for age, gender, and total calorie intake\",\"subgroup\":null,\"stratum\":null,\"design\":\"population-based case-control\",\"timing\":\"dietary intake assessed for 1 year before onset of symptoms/interview\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Dairy products: Odds ratio (95% confidence interval) 2.5 (1.4, 4.3), P <0.001\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"No\",\"q2\":\"No\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":80.0,\"grade\":\"Good\"}},{\"context_id\":\"36249109|Processed meat intake|Stomach cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Population-based case-control study reporting adjusted odds ratio and 95% confidence interval for processed meat intake and gastric adenocarcinoma incidence.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"9c7230bad738aa915ffe104ed47ca292a73439de53ff15c8b4dba9c2167c61f4\",\"extraction\":{\"effect_size\":3.1,\"effect_type\":\"OR\",\"ci_lower\":1.7,\"ci_upper\":5.5,\"p_value\":0.003,\"p_value_provenance\":{\"exact\":true,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"P =0.003\",\"test\":\"logistic regression\"},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"3.1 (1.7, 5.5)\",\"method\":\"unconditional logistic regression\"},\"comparison_type\":\"quartiles of consumption\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"highest quartile of processed meat consumption\",\"reference_group\":\"lowest quartile of processed meat consumption\",\"unit\":null,\"scale\":null,\"adjusted_model\":\"adjusted for age, gender, and total calorie intake\",\"subgroup\":null,\"stratum\":null,\"design\":\"population-based case-control\",\"timing\":\"dietary intake assessed for 1 year before onset of symptoms/interview\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Processed meats: Odds ratio (95% confidence interval) 3.1 (1.7, 5.5), P =0.003\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"No\",\"q2\":\"No\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":80.0,\"grade\":\"Good\"}}]}\n```"
+}

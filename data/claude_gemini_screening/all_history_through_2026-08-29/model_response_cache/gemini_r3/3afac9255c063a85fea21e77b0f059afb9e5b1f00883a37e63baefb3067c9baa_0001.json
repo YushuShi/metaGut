@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "735f1b6fec689e3ab7dd958bee716fa5f34145fd7e99eeba9b3e2dd9c3bd8293",
+  "requested_at": "2026-09-03T22:49:13.964799-04:00",
+  "received_at": "2026-09-03T22:49:33.436432-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "3afac9255c063a85fea21e77b0f059afb9e5b1f00883a37e63baefb3067c9baa",
+  "dispatch_work_unit_key": "3264bcd536d4a28c92a3215b7950907290cc389886537aace0b0c637e80daa21",
+  "attempt": 1,
+  "context_ids": [
+    "32565782|Processed meat intake|Stomach cancer",
+    "32565782|Red meat|Stomach cancer"
+  ],
+  "exposure_weights": {
+    "Processed meat intake": 1,
+    "Red meat": 1
+  },
+  "input_digest": "feedcff75925d98b733ba29f671f387f9f3418a08823913ebd93713db11f6084",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 9068,
+    "cached_input_tokens": 0,
+    "output_tokens": 2589,
+    "reasoning_tokens": 1417
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.01650975",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: total_n",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "bb6e35df-9457-4f1c-aab1-fe463fd3bcbf",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.01650975"
+  },
+  "output_sha256": "6d8ad838e37be3fe296a6a205c8b64d97bf0a917b7e75a59c0f025f5e4b8f317",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"32565782|Processed meat intake|Stomach cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Hospital-based matched case-control study providing multivariable-adjusted odds ratio for high vs moderate/low processed meat consumption in relation to gastric cancer incidence.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"f86c6694ddb32b68a13d27cc193b393fc385930277f03a8d7b4276fa17558fa6\",\"extraction\":{\"effect_size\":3.99,\"effect_type\":\"OR\",\"ci_lower\":0.9,\"ci_upper\":17.66,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":false,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"adjusted odds ratio interval\",\"supporting_text\":\"respondents who had a high consumption of processed meat compared to moderate/low consumption (AOR = 3.99, 95% CI: 0.90-17.66)\",\"method\":null},\"comparison_type\":\"categorical high vs moderate/low intake\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"high consumption of processed meat\",\"reference_group\":\"moderate/low consumption of processed meat\",\"unit\":null,\"scale\":\"ratio\",\"adjusted_model\":\"multivariable conditional logistic regression (backward stepwise)\",\"subgroup\":null,\"stratum\":null,\"design\":\"matched case-control\",\"timing\":\"retrospective dietary recall using semi-quantitative food frequency questionnaire\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"After adjusting the confounding factors in the multivariable conditional logistic regression model (Table 2), respondents who had a high consumption of processed meat compared to moderate/low consumption (AOR = 3.99, 95% CI: 0.90-17.66)... were more likely to risk of gastric cancer.\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"32565782|Red meat|Stomach cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Hospital-based matched case-control study reporting crude odds ratio from bivariate conditional logistic regression for high vs moderate/low red meat consumption and incident gastric cancer.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"edc897fbf165d6389b37fd47d83233382fe5ae891581eb5873e51ca2e4d50231\",\"extraction\":{\"effect_size\":4.8,\"effect_type\":\"OR\",\"ci_lower\":2.41,\"ci_upper\":9.58,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":false,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"crude odds ratio interval\",\"supporting_text\":\"consumption of high amounts of red meat compared to moderate/low amounts of red meat (COR = 4.80, 95% CI: 2.41-9.58)\",\"method\":null},\"comparison_type\":\"categorical high vs moderate/low intake\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"consumption of high amounts of red meat\",\"reference_group\":\"moderate/low amounts of red meat\",\"unit\":null,\"scale\":\"ratio\",\"adjusted_model\":\"bivariate conditional logistic regression (unadjusted)\",\"subgroup\":null,\"stratum\":null,\"design\":\"matched case-control\",\"timing\":\"retrospective dietary recall using semi-quantitative food frequency questionnaire\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"In the bivariate conditional logistic regression model, several factors were more likely to have higher odds of suffering from gastric cancer: ... consumption of high amounts of red meat compared to moderate/low amounts of red meat (COR = 4.80, 95% CI: 2.41-9.58)\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

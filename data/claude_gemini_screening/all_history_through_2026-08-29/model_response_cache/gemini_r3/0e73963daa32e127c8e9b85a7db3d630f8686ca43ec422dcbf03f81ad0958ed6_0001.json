@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "12e1c37cb94efc8b840db2d304e433c65817493ebf07e0ddb3e32989d1923f4e",
+  "requested_at": "2026-09-03T23:11:32.941987-04:00",
+  "received_at": "2026-09-03T23:11:51.695972-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "0e73963daa32e127c8e9b85a7db3d630f8686ca43ec422dcbf03f81ad0958ed6",
+  "dispatch_work_unit_key": "81ff709c60245be0a5598bc24a7f32a7316fb9e15dc9c4ca44ea20baf11c793e",
+  "attempt": 1,
+  "context_ids": [
+    "36249109|Dairy|Stomach cancer",
+    "36249109|Processed meat intake|Stomach cancer"
+  ],
+  "exposure_weights": {
+    "Dairy": 1,
+    "Processed meat intake": 1
+  },
+  "input_digest": "feb50f68bf618e2127f382ed53403813696a33133074e26a6c649ee81668f89a",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 7987,
+    "cached_input_tokens": 0,
+    "output_tokens": 3860,
+    "reasoning_tokens": 2148
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.02046525",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "p_value must be a finite number or null",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "a2a087fa-6fb8-4ceb-b4cb-809e85715ae7",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.02046525"
+  },
+  "output_sha256": "c1a3e2bc84290a18d27ec825a9f0522c7edf7e4c775eeba1a8177535ea5dbc18",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"36249109|Dairy|Stomach cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Population-based case-control study providing fully adjusted odds ratio and 95% confidence interval for dairy products and gastric adenocarcinoma risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"3c9adf8ce879c9580ce858f2083b50cd5e6eb9cf0b2c8612311c274401199926\",\n      \"extraction\": {\n        \"effect_size\": 2.5,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 1.4,\n        \"ci_upper\": 4.3,\n        \"p_value\": \"<0.001\",\n        \"p_value_provenance\": {\n          \"exact\": false,\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"p_value\",\n          \"supporting_text\": \"Dairy products 2.5 (1.4, 4.3) P <0.001\",\n          \"test\": \"unconditional logistic regression\"\n        },\n        \"ci_provenance\": {\n          \"level\": 95,\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"ci\",\n          \"supporting_text\": \"Odds ratio (95% confidence interval) 2.5 (1.4, 4.3)\",\n          \"method\": \"unconditional logistic regression\"\n        },\n        \"total_n\": 258,\n        \"cases\": 121,\n        \"comparison_type\": \"quartiles of consumption\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"highest quartile of dairy products consumption\",\n        \"reference_group\": \"lowest quartile\",\n        \"unit\": null,\n        \"scale\": null,\n        \"adjusted_model\": \"age, gender, and total calorie intake\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"design\": \"population-based case-control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"Asia\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"Table 2: Dairy products OR = 2.5 (95% CI 1.4, 4.3), P <0.001.\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"No\",\n          \"q2\": \"No\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 80.0,\n        \"grade\": \"Good\"\n      }\n    },\n    {\n      \"context_id\": \"36249109|Processed meat intake|Stomach cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Population-based case-control study providing fully adjusted odds ratio and 95% confidence interval for processed meats and gastric adenocarcinoma risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"9c7230bad738aa915ffe104ed47ca292a73439de53ff15c8b4dba9c2167c61f4\",\n      \"extraction\": {\n        \"effect_size\": 3.1,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 1.7,\n        \"ci_upper\": 5.5,\n        \"p_value\": 0.003,\n        \"p_value_provenance\": {\n          \"exact\": true,\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"p_value\",\n          \"supporting_text\": \"Processed meats 3.1 (1.7, 5.5) P =0.003\",\n          \"test\": \"unconditional logistic regression\"\n        },\n        \"ci_provenance\": {\n          \"level\": 95,\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"ci\",\n          \"supporting_text\": \"Odds ratio (95% confidence interval) 3.1 (1.7, 5.5)\",\n          \"method\": \"unconditional logistic regression\"\n        },\n        \"total_n\": 258,\n        \"cases\": 121,\n        \"comparison_type\": \"quartiles of consumption\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"highest quartile of processed meats consumption\",\n        \"reference_group\": \"lowest quartile\",\n        \"unit\": null,\n        \"scale\": null,\n        \"adjusted_model\": \"age, gender, and total calorie intake\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"design\": \"population-based case-control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"Asia\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"Table 2: Processed meats OR = 3.1 (95% CI 1.7, 5.5), P =0.003.\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"No\",\n          \"q2\": \"No\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 80.0,\n        \"grade\": \"Good\"\n      }\n    }\n  ]\n}\n```"
+}

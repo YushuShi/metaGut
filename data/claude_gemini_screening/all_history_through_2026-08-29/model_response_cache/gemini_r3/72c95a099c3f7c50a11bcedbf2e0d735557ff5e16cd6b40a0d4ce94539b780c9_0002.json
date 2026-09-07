@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "receipt_id": "54cedd0809ecb206e1f7d4ccecf8a6b9774345b4074b3589a56c24474d85bffd",
+  "requested_at": "2026-09-03T22:37:49.787228-04:00",
+  "received_at": "2026-09-03T22:38:10.764190-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "72c95a099c3f7c50a11bcedbf2e0d735557ff5e16cd6b40a0d4ce94539b780c9",
+  "dispatch_work_unit_key": "efe3815b172b1258294fe232b3e50cd23f7bf2fe20eb4f43ebeb38b8ccbd4b51",
+  "attempt": 2,
+  "context_ids": [
+    "30320007|Alcohol|Colorectal cancer",
+    "30320007|Garlic|Colorectal cancer",
+    "30320007|Red meat|Colorectal cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1,
+    "Garlic": 1,
+    "Red meat": 1
+  },
+  "input_digest": "1b650eeb140276e84df1a90a7524abd4e4b57a6b209f58b95c91af4220c619dd",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 10196,
+    "cached_input_tokens": 0,
+    "output_tokens": 3655,
+    "reasoning_tokens": 1750
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.02135325",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: total_n",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "0c43b85e-2c1a-403b-8d05-f468431e9764",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.02135325"
+  },
+  "output_sha256": "6162b2553582afdc4f6ff8f5b6de640812935aee80c5f0dd87bfcf631f608ddf",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"30320007|Alcohol|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Eligible case-control study with multivariate-adjusted odds ratio for alcohol abuse and colorectal cancer incidence.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"e59006e01a961f4f5ee37659a328bb627d333819e2bd465d869e53cd358d6250\",\"extraction\":{\"effect_size\":2.39,\"effect_type\":\"OR\",\"ci_lower\":1.128,\"ci_upper\":5.062,\"p_value\":0.01,\"p_value_provenance\":{\"exact\":true,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"Alcohol abuse OR 2.390 95% CI 1.128∼5.062 P-value 0.010\",\"test\":\"conditional logistic regression\"},\"ci_provenance\":{\"level\":0.95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"Alcohol abuse OR 2.390 95% CI 1.128∼5.062\",\"method\":\"multivariate conditional logistic regression\"},\"comparison_type\":\"binary\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"alcohol abuse\",\"reference_group\":\"no alcohol abuse\",\"unit\":null,\"scale\":null,\"adjusted_model\":\"multivariate conditional logistic regression adjusting for BMI, pork meat, fried food, barbecued meat, fresh vegetables, garlic, psychosis, factory pollution, depression, and physical exercise\",\"subgroup\":null,\"stratum\":null,\"design\":\"case_control\",\"timing\":\"retrospective\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Multivariate logistic regression analysis of risk factors: Alcohol abuse OR 2.390 (95% CI 1.128-5.062), P = 0.010.\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"30320007|Garlic|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Eligible case-control study with multivariate-adjusted odds ratio for frequency of garlic consumption and colorectal cancer incidence.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"85e0f98deb83fc6c8635eddfdb3c0395ff91e9c15ee9a4abffce1b2a33fc1d87\",\"extraction\":{\"effect_size\":0.499,\"effect_type\":\"OR\",\"ci_lower\":0.341,\"ci_upper\":0.732,\"p_value\":0.001,\"p_value_provenance\":{\"exact\":false,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"Frequencies of garlic consumption OR 0.499 95% CI 0.341∼0.732 P-value <0.001\",\"test\":\"conditional logistic regression\"},\"ci_provenance\":{\"level\":0.95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"Frequencies of garlic consumption OR 0.499 95% CI 0.341∼0.732\",\"method\":\"multivariate conditional logistic regression\"},\"comparison_type\":\"consumption frequency category\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"higher garlic consumption frequency\",\"reference_group\":\"lower garlic consumption frequency\",\"unit\":null,\"scale\":null,\"adjusted_model\":\"multivariate conditional logistic regression adjusting for BMI, pork meat, fried food, barbecued meat, fresh vegetables, alcohol abuse, psychosis, factory pollution, depression, and physical exercise\",\"subgroup\":null,\"stratum\":null,\"design\":\"case_control\",\"timing\":\"retrospective\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Multivariate logistic regression analysis of risk factors: Frequencies of garlic consumption OR 0.499 (95% CI 0.341-0.732), P < 0.001.\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"30320007|Red meat|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Eligible case-control study with multivariate-adjusted odds ratio for frequency of pork meat consumption and colorectal cancer incidence.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"e59006e01a961f4f5ee37659a328bb627d333819e2bd465d869e53cd358d6250\",\"extraction\":{\"effect_size\":1.587,\"effect_type\":\"OR\",\"ci_lower\":1.044,\"ci_upper\":2.414,\"p_value\":0.035,\"p_value_provenance\":{\"exact\":true,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"Frequencies of pork meat consumption OR 1.587 95% CI 1.044∼2.414 P-value 0.035\",\"test\":\"conditional logistic regression\"},\"ci_provenance\":{\"level\":0.95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"Frequencies of pork meat consumption OR 1.587 95% CI 1.044∼2.414\",\"method\":\"multivariate conditional logistic regression\"},\"comparison_type\":\"consumption frequency category\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"higher pork consumption frequency\",\"reference_group\":\"lower pork consumption frequency\",\"unit\":null,\"scale\":null,\"adjusted_model\":\"multivariate conditional logistic regression adjusting for BMI, fried food, barbecued meat, fresh vegetables, garlic, alcohol abuse, psychosis, factory pollution, depression, and physical exercise\",\"subgroup\":null,\"stratum\":null,\"design\":\"case_control\",\"timing\":\"retrospective\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Multivariate logistic regression analysis of risk factors: Frequencies of pork meat consumption OR 1.587 (95% CI 1.044-2.414), P = 0.035.\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

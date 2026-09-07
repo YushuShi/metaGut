@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "receipt_id": "9291fabb31ba5b22effe343ad9c9f0568dc213395c77a9406ff074fd0ea69560",
+  "requested_at": "2026-09-03T21:29:46.012151-04:00",
+  "received_at": "2026-09-03T21:30:01.508217-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "1730a0c713d0f3958adb83b955349eb1973d57bd736c28a6fc35e5e47dbbebd7",
+  "dispatch_work_unit_key": "e6dd02e7cabf1e362b569f199a1ed9e20bd1b6b3cd1548331a9da838054bde7c",
+  "attempt": 1,
+  "context_ids": [
+    "39766051|Dairy|Esophagus cancer",
+    "39766051|Dairy|Stomach cancer"
+  ],
+  "exposure_weights": {
+    "Dairy": 2
+  },
+  "input_digest": "dac3671228856fb0efc4a83b222d974c0384cee65fd261cd7b640784cdb29d3f",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 8638,
+    "cached_input_tokens": 0,
+    "output_tokens": 2682,
+    "reasoning_tokens": 1599
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.016536000000000002",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "effect_type is not a supported ratio effect",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "feb62b83-06b4-427d-9b6a-b93522d52550",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.016536000000000002"
+  },
+  "output_sha256": "aed5ec8b6833df42d8b5c1c9644b8e84be36eada9ebb107b064568a775928067",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"39766051|Dairy|Esophagus cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Hospital-based case-control study reporting adjusted relative risk ratios for total dairy consumption and incident esophageal cancer.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"e59006e01a961f4f5ee37659a328bb627d333819e2bd465d869e53cd358d6250\",\n      \"extraction\": {\n        \"effect_size\": 0.59,\n        \"effect_type\": \"RRR\",\n        \"ci_lower\": 0.37,\n        \"ci_upper\": 0.96,\n        \"p_value\": null,\n        \"p_value_provenance\": null,\n        \"ci_provenance\": {\n          \"level\": \"95%\",\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"reported\",\n          \"supporting_text\": \"moderate consumption (T2) of total dairy products was associated with a 41% lower risk of esophageal cancer (relative risk ratio (RRR) = 0.59, 95% confidence interval (95%CI) (0.37–0.96; p-trend = 0.081)) (Table 3).\",\n          \"method\": \"reported\"\n        },\n        \"total_n\": 654,\n        \"cases\": 199,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"T2 (moderate consumption)\",\n        \"reference_group\": \"T1 (lowest consumption)\",\n        \"unit\": \"g/day\",\n        \"scale\": \"tertiles\",\n        \"adjusted_model\": \"age, sex, province, educational level, smoking, alcohol consumption, daily energy intake, and daily fruit and vegetable consumption\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"design\": \"case-control\",\n        \"timing\": \"prediagnostic dietary assessment (5 years before hospital interview)\",\n        \"continent\": \"Europe\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"Compared to the lowest consumption group (low tertile, T1), moderate consumption (T2) of total dairy products was associated with a 41% lower risk of esophageal cancer (relative risk ratio (RRR) = 0.59, 95% confidence interval (95%CI) (0.37–0.96; p-trend = 0.081)) (Table 3).\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 100.0,\n        \"grade\": \"Good\"\n      }\n    },\n    {\n      \"context_id\": \"39766051|Dairy|Stomach cancer\",\n      \"status\": \"EXCLUDE\",\n      \"exclusion_code\": \"S2-NO-TARGET-ESTIMATE\",\n      \"reason\": \"The full text does not report a quantitative effect estimate or confidence interval for total dairy intake and stomach cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"e59006e01a961f4f5ee37659a328bb627d333819e2bd465d869e53cd358d6250\",\n      \"extraction\": null,\n      \"jbi\": null\n    }\n  ]\n}\n```"
+}

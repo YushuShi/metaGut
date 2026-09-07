@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "79cd8200171d514f844924fe12c207a491d804d6e52fe745ef1590b86e73f3a3",
+  "requested_at": "2026-09-03T22:44:23.347155-04:00",
+  "received_at": "2026-09-03T22:44:45.670270-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "cd17acfbeb0e4fe941274a1bc30211b0865d8b2a76b8f1e1c6ab2971e1302b79",
+  "dispatch_work_unit_key": "83abd7dee66482a861ceca0083b31675b628b10e8ee2b6b435ffd6f7541a2c5e",
+  "attempt": 1,
+  "context_ids": [
+    "31455673|Insoluble dietary fiber intake|Colorectal cancer",
+    "31455673|Prebiotics|Colorectal cancer"
+  ],
+  "exposure_weights": {
+    "Insoluble dietary fiber intake": 1,
+    "Prebiotics": 1
+  },
+  "input_digest": "c184b97fa4be8dad5754b7ae692dd21d006aacc0478a508b4476ed78a462e004",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 8247,
+    "cached_input_tokens": 0,
+    "output_tokens": 3782,
+    "reasoning_tokens": 2196
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.02036775",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: effect_size",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "e811fcd1-178c-4626-9b56-a8e22b13d9a2",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.02036775"
+  },
+  "output_sha256": "316e1b7dd727b286fa86693ced0d3b0e1611ef4d3c7ddb7308fe8dbfb2ada19c",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"31455673|Insoluble dietary fiber intake|Colorectal cancer\",\n      \"status\": \"ELIGIBLE_NOT_POOLABLE\",\n      \"exclusion_code\": null,\n      \"reason\": \"The full text evaluates insoluble prebiotic fiber supplement use in relation to colorectal cancer incidence but does not report a usable quantitative effect estimate or confidence interval for this outcome.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"0371ffa5bc01a9f33728de42dc43d1918584fe1b37072762b8b742b3d6f4ae05\",\n      \"extraction\": {\n        \"effect_size\": null,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": null,\n        \"ci_upper\": null,\n        \"p_value\": null,\n        \"p_value_provenance\": null,\n        \"ci_provenance\": null,\n        \"total_n\": 160195.0,\n        \"cases\": 3032.0,\n        \"comparison_type\": \"insoluble prebiotic fiber supplement use vs non-use/soluble\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"insoluble prebiotic supplement users\",\n        \"reference_group\": \"non-users\",\n        \"unit\": null,\n        \"scale\": null,\n        \"adjusted_model\": \"adjusted for study assignment, age, BMI, ethnicity and race, smoking status, alcohol intake, dietary fiber intake, total calcium and vitamin D intake, physical activity, NSES, aspirin use, family history of colorectal cancer, and history of: colonoscopy, hemoccult test, and adenoma removal\",\n        \"subgroup\": \"postmenopausal women\",\n        \"stratum\": null,\n        \"design\": \"cohort\",\n        \"timing\": \"baseline questionnaire assessment; average 15.4 years follow-up\",\n        \"continent\": \"North America\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"Prebiotic supplement fiber type (none vs. insoluble or soluble) was not associated with CRC risk.\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 100.0,\n        \"grade\": \"Good\"\n      }\n    },\n    {\n      \"context_id\": \"31455673|Prebiotics|Colorectal cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study of postmenopausal women reporting adjusted hazard ratio and 95% confidence interval for prebiotic supplement use and incident colorectal cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"4ff65828d1da4bf315106248ac8ae3e65cb2907524bd21b25e8264bae2fc6c8e\",\n      \"extraction\": {\n        \"effect_size\": 1.13,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.93,\n        \"ci_upper\": 1.39,\n        \"p_value\": null,\n        \"p_value_provenance\": null,\n        \"ci_provenance\": {\n          \"level\": 95.0,\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"reported\",\n          \"supporting_text\": \"Estimates were similar in the adjusted models (HR: 1.13; 95%CI: 0.93-1.39) ( Table 3 ).\",\n          \"method\": null\n        },\n        \"total_n\": 160195.0,\n        \"cases\": 3032.0,\n        \"comparison_type\": \"any prebiotic supplement use vs non-use\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"prebiotic supplement users\",\n        \"reference_group\": \"non-users\",\n        \"unit\": null,\n        \"scale\": null,\n        \"adjusted_model\": \"adjusted for study assignment, age, BMI, ethnicity and race, smoking status, alcohol intake, dietary fiber intake, total calcium and vitamin D intake, physical activity, NSES, aspirin use, family history of colorectal cancer, and history of: colonoscopy, hemoccult test, and adenoma removal\",\n        \"subgroup\": \"postmenopausal women\",\n        \"stratum\": null,\n        \"design\": \"cohort\",\n        \"timing\": \"baseline assessment, average 15.4 years follow-up\",\n        \"continent\": \"North America\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"Unadjusted models indicated no statistically significant association between prebiotic supplement use and CRC risk. Estimates were similar in the adjusted models (HR: 1.13; 95%CI: 0.93-1.39) ( Table 3 ).\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 100.0,\n        \"grade\": \"Good\"\n      }\n    }\n  ]\n}\n```"
+}

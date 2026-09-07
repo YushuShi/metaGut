@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "receipt_id": "e4e25ccf415c554a166c5f5ed1f964109db60a738e8040cbe02acb8262bbe1f3",
+  "requested_at": "2026-09-03T22:18:03.993136-04:00",
+  "received_at": "2026-09-03T22:18:21.559287-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "a72ced4c7fc4b1dc6b8ea521207939a49a58ecdbc4b6887face6de6220cb29f4",
+  "dispatch_work_unit_key": "77230c656efbfdcfbec773a1c65d3853f6774c734987959197386b2f1dd75c25",
+  "attempt": 1,
+  "context_ids": [
+    "25314058|Beta-carotene|Liver and intrahepatic bile duct cancer",
+    "25314058|Vitamin A|Liver and intrahepatic bile duct cancer",
+    "25314058|Vitamin E|Liver and intrahepatic bile duct cancer"
+  ],
+  "exposure_weights": {
+    "Beta-carotene": 1,
+    "Vitamin A": 1,
+    "Vitamin E": 1
+  },
+  "input_digest": "ad1b5de7f881898e8c5e226e5b2a2972bf03261ba9a7f3ec6ef07b8dac6daefa",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 10534,
+    "cached_input_tokens": 0,
+    "output_tokens": 3067,
+    "reasoning_tokens": 1306
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.019401750000000002",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: total_n",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "8a458392-3abd-46f5-ab1b-6c0bc3e7dfeb",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.019401750000000002"
+  },
+  "output_sha256": "3b4e0a2c2a942b3b3780f5a1f382a342d8909a27d0d4075aa2991218e0effa71",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"25314058|Beta-carotene|Liver and intrahepatic bile duct cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Prospective cohort study reporting multivariable-adjusted hazard ratios for serum beta-carotene and incident liver cancer.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"d6b4d0fd2c99b757b5371d5f81efe47a77c46818cef548e7f9c7abbe5c3ade59\",\"extraction\":{\"effect_size\":0.36,\"effect_type\":\"HR\",\"ci_lower\":0.22,\"ci_upper\":0.58,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"confidence interval\",\"supporting_text\":\"β-carotene: quartile 4 (Q4) vs quartile 1 (Q1) HR=0.36, 95% CI=0.22–0.58, P-trend <0.0001\",\"method\":\"multivariable Cox proportional hazard regression\"},\"comparison_type\":\"quartile comparison\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"Q4 (highest quartile)\",\"reference_group\":\"Q1 (lowest quartile)\",\"unit\":null,\"scale\":\"quartiles\",\"adjusted_model\":\"multivariable Cox regression adjusted for intervention arm, age, BMI, education, marital status, smoking duration and amount, total cholesterol, history of diabetes, coffee, alcohol, fruits, vegetables, total energy, and mutual micronutrients\",\"subgroup\":null,\"stratum\":null,\"design\":\"cohort\",\"timing\":\"prospective baseline serum, 24 years follow-up\",\"continent\":\"Europe\",\"exposure_measurement_type\":\"human_biospecimen\",\"needs_inversion\":false,\"supporting_text\":\"Serum β-carotene and retinol were inversely associated with liver cancer risk, (β-carotene: quartile 4 (Q4) vs quartile 1 (Q1) HR=0.36, 95% CI=0.22–0.58, P-trend <0.0001\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"25314058|Vitamin A|Liver and intrahepatic bile duct cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Prospective cohort study reporting multivariable-adjusted hazard ratio for serum retinol (vitamin A) and incident liver cancer.\",\"reaffirms_r2_estimate\":true,\"r2_estimate_identity_digest\":\"e96d331c3e277dcbba6e1bd1bc4dfd90e08bfe429e7aee46d7159ccdc7d470a2\",\"extraction\":{\"effect_size\":0.58,\"effect_type\":\"HR\",\"ci_lower\":0.39,\"ci_upper\":0.85,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"confidence interval\",\"supporting_text\":\"retinol: Q4 vs Q1 HR=0.58, 95% CI=0.39–0.85, P-trend=0.0009\",\"method\":\"multivariable Cox proportional hazard regression\"},\"comparison_type\":\"quartile comparison\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"highest quartile of serum retinol\",\"reference_group\":\"lowest quartile of serum retinol\",\"unit\":null,\"scale\":\"quartiles\",\"adjusted_model\":\"multivariate proportional hazards model\",\"subgroup\":\"middle-aged male smokers\",\"stratum\":null,\"design\":\"cohort\",\"timing\":\"baseline serum, 24 years follow-up\",\"continent\":\"Europe\",\"exposure_measurement_type\":\"human_biospecimen\",\"needs_inversion\":false,\"supporting_text\":\"retinol: Q4 vs Q1 HR=0.58, 95% CI=0.39–0.85, P-trend=0.0009\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"25314058|Vitamin E|Liver and intrahepatic bile duct cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Prospective cohort study reporting multivariable-adjusted hazard ratios for serum alpha-tocopherol (vitamin E) and incident liver cancer.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"c60dadfe8a3516bd4c69e7e57c8e30844648430c47a809a6dbe57fb2ef40a1d5\",\"extraction\":{\"effect_size\":1.05,\"effect_type\":\"HR\",\"ci_lower\":0.64,\"ci_upper\":1.74,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"confidence interval\",\"supporting_text\":\"However, no association was observed for serum α-tocopherol (Q4 vs Q1 HR=1.05, 95% CI=0.64–1.74, P-trend=0.77).\",\"method\":\"multivariable Cox proportional hazard regression\"},\"comparison_type\":\"quartile comparison\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"Q4 (highest quartile)\",\"reference_group\":\"Q1 (lowest quartile)\",\"unit\":null,\"scale\":\"quartiles\",\"adjusted_model\":\"multivariable Cox regression adjusted for intervention arm, age, BMI, education, marital status, smoking duration and amount, total cholesterol, history of diabetes, coffee, alcohol, fruits, vegetables, total energy, and mutual micronutrients\",\"subgroup\":null,\"stratum\":null,\"design\":\"cohort\",\"timing\":\"prospective baseline serum, 24 years follow-up\",\"continent\":\"Europe\",\"exposure_measurement_type\":\"human_biospecimen\",\"needs_inversion\":false,\"supporting_text\":\"However, no association was observed for serum α-tocopherol (Q4 vs Q1 HR=1.05, 95% CI=0.64–1.74, P-trend=0.77).\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

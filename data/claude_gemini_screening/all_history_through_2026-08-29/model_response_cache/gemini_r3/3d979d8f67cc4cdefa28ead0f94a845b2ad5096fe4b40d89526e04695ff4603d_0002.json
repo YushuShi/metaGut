@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "receipt_id": "8302ef43f164d33ceaf0a9470c96538700db64545f1ae81adb0d1930f0a6d79d",
+  "requested_at": "2026-09-03T22:40:27.978575-04:00",
+  "received_at": "2026-09-03T22:40:48.931605-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "3d979d8f67cc4cdefa28ead0f94a845b2ad5096fe4b40d89526e04695ff4603d",
+  "dispatch_work_unit_key": "9b7117e809511f224f33b544d1377996bcacb4cff6f2f7426df78702ae0ff8a3",
+  "attempt": 2,
+  "context_ids": [
+    "30572720|Calcium|Colorectal cancer",
+    "30572720|Dairy|Colorectal cancer",
+    "30572720|Vitamin D|Colorectal cancer"
+  ],
+  "exposure_weights": {
+    "Calcium": 1,
+    "Dairy": 1,
+    "Vitamin D": 1
+  },
+  "input_digest": "bff7af2e4fd81f8c3a0568190fd2b48dfc54053daecf7106d02c8d9ac17c3c23",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 10326,
+    "cached_input_tokens": 0,
+    "output_tokens": 3710,
+    "reasoning_tokens": 1973
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.021657000000000003",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "R3 changed an estimate it claimed to reaffirm",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "e67afb04-412b-420c-b687-c273827524a2",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.021657000000000003"
+  },
+  "output_sha256": "d543f9c5d2897f7637c522e374cf60381c96f1220043ef46d58ca70297aa1b7d",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"30572720|Calcium|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Prospective cohort study of older women evaluating total calcium intake and incident colorectal cancer with multivariable-adjusted hazard ratios and 95% confidence intervals.\",\"reaffirms_r2_estimate\":true,\"r2_estimate_identity_digest\":\"94539b3d183e15facaab361e601abac28117b26f001323948ce01784c312a565\",\"extraction\":{\"effect_size\":0.81,\"effect_type\":\"HR\",\"ci_lower\":0.67,\"ci_upper\":0.98,\"p_value\":null,\"total_n\":35221,\"cases\":1731,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported confidence interval\",\"supporting_text\":\"For those in the highest relative to those in the lowest quintile of intakes, total calcium was associated with a statistically significant 19% lower risk (HR, 0.81; 95% CI, 0.67–0.98; P trend 0.004).\",\"method\":null},\"comparison_type\":\"highest versus lowest intake quintile\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"highest quintile of total calcium intake\",\"reference_group\":\"lowest quintile of total calcium intake\",\"unit\":null,\"scale\":\"quintiles\",\"adjusted_model\":\"multivariable Cox proportional hazards regression\",\"subgroup\":\"overall colorectal cancer\",\"stratum\":\"women aged 55-69 years\",\"design\":\"prospective cohort\",\"timing\":\"baseline dietary assessment in 1986 with follow-up through 2012\",\"continent\":\"North America\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"For those in the highest relative to those in the lowest quintile of intakes, total calcium was associated with a statistically significant 19% lower risk (HR, 0.81; 95% CI, 0.67–0.98; P trend 0.004).\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"30572720|Dairy|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Prospective cohort study evaluating total dairy product intake and colorectal cancer risk with multivariable-adjusted hazard ratios and 95% confidence intervals.\",\"reaffirms_r2_estimate\":true,\"r2_estimate_identity_digest\":\"0dcdb006c54f15605df7e12514b558f2c9405a7bf8a6088d561e1dba6c3bf21e\",\"extraction\":{\"effect_size\":0.79,\"effect_type\":\"HR\",\"ci_lower\":0.66,\"ci_upper\":0.94,\"p_value\":null,\"total_n\":35221,\"cases\":1731,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported confidence interval\",\"supporting_text\":\"For those in the highest relative to those in the lowest intake categories, total dairy products were associated with statistically significant 21% lower risk (HR, 0.79; 95% CI, 0.66–0.94; P trend 0.01)\",\"method\":null},\"comparison_type\":\"quintile 5 vs quintile 1 of total dairy product intake\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"highest intake quintile of total dairy products\",\"reference_group\":\"lowest intake quintile of total dairy products\",\"unit\":null,\"scale\":\"quintiles\",\"adjusted_model\":\"multivariable Cox proportional hazards regression\",\"subgroup\":\"older women (overall CRC)\",\"stratum\":\"women aged 55-69 years\",\"design\":\"prospective cohort\",\"timing\":\"baseline 1986 dietary assessment, follow-up through 2012\",\"continent\":\"North America\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"For those in the highest relative to those in the lowest intake categories, total dairy products were associated with statistically significant 21% lower risk (HR, 0.79; 95% CI, 0.66–0.94; P trend 0.01)\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"30572720|Vitamin D|Colorectal cancer\",\"status\":\"ELIGIBLE_NOT_POOLABLE\",\"exclusion_code\":null,\"reason\":\"Vitamin D intake was evaluated in the cohort, but numeric effect estimates and confidence intervals for vitamin D intake quantiles are reported only in Supplemental Table 1 and not within the main text or tables.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"747f669a579df17649282cf9adaeac3cfb14bbb49d6597714da8aa0b2ab1168d\",\"extraction\":{\"effect_size\":null,\"effect_type\":null,\"ci_lower\":null,\"ci_upper\":null,\"p_value\":null,\"total_n\":35221,\"cases\":1731,\"p_value_provenance\":null,\"ci_provenance\":null,\"comparison_type\":null,\"comparison_direction\":null,\"comparison_group\":null,\"reference_group\":null,\"unit\":null,\"scale\":null,\"adjusted_model\":\"multivariable Cox proportional hazards regression\",\"subgroup\":\"older women\",\"stratum\":\"women aged 55-69 years\",\"design\":\"prospective cohort\",\"timing\":\"baseline 1986 dietary assessment, follow-up through 2012\",\"continent\":\"North America\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Also shown in Supplemental Table 1 are the estimated associations of 1) total, dietary, and supplemental vitamin D... which were also close to the null.\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

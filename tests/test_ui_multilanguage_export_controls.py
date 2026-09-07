@@ -123,7 +123,7 @@ class CanonicalSelectionTests(unittest.TestCase):
             "const renderedCheckboxes = Array.from(document.querySelectorAll('.study-checkbox'))",
             SCRIPT_JS,
         )
-        self.assertIn("filter((checkbox) => checkbox.checked)", SCRIPT_JS)
+        self.assertIn("filter((checkbox) => checkbox.checked && !checkbox.disabled)", SCRIPT_JS)
         self.assertIn("currentStudies[Number(checkbox.dataset.index)]", SCRIPT_JS)
         self.assertIn(
             "if (currentStudies.length) renderStudiesTable(selectedStudySnapshot)",

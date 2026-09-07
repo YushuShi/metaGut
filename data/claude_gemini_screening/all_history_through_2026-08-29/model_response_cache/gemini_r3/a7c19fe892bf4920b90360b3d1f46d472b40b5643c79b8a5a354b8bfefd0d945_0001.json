@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "324d3b6e4003d6fef4ce8b24bcd6fe374a52b87a4d9fb848102e57d6c8410f74",
+  "requested_at": "2026-09-03T21:50:42.547826-04:00",
+  "received_at": "2026-09-03T21:51:10.268914-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "a7c19fe892bf4920b90360b3d1f46d472b40b5643c79b8a5a354b8bfefd0d945",
+  "dispatch_work_unit_key": "b0598c56c5f8e41b7d00105e653a98bced48a437fb8b7cb82272846b76029878",
+  "attempt": 1,
+  "context_ids": [
+    "19010900|Processed meat intake|Small intestine cancer",
+    "19010900|Red meat|Small intestine cancer"
+  ],
+  "exposure_weights": {
+    "Processed meat intake": 1,
+    "Red meat": 1
+  },
+  "input_digest": "cdbc3133e68846738578d086e7172d46d1d42dc43448852ea9303078cfdd1834",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 8835,
+    "cached_input_tokens": 0,
+    "output_tokens": 4717,
+    "reasoning_tokens": 3563
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.024315",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: effect_size",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "10d1bc15-a3ad-4e8c-9e7b-71dc14619ddf",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.024315"
+  },
+  "output_sha256": "54515e5480c4c00d4b0631a10728325f1d5cb84a8ce1397294d6753e61f008b5",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"19010900|Processed meat intake|Small intestine cancer\",\"status\":\"ELIGIBLE_NOT_POOLABLE\",\"exclusion_code\":null,\"reason\":\"Prospective cohort evaluating processed meat intake and small intestinal cancer risk, but numerical hazard ratios and confidence intervals are not reported in the published text.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"2b88d8c79d57ce9c37986e9fb5a03c5a486598eddad2e23cbb42bf68b0e4c3c0\",\"extraction\":{\"effect_size\":null,\"effect_type\":\"HR\",\"ci_lower\":null,\"ci_upper\":null,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":null,\"total_n\":494000,\"cases\":140,\"comparison_type\":\"categorical tertiles\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"highest tertile\",\"reference_group\":\"lowest tertile\",\"unit\":null,\"scale\":null,\"adjusted_model\":\"Cox proportional hazards regression adjusted for age, sex, person years, education, marital status, family history of cancer, race, BMI, smoking, vigorous physical activity, and intakes of energy, alcohol, fruits, and vegetables\",\"subgroup\":null,\"stratum\":null,\"design\":\"prospective cohort\",\"timing\":\"prediagnostic dietary assessment, median 7.5 years follow-up\",\"continent\":\"North America\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"With regard to processed meat, there was no association for either adenocarcinoma or carcinoids of the small intestine. Furthermore, splitting processed meats into those derived from red or white meats did not reveal any associations for small intestinal cancer (data not shown).\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"19010900|Red meat|Small intestine cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Prospective cohort providing multivariable-adjusted hazard ratios and 95% confidence intervals for red meat intake and small intestinal carcinoid tumors.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"604daa9b3719567ed7cef9f740213ba28f39cd31ef90db1620fe7c21b1bcaf21\",\"extraction\":{\"effect_size\":1.46,\"effect_type\":\"HR\",\"ci_lower\":0.78,\"ci_upper\":2.71,\"p_value\":0.36,\"p_value_provenance\":{\"exact\":true,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"trend\",\"supporting_text\":\"P trend = 0.36\",\"test\":\"test for linear trend using median value of each tertile in multivariable Cox regression\"},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"HR for the third versus first tertile = 1.46, 95% CI: 0.78–2.71\",\"method\":\"Cox proportional hazards regression\"},\"total_n\":494000,\"cases\":80,\"comparison_type\":\"categorical tertiles\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"third tertile\",\"reference_group\":\"first tertile\",\"unit\":null,\"scale\":null,\"adjusted_model\":\"Multivariable Cox proportional hazards regression with residual energy adjustment\",\"subgroup\":\"carcinoid tumors\",\"stratum\":null,\"design\":\"prospective cohort\",\"timing\":\"prediagnostic dietary assessment, median 7.5 years follow-up\",\"continent\":\"North America\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Furthermore, using residual energy adjustment did not change the risk estimates for carcinoid tumors and intake of red meat (HR for the third versus first tertile = 1.46, 95% CI: 0.78–2.71; P trend = 0.36).\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

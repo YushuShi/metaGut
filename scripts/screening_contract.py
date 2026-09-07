@@ -131,6 +131,10 @@ def normalized_effect_type(value: Any) -> str | None:
     if text is None:
         return None
     exact_key = text.casefold()
+    if exact_key in {"arr", "aor", "ahr", "airr"}:
+        return exact_key[1:].upper()
+    if exact_key.startswith("adjusted "):
+        return normalized_effect_type(text[9:])
     if exact_key in HR_EFFECT_TYPE_ALIASES:
         return "HR"
     key = re.sub(r"[-\s]+", " ", text.casefold()).strip()
@@ -371,7 +375,9 @@ def merge_r3_estimate_bundle(
     claimed_r2_identity_digest: Any,
 ) -> tuple[dict[str, Any], str]:
     """Merge an R3 extraction without creating a synthetic estimate bundle."""
-    r2 = normalize_and_apply_inversion(r2_extraction)
+    from scripts import poolability_policy as policy
+    from scripts.monthly_evidence_update import normalize_effective_extraction
+    r2 = normalize_effective_extraction(r2_extraction) if r2_extraction.get("poolability_policy_version") else normalize_and_apply_inversion(r2_extraction)
     r2_digest = estimate_identity_digest(r2)
     if not has_new_r3_estimate(r3_extraction):
         # The model found no replacement estimate.  Preserve the complete R2
@@ -386,6 +392,17 @@ def merge_r3_estimate_bundle(
         raise ValueError("R3 reaffirmation does not bind the exact R2 estimate")
 
     raw_r3 = copy.deepcopy(dict(r3_extraction))
+    if reaffirmed:
+        optional_identity = {"cases", "unit", "scale", "adjusted_model", "subgroup", "stratum"}
+        carried = []
+        for field in optional_identity:
+            if field not in raw_r3:
+                raw_r3[field] = copy.deepcopy(r2.get(field))
+                carried.append(field)
+        if carried:
+            raw_r3["r3_optional_identity_carried_from_explicit_reaffirmation"] = sorted(carried)
+    else:
+        raw_r3 = policy.normalize(raw_r3)
     if reaffirmed:
         # Reaffirmation is semantic, not merely an echoed digest: R3 must return
         # every identity member (including explicit nulls where applicable).
@@ -429,18 +446,17 @@ def merge_r3_estimate_bundle(
     if "needs_inversion" not in raw_r3:
         raise ValueError("a new R3 estimate must state needs_inversion explicitly")
     r3 = normalize_and_apply_inversion(raw_r3)
+    required_identity = [
+        "effect_type", "effect_size", "comparison_type", "comparison_direction", "total_n",
+    ]
+    # A continuous per-unit coefficient has no categorical reference group.
+    # It is already direction-validated above; requiring group labels here
+    # wrongly rejects a complete estimate under the relaxed metadata policy.
+    if r3.get("comparison_direction") != "per_unit_increase":
+        required_identity.extend(("comparison_group", "reference_group"))
     missing_identity = [
         field
-        for field in (
-            "effect_type",
-            "effect_size",
-            "comparison_type",
-            "comparison_direction",
-            "comparison_group",
-            "reference_group",
-            "adjusted_model",
-            "total_n",
-        )
+        for field in required_identity
         if r3.get(field) in (None, "")
     ]
     if missing_identity:

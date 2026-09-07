@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "receipt_id": "0cc615bc1bb4f30c83baab7303f47e4e13271a198ac1546bab0acf773d950e59",
+  "requested_at": "2026-09-03T22:43:08.770156-04:00",
+  "received_at": "2026-09-03T22:43:35.592547-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "8d8cfef70e953ab58a8958b6f7911b0122e05abaaec6fb1b9eaf619171b661de",
+  "dispatch_work_unit_key": "84564bf81382a9a95fe614ecbb41f9ed19b34e521479b0fbf5bdb081e210bc2e",
+  "attempt": 1,
+  "context_ids": [
+    "31327110|Animal protein intake|Colorectal cancer",
+    "31327110|Dietary protein intake|Colorectal cancer",
+    "31327110|Plant protein intake|Colorectal cancer",
+    "31327110|Red meat|Colorectal cancer"
+  ],
+  "exposure_weights": {
+    "Animal protein intake": 1,
+    "Dietary protein intake": 1,
+    "Plant protein intake": 1,
+    "Red meat": 1
+  },
+  "input_digest": "69948287171cfcf1c44755a66535bf442cd55a991a291aecd59f2f1713f95260",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 11280,
+    "cached_input_tokens": 0,
+    "output_tokens": 4509,
+    "reasoning_tokens": 2536
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.025368750000000002",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: total_n",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "0fcd4527-59bd-47bd-8119-1a008d74e24c",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.025368750000000002"
+  },
+  "output_sha256": "8275711bb24696619849ae6800f3fb486663a21d41940aef28aa4b72c54fd920",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"31327110|Animal protein intake|Colorectal cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Large prospective cohort study providing a multivariable-adjusted hazard ratio for incident colorectal cancer comparing the highest to lowest quintile of animal protein intake.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"88d4904e4d8b27f7b2488a59bdc95154f7f4e21fd88ce1084baff75ed94d19eb\",\n      \"extraction\": {\n        \"effect_size\": 1.15,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 1.03,\n        \"ci_upper\": 1.28,\n        \"p_value\": null,\n        \"p_value_provenance\": null,\n        \"ci_provenance\": {\n          \"level\": 95,\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"confidence_interval\",\n          \"supporting_text\": \"A higher amount of animal protein intake was positively associated with a higher risk of colorectal cancer overall (HR: 1.15; 95%CI: 1.03–1.28; p-trend =0.005)\",\n          \"method\": null\n        },\n        \"comparison_type\": \"quintile\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"highest quintile\",\n        \"reference_group\": \"lowest quintile\",\n        \"unit\": null,\n        \"scale\": null,\n        \"adjusted_model\": \"multivariable Cox proportional hazards regression model adjusted for age, total energy, sex, education, marriage status, family history of colon cancer, race, BMI, smoking, vigorous physical activity, alcohol intake, fruit intake, vegetable intake, total calcium, total folate, and dietary fiber\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"design\": \"cohort\",\n        \"timing\": \"prospective baseline dietary assessment\",\n        \"continent\": \"North America\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"A higher amount of animal protein intake was positively associated with a higher risk of colorectal cancer overall (HR: 1.15; 95%CI: 1.03–1.28; p-trend =0.005) but was not statistically significant for all subsites\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 100.0,\n        \"grade\": \"Good\"\n      }\n    },\n    {\n      \"context_id\": \"31327110|Dietary protein intake|Colorectal cancer\",\n      \"status\": \"EXCLUDE\",\n      \"exclusion_code\": \"S2-NO-TARGET-ESTIMATE\",\n      \"reason\": \"Total dietary protein intake was held constant across substitution models, and no standalone multivariable risk estimate for total dietary protein intake on colorectal cancer incidence was reported.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"8a6b7dec9a3c97d4f4022d402858746a6d51a16e5f00faffac3ce16b9c1e2629\",\n      \"extraction\": null,\n      \"jbi\": null\n    },\n    {\n      \"context_id\": \"31327110|Plant protein intake|Colorectal cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study reporting an eligible multivariable-adjusted hazard ratio and 95% confidence interval for incident colorectal cancer risk associated with plant protein intake in a substitution model.\",\n      \"reaffirms_r2_estimate\": true,\n      \"r2_estimate_identity_digest\": \"224cb3b56b35c1eced9ae2f089c26f573d7690491c784b4799a82fd2035f4a5d\",\n      \"extraction\": {\n        \"effect_size\": 0.91,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.83,\n        \"ci_upper\": 0.99,\n        \"p_value\": null,\n        \"p_value_provenance\": null,\n        \"ci_provenance\": {\n          \"level\": 95,\n          \"two_sided\": false,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"confidence_interval\",\n          \"supporting_text\": \"HR for highest vs. lowest fifth 0.91; 95% CI 0.83-0.99\",\n          \"method\": null\n        },\n        \"comparison_type\": \"quintile (substitution model)\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"highest fifth of plant protein substituted for animal protein\",\n        \"reference_group\": \"lowest fifth\",\n        \"unit\": null,\n        \"scale\": null,\n        \"adjusted_model\": \"multivariable-adjusted Cox proportional hazards with total protein held constant\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"design\": \"cohort\",\n        \"timing\": \"prediagnostic baseline dietary assessment\",\n        \"continent\": \"North America\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"Substituting plant protein for animal protein was associated with a reduced risk of CRC (HR for highest vs. lowest fifth 0.91; 95% CI 0.83-0.99)\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 100.0,\n        \"grade\": \"Good\"\n      }\n    },\n    {\n      \"context_id\": \"31327110|Red meat|Colorectal cancer\",\n      \"status\": \"EXCLUDE\",\n      \"exclusion_code\": \"S2-EXPOSURE-MISMATCH\",\n      \"reason\": \"The study assessed the substitution of plant protein for red meat protein rather than total dietary red meat food consumption.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"3348551c9de38feaade318fd519caec16fe5fb1d1b885a73d0ecec7a51520bee\",\n      \"extraction\": null,\n      \"jbi\": null\n    }\n  ]\n}\n```"
+}

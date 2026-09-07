@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "bfda6ebc9ad7dcf5a84bd7fbd9843bc30e836d62c000aef39100f37811f7a9fb",
+  "requested_at": "2026-09-03T21:36:58.907687-04:00",
+  "received_at": "2026-09-03T21:37:17.486761-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "5551804ae19b458a975eb476ea299689900b0aef3b3e6a4c28a83291e17946e6",
+  "dispatch_work_unit_key": "43efff0b099b90f5a515a0468d07a9d2ae799d9df3b5d5631a5a719aadf852d1",
+  "attempt": 1,
+  "context_ids": [
+    "41089638|Omega-6 fatty acids|Colorectal cancer",
+    "41089638|Total dietary fiber intake|Colorectal cancer"
+  ],
+  "exposure_weights": {
+    "Omega-6 fatty acids": 1,
+    "Total dietary fiber intake": 1
+  },
+  "input_digest": "e45a111431654429eb981600c7aac78f497f142fb8d0009c87ec04f8823b491d",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 9326,
+    "cached_input_tokens": 0,
+    "output_tokens": 3262,
+    "reasoning_tokens": 1983
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.019227",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: total_n",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "ae27cd13-017d-42cc-91c0-82abf429e970",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.019227"
+  },
+  "output_sha256": "7eff34d7dfc6744b36b152c2295cda7f5f505a1832da161cce03962bb862b4c4",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"41089638|Omega-6 fatty acids|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Eligible case-control study with multivariable-adjusted odds ratio for dietary omega-6 fatty acid intake and rectal cancer incidence with Good JBI quality rating.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"e59006e01a961f4f5ee37659a328bb627d333819e2bd465d869e53cd358d6250\",\"extraction\":{\"effect_size\":1.1,\"effect_type\":\"OR\",\"ci_lower\":0.7,\"ci_upper\":1.8,\"p_value\":0.73,\"p_value_provenance\":{\"exact\":true,\"two_sided\":null,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"Table 4: ω-6 Beta 0.08, OR (95%CI) 1.1 (0.7-1.8), P-value 0.730\",\"test\":\"multiple logistic regression\"},\"ci_provenance\":{\"level\":\"95%\",\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"Table 4: ω-6 OR (95%CI) 1.1 (0.7-1.8)\",\"method\":\"multiple logistic regression\"},\"comparison_type\":\"categorical\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"Adequate\",\"reference_group\":\"Inadequate\",\"unit\":\"DRI adequate intake\",\"scale\":\"binary\",\"adjusted_model\":\"backward multiple logistic regression adjusted for job, education, income, physical activity, BMI, fiber, and omega-3\",\"subgroup\":null,\"stratum\":null,\"design\":\"case-control\",\"timing\":\"retrospective\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Table 4: ω-6 Beta 0.08, OR (95%CI) 1.1 (0.7-1.8), P-value 0.730; total 162 cases, 201 controls\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"41089638|Total dietary fiber intake|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Eligible case-control study with multivariable-adjusted odds ratio for dietary fiber intake and rectal cancer incidence with Good JBI quality rating.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"e59006e01a961f4f5ee37659a328bb627d333819e2bd465d869e53cd358d6250\",\"extraction\":{\"effect_size\":0.3,\"effect_type\":\"OR\",\"ci_lower\":0.1,\"ci_upper\":0.9,\"p_value\":0.038,\"p_value_provenance\":{\"exact\":true,\"two_sided\":null,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"Table 4: Fiber Beta -1.065, OR (95%CI) 0.3 (0.1-0.9), P-value 0.038\",\"test\":\"multiple logistic regression\"},\"ci_provenance\":{\"level\":\"95%\",\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"Table 4: Fiber OR (95%CI) 0.3 (0.1-0.9)\",\"method\":\"multiple logistic regression\"},\"comparison_type\":\"categorical\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"Adequate\",\"reference_group\":\"Inadequate\",\"unit\":\"DRI adequate intake\",\"scale\":\"binary\",\"adjusted_model\":\"backward multiple logistic regression adjusted for job, education, income, physical activity, BMI, omega-3, and omega-6\",\"subgroup\":null,\"stratum\":null,\"design\":\"case-control\",\"timing\":\"retrospective\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Table 4: Fiber Beta -1.065, OR (95%CI) 0.3 (0.1-0.9), P-value 0.038; total 162 cases, 201 controls\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

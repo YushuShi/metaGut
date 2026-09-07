@@ -65,12 +65,35 @@ meta-analyses change.
     python app.py
     ```
 2.  Open your web browser and navigate to:
-    `http://localhost:5000`
+    `http://127.0.0.1:5003`
 3.  Select a digestive cancer site, enter a nutritional exposure (e.g., "Coffee"), and click **Analyze Evidence**.
 4.  View the generated Forest Plot, Funnel Plot, and detailed table of extracted studies.
+
+Each meta-analysis repository uses a distinct default local port so multiple apps
+can run together. Use the address printed at startup. Setting `PORT` overrides
+this default; choose an unused port.
 
 ## Technology Stack
 
 - **Backend**: Python, Flask, Pandas, Statsmodels, Biopython (Entrez)
 - **Frontend**: HTML, CSS, JavaScript
 - **Visualization**: Matplotlib
+
+
+The 2026-09-05 quantitative completion policy is recorded in
+`data/poolability_policy/2026-09-05/screening_criteria.txt`. It applies to new
+ChatGPT and Claude/Gemini extraction and to versioned effective saved results.
+`data/poolability_policy/2026-09-05/application_summary.json` records the effective
+counts and source lineage. Original model packets remain the historical audit.
+
+The UI reads the saved combined view in `combined/provisional_ui/`, including
+both subexposure modes and their summary figures. While human review is pending,
+it uses ChatGPT when both pipelines have complete quantitative values, or the
+eligible complete pipeline when only one does, with the higher saved JBI rating.
+The article review CSV is in `combined/human_review/`; finalized human decisions
+remain authoritative.
+
+The two large combined result JSON files use Git LFS. After cloning, run
+`git lfs install` and `git lfs pull` to obtain their full contents. Published UI
+caches and plots are also versioned, so browsing saved results does not require
+rerunning model screening.

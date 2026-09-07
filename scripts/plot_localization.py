@@ -231,6 +231,9 @@ def text(key: str, locale: str = "en", **values: str) -> str:
     return template.format(**values)
 
 
+CATEGORY_LABELS['Diet'] = {'en':'Diet','zh-CN':'饮食模式','zh-TW':'飲食模式','es':'Patrones de dieta','fr':'Régimes alimentaires','nl':'Voedingspatronen','ko':'식이 패턴'}
+
+
 def category_label(category: str, locale: str = "en") -> str:
     try:
         return CATEGORY_LABELS[category][locale]
@@ -241,6 +244,7 @@ def category_label(category: str, locale: str = "en") -> str:
 def display_exposure(slug: str) -> str:
     label = slug.replace("_", " ").title()
     replacements = {
+        "Plp": "PLP", "Mufa": "MUFA", "Pufa": "PUFA", "Dash Diet": "DASH Diet",
         "Bcaas": "BCAAs",
         "Coenzyme Q10": "Coenzyme Q10",
         "L Tryptophan": "L-Tryptophan",
@@ -262,6 +266,95 @@ def _site_catalog(repo_root: str) -> dict[str, dict[str, str]]:
     return {normalize_key(source): translations for source, translations in payload.items()}
 
 
+# Additional eligible exposures introduced by the 2026-09-05 effective release.
+GUT_EXPOSURE_LABELS.update(_parse_table("""
+key	zh-CN	es	fr
+alpha_linolenic_acid	α-亚麻酸	Ácido alfa-linolénico	Acide alpha-linolénique
+amylase	淀粉酶	Amilasa	Amylase
+animal_protein_intake	动物蛋白摄入量	Ingesta de proteína animal	Apport en protéines animales
+anti_inflammatory_diet	抗炎饮食	Dieta antiinflamatoria	Régime anti-inflammatoire
+arachidonic_acid	花生四烯酸	Ácido araquidónico	Acide arachidonique
+butyric_acid	丁酸	Ácido butírico	Acide butyrique
+calorie_restricted_diet	限热量饮食	Dieta con restricción calórica	Régime à restriction calorique
+capric_acid	癸酸	Ácido cáprico	Acide caprique
+caprylic_acid	辛酸	Ácido caprílico	Acide caprylique
+capsaicin	辣椒素	Capsaicina	Capsaïcine
+dash_diet	DASH饮食	Dieta DASH	Régime DASH
+dietary_protein_intake	膳食蛋白摄入量	Ingesta de proteína dietética	Apport en protéines alimentaires
+docosahexaenoic_acid	二十二碳六烯酸（DHA）	Ácido docosahexaenoico (DHA)	Acide docosahexaénoïque (DHA)
+eicosapentaenoic_acid	二十碳五烯酸（EPA）	Ácido eicosapentaenoico (EPA)	Acide eicosapentaénoïque (EPA)
+genistein	染料木素	Genisteína	Génistéine
+ginkgo_biloba	银杏	Ginkgo biloba	Ginkgo biloba
+ginseng	人参	Ginseng	Ginseng
+glycine	甘氨酸	Glicina	Glycine
+high_protein_diet	高蛋白饮食	Dieta rica en proteínas	Régime riche en protéines
+hyaluronic_acid	透明质酸	Ácido hialurónico	Acide hyaluronique
+insoluble_dietary_fiber_intake	不溶性膳食纤维摄入量	Ingesta de fibra dietética insoluble	Apport en fibres alimentaires insolubles
+inulin_and_inulin_type_fructans	菊粉和菊粉型果聚糖	Inulina y fructanos de tipo inulina	Inuline et fructanes de type inuline
+l_arginine	L-精氨酸	L-arginina	L-arginine
+l_tyrosine	L-酪氨酸	L-tirosina	L-tyrosine
+l_valine	L-缬氨酸	L-valina	L-valine
+linoleic_acid	亚油酸	Ácido linoleico	Acide linoléique
+low_carbohydrate_diet	低碳水化合物饮食	Dieta baja en carbohidratos	Régime pauvre en glucides
+low_fat_diet	低脂饮食	Dieta baja en grasas	Régime pauvre en graisses
+lutein	叶黄素	Luteína	Lutéine
+monounsaturated_fat_mufa	单不饱和脂肪（MUFA）	Grasa monoinsaturada (MUFA)	Graisses mono-insaturées (MUFA)
+mushrooms	蘑菇	Setas	Champignons
+n_acetylcysteine	N-乙酰半胱氨酸	N-acetilcisteína	N-acétylcystéine
+nervonic_acid	神经酸	Ácido nervónico	Acide nervonique
+non_nutritive_sweetener_intake	非营养性甜味剂摄入量	Ingesta de edulcorantes no nutritivos	Apport en édulcorants non nutritifs
+oleic_acid	油酸	Ácido oleico	Acide oléique
+olive_oil_intake	橄榄油摄入量	Ingesta de aceite de oliva	Consommation d'huile d'olive
+omega_7_fatty_acids	Omega-7脂肪酸	Ácidos grasos omega-7	Acides gras oméga-7
+omega_9_fatty_acids	Omega-9脂肪酸	Ácidos grasos omega-9	Acides gras oméga-9
+palmitoleic_acid	棕榈油酸	Ácido palmitoleico	Acide palmitoléique
+phosphatidylcholine	磷脂酰胆碱	Fosfatidilcolina	Phosphatidylcholine
+planetary_health_diet	星球健康饮食	Dieta de salud planetaria	Régime de santé planétaire
+plant_based_diet	植物性饮食	Dieta basada en plantas	Régime à base de plantes
+plant_protein_intake	植物蛋白摄入量	Ingesta de proteína vegetal	Apport en protéines végétales
+polyunsaturated_fat_pufa	多不饱和脂肪（PUFA）	Grasa poliinsaturada (PUFA)	Graisses polyinsaturées (PUFA)
+prebiotics	益生元	Prebióticos	Prébiotiques
+processed_meat_intake	加工肉摄入量	Ingesta de carne procesada	Consommation de viande transformée
+pyridoxal_5_phosphate_plp	磷酸吡哆醛（PLP）	Fosfato de piridoxal (PLP)	Phosphate de pyridoxal (PLP)
+soluble_dietary_fiber_intake	可溶性膳食纤维摄入量	Ingesta de fibra dietética soluble	Apport en fibres alimentaires solubles
+soy_isoflavones	大豆异黄酮	Isoflavonas de soja	Isoflavones de soja
+st_john_wort	圣约翰草	Hierba de San Juan	Millepertuis
+strontium	锶	Estroncio	Strontium
+sugar_sweetened_beverage_intake	含糖饮料摄入量	Ingesta de bebidas azucaradas	Consommation de boissons sucrées
+total_dietary_fiber_intake	总膳食纤维摄入量	Ingesta total de fibra dietética	Apport total en fibres alimentaires
+ultra_processed_food_intake	超加工食品摄入量	Ingesta de alimentos ultraprocesados	Consommation d'aliments ultra-transformés
+vegetable_and_seed_oil_intake	植物油和种子油摄入量	Ingesta de aceites vegetales y de semillas	Consommation d'huiles végétales et de graines
+vitamin_b3	维生素B3	Vitamina B3	Vitamine B3
+western_pattern_diet	西式饮食	Dieta de patrón occidental	Régime de type occidental
+whole_grain_intake	全谷物摄入量	Ingesta de cereales integrales	Consommation de céréales complètes
+zeaxanthin	玉米黄质	Zeaxantina	Zéaxanthine
+"""))
+
+
+GUT_EXPOSURE_LABELS.update(_parse_table("""
+key	zh-CN	es	fr
+apigenin	芹菜素	Apigenina	Apigénine
+conjugated_linoleic_acid	共轭亚油酸	Ácido linoleico conjugado	Acide linoléique conjugué
+d_mannose	D-甘露糖	D-manosa	D-mannose
+docosapentaenoic_acid_omega_3	二十二碳五烯酸（Omega-3）	Ácido docosapentaenoico (omega-3)	Acide docosapentaénoïque (oméga-3)
+erucic_acid	芥酸	Ácido erúcico	Acide érucique
+gamma_linolenic_acid	γ-亚麻酸	Ácido gamma-linolénico	Acide gamma-linolénique
+gluten_free_diet	无麸质饮食	Dieta sin gluten	Régime sans gluten
+lipase	脂肪酶	Lipasa	Lipase
+lithium	锂	Litio	Lithium
+low_glycemic_diet	低血糖生成指数饮食	Dieta de bajo índice glucémico	Régime à faible indice glycémique
+luteolin	木犀草素	Luteolina	Lutéoline
+nicotinic_acid	烟酸	Ácido nicotínico	Acide nicotinique
+oats	燕麦	Avena	Avoine
+paleo_diet	旧石器时代饮食	Dieta paleolítica	Régime paléolithique
+papaya	木瓜	Papaya	Papaye
+psyllium	洋车前子	Psilio	Psyllium
+sodium_bicarbonate	碳酸氢钠	Bicarbonato de sodio	Bicarbonate de sodium
+vegetarian_diet	素食饮食	Dieta vegetariana	Régime végétarien
+vitamin_b7	维生素B7	Vitamina B7	Vitamine B7
+"""))
+
+
 def exposure_label(repo_root: Path, slug: str, locale: str = "en") -> str:
     if locale == "en":
         return display_exposure(slug)
@@ -276,6 +369,9 @@ def exposure_label(repo_root: Path, slug: str, locale: str = "en") -> str:
         return str(catalog[normalize_key(slug)][locale])
     except KeyError as exc:
         raise KeyError(f"Missing MetaVir exposure translation {slug!r} for {locale!r}") from exc
+
+
+DISEASE_LABELS['Gastroesophageal junction adenocarcinoma'] = {'en':'Gastroesophageal junction adenocarcinoma','zh-CN':'胃食管交界部腺癌','es':'Adenocarcinoma de la unión gastroesofágica','fr':'Adénocarcinome de la jonction gastro-œsophagienne'}
 
 
 def disease_label(disease: str, locale: str = "en") -> str:

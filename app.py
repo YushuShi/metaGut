@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, jsonify, send_from_directory
+from flask import has_request_context, Flask, render_template, request, jsonify, send_from_directory
 import meta_analysis
 from scripts.ui_exposure_catalog import (
     build_ui_exposure_catalog,
@@ -8,6 +8,7 @@ import os
 import pandas as pd
 import numpy as np
 import json
+from scripts import dietary_only_policy as dietary
 import csv
 import hashlib
 import re
@@ -379,6 +380,66 @@ def model_cache_priority(requested_model):
     ]
     return list(dict.fromkeys(priority))
 
+
+# Main and summary pages share one saved combined review view.
+from scripts import provisional_ui_runtime
+PROVISIONAL_UI_DIR = os.path.join(BASE_DIR, 'combined', 'provisional_ui')
+CACHE_DIR = PROVISIONAL_UI_DIR
+PLOT_DIR = os.path.join(PROVISIONAL_UI_DIR, 'subexposure_views', 'yes', 'Plot')
+SUBEXPOSURE_ROOT = os.path.join(PROVISIONAL_UI_DIR, 'subexposure_views')
+_BASE_CANONICAL_CACHE = CACHE_DIR
+_BASE_CANONICAL_PLOT = PLOT_DIR
+
+@app.before_request
+def require_current_saved_view():
+    if (CACHE_DIR == _BASE_CANONICAL_CACHE
+            and not request.path.startswith(('/static/', '/provisional-assets/', '/subexposure-assets/'))
+            and not provisional_ui_runtime.ready(BASE_DIR)):
+        return jsonify({'error': 'Saved evidence is being updated. Please try again shortly.'}), 503
+
+@app.route('/provisional-assets/<mode>/<path:filename>')
+def provisional_assets(mode, filename):
+    if mode not in {'yes', 'no'}:
+        return jsonify({'error': 'Plot not found.'}), 404
+    return send_from_directory(os.path.join(PROVISIONAL_UI_DIR, 'static', mode), filename)
+
+def requested_subexposures():
+    if not has_request_context():
+        return True
+    body = request.get_json(silent=True) if request.is_json else {}
+    value = request.args.get('include_subexposures')
+    if value is None:
+        value = (body or {}).get('include_subexposures')
+    if value is None:
+        value = request.cookies.get('metaGut_subexposures', 'yes')
+    return str(value).strip().lower() not in {'no', 'false', '0'}
+
+def subexposure_view_root():
+    return os.path.join(SUBEXPOSURE_ROOT, 'yes' if requested_subexposures() else 'no')
+
+def current_ui_cache_root():
+    candidate = os.path.join(subexposure_view_root(), 'Cached_results')
+    return candidate if CACHE_DIR == _BASE_CANONICAL_CACHE and os.path.isdir(candidate) else CACHE_DIR
+
+def current_ui_plot_root():
+    candidate = os.path.join(subexposure_view_root(), 'Plot')
+    return candidate if PLOT_DIR == _BASE_CANONICAL_PLOT and os.path.isdir(candidate) else PLOT_DIR
+
+@app.context_processor
+def subexposure_template_context():
+    return {'subexposure_mode': 'yes' if requested_subexposures() else 'no'}
+
+@app.url_defaults
+def subexposure_url_mode(endpoint, values):
+    if has_request_context() and (endpoint in {'index', 'summary', 'summary_plot', 'summary_workbook', 'about'} or 'summary' in endpoint):
+        values.setdefault('include_subexposures', 'yes' if requested_subexposures() else 'no')
+
+@app.after_request
+def remember_subexposure_mode(response):
+    if request.method == 'GET' and 'include_subexposures' in request.args:
+        response.set_cookie('metaGut_subexposures', 'yes' if requested_subexposures() else 'no', samesite='Lax', max_age=31536000)
+    return response
+
 def get_cache_path(disease, exposure, outcome, exclude_meta, use_downstream=False, model=None):
     """Construct a file path for the specific analysis cache and resolve synonyms."""
     # Resolve canonical name first to avoid DHEA vs dehydroepiandrosterone duplicate caches
@@ -391,7 +452,10 @@ def get_cache_path(disease, exposure, outcome, exclude_meta, use_downstream=Fals
     model_tag = "" if not model or is_default_or_legacy else f"_{safe_path_component(model)}"
     safe_analysis = safe_path_component(f"{disease}_{outcome}_{exclude_meta}_{downstream_tag}{model_tag}")
     
-    exposure_dir = os.path.join(CACHE_DIR, safe_exposure)
+    if current_ui_cache_root() != CACHE_DIR:
+        safe_exposure = re.sub(r'[^a-z0-9]+', '_', str(canonical_exposure).lower()).strip('_')
+        safe_analysis = re.sub(r'[^a-z0-9]+', '_', f"{disease}_{outcome}_{exclude_meta}_{downstream_tag}{model_tag}".lower()).strip('_')
+    exposure_dir = os.path.join(current_ui_cache_root(), safe_exposure)
     return os.path.join(exposure_dir, f"{safe_analysis}.json")
 
 def load_json(filepath, default_val):
@@ -407,7 +471,7 @@ def load_json(filepath, default_val):
 
 def load_summary_manifest():
     """Load generated cross-exposure plot metadata."""
-    manifest = load_json(SUMMARY_MANIFEST_FILE, {})
+    manifest = load_json(os.path.join(current_ui_plot_root(), 'summary_manifest.json'), {})
     return manifest if isinstance(manifest.get('scopes'), dict) else {'scopes': {}}
 
 def save_json(filepath, data):
@@ -530,12 +594,12 @@ def summary_plot(scope_key, plot_name):
     )
     filename = (
         localized_filename
-        if localized_is_declared and os.path.isfile(os.path.join(PLOT_DIR, localized_filename))
+        if localized_is_declared and os.path.isfile(os.path.join(current_ui_plot_root(), localized_filename))
         else english_filename
     )
-    if not os.path.isfile(os.path.join(PLOT_DIR, filename)):
+    if not os.path.isfile(os.path.join(current_ui_plot_root(), filename)):
         return jsonify({"error": "Summary plot is not available yet."}), 404
-    response = send_from_directory(PLOT_DIR, filename, mimetype='application/pdf')
+    response = send_from_directory(current_ui_plot_root(), filename, mimetype='application/pdf')
     response.headers['Cache-Control'] = 'no-store, no-cache, max-age=0, must-revalidate'
     response.headers['Pragma'] = 'no-cache'
     return response
@@ -549,14 +613,14 @@ def summary_workbook(scope_key, dataset):
     scope = load_summary_manifest().get('scopes', {}).get(scope_key, {})
     workbook = (scope.get('workbooks') or {}).get(dataset, {})
     filename = os.path.basename(str(workbook.get('filename') or ''))
-    if not workbook.get('available') or not filename or not os.path.isfile(os.path.join(PLOT_DIR, filename)):
+    if not workbook.get('available') or not filename or not os.path.isfile(os.path.join(current_ui_plot_root(), filename)):
         return jsonify({"error": "Summary workbook is not available yet."}), 404
     return send_from_directory(
-        PLOT_DIR,
+        current_ui_plot_root(),
         filename,
         mimetype='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
         as_attachment=True,
-        download_name=filename,
+        download_name=('yes_' if requested_subexposures() else 'no_') + filename,
     )
 
 
@@ -640,6 +704,8 @@ def _regenerate_cached_localized_plots(
             df_all=all_studies,
             generate_plots=True,
             locale=locale,
+            plot_output_root=os.path.join(subexposure_view_root(), 'static', 'localized'),
+            plot_url_prefix='subexposure-assets/' + ('yes' if requested_subexposures() else 'no') + '/localized',
         )
     except Exception as exc:
         log_event(f"[MetaGut] Cached localized plot regeneration failed: {exc}")
@@ -665,6 +731,8 @@ def analyze():
     # The UI toggle is removed, so we default to False for downstream terms
     use_downstream = data.get('use_downstream', False)
     force_refresh = data.get('force_refresh', False)
+    if force_refresh:
+        return jsonify({'error': 'Exposure hierarchy views use saved evidence and cannot start live screening.'}), 400
 
     started_at = time.time()
     log_event(
@@ -690,6 +758,12 @@ def analyze():
         if READ_ONLY_MODE:
             return jsonify({"error": "Refreshing evidence is disabled in this read-only deployment."}), 400
 
+    if not best_cache_path:
+        return jsonify({'success': True, 'studies': [], 'headline': None,
+                        'plot_url': None, 'funnel_plot_url': None, 'baujat_plot_url': None,
+                        'summary_html': '<p>No saved evidence is available for this exposure and subexposure setting.</p>',
+                        'include_subexposures': 'yes' if requested_subexposures() else 'no'})
+
     if READ_ONLY_MODE and not best_cache_path:
         log_event("[MetaGut] No cached result found for request in read-only mode.")
         return jsonify({"error": "The digestive-cancer evidence library has not been populated yet. Live analysis is unavailable in this read-only deployment."}), 400
@@ -697,6 +771,8 @@ def analyze():
     if best_cache_path:
         log_event(f"[MetaGut] Returning best available cached results from {best_cache_path}")
         result = load_json(best_cache_path, {})
+        if result.get('canonical_track') != 'combined':
+            return jsonify({'error': 'The saved result is not combined evidence.'}), 409
         screening_stats = result.get("screening_stats")
         if not screening_stats and "studies" in result:
             screening_stats = {
@@ -764,6 +840,7 @@ def analyze():
     context_key = f"{disease}_{canonical_exp}_{outcome}".lower().replace(" ", "_")
     
     if "studies" in result:
+        result['studies'] = [dietary.apply_row(study, exposure) for study in result['studies']]
         for study in result['studies']:
             if 'exposure_measurement_type' not in study or study['exposure_measurement_type'] in [None, '', '-']:
                 study['exposure_measurement_type'] = 'unclear'
@@ -823,6 +900,8 @@ def analyze():
         f"[MetaGut] Analyze complete in {time.time() - started_at:.1f}s: "
         f"studies={len(result.get('studies', []))}, error={result.get('error')}"
     )
+    result = provisional_ui_runtime.ensure_plots(result, BASE_DIR, 'yes' if requested_subexposures() else 'no', data, meta_analysis)
+    result = provisional_ui_runtime.identify_rows(result, BASE_DIR, 'yes' if requested_subexposures() else 'no')
     return jsonify(sanitize_data(result))
 
 @app.route('/verify', methods=['POST'])
@@ -1005,6 +1084,15 @@ def reanalyze():
     disease = data.get('disease', 'Custom Analysis')
     exposure = data.get('exposure', 'Custom Exposure')
     
+    saved = load_json(get_cache_path(disease, exposure, data.get('outcome', 'Incidence'), True, False), {})
+    try:
+        studies = provisional_ui_runtime.bind_submitted_rows(studies, saved, BASE_DIR, 'yes' if requested_subexposures() else 'no')
+    except ValueError as exc:
+        return jsonify({'error': str(exc)}), 409
+
+    from scripts.subexposure_views import submitted_rows
+    studies = submitted_rows(studies, exposure, requested_subexposures())
+
     if not studies:
         return jsonify({"error": "No studies provided for analysis."})
     
@@ -1017,6 +1105,7 @@ def reanalyze():
         if col in df.columns:
             df[col] = pd.to_numeric(df[col], errors='coerce')
             
+    request_digest = hashlib.sha256(json.dumps({'mode': requested_subexposures(), 'disease': disease, 'exposure': exposure, 'studies': studies}, sort_keys=True, default=str).encode()).hexdigest()[:20]
     result = meta_analysis.perform_meta_analysis(
         df,
         disease,
@@ -1024,7 +1113,10 @@ def reanalyze():
         outcome=data.get('outcome', 'Incidence'),
         exclude_meta=data.get('exclude_meta', False),
         locale=_requested_analysis_locale(data),
+        plot_output_root=os.path.join(subexposure_view_root(), 'static', 'reanalysis', request_digest),
+        plot_url_prefix='subexposure-assets/' + ('yes' if requested_subexposures() else 'no') + '/reanalysis/' + request_digest,
     )
+    result['include_subexposures'] = 'yes' if requested_subexposures() else 'no'
     return jsonify(sanitize_data(result))
 
 @app.route('/usage')
@@ -1106,8 +1198,13 @@ def get_config():
                         exposures.append(d)
                 except Exception:
                     pass
+    for mode in ('yes', 'no'):
+        root = os.path.join(SUBEXPOSURE_ROOT, mode, 'Cached_results')
+        if os.path.isdir(root):
+            exposures.extend(name for name in os.listdir(root) if os.path.isdir(os.path.join(root, name)))
+    exposures = sorted(set(exposures))
     return jsonify({
-        "read_only": READ_ONLY_MODE,
+        "read_only": True,
         "cached_exposures": sorted(exposures),
         "last_updated": get_last_updated_time()
     })
@@ -1171,7 +1268,21 @@ def get_synonyms():
 def serve_static(filename):
     return send_from_directory(STATIC_DIR, filename)
 
+# Recompute saved evidence under request-local baseline/display settings.
+from analysis_settings_backend import install_app as install_analysis_settings
+install_analysis_settings(app, meta_analysis, __file__)
+
+@app.route('/subexposure-assets/<mode>/<path:filename>')
+def subexposure_assets(mode, filename):
+    if mode not in {'yes', 'no'}:
+        return jsonify({'error': 'Unknown subexposure mode.'}), 404
+    return send_from_directory(os.path.join(SUBEXPOSURE_ROOT, mode, 'static'), filename)
+
+
 if __name__ == '__main__':
-    port = int(os.environ.get('PORT', 5000))
-    # Disable the reloader so that mid-analysis .pyc file generation in stdlib (like xml.sax) doesn't restart the server
-    app.run(host='0.0.0.0', port=port, debug=True, use_reloader=False)
+    # Keep local apps on separate ports; preserve PORT for hosted deployments.
+    port = int(os.environ.get('PORT', 5003))
+    host = '0.0.0.0' if 'PORT' in os.environ else '127.0.0.1'
+    print(f'Starting MetaGut. Open http://127.0.0.1:{port}', flush=True)
+    # Register every route before starting; disable reloads during analysis.
+    app.run(host=host, port=port, debug=True, use_reloader=False)

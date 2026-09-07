@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "cd824853a99f188074a70c6d9e45ea837a5468a75945f5d0c8d5cfe35b19a76c",
+  "requested_at": "2026-09-03T21:32:07.541783-04:00",
+  "received_at": "2026-09-03T21:32:28.774120-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "d92765d3fa2b512fee36b2c46d150b65009957d0c09905254f42def3433ba63f",
+  "dispatch_work_unit_key": "89cf6647009e4fcf3a4171b4cc05fbb8ee0c0db067fc1ef7a45a3c30421b429f",
+  "attempt": 1,
+  "context_ids": [
+    "40011552|Dietary protein intake|Stomach cancer",
+    "40011552|High-protein diet|Stomach cancer"
+  ],
+  "exposure_weights": {
+    "Dietary protein intake": 1,
+    "High-protein diet": 1
+  },
+  "input_digest": "255af8d7f07955e6ca1f34abefc602f9af80bffc105184968483b6803f92d667",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 18794,
+    "cached_input_tokens": 0,
+    "output_tokens": 3047,
+    "reasoning_tokens": 2182
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.025521750000000003",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "p_value must be a finite number or null",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "d4ae1b11-b058-4511-b9e0-30f6ff36b347",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.025521750000000003"
+  },
+  "output_sha256": "275c4982900fba170c692fa8dbde061a82c7806f52429527b544dd1ca913ec27",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"40011552|Dietary protein intake|Stomach cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Eligible hospital-based case-control study assessing dietary protein intake and incident stomach cancer with fully adjusted odds ratios.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"8befce0fd43777117b3c7f5c528e17b6c96fa895801a7d28e4f151b97850ed8b\",\"extraction\":{\"effect_size\":0.41,\"effect_type\":\"OR\",\"ci_lower\":0.32,\"ci_upper\":0.51,\"p_value\":\"< 0.001\",\"p_value_provenance\":{\"exact\":false,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"Adjusted OR (95% CI) b: 0.41 (0.32, 0.51), P-value < 0.001\",\"test\":\"unclear\"},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"Adjusted OR (95% CI) b: 0.41 (0.32, 0.51)\",\"method\":\"unclear\"},\"total_n\":4177.0,\"cases\":1182.0,\"comparison_type\":\"quintile extreme comparison\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"quintile 5 (mean 107.1 g/day)\",\"reference_group\":\"quintile 1 (mean 45.0 g/day)\",\"unit\":\"g/day\",\"scale\":\"quintile\",\"adjusted_model\":\"adjusted for sex, age, education, smoking, body mass index, family history of cancer, blood group, alcohol drinking, fridge use at home, periods of data collection, protein residual, and serum status of H. pylori infection\",\"subgroup\":null,\"stratum\":\"men and women combined\",\"design\":\"case-control\",\"timing\":\"retrospective dietary assessment via validated SQFFQ\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"For the protein residual model, a similar pattern of results was seen, top-to-bottom quintile (adjusted OR, 95%CI: 0.41 (0.32, 0.51), P < 0.001) for total protein intake.\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Unclear\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\"},\"score_percent\":90.0,\"grade\":\"Good\"}},{\"context_id\":\"40011552|High-protein diet|Stomach cancer\",\"status\":\"EXCLUDE\",\"exclusion_code\":\"S2-EXPOSURE-MISMATCH\",\"reason\":\"The study evaluates nutrient-level dietary protein intake (grams/day) rather than a defined high-protein dietary pattern or intervention.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"62d1c41285c4d6263f0793fbf02763257b49309c9692280c7a73f64bcc87529a\",\"extraction\":null,\"jbi\":null}]}\n```"
+}

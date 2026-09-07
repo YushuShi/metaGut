@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "047775dfda3878d326e0d66060304bac63fd637df32230aa3935187173cceb27",
+  "requested_at": "2026-09-03T21:54:32.432576-04:00",
+  "received_at": "2026-09-03T21:54:52.905236-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "aca182d3b22494c6cbae41be01632b415e61088b2f98a61b42eabb26d430883e",
+  "dispatch_work_unit_key": "1c8235fb60d6287e53e7a1fe1e2f74cb64b9f2fdda3187a64477e85c02354873",
+  "attempt": 1,
+  "context_ids": [
+    "20215514|Iron|Colorectal cancer",
+    "20215514|Processed meat intake|Colorectal cancer"
+  ],
+  "exposure_weights": {
+    "Iron": 1,
+    "Processed meat intake": 1
+  },
+  "input_digest": "ca5f92fc87829b4fa29c28ccf178c35e44f991bbb5fac29e08c1b620fe4cd763",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 9836,
+    "cached_input_tokens": 0,
+    "output_tokens": 3834,
+    "reasoning_tokens": 1801
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.021754500000000003",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: total_n",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "c2a964cc-10a4-45b6-9f76-5bd75b2b919e",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.021754500000000003"
+  },
+  "output_sha256": "adb7c88ea74cb3a381fe0f97e67d3e5d2f9d7ff8fb6f87cde321d0d79ca3f9e8",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"20215514|Iron|Colorectal cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Large prospective cohort study providing multivariate hazard ratios for total iron intake and incident colorectal cancer.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"b91b2c38e2b301f95e9ae9de9404feb04cb91f63132d17e8b0b63d37700590d4\",\n      \"extraction\": {\n        \"effect_size\": 0.75,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.66,\n        \"ci_upper\": 0.86,\n        \"p_value\": 0.001,\n        \"p_value_provenance\": {\n          \"exact\": false,\n          \"two_sided\": true,\n          \"same_estimate\": false,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"trend\",\n          \"supporting_text\": \"total iron intake and dietary iron were both inversely associated with colorectal cancer (HR=0.75, 95% CI: 0.66-0.86, p-trend <0.001; HR=0.75, 95% CI: 0.65-0.87, p-trend <0.001, respectively)\",\n          \"test\": null\n        },\n        \"ci_provenance\": {\n          \"level\": 95,\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"reported\",\n          \"supporting_text\": \"total iron intake and dietary iron were both inversely associated with colorectal cancer (HR=0.75, 95% CI: 0.66-0.86, p-trend <0.001\",\n          \"method\": null\n        },\n        \"comparison_type\": \"quintile 5 vs quintile 1 of total iron intake\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"highest quintile of total iron intake\",\n        \"reference_group\": \"lowest quintile of total iron intake\",\n        \"unit\": null,\n        \"scale\": \"quintiles\",\n        \"adjusted_model\": \"gender, education, body mass index, smoking, and intake of total energy, fiber and dietary calcium\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"baseline dietary assessment, up to 7.2 years follow-up\",\n        \"continent\": \"North America\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"total iron intake and dietary iron were both inversely associated with colorectal cancer (HR=0.75, 95% CI: 0.66-0.86, p-trend <0.001; HR=0.75, 95% CI: 0.65-0.87, p-trend <0.001, respectively)... After all exclusions, our analytic cohort consisted of 300,948 persons (175,369 men and 125,579 women)... we ascertained 2,719 incident colorectal cancer cases\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 100.0,\n        \"grade\": \"Good\"\n      }\n    },\n    {\n      \"context_id\": \"20215514|Processed meat intake|Colorectal cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Large prospective cohort study providing multivariate hazard ratios for processed meat intake and incident colorectal cancer.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"e2bbe543975808e81e6a9cff7e701056176142ab26bb2f82110e23bf045c204e\",\n      \"extraction\": {\n        \"effect_size\": 1.16,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 1.01,\n        \"ci_upper\": 1.32,\n        \"p_value\": 0.017,\n        \"p_value_provenance\": {\n          \"exact\": true,\n          \"two_sided\": true,\n          \"same_estimate\": false,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"trend\",\n          \"supporting_text\": \"processed meat (HR, 1.16; 95% CI, 1.01-1.32; P(trend) = 0.017)\",\n          \"test\": null\n        },\n        \"ci_provenance\": {\n          \"level\": 95,\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"reported\",\n          \"supporting_text\": \"HR=1.16, 95% CI: 1.01-1.32, p-trend= 0.017\",\n          \"method\": null\n        },\n        \"comparison_type\": \"fifth versus first quintile of processed meat intake\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"highest quintile of processed meat intake\",\n        \"reference_group\": \"lowest quintile of processed meat intake\",\n        \"unit\": null,\n        \"scale\": \"quintiles\",\n        \"adjusted_model\": \"gender, education, body mass index, smoking, intake of total energy, fiber, dietary calcium, and non-processed meat\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"baseline dietary assessment, up to 7.2 years follow-up\",\n        \"continent\": \"North America\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"Red meat and total processed meat (processed red and white meat) intake were both positively associated with colorectal cancer (HR for the fifth compared to the first quintile =1.24, 95% CI: 1.09-1.42, p-trend <0.001; HR=1.16, 95% CI: 1.01-1.32, p-trend= 0.017, respectively) ( Table 2 )... After all exclusions, our analytic cohort consisted of 300,948 persons... we ascertained 2,719 incident colorectal cancer cases\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 100.0,\n        \"grade\": \"Good\"\n      }\n    }\n  ]\n}\n```"
+}

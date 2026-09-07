@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "6c0889cb78d89c6a701bcfeea1d67d4c921374863955778297adbcdb7188831f",
+  "requested_at": "2026-09-03T21:27:25.921039-04:00",
+  "received_at": "2026-09-03T21:27:43.704569-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "09620fac5a51c1d9b5916d58ea25bed117b80a365b65c07b18041a12d1a75598",
+  "dispatch_work_unit_key": "0a603d4ea9ab3c81f60ee62b1261667ede7de9e8e9cf4de7de066b9b7fe3f412",
+  "attempt": 1,
+  "context_ids": [
+    "39420424|Alcohol|Colorectal cancer",
+    "39420424|Garlic|Colorectal cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1,
+    "Garlic": 1
+  },
+  "input_digest": "c42c580e9127a2db99df0605fe46d084342b6de54dc57a3ee62b6d69cf824ffb",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 15025,
+    "cached_input_tokens": 0,
+    "output_tokens": 3226,
+    "reasoning_tokens": 1887
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.02336625",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: total_n",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "a7bc97d2-5a5b-4b7a-bd4c-831b8be74b66",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.02336625"
+  },
+  "output_sha256": "28fdbe1ca10bfa05285bda7a9b2801efc5ce5358c853e2364596f9595b435aa0",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"39420424|Alcohol|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Hospital-based case-control study reporting adjusted odds ratio and 95% CI for alcohol consumption and incident colorectal cancer.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"84ddefc9642609768de503729babdd78375e989441a7dd5423fe2199aaf551e9\",\"extraction\":{\"effect_size\":6.03,\"effect_type\":\"OR\",\"ci_lower\":2.14,\"ci_upper\":16.98,\"p_value\":0.001,\"p_value_provenance\":{\"exact\":true,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"Table 2: Regular alcohol consumption Yes Adjusted Odds Ratio (95% CI) = 6.03(2.14, 16.98), P-value = 0.001\",\"test\":\"unconditional logistic regression\"},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"Table 2: Regular alcohol consumption Yes Adjusted Odds Ratio (95% CI) = 6.03(2.14, 16.98)\",\"method\":null},\"comparison_type\":\"categorical yes vs no\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"regular alcohol consumption: yes\",\"reference_group\":\"no regular alcohol consumption\",\"unit\":null,\"scale\":\"odds ratio\",\"adjusted_model\":\"multivariable logistic regression including age, gender, place of residency, education/occupation, economic status, history of diseases, BMI, physical activity, and other lifestyle/dietary factors\",\"subgroup\":null,\"stratum\":null,\"design\":\"case_control\",\"timing\":\"retrospective\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Table 2 shows adjusted OR for regular alcohol consumption (yes vs no) = 6.03 (95% CI: 2.14, 16.98), p = 0.001 among 275 CRC cases and 297 controls.\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"39420424|Garlic|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Hospital-based case-control study reporting adjusted odds ratio and 95% CI for garlic consumption and incident colorectal cancer.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"b4f393a6ae2cfa921450c6ed12e2d2b7647e3b2d4daa26e2f00cb788c0a8b49f\",\"extraction\":{\"effect_size\":0.53,\"effect_type\":\"OR\",\"ci_lower\":0.3,\"ci_upper\":0.95,\"p_value\":0.033,\"p_value_provenance\":{\"exact\":true,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"Table 2: Garlic consumption Sometimes Adjusted Odds Ratio (95% CI) = 0.53(0.30, 0.95), P-value = 0.033\",\"test\":\"unconditional logistic regression\"},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"Table 2: Garlic consumption Sometimes Adjusted Odds Ratio (95% CI) = 0.53(0.30, 0.95)\",\"method\":null},\"comparison_type\":\"categorical frequency\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"garlic consumption sometimes (1-6 times/week)\",\"reference_group\":\"garlic consumption occasionally (<1 times/week)\",\"unit\":null,\"scale\":\"odds ratio\",\"adjusted_model\":\"multivariable logistic regression including age, gender, place of residency, education/occupation, economic status, history of diseases, BMI, physical activity, and other lifestyle/dietary factors\",\"subgroup\":null,\"stratum\":null,\"design\":\"case_control\",\"timing\":\"retrospective\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Table 2 shows adjusted OR for garlic consumption (sometimes vs occasionally) = 0.53 (95% CI: 0.30, 0.95), p = 0.033 among 275 CRC cases and 297 controls.\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

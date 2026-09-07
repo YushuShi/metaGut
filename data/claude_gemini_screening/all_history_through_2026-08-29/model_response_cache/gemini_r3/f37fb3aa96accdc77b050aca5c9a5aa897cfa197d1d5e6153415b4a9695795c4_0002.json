@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "d287bf4797abb1e85a4044975b713f0d3e0b1c83e885fceb067822fa532c600e",
+  "requested_at": "2026-09-03T22:16:32.847179-04:00",
+  "received_at": "2026-09-03T22:17:02.522817-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "f37fb3aa96accdc77b050aca5c9a5aa897cfa197d1d5e6153415b4a9695795c4",
+  "dispatch_work_unit_key": "7a3e0ca2bb5be259cf6a348d08ce458c89e3f9801b74d7d683f4a55dee291ddc",
+  "attempt": 2,
+  "context_ids": [
+    "24789845|Folic acid|Stomach cancer",
+    "24789845|Vitamin B2|Stomach cancer"
+  ],
+  "exposure_weights": {
+    "Folic acid": 1,
+    "Vitamin B2": 1
+  },
+  "input_digest": "780bcb7173ccaeba30c5d7ae91da8646b3f42fc3c6d200bfbcb566c134b0a901",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 8680,
+    "cached_input_tokens": 0,
+    "output_tokens": 5382,
+    "reasoning_tokens": 3438
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.0266925",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "R3 changed an estimate it claimed to reaffirm",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "15c84090-b98c-47e3-8dc0-57a2b080378e",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.0266925"
+  },
+  "output_sha256": "5da28b209ac5b37376d618597511de241422f6f22430b36937c068999c60320e",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"24789845|Folic acid|Stomach cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study reporting an adjusted hazard ratio and 95% confidence interval for dietary folate intake and distal gastric cancer incidence among premenopausal women.\",\n      \"reaffirms_r2_estimate\": true,\n      \"r2_estimate_identity_digest\": \"5a46d3b23fac391a2d4331173ef60675bb6cb1b8e77c7b20e8dead09aa3022ee\",\n      \"extraction\": {\n        \"effect_size\": 2.62,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 1.04,\n        \"ci_upper\": 6.59,\n        \"p_value\": null,\n        \"p_value_provenance\": null,\n        \"ci_provenance\": {\n          \"level\": 95,\n          \"two_sided\": false,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"confidence interval for HR\",\n          \"supporting_text\": \"premenopausal women with the highest folate intake had a statistically significant increased risk of distal gastric cancer (HR= 2.62, 95% CI: 1.04, 6.59 versus the 1 st intake quintile) ( Table 3 ).\",\n          \"method\": null\n        },\n        \"total_n\": 73009.0,\n        \"cases\": 323.0,\n        \"comparison_type\": \"highest vs lowest intake quintile\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"highest folate intake quintile (Q5)\",\n        \"reference_group\": \"lowest folate intake quintile (Q1)\",\n        \"unit\": null,\n        \"scale\": null,\n        \"adjusted_model\": \"Cox proportional hazards model with age as time scale, adjusted for age at invitation, menopausal status, body mass index, total intake of energy, peptic ulcer medication history, family history of gastric cancer, education level, weekly salt-preserved food intake, and daily intakes of total meat, total vegetables and fruits, and sodium\",\n        \"subgroup\": \"premenopausal women\",\n        \"stratum\": \"premenopausal\",\n        \"design\": \"prospective cohort\",\n        \"timing\": \"baseline dietary assessment 1997-2000, follow-up to 2010\",\n        \"continent\": \"Asia\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"However, when stratified by menopausal status at baseline, premenopausal women with the highest folate intake had a statistically significant increased risk of distal gastric cancer (HR= 2.62, 95% CI: 1.04, 6.59 versus the 1 st intake quintile) ( Table 3 ).\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 100.0,\n        \"grade\": \"Good\"\n      }\n    },\n    {\n      \"context_id\": \"24789845|Vitamin B2|Stomach cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study reporting adjusted hazard ratio and 95% confidence interval for dietary riboflavin intake and distal gastric cancer incidence among premenopausal women.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"c8ce9518de554deb3d1ffd2d001549227dd5646f160950b9cadf060f2140cb3b\",\n      \"extraction\": {\n        \"effect_size\": 0.23,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.08,\n        \"ci_upper\": 0.73,\n        \"p_value\": null,\n        \"p_value_provenance\": null,\n        \"ci_provenance\": {\n          \"level\": 95,\n          \"two_sided\": false,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"confidence interval for HR\",\n          \"supporting_text\": \"and HR= 0.23, 95% CI: 0.08, 0.73 for 5 th vs. 1 st quintile\",\n          \"method\": null\n        },\n        \"total_n\": 73009.0,\n        \"cases\": 323.0,\n        \"comparison_type\": \"quintile 5 vs quintile 1 of intake\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"highest riboflavin intake quintile (Q5)\",\n        \"reference_group\": \"lowest riboflavin intake quintile (Q1)\",\n        \"unit\": null,\n        \"scale\": null,\n        \"adjusted_model\": \"Cox proportional hazards model with age as time scale, adjusted for age at invitation, menopausal status, body mass index, total intake of energy, peptic ulcer medication history, family history of gastric cancer, education level, weekly salt-preserved food intake, and daily intakes of total meat, total vegetables and fruits, and sodium\",\n        \"subgroup\": \"premenopausal women\",\n        \"stratum\": \"premenopausal\",\n        \"design\": \"prospective cohort\",\n        \"timing\": \"baseline dietary assessment 1997-2000, follow-up to 2010\",\n        \"continent\": \"Asia\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"Further, riboflavin intake was associated with a statistically significant decreased risk of distal gastric cancer in a dose-dependent manner ( P trend =0.02) among premenopausal women (HR= 0.35, 95% CI: 0.17, 0.73 for 2 nd vs 1 st quintile; HR= 0.49, 95% CI: 0.24, 0.99 for 3 rd vs. 1 st quintile; HR= 0.31, 95% CI: 0.13, 0.71 for 4 th vs. 1 st quintile; and HR= 0.23, 95% CI: 0.08, 0.73 for 5 th vs. 1 st quintile).\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 100.0,\n        \"grade\": \"Good\"\n      }\n    }\n  ]\n}\n```"
+}

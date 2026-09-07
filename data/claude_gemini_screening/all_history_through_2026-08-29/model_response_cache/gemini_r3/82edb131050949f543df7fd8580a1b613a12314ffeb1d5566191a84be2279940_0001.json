@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "f67bf24fc8aa4d89d7c11783024239d5d0ded7a81d9a251b30cc20d167220907",
+  "requested_at": "2026-09-03T22:30:05.690268-04:00",
+  "received_at": "2026-09-03T22:30:21.548997-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "82edb131050949f543df7fd8580a1b613a12314ffeb1d5566191a84be2279940",
+  "dispatch_work_unit_key": "4b333e4eb0879d3cc288301a88b0cb05dd66e94a6eba6b84b4772951239e6147",
+  "attempt": 1,
+  "context_ids": [
+    "28428143|DASH diet|Colorectal cancer",
+    "28428143|Mediterranean diet|Colorectal cancer"
+  ],
+  "exposure_weights": {
+    "DASH diet": 1,
+    "Mediterranean diet": 1
+  },
+  "input_digest": "01090e0cb58f0b13c42f9f276663e9f0815b5f5b24e6fe2d891108479393b8ed",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 8174,
+    "cached_input_tokens": 0,
+    "output_tokens": 2967,
+    "reasoning_tokens": 1234
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.01725675",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "R3 reaffirmation omitted estimate identity fields: total_n, cases",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "ef34c653-4495-45fb-a102-59f0c723efd9",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.01725675"
+  },
+  "output_sha256": "09d2ee42ae02c989a3d9ef1d464e6e39219289caa241354c5afc9e1e9e3cbe24",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"28428143|DASH diet|Colorectal cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study reporting multivariable-adjusted hazard ratios for DASH score and incident colorectal cancer.\",\n      \"reaffirms_r2_estimate\": true,\n      \"r2_estimate_identity_digest\": \"7fec72ac80245e335ca3f1a1c53285017d0fb367718eea04e4fbcd04e2871162\",\n      \"extraction\": {\n        \"effect_size\": 0.75,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.66,\n        \"ci_upper\": 0.86,\n        \"p_value\": null,\n        \"p_value_provenance\": null,\n        \"ci_provenance\": {\n          \"level\": 95,\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"confidence_interval\",\n          \"supporting_text\": \"Cox proportional hazards models of colorectal cancer with age as the time metric were used to calculate hazard ratios (HRs) and 95% confidence intervals (95% CIs)... for the Dietary Approaches to Stop Hypertension score the hazard ratio in men was 0.75 (95% CI, 0.66-0.86)\",\n          \"method\": null\n        },\n        \"comparison_type\": \"quintile\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"highest quintile of DASH score\",\n        \"reference_group\": \"lowest quintile of DASH score\",\n        \"unit\": null,\n        \"scale\": \"quintiles of diet quality index score\",\n        \"adjusted_model\": \"adjusted for race/ethnicity, age, family history of colorectal cancer, history of colorectal polyp, BMI, pack-years of cigarette smoking, multivitamin use, NSAID use, physical activity, total energy, and alcohol consumption\",\n        \"subgroup\": \"men\",\n        \"stratum\": \"men\",\n        \"design\": \"prospective cohort\",\n        \"timing\": \"baseline diet 1993-1996, average 16 years follow-up\",\n        \"continent\": \"North America\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"for the Dietary Approaches to Stop Hypertension score the hazard ratio in men was 0.75 (95% CI, 0.66-0.86) and in women was 0.86 (95% CI, 0.75-1.00)\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 100.0,\n        \"grade\": \"Good\"\n      }\n    },\n    {\n      \"context_id\": \"28428143|Mediterranean diet|Colorectal cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study reporting multivariable-adjusted hazard ratios for alternate Mediterranean diet (aMED) score and incident colorectal cancer.\",\n      \"reaffirms_r2_estimate\": true,\n      \"r2_estimate_identity_digest\": \"5919109bbd57350f569b8b29dce86e0af8ccec84f6db159681d15d1dc38ac37c\",\n      \"extraction\": {\n        \"effect_size\": 0.84,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.73,\n        \"ci_upper\": 0.97,\n        \"p_value\": null,\n        \"p_value_provenance\": null,\n        \"ci_provenance\": {\n          \"level\": 95,\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"confidence_interval\",\n          \"supporting_text\": \"Cox proportional hazards models of colorectal cancer with age as the time metric were used to calculate hazard ratios (HRs) and 95% confidence intervals (95% CIs)... for the aMED score the hazard ratio in men was 0.84 (95% CI, 0.73-0.97)\",\n          \"method\": null\n        },\n        \"comparison_type\": \"quintile\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"highest quintile of alternate Mediterranean diet score\",\n        \"reference_group\": \"lowest quintile of alternate Mediterranean diet score\",\n        \"unit\": null,\n        \"scale\": \"quintiles of diet quality index score\",\n        \"adjusted_model\": \"adjusted for race/ethnicity, age, family history of colorectal cancer, history of colorectal polyp, BMI, pack-years of cigarette smoking, multivitamin use, NSAID use, physical activity, and total energy\",\n        \"subgroup\": \"men\",\n        \"stratum\": \"men\",\n        \"design\": \"prospective cohort\",\n        \"timing\": \"baseline diet 1993-1996, average 16 years follow-up\",\n        \"continent\": \"North America\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"for the aMED score the hazard ratio in men was 0.84 (95% CI, 0.73-0.97) and in women was 0.96 (95% CI, 0.82-1.13)\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 100.0,\n        \"grade\": \"Good\"\n      }\n    }\n  ]\n}\n```"
+}

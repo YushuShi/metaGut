@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "receipt_id": "8bf08936047fa5999a3a2c8f8683985e27b5ce62894804a98cfdf5aa90b0713a",
+  "requested_at": "2026-09-03T21:23:48.492699-04:00",
+  "received_at": "2026-09-03T21:24:08.621039-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "c0d0c4354dedb97d184ee6d862fb3001dae5c83741b3371c5be4cf83075b5b07",
+  "dispatch_work_unit_key": "24aca9a6b1ac2407e4b6a8963a036e4466e87c10f9c9d552a8cf2ee93d2acdbc",
+  "attempt": 1,
+  "context_ids": [
+    "38758104|Tea|Ampulla of Vater adenocarcinoma",
+    "38758104|Tea|Gallbladder adenocarcinoma",
+    "38758104|Tea|Intrahepatic cholangiocarcinoma",
+    "38758104|Tea|Liver and intrahepatic bile duct cancer"
+  ],
+  "exposure_weights": {
+    "Tea": 4
+  },
+  "input_digest": "de451d3ad3da890182e172d88374abaad3f7d249b329edf77594ef3182d70c1e",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 11378,
+    "cached_input_tokens": 0,
+    "output_tokens": 3708,
+    "reasoning_tokens": 1517
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.0224385",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: effect_size",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "cb03c46a-fe2d-4e65-97f1-c3cf5f000264",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.0224385"
+  },
+  "output_sha256": "551ed8faf0f9ff26d5204ca77f8f0f6a682ae1d9c0ba9fe10afe564e592e06bf",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"38758104|Tea|Ampulla of Vater adenocarcinoma\",\"status\":\"ELIGIBLE_NOT_POOLABLE\",\"exclusion_code\":null,\"reason\":\"A quantitative hazard ratio and confidence interval for tea consumption and incident ampulla of Vater cancer were not reported in the text.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"3f7dd2732962ea4c40e89b2f9fa1b2701ea72a606161f1d2ef5533179b807c01\",\"extraction\":{\"effect_size\":null,\"effect_type\":\"HR\",\"ci_lower\":null,\"ci_upper\":null,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":null,\"total_n\":2099063,\"cases\":458,\"comparison_type\":\"tea drinkers vs nondrinkers\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"tea drinkers\",\"reference_group\":\"tea nondrinkers (0 cup/day)\",\"unit\":\"cups/day\",\"scale\":\"categorical\",\"adjusted_model\":\"multivariable Cox models adjusted for sex, race, education, BMI, smoking, and alcohol consumption, stratified by study\",\"subgroup\":\"ampulla of Vater cancer\",\"stratum\":null,\"design\":\"pooled prospective cohort\",\"timing\":\"baseline beverage consumption before diagnosis\",\"continent\":\"North America\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"We observed no evidence that tea consumption was associated with EHBDC or AVC.\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"38758104|Tea|Gallbladder adenocarcinoma\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Large pooled prospective cohort provides fully adjusted hazard ratio and 95% confidence interval for tea consumption and gallbladder cancer risk with Good JBI quality.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"0b3bff3407b6fca12b15e971aae291e865a4906a206b28cab3a2a7d110945ef5\",\"extraction\":{\"effect_size\":0.77,\"effect_type\":\"HR\",\"ci_lower\":0.64,\"ci_upper\":0.91,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":false,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"confidence interval\",\"supporting_text\":\"Tea drinkers showed a lower incidence rate of GBC (HR=0.77; 95% CI, 0.64–0.91) relative to tea non-drinkers\",\"method\":null},\"total_n\":2099063,\"cases\":851,\"comparison_type\":\"tea drinkers vs nondrinkers\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"tea drinkers\",\"reference_group\":\"tea nondrinkers (0 cup/day)\",\"unit\":\"cups/day\",\"scale\":\"categorical\",\"adjusted_model\":\"multivariable Cox models adjusted for sex, race, education, BMI, smoking, and alcohol consumption, stratified by study\",\"subgroup\":\"gallbladder cancer\",\"stratum\":null,\"design\":\"pooled prospective cohort\",\"timing\":\"baseline beverage consumption before diagnosis\",\"continent\":\"North America\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Tea drinkers showed a lower incidence rate of GBC (HR=0.77; 95% CI, 0.64–0.91) relative to tea non-drinkers\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"38758104|Tea|Intrahepatic cholangiocarcinoma\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Large pooled prospective cohort provides multivariable-adjusted hazard ratio and 95% confidence interval for tea consumption and intrahepatic bile duct cancer risk with Good JBI quality.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"c3baa27ec8dd647d87d5c12c7fbaa8a58bcfb161f1f9a017197c3b84d429ca70\",\"extraction\":{\"effect_size\":0.81,\"effect_type\":\"HR\",\"ci_lower\":0.66,\"ci_upper\":1.0,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":false,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"confidence interval\",\"supporting_text\":\"a borderline lower rate of IHBDC (HR=0.81; 95% CI, 0.66–1.00)\",\"method\":null},\"total_n\":2099063,\"cases\":588,\"comparison_type\":\"tea drinkers vs nondrinkers\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"tea drinkers\",\"reference_group\":\"tea nondrinkers (0 cup/day)\",\"unit\":\"cups/day\",\"scale\":\"categorical\",\"adjusted_model\":\"multivariable Cox models adjusted for sex, race, education, BMI, smoking, and alcohol consumption, stratified by study\",\"subgroup\":\"intrahepatic bile duct cancer\",\"stratum\":null,\"design\":\"pooled prospective cohort\",\"timing\":\"baseline beverage consumption before diagnosis\",\"continent\":\"North America\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Tea drinkers showed... a borderline lower rate of IHBDC (HR=0.81; 95% CI, 0.66–1.00)\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"38758104|Tea|Liver and intrahepatic bile duct cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Large pooled prospective cohort provides multivariable-adjusted hazard ratio and 95% confidence interval for tea consumption and intrahepatic bile duct cancer with Good JBI quality.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"8168063238d88f1b2453ffef7ff7cacf2707e70a82e97ca766c66d985b1eece0\",\"extraction\":{\"effect_size\":0.81,\"effect_type\":\"HR\",\"ci_lower\":0.66,\"ci_upper\":1.0,\"p_value\":null,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":false,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"confidence interval\",\"supporting_text\":\"a borderline lower rate of IHBDC (HR=0.81; 95% CI, 0.66–1.00)\",\"method\":null},\"total_n\":2099063,\"cases\":588,\"comparison_type\":\"tea drinkers vs nondrinkers\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"tea drinkers\",\"reference_group\":\"tea nondrinkers (0 cup/day)\",\"unit\":\"cups/day\",\"scale\":\"categorical\",\"adjusted_model\":\"multivariable Cox models adjusted for sex, race, education, BMI, smoking, and alcohol consumption, stratified by study\",\"subgroup\":\"intrahepatic bile duct cancer only\",\"stratum\":null,\"design\":\"pooled prospective cohort\",\"timing\":\"baseline beverage consumption before diagnosis\",\"continent\":\"North America\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Tea drinkers showed... a borderline lower rate of IHBDC (HR=0.81; 95% CI, 0.66–1.00)\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

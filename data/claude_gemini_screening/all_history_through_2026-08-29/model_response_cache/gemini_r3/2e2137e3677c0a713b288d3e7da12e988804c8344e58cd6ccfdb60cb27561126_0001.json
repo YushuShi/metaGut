@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "47ca43475a6831059c4860274aa5e651ce2e4ab6bf0bb9a15579593f5444253c",
+  "requested_at": "2026-09-03T21:27:08.916019-04:00",
+  "received_at": "2026-09-03T21:27:33.579032-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "2e2137e3677c0a713b288d3e7da12e988804c8344e58cd6ccfdb60cb27561126",
+  "dispatch_work_unit_key": "e656aa7ff1e11e758b273a7c808756d7e9515198516f0c656bd0f627a0477b47",
+  "attempt": 1,
+  "context_ids": [
+    "39375058|Legumes|Stomach cancer",
+    "39375058|Soy|Stomach cancer"
+  ],
+  "exposure_weights": {
+    "Legumes": 1,
+    "Soy": 1
+  },
+  "input_digest": "befd73cb6ebaea578cbbdcd22eea6287ffd26599a83c1caf40c1f2aaeb8bffa0",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 16675,
+    "cached_input_tokens": 0,
+    "output_tokens": 3852,
+    "reasoning_tokens": 2709
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.026951250000000003",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: total_n",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "38eb055f-d9c2-4442-9a54-ff28fee965e6",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.026951250000000003"
+  },
+  "output_sha256": "416d33da8d8fceb231932c755cc4d00096f7ffc44145f3f31d0ae5a445d2a527",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"39375058|Legumes|Stomach cancer\",\n      \"status\": \"EXCLUDE\",\n      \"exclusion_code\": \"S2-EXPOSURE-MISMATCH\",\n      \"reason\": \"The study assessed specific soy food items (soybean/tofu and soybean paste stew) rather than total legume intake.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"0d3e793a21df1603d1ccfc022416bdcb8144c4d73c39e755643d3297b90a79e5\",\n      \"extraction\": null,\n      \"jbi\": null\n    },\n    {\n      \"context_id\": \"39375058|Soy|Stomach cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective multicenter case-control study providing fully adjusted multivariable odds ratios for soy food consumption and gastric cancer incidence.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"3446167f6fc5757bbdf606d82bab3b0cfdbe7ed90ef3e39c85073d85abeaaeda\",\n      \"extraction\": {\n        \"effect_size\": 0.44,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 0.27,\n        \"ci_upper\": 0.71,\n        \"p_value\": 0.001,\n        \"p_value_provenance\": {\n          \"exact\": true,\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"reported\",\n          \"supporting_text\": \"Model II: OR (95% CI) 0.44 (0.27–0.71), P-value 0.001 for soybean/tofu ≥4 servings/week vs 0\",\n          \"test\": \"logistic regression\"\n        },\n        \"ci_provenance\": {\n          \"level\": 95,\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"reported\",\n          \"supporting_text\": \"0.44 (0.27–0.71)\",\n          \"method\": \"logistic regression\"\n        },\n        \"comparison_type\": \"categorical frequency vs non-consumers\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"≥4 servings/week\",\n        \"reference_group\": \"0 servings/week\",\n        \"unit\": \"servings/week\",\n        \"scale\": \"categorical\",\n        \"adjusted_model\": \"Model II: adjusted for age, sex, diabetes, hypertension, cerebrovascular disease, smoking status, occupation, body mass index, physical activity, family history of gastric cancer, dietary factors (soybean paste stew, salty diet, additional seasoning, broth consumption, spicy diet, and meat intake), and H. pylori infection status\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"design\": \"case_control\",\n        \"timing\": \"dietary intake over past year assessed by questionnaire at enrollment (2016-2018)\",\n        \"continent\": \"Asia\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"In Model II, soybean/tofu consumption of ≥4 servings/week was associated with GC risk with OR 0.44 (95% CI, 0.27-0.71; P = 0.001) compared with 0 servings/week.\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"NA\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 100.0,\n        \"grade\": \"Good\"\n      }\n    }\n  ]\n}\n```"
+}

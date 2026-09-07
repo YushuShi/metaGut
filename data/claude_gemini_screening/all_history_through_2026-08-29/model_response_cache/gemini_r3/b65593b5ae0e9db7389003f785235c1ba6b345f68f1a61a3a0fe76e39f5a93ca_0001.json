@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "3449206b97d6042db604eff8e94991f33b578cbe048d3455bc1e99dfe98b12fd",
+  "requested_at": "2026-09-03T21:38:00.454820-04:00",
+  "received_at": "2026-09-03T21:38:19.407667-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "b65593b5ae0e9db7389003f785235c1ba6b345f68f1a61a3a0fe76e39f5a93ca",
+  "dispatch_work_unit_key": "d699ce41887c8412e5abe5c4d4f2c349176b4db47d0f25ce59889adc9df4ab48",
+  "attempt": 1,
+  "context_ids": [
+    "41248363|Alcohol|Esophagus cancer",
+    "41248363|Tea|Esophagus cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1,
+    "Tea": 1
+  },
+  "input_digest": "80057691a24dcaddaeec5a6f2ed8a947636157a2400af06795fa7538c26ea15f",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 11096,
+    "cached_input_tokens": 0,
+    "output_tokens": 2852,
+    "reasoning_tokens": 1501
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.019017",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: total_n",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "4789f7ae-88b9-4fd2-9888-f7f25510a62c",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.019017"
+  },
+  "output_sha256": "eb366075d66c221e731455eb14721303d8d141c7d3e28086014453e1a7751563",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"41248363|Alcohol|Esophagus cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Hospital-based case-control study reporting multivariable-adjusted odds ratio for alcohol use and incident oesophageal cancer.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"8c0cd9cde9f4459783058579cc78868592ca5ac0b8681da8c7391412308d2690\",\"extraction\":{\"effect_size\":0.4,\"effect_type\":\"OR\",\"ci_lower\":0.05,\"ci_upper\":3.08,\"p_value\":0.376,\"p_value_provenance\":{\"exact\":true,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"table text\",\"supporting_text\":\"Alcohol use: Adjusted OR (95% CI) 0.4 (0.05 to 3.08), P Value 0.376\",\"test\":\"mixed-effect logistic regression\"},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"table text\",\"supporting_text\":\"Alcohol use: Adjusted OR (95% CI) 0.4 (0.05 to 3.08)\",\"method\":\"mixed-effect logistic regression\"},\"comparison_type\":\"alcohol use vs no alcohol use\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"alcohol use\",\"reference_group\":\"no alcohol use\",\"unit\":null,\"scale\":\"binary (yes/no)\",\"adjusted_model\":\"Multilevel mixed-effect logistic regression adjusting for age, sex, education level, occupation, tobacco use, smoking, hot tea consumption, chewing miraa, GERD, gastritis, and PUD, with county of residence as random intercept\",\"subgroup\":null,\"stratum\":null,\"design\":\"case_control\",\"timing\":\"retrospective medical record review\",\"continent\":\"Africa\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"Table 4: Multivariable analysis for Alcohol use: Adjusted OR 0.4 (95% CI 0.05 to 3.08), P Value 0.376. 141 cases and 282 controls.\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"No\",\"q3\":\"Yes\",\"q4\":\"No\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Unclear\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":60.0,\"grade\":\"Moderate\"}},{\"context_id\":\"41248363|Tea|Esophagus cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Hospital-based case-control study reporting multivariable-adjusted odds ratio and exact p-value for hot tea consumption and incident oesophageal cancer.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"f9ec245c8924bca85385b5c8edc917806854a411a719729498652a166bcea06d\",\"extraction\":{\"effect_size\":59.87,\"effect_type\":\"OR\",\"ci_lower\":5.45,\"ci_upper\":657.35,\"p_value\":0.001,\"p_value_provenance\":{\"exact\":true,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"table text\",\"supporting_text\":\"Hot tea consumption: Adjusted OR (95% CI) 59.87 (5.45 to 657.35), P Value 0.001\",\"test\":\"mixed-effect logistic regression\"},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"table text\",\"supporting_text\":\"Hot tea consumption: Adjusted OR (95% CI) 59.87 (5.45 to 657.35)\",\"method\":\"mixed-effect logistic regression\"},\"comparison_type\":\"habitual hot tea consumption versus no hot tea consumption\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"hot tea consumers\",\"reference_group\":\"non-consumers of hot tea\",\"unit\":null,\"scale\":\"binary (yes/no)\",\"adjusted_model\":\"Multilevel mixed-effect logistic regression adjusting for age, sex, education level, occupation, tobacco use, smoking, chewing miraa, alcohol use, GERD, gastritis, and PUD, with county of residence as random intercept\",\"subgroup\":null,\"stratum\":null,\"design\":\"case_control\",\"timing\":\"retrospective medical record review\",\"continent\":\"Africa\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"In the multivariable analysis (table 4), hot tea consumption (AOR 59.87, 95% CI 5.45 to 657.35; p=0.001) was associated with EC.\"},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"No\",\"q3\":\"Yes\",\"q4\":\"No\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Unclear\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":60.0,\"grade\":\"Moderate\"}}]}\n```"
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "46c54e8724c816c0822a35486bf5cd9509d83c34383541ba44e681f755abd074",
+  "requested_at": "2026-09-03T22:53:02.024983-04:00",
+  "received_at": "2026-09-03T22:53:17.766909-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "62bb05125706e74053ddb8bf83e2714ca63824fb018216f20bf463a5aabeb3a9",
+  "dispatch_work_unit_key": "3a4710702d3e394c3502bda76fc00de788db9af2e3f8f0ea2147342f78142f79",
+  "attempt": 1,
+  "context_ids": [
+    "16951537|Alcohol|Esophagus cancer",
+    "16951537|Green tea|Esophagus cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1,
+    "Green tea": 1
+  },
+  "input_digest": "086379564efe87df2c5e4aafcf3363a400710cb918570db7d71ca70e22b9f6b5",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 12040,
+    "cached_input_tokens": 0,
+    "output_tokens": 2344,
+    "reasoning_tokens": 1018
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.017820000000000003",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: total_n",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "6efc7616-50a2-419b-b6de-45ae0feffb1e",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.017820000000000003"
+  },
+  "output_sha256": "0e792634140e76be5cf479cffb0527c694c52ead1fa144c5967a78fe8f723f2e",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"16951537|Alcohol|Esophagus cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Prospective pooled cohort study evaluating daily alcohol drinking and esophageal cancer incidence with multivariate hazard ratio and 95% confidence intervals.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"2dea99573f79330983d20bad5c1409d88caaa37cfb6ecb099925439f30d46f49\",\"extraction\":{\"effect_size\":2.73,\"effect_type\":\"HR\",\"ci_lower\":1.55,\"ci_upper\":4.81,\"p_value\":0.0002,\"p_value_provenance\":{\"exact\":true,\"two_sided\":true,\"same_estimate\":false,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"Pooled multivariate HR (95% CI) Daily 2.73 (1.55-4.81), P for trend 0.0002\",\"test\":\"trend\"},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"Pooled multivariate HR (95% CI) 2.73 (1.55-4.81)\",\"method\":\"unclear\"},\"comparison_type\":\"categorical\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"Daily\",\"reference_group\":\"Never or occasionally\",\"unit\":null,\"scale\":\"ratio\",\"adjusted_model\":\"adjusted for age in years, cigarette smoking, green tea consumption, coffee consumption, and black tea consumption\",\"subgroup\":\"men\",\"stratum\":null,\"design\":\"prospective cohort\",\"timing\":\"1984-1997 follow-up\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"In comparison with smoking, the impact of alcohol drinking on esophageal cancer risk was relatively moderate, but the risk among current drinkers was 2.7 times higher than that among the non-drinkers. Pooled multivariate HR (95% CI): 2.73 (1.55-4.81), P for trend = 0.0002.\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"16951537|Green tea|Esophagus cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Prospective pooled cohort study evaluating green tea consumption and esophageal cancer incidence with multivariate hazard ratio and 95% confidence intervals.\",\"reaffirms_r2_estimate\":false,\"r2_estimate_identity_digest\":\"e9cba4e9532663331847dfa50399378bb2927f0d6344367aeccdfaebd8f3de18\",\"extraction\":{\"effect_size\":1.67,\"effect_type\":\"HR\",\"ci_lower\":0.89,\"ci_upper\":3.16,\"p_value\":0.04,\"p_value_provenance\":{\"exact\":true,\"two_sided\":true,\"same_estimate\":false,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"Pooled multivariate HR (95% CI) ≥5 cups/day 1.67 (0.89-3.16), P for trend 0.04\",\"test\":\"trend\"},\"ci_provenance\":{\"level\":95,\"two_sided\":true,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"reported\",\"supporting_text\":\"Pooled multivariate HR (95% CI) 1.67 (0.89-3.16)\",\"method\":\"unclear\"},\"comparison_type\":\"categorical\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"≥5 cups/day\",\"reference_group\":\"Never or occasionally\",\"unit\":\"cups/day\",\"scale\":\"ratio\",\"adjusted_model\":\"adjusted for age in years, cigarette smoking, alcohol drinking, coffee consumption, and black tea consumption\",\"subgroup\":\"men\",\"stratum\":null,\"design\":\"prospective cohort\",\"timing\":\"1984-1997 follow-up\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"As compared with subjects who never drank green tea, the incidence risk of esophageal cancer was increased among those drinking 1-2 cups/day (HR=1.03, 95% CI=0.46-2.28), those drinking 3-4 cups/day (HR=1.13, 95% CI=0.53-2.42) and those drinking 5 cups or more/day (HR=1.67, 95% CI=0.89-3.16). ... significant dose-response relationship (p for trend=0.04).\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

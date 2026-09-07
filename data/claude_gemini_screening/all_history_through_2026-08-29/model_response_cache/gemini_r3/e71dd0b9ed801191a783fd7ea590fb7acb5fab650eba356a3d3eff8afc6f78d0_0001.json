@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "receipt_id": "510a6fd896e4d5a0e20af567bcb99e602f76a29c91463bdefdd119688b68c2e3",
+  "requested_at": "2026-09-03T23:04:29.015584-04:00",
+  "received_at": "2026-09-03T23:04:45.712891-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "e71dd0b9ed801191a783fd7ea590fb7acb5fab650eba356a3d3eff8afc6f78d0",
+  "dispatch_work_unit_key": "22bcd78cf14e0a3d5a08313edc25b782583db6f727fbf3519ab8b4c8d78f3a92",
+  "attempt": 1,
+  "context_ids": [
+    "35513801|Dairy|Colorectal cancer",
+    "35513801|Dairy|Liver and intrahepatic bile duct cancer"
+  ],
+  "exposure_weights": {
+    "Dairy": 2
+  },
+  "input_digest": "63b2c33642a25c0646a45b00f7548067f506fd90a2674218e5b087b7d99cbd0f",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 13598,
+    "cached_input_tokens": 0,
+    "output_tokens": 2415,
+    "reasoning_tokens": 1173
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.01925475",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "R3 changed an estimate it claimed to reaffirm",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "77e1ff81-7dd0-47dc-a00c-636fb656f5b0",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.01925475"
+  },
+  "output_sha256": "2b6cc7292a7637f982871990abd6f7b4d42932afedd41a00d626b6864b87b124",
+  "output_text": "```json\n{\"results\":[{\"context_id\":\"35513801|Dairy|Colorectal cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Large prospective cohort study providing adjusted hazard ratio for colorectal cancer incidence per 50 g/day of usual dairy intake.\",\"reaffirms_r2_estimate\":true,\"r2_estimate_identity_digest\":\"d84ccf14b936a6f00c0e7212b86635605942330789ade5d5b49b9af321f80eff\",\"extraction\":{\"effect_size\":1.08,\"effect_type\":\"HR\",\"ci_lower\":1.0,\"ci_upper\":1.17,\"p_value\":null,\"total_n\":510146.0,\"cases\":3350.0,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":false,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"confidence_interval\",\"supporting_text\":\"HR (95% CI ) per 50 g/day of usual dairy intake ... Colon-rectum ... 1.08 (1.00-1.17)\",\"method\":null},\"comparison_type\":\"continuous per-unit increase in usual dairy consumption\",\"comparison_direction\":\"per_unit_increase\",\"comparison_group\":\"higher usual dairy consumption\",\"reference_group\":\"lower usual dairy consumption\",\"unit\":\"50 g/day\",\"scale\":\"multiplicative\",\"adjusted_model\":\"Cox regression stratified by age-at-risk, sex and region; adjusted for cancer family history, education, income, alcohol intake, smoking, physical activity, soy and fresh fruit intake, and body mass index\",\"subgroup\":null,\"stratum\":null,\"design\":\"prospective cohort\",\"timing\":\"baseline diet with mean 10.8-year follow-up\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"HR (95% CI ) per 50 g/day of usual dairy intake ... Colon-rectum: 1.08 (1.00–1.17)\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}},{\"context_id\":\"35513801|Dairy|Liver and intrahepatic bile duct cancer\",\"status\":\"INCLUDE_META\",\"exclusion_code\":null,\"reason\":\"Large prospective cohort study reporting multivariable-adjusted hazard ratios for incident liver cancer per 50 g/day usual dairy intake.\",\"reaffirms_r2_estimate\":true,\"r2_estimate_identity_digest\":\"20958777f29883dc5207afdf32625a3a7f16ff08d0157009b890438664c6030d\",\"extraction\":{\"effect_size\":1.12,\"effect_type\":\"HR\",\"ci_lower\":1.02,\"ci_upper\":1.22,\"p_value\":null,\"total_n\":510146.0,\"cases\":3191.0,\"p_value_provenance\":null,\"ci_provenance\":{\"level\":95,\"two_sided\":false,\"same_estimate\":true,\"same_model\":true,\"same_stratum\":true,\"kind\":\"confidence_interval\",\"supporting_text\":\"for each 50-g/day higher dairy consumption, the corresponding HRs were ... 1.12 (1.02-1.22) for liver cancer\",\"method\":null},\"comparison_type\":\"continuous per-unit increase in usual dairy consumption\",\"comparison_direction\":\"per_unit_increase\",\"comparison_group\":\"higher usual dairy consumption\",\"reference_group\":\"lower usual dairy consumption\",\"unit\":\"50 g/day\",\"scale\":\"multiplicative\",\"adjusted_model\":\"Cox regression stratified by age-at-risk, sex and region; adjusted for education, income, smoking, alcohol consumption, total physical activity, family history of cancer, fresh fruit consumption, soy consumption, BMI, and HBsAg status\",\"subgroup\":null,\"stratum\":null,\"design\":\"prospective cohort\",\"timing\":\"baseline diet with mean 10.8-year follow-up\",\"continent\":\"Asia\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"supporting_text\":\"After correction for regression dilution bias, for each 50-g/day higher dairy consumption, the corresponding HRs were 1.07 (1.04–1.11) for total cancer, 1.12 (1.02–1.22) for liver cancer\"},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"},\"score_percent\":100.0,\"grade\":\"Good\"}}]}\n```"
+}

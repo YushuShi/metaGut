@@ -232,6 +232,10 @@ class InfrastructureBudgetExhausted(OperationalProblem):
     """The gateway rejected a request before model execution at its hard budget cap."""
 
 
+class SourceVerificationProblem(OperationalProblem):
+    """Verified full text could not be obtained or bound to the requested article."""
+
+
 def now() -> str:
     return datetime.now().astimezone().isoformat()
 
@@ -963,7 +967,7 @@ def _normalise_r2_payload(
                 "exposure_classification_ambiguous",
             )
             try:
-                extraction = screening_contract.normalize_and_apply_inversion(
+                extraction = monthly_evidence_update.normalize_effective_extraction(
                     raw.get("extraction") or {}
                 )
             except ValueError as exc:
@@ -1018,16 +1022,18 @@ def _normalise_r2_payload(
     return sorted(results, key=lambda item: item["context_id"])
 
 
-def r3_gate_reasons(item: dict[str, Any]) -> list[str]:
+def r3_gate_reasons(item: dict[str, Any], *, historical: bool = False) -> list[str]:
     """Apply the requested post-Wald gate; ambiguity alone is not a reason."""
     if item.get("eligibility") != "INCLUDE":
         return []
     reasons: list[str] = []
     if (item.get("jbi") or {}).get("grade") == "Fair":
         reasons.append("JBI remains Fair after Claude R2")
-    issues = monthly_evidence_update.important_missing_fields(
-        item.get("extraction")
-    )
+    if historical:
+        from scripts import monthly_evidence_update_pre_policy_20260905 as legacy
+        issues = legacy.important_missing_fields(item.get("extraction"))
+    else:
+        issues = monthly_evidence_update.important_missing_fields(item.get("extraction"))
     if issues:
         reasons.append(
             "important quantitative evidence remains missing or invalid: "
@@ -1049,13 +1055,13 @@ def apply_parallel_r3_gate(item: dict[str, Any]) -> dict[str, Any]:
 
 
 def _canonical_parallel_r3_routes(
-    rows: Iterable[dict[str, Any]],
+    rows: Iterable[dict[str, Any]], *, historical: bool = False,
 ) -> list[dict[str, Any]]:
     """Recompute the post-Wald science gate and fail closed on PMC identity."""
     routed: list[dict[str, Any]] = []
     for item in rows:
         result = dict(item)
-        reasons = r3_gate_reasons(result)
+        reasons = r3_gate_reasons(result, historical=historical)
         result["parallel_r3_gate_reasons"] = reasons
         result["needs_full_text"] = bool(reasons)
         result["full_text_eligible"] = False
@@ -1113,7 +1119,8 @@ def _sealed_complete_r2_for_r3(
         raise RuntimeError(
             "Gemini R3 requires one sealed, complete, lineage-matched Claude R2 packet"
         )
-    routed = _canonical_parallel_r3_routes(rows)
+    historical = not any((row.get("extraction") or {}).get("poolability_policy_version") for row in rows)
+    routed = _canonical_parallel_r3_routes(rows, historical=historical)
     for source, canonical in zip(
         sorted(rows, key=lambda row: str(row.get("context_id") or "")), routed
     ):
@@ -1514,6 +1521,8 @@ def _reconcile_gateway_cache_receipt(
     output_dir: Path,
     cache_path: Path,
     record: dict[str, Any],
+    *,
+    allow_current_dispatch: bool = False,
 ) -> None:
     """Repair only provable cache-first crash boundaries.
 
@@ -1522,7 +1531,31 @@ def _reconcile_gateway_cache_receipt(
     safely advance a still-``received`` receipt.  Any other disagreement remains
     fail-closed.
     """
-    _assert_no_live_gateway_writer(output_dir)
+    if allow_current_dispatch:
+        state = _load_required_json_object(
+            output_dir / "active_dispatch.json", "Active dispatch journal"
+        )
+        exact_owned_units = [
+            unit
+            for unit in state.get("active_units", [])
+            if (
+                isinstance(unit, dict)
+                and unit.get("work_unit_key")
+                == record.get("dispatch_work_unit_key")
+                and sorted(str(value) for value in unit.get("context_ids", []))
+                == sorted(str(value) for value in record.get("context_ids", []))
+            )
+        ]
+        current_process_owns_exact_dispatch = bool(
+            state.get("process_id") == os.getpid()
+            and state.get("stage") == record.get("stage")
+            and state.get("model") == record.get("model_requested")
+            and len(exact_owned_units) == 1
+        )
+        if not current_process_owns_exact_dispatch:
+            _assert_no_live_gateway_writer(output_dir)
+    else:
+        _assert_no_live_gateway_writer(output_dir)
     _verify_cached_raw_output(record)
     cache_status = str(record.get("validation_status") or "")
     cache_accepted = record.get("scientific_result_accepted")
@@ -2036,7 +2069,15 @@ def _call_gateway_json(
     last_feedback = ""
     for path in existing_paths:
         cached = _load_required_json_object(path, "Model response cache")
-        _reconcile_gateway_cache_receipt(output_dir, path, cached)
+        # The rolling queue journals this exact unit before entering the
+        # worker. Permit only that same process/unit to inspect its own durable
+        # cache. All external/live-writer reconciliation remains fail-closed.
+        _reconcile_gateway_cache_receipt(
+            output_dir,
+            path,
+            cached,
+            allow_current_dispatch=True,
+        )
         _contracted_prompt, expected_input_digest = _gateway_prompt_contract(
             stage=stage,
             model=model,
@@ -2484,10 +2525,72 @@ def _problem_classification(
                 "restartable_infrastructure_deferral_not_scientific_exclusion"
             ),
         }
+    if isinstance(error, SourceVerificationProblem):
+        return {
+            "failure_type": "source_verification_failure",
+            "billing_status": _problem_billing_status(output_dir, work_unit_key),
+            "disposition": "decision_free_source_deferral_not_exclusion",
+        }
     return {
         "failure_type": "model_or_validation_failure",
         "billing_status": _problem_billing_status(output_dir, work_unit_key),
         "disposition": "unresolved_operational_problem_not_exclusion",
+    }
+
+
+def migrate_source_verification_failures(
+    output_dir: Path = OUTPUT_DIR,
+) -> dict[str, int]:
+    """Correct legacy generic labels for unmistakable pre-model PMC failures."""
+    _assert_no_live_gateway_writer(output_dir)
+    path = output_dir / "screening_problem_ledger.json"
+    packet = _load_required_json_object(path, "Screening problem ledger")
+    prefixes = (
+        "No verified official full text for ",
+        "Completed R3 source artifacts are missing for ",
+        "Completed R3 source proof no longer matches raw artifacts for ",
+    )
+    migrated_unresolved = 0
+    migrated_events = 0
+
+    def migrate(item: dict[str, Any], *, unresolved: bool) -> None:
+        nonlocal migrated_unresolved, migrated_events
+        if item.get("stage") != "gemini_r3" or not str(
+            item.get("error") or ""
+        ).startswith(prefixes):
+            return
+        item["failure_type"] = "source_verification_failure"
+        # The source loader runs before gateway dispatch. Preserve a prior
+        # receipt-free classification even if a later retry for the same
+        # deterministic key eventually creates a normal model receipt.
+        if item.get("billing_status") in (None, "", "no_gateway_receipt_source_or_predispatch_failure"):
+            item["billing_status"] = "no_gateway_receipt_source_or_predispatch_failure"
+        item["disposition"] = "decision_free_source_deferral_not_exclusion"
+        if unresolved:
+            migrated_unresolved += 1
+        else:
+            migrated_events += 1
+
+    unresolved_rows = [
+        item for item in packet.get("unresolved", []) if isinstance(item, dict)
+    ]
+    event_rows = [item for item in packet.get("events", []) if isinstance(item, dict)]
+    for item in unresolved_rows:
+        migrate(item, unresolved=True)
+    for item in event_rows:
+        migrate(item, unresolved=False)
+    packet["updated_at"] = now()
+    packet["unresolved"] = unresolved_rows
+    packet["events"] = event_rows
+    packet["source_failure_classification_migration"] = {
+        "migrated_at": now(),
+        "migrated_unresolved_units": migrated_unresolved,
+        "migrated_historical_events": migrated_events,
+    }
+    save_json(path, packet)
+    return {
+        "migrated_unresolved_units": migrated_unresolved,
+        "migrated_historical_events": migrated_events,
     }
 
 
@@ -2527,7 +2630,23 @@ def migrate_budget_exhaustion_deferrals(output_dir: Path = OUTPUT_DIR) -> dict[s
         key = str(item.get("work_unit_key") or "")
         if not key:
             raise RuntimeError("Budget failure record lacks a work_unit_key")
-        if key in receipt_keys or key in cache_keys:
+        # This migration is intentionally repeatable.  Once an exact hard-budget
+        # rejection was proved receipt-free and durably classified, a later
+        # successful retry for the same deterministic work-unit key must not
+        # retroactively make the earlier rejected attempt look billed.  Still
+        # fail closed when an *unclassified* historical failure already has a
+        # durable artifact, because its attempt-level billing is then ambiguous.
+        already_migrated_receipt_free = bool(
+            item.get("failure_type") == "infrastructure_budget_exhausted"
+            and item.get("billing_status")
+            == "not_billed_rejected_pre_response_budget_exhausted_no_gateway_receipt"
+            and item.get("disposition")
+            == "restartable_infrastructure_deferral_not_scientific_exclusion"
+        )
+        if (
+            not already_migrated_receipt_free
+            and (key in receipt_keys or key in cache_keys)
+        ):
             raise RuntimeError(
                 "Budget-failure migration found a durable gateway artifact; "
                 f"billing cannot be classified as pre-response for {key}"
@@ -2662,8 +2781,14 @@ def _run_units(
     on_error: Callable[[Any, Exception], None],
     workers: int,
     on_active: Callable[[list[Any]], None] | None = None,
-) -> None:
-    """Run a bounded rolling queue with a pre-submit active-call journal."""
+) -> bool:
+    """Run a bounded rolling queue and stop on an exact hard-budget rejection.
+
+    The rejected unit is persisted by ``on_error``. Already-active siblings
+    are drained, but no replacement unit is submitted after the budget signal.
+    Return true only when that exact infrastructure stop was observed.
+    """
+    budget_exhausted = False
     if workers <= 1:
         normal_completion = False
         try:
@@ -2674,6 +2799,9 @@ def _run_units(
                     key, results = process(unit)
                 except Exception as exc:  # KeyboardInterrupt/SystemExit stop promptly.
                     on_error(unit, exc)
+                    if _is_gateway_budget_exhausted(exc):
+                        budget_exhausted = True
+                        break
                 else:
                     on_success(key, results)
             normal_completion = True
@@ -2682,7 +2810,7 @@ def _run_units(
             # process records unknown response/billing before retrying it.
             if normal_completion and on_active is not None:
                 on_active([])
-        return
+        return budget_exhausted
     iterator = iter(enumerate(units))
     executor = concurrent.futures.ThreadPoolExecutor(max_workers=workers)
     futures: dict[concurrent.futures.Future[Any], tuple[int, Any]] = {}
@@ -2714,19 +2842,45 @@ def _run_units(
                 futures,
                 return_when=concurrent.futures.FIRST_COMPLETED,
             )
+            outcomes: list[
+                tuple[
+                    concurrent.futures.Future[Any],
+                    int,
+                    Any,
+                    str | None,
+                    list[dict[str, Any]] | None,
+                    Exception | None,
+                ]
+            ] = []
             for future in sorted(done, key=lambda value: futures[value][0]):
                 index, unit = futures[future]
                 try:
                     key, results = future.result()
                 except Exception as exc:
-                    on_error(unit, exc)
+                    outcomes.append((future, index, unit, None, None, exc))
                 else:
+                    outcomes.append((future, index, unit, key, results, None))
+            stop_after_this_batch = budget_exhausted or any(
+                outcome[5] is not None
+                and _is_gateway_budget_exhausted(outcome[5])
+                for outcome in outcomes
+            )
+            for future, index, unit, key, results, exc in outcomes:
+                if exc is not None:
+                    on_error(unit, exc)
+                    budget_exhausted = (
+                        budget_exhausted or _is_gateway_budget_exhausted(exc)
+                    )
+                else:
+                    if key is None or results is None:  # pragma: no cover
+                        raise AssertionError("Successful unit lacks its result")
                     on_success(key, results)
                 futures.pop(future)
                 active.pop(index, None)
                 if on_active is not None:
                     on_active(active_in_source_order())
-                dispatch_next()
+                if not stop_after_this_batch:
+                    dispatch_next()
         normal_completion = True
     finally:
         # At most ``workers`` paid calls can be active here.  A stop waits for
@@ -2734,6 +2888,7 @@ def _run_units(
         executor.shutdown(wait=True, cancel_futures=True)
         if normal_completion and on_active is not None:
             on_active([])
+    return budget_exhausted
 
 
 def _write_active_dispatch(
@@ -3436,10 +3591,13 @@ def run_r2(
             ],
         )
 
-    _run_units(units, process, success, error, workers, on_active=active)
+    budget_exhausted = _run_units(
+        units, process, success, error, workers, on_active=active
+    )
     stopped = (
         "r2_complete"
         if len(progress) == len(expected)
+        else "r2_gateway_budget_exceeded" if budget_exhausted
         else "r2_bounded_max_units" if max_units > 0 and total_pending_units > len(units)
         else "r2_unresolved_operational_problems"
     )
@@ -4449,6 +4607,22 @@ def _make_r3_units(
     return units
 
 
+def policy_r3_resume_view(r2, routed, progress_packet, *, protected_context_ids=()):
+    """Keep accepted Gemini reviews and retire only quantitatively solved R2 gaps."""
+    original_gated = {r["context_id"]: r for r in routed if r.get("full_text_eligible")}
+    original_lineage = _r3_lineage(r2, routed)
+    old_rows = [r for r in progress_packet.get("results", []) if isinstance(r, dict)]
+    completed = {str(r.get("context_id")) for r in old_rows}
+    gated = {cid: row for cid, row in original_gated.items() if cid in completed or cid in protected_context_ids or r3_gate_reasons(row)}
+    lineage = _r3_lineage(r2, gated.values())
+    matches = any(all(progress_packet.get(k) == v for k, v in candidate.items()) for candidate in (original_lineage, lineage))
+    if old_rows and not matches:
+        raise RuntimeError("Saved Gemini reviews do not match original or current policy lineage")
+    progress = {str(r["context_id"]): r for r in old_rows if str(r.get("context_id")) in gated} if matches else {}
+    _validate_r3_progress_lineage(progress.values(), original_gated)
+    return gated, lineage, progress, sorted(set(original_gated) - set(gated))
+
+
 def run_r3(
     output_dir: Path = OUTPUT_DIR,
     *,
@@ -4459,27 +4633,26 @@ def run_r3(
     source_loader: Callable[[Path, str, str], tuple[str, dict[str, Any]]] = _verified_pmc_text,
 ) -> dict[str, Any]:
     _assert_no_live_gateway_writer(output_dir)
+    migrate_source_verification_failures(output_dir)
     r2, routed_r2 = _sealed_complete_r2_for_r3(output_dir)
     _assert_no_live_gateway_writer(output_dir)
     _reconcile_all_gateway_cache_receipts(output_dir)
     audit_model_cache_acceptance(output_dir)
-    gated = {
-        item["context_id"]: item
-        for item in routed_r2
-        if isinstance(item, dict) and item.get("full_text_eligible")
-    }
-    lineage = _r3_lineage(r2, routed_r2)
     progress_path = output_dir / "gemini_r3_progress.json"
     progress_packet = load_json(progress_path, {})
-    progress = (
-        {
-            str(item.get("context_id")): item
-            for item in progress_packet.get("results", [])
-            if isinstance(item, dict) and item.get("context_id") in gated
-        }
-        if all(progress_packet.get(key) == value for key, value in lineage.items())
-        else {}
-    )
+    protected = set()
+    for problem in load_json(output_dir / "screening_problem_ledger.json", {}).get("unresolved", []):
+        if re.search(r"changed|contradict|incoherent|different.*(?:estimate|identity)|identity.*changed|invalid exclusion", str(problem.get("error") or ""), re.I):
+            protected.update(problem.get("context_ids") or [])
+    gated, lineage, progress, bypassed = policy_r3_resume_view(r2, routed_r2, progress_packet, protected_context_ids=protected)
+    save_json(output_dir / "r3_poolability_route_migration.json", {
+        "policy_version": monthly_evidence_update.poolability_policy.VERSION,
+        "source_claude_r2_results_digest": stable_digest(r2),
+        "accepted_gemini_reviews_preserved": len(progress),
+        "r2_sufficient_without_new_r3_context_ids": bypassed,
+        "original_machine_answers_modified": False,
+        "new_lineage": lineage,
+    })
     _validate_r3_progress_lineage(progress.values(), gated)
     source_manifest = load_json(output_dir / "r3_source_manifest.json", {})
     if not isinstance(source_manifest, dict):
@@ -4514,10 +4687,15 @@ def run_r3(
         context_ids = list(unit["context_ids"])
         expected = {context_id: gated[context_id] for context_id in context_ids}
         expected_pmid = str(unit["pmid"])
-        text, source_receipt = source_loader(output_dir, pmcid, expected_pmid)
-        canonical_source = _register_r3_source(
-            output_dir, pmcid, expected_pmid, text, source_receipt
-        )
+        try:
+            text, source_receipt = source_loader(output_dir, pmcid, expected_pmid)
+            canonical_source = _register_r3_source(
+                output_dir, pmcid, expected_pmid, text, source_receipt
+            )
+        except SourceVerificationProblem:
+            raise
+        except Exception as exc:
+            raise SourceVerificationProblem(str(exc)) from exc
         source_sha256 = str(canonical_source["sha256"])
 
         def validate_and_bind(payload: dict[str, Any]) -> list[dict[str, Any]]:
@@ -4641,10 +4819,13 @@ def run_r3(
             ],
         )
 
-    _run_units(units, process, success, error, workers, on_active=active)
+    budget_exhausted = _run_units(
+        units, process, success, error, workers, on_active=active
+    )
     stopped = (
         "r3_complete"
         if len(progress) == len(gated) and (output_dir / "claude_r2_results.json").exists()
+        else "r3_gateway_budget_exceeded" if budget_exhausted
         else "r3_bounded_max_units" if max_units > 0 and total_pending_units > len(units)
         else "r3_waiting_for_r2" if not (output_dir / "claude_r2_results.json").exists()
         else "r3_unresolved_operational_problems"
@@ -4919,9 +5100,39 @@ def seal_r2_restart_checkpoint(output_dir: Path = OUTPUT_DIR) -> dict[str, Any]:
         ),
         Decimal("0"),
     )
+    r2_complete = bool(
+        not remaining_ids
+        and progress.get("status") == "complete"
+        and (output_dir / "claude_r2_results.json").exists()
+    )
+    if r2_complete:
+        # Reproduce the post-Wald gate from the authoritative final packet
+        # before labeling this checkpoint complete.
+        _sealed_complete_r2_for_r3(output_dir)
+    checkpoint_status = (
+        "r2_complete_sealed"
+        if r2_complete
+        else "paused_infrastructure_budget_exhausted"
+    )
+    restart_guard = (
+        "R2 is complete; do not dispatch additional Claude R2 calls."
+        if r2_complete
+        else (
+            "Do not dispatch until the authorized Cornell key has renewed budget "
+            "or the user authorizes a replacement credential."
+        )
+    )
+    restart_command = (
+        ""
+        if r2_complete
+        else (
+            "python scripts/run_claude_gemini_parallel_review.py --stage r2 "
+            "--batch-size 8 --workers 4 --max-units 0"
+        )
+    )
     core = {
         "schema_version": 1,
-        "status": "paused_infrastructure_budget_exhausted",
+        "status": checkpoint_status,
         "protocol_version": PROTOCOL_VERSION,
         "publication_date_end": PUBLICATION_DATE_END,
         "model": CLAUDE_R2_MODEL,
@@ -4962,13 +5173,13 @@ def seal_r2_restart_checkpoint(output_dir: Path = OUTPUT_DIR) -> dict[str, Any]:
         "gateway_identity": _safe_gateway_identity(),
         "scientific_decisions_changed": False,
         "restart_permitted_now": False,
-        "restart_guard": (
-            "Do not dispatch until the authorized Cornell key has renewed budget "
-            "or the user authorizes a replacement credential."
-        ),
-        "restart_command_after_guard_clears": (
-            "python scripts/run_claude_gemini_parallel_review.py --stage r2 "
-            "--batch-size 8 --workers 4 --max-units 0"
+        "restart_guard": restart_guard,
+        "restart_command_after_guard_clears": restart_command,
+        "next_stage_command": (
+            "python scripts/run_claude_gemini_parallel_review.py --stage r3 "
+            "--workers 4 --r3-max-contexts-per-unit 8 --max-units 0"
+            if r2_complete
+            else ""
         ),
     }
     checkpoint = {
@@ -4978,7 +5189,12 @@ def seal_r2_restart_checkpoint(output_dir: Path = OUTPUT_DIR) -> dict[str, Any]:
     }
     save_json(output_dir / "r2_restart_checkpoint.json", checkpoint)
     write_outputs_and_state(
-        output_dir, stopped_reason="paused_infrastructure_budget_exhausted"
+        output_dir,
+        stopped_reason=(
+            "r2_checkpoint_complete"
+            if r2_complete
+            else "paused_infrastructure_budget_exhausted"
+        ),
     )
     return checkpoint
 

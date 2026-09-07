@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "88cde425f2177b635209676949c241686c222a2008f56e8e5aa9f43c1cb490b0",
+  "requested_at": "2026-09-03T21:45:14.517499-04:00",
+  "received_at": "2026-09-03T21:45:34.765910-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "1087ffb9ce8a2c2f41f1d4d52534010a4c53a44c485c23d3368ab7e4b9569612",
+  "dispatch_work_unit_key": "551dc2d16759eea16cba115262120e12938f550f659fa82978747af677fbe215",
+  "attempt": 1,
+  "context_ids": [
+    "1739627|Alcohol|Stomach cancer",
+    "1739627|Vitamin C|Stomach cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1,
+    "Vitamin C": 1
+  },
+  "input_digest": "6d23baae4cc1e87f71a810e180690efe7acc828bd92fd09a625baef95043db4f",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 12582,
+    "cached_input_tokens": 0,
+    "output_tokens": 3719,
+    "reasoning_tokens": 2109
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.02338275",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: total_n",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "0d13bbf6-2d3a-4c34-8821-9a5543376769",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.02338275"
+  },
+  "output_sha256": "f936293fca9f6e699b766960767432cf2365396016f2b78b48a335fee88c041d",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"1739627|Alcohol|Stomach cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Multicenter population-based case-control study reporting adjusted odds ratios and 95% confidence intervals for total alcohol intake and gastric cardia cancer incidence.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"a3b1947fe5ef196d67ce234c10b5e22ddea50cd5236be4aa5624b12d4e36c1bf\",\n      \"extraction\": {\n        \"effect_size\": 1.4,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 0.7,\n        \"ci_upper\": 3.7,\n        \"p_value\": null,\n        \"p_value_provenance\": null,\n        \"ci_provenance\": {\n          \"level\": \"95%\",\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"table\",\n          \"supporting_text\": \"Table VI: Alcohol intake High (highest quintile) OR 1.4 (95% CI 0.7-3.7)\",\n          \"method\": \"logistic regression\"\n        },\n        \"total_n\": null,\n        \"cases\": 68.0,\n        \"comparison_type\": \"quintiles\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"highest quintile (high intake)\",\n        \"reference_group\": \"lowest quintile (low intake)\",\n        \"unit\": null,\n        \"scale\": null,\n        \"adjusted_model\": \"age, sex, area, place of residence, migration from south, socioeconomic status, familial GC history, Quetelet index\",\n        \"subgroup\": \"gastric cardia cancer\",\n        \"stratum\": null,\n        \"design\": \"case_control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"Europe\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"For cardia tumours, however, risk was highest (OR = 1.4; 95% CI 0.7-3.7) among those in the highest quintile of total alcohol intake (Table VI).\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 100.0,\n        \"grade\": \"Good\"\n      }\n    },\n    {\n      \"context_id\": \"1739627|Vitamin C|Stomach cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Multicenter population-based case-control study reporting multivariable-adjusted odds ratios and 95% confidence intervals for dietary ascorbic acid intake and gastric cardia cancer incidence.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"87461ca595668b3ea37daf1286f252e3ce5ddf735c8a485f264d14967144b189\",\n      \"extraction\": {\n        \"effect_size\": 0.3,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 0.1,\n        \"ci_upper\": 0.7,\n        \"p_value\": null,\n        \"p_value_provenance\": null,\n        \"ci_provenance\": {\n          \"level\": \"95%\",\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"table\",\n          \"supporting_text\": \"Table IX: Ascorbic acid OR 0.3 (95% CI 0.1-0.7)\",\n          \"method\": \"multivariate logistic regression\"\n        },\n        \"total_n\": null,\n        \"cases\": 68.0,\n        \"comparison_type\": \"quintiles\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"highest quintile\",\n        \"reference_group\": \"lowest quintile\",\n        \"unit\": null,\n        \"scale\": null,\n        \"adjusted_model\": \"age, sex, area, place of residence, migration from south, socioeconomic status, familial GC history, Quetelet index, total caloric intake (log-scale), protein, nitrites, beta-carotene, alpha-tocopherol\",\n        \"subgroup\": \"gastric cardia cancer\",\n        \"stratum\": null,\n        \"design\": \"case_control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"Europe\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"Table IX ORs and 95% CI for gastric cancer by site associated with highest compared to lowest quintile of intake of five selected nutrients: Ascorbic acid OR = 0.3 (95% CI 0.1-0.7) for cardia.\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 100.0,\n        \"grade\": \"Good\"\n      }\n    }\n  ]\n}\n```"
+}

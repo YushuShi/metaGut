@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_id": "4e0567270ba0ed7cf90f684fda6e99265fc9b49099422ce54853aad0c7b7b590",
+  "requested_at": "2026-09-03T22:24:15.476156-04:00",
+  "received_at": "2026-09-03T22:24:38.852312-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "8b53f9760dac6ff1d8877b54c0834b2aa998d18903cb2933e2adb1229fe8648c",
+  "dispatch_work_unit_key": "17c2d4e72c1a13c0b819d130e85b68785dfabb05f5fda90e3305a1853dc97ea8",
+  "attempt": 1,
+  "context_ids": [
+    "26922244|Red meat|Colorectal cancer",
+    "26922244|Whole-grain intake|Colorectal cancer"
+  ],
+  "exposure_weights": {
+    "Red meat": 1,
+    "Whole-grain intake": 1
+  },
+  "input_digest": "e1955bd605a992055d21abd30e37357abe361f3f8f7eea8db9afaf5a2b131c8b",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 6588,
+    "cached_input_tokens": 0,
+    "output_tokens": 4023,
+    "reasoning_tokens": 2257
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.02002725",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "new R3 estimate lacks atomic identity fields: total_n",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "8093975b-14d3-474d-9930-5bcfb48efcc9",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.02002725"
+  },
+  "output_sha256": "ecd0f9800da46dab76e34dad6a93bbf5b904afabd5487c7873283ba597a08d67",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"26922244|Red meat|Colorectal cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Case-control study reporting odds ratio and 95% confidence interval for beef (red meat) intake and colorectal adenocarcinoma risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"d88ba68d7ffc5c15ecad8c97a238b603194fbcd4f64079f72e3fc1cd3ca537a5\",\n      \"extraction\": {\n        \"effect_size\": 1.025,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 1.007,\n        \"ci_upper\": 1.044,\n        \"p_value\": 0.0069,\n        \"p_value_provenance\": {\n          \"exact\": true,\n          \"two_sided\": null,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"logistic regression\",\n          \"supporting_text\": \"Beef: OR (95 % CI) 1.025 (1.007-1.044), P-value 0.0069\",\n          \"test\": null\n        },\n        \"ci_provenance\": {\n          \"level\": 95,\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"logistic regression CI\",\n          \"supporting_text\": \"Beef: OR (95 % CI) 1.025 (1.007-1.044)\",\n          \"method\": null\n        },\n        \"comparison_type\": \"per portion per month increase\",\n        \"comparison_direction\": \"per_unit_increase\",\n        \"comparison_group\": \"higher beef intake\",\n        \"reference_group\": \"lower beef intake\",\n        \"unit\": \"portions per month\",\n        \"scale\": \"ratio\",\n        \"adjusted_model\": \"logistic regression\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"design\": \"case-control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"South America\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"Beef: Patients mean 32.0 ± 1.8, Controls mean 23.7 ± 1.6, OR (95 % CI) 1.025 (1.007-1.044), P-value 0.0069.\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"No\",\n          \"q2\": \"No\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Unclear\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 70.0,\n        \"grade\": \"Moderate\"\n      }\n    },\n    {\n      \"context_id\": \"26922244|Whole-grain intake|Colorectal cancer\",\n      \"status\": \"INCLUDE_META\",\n      \"exclusion_code\": null,\n      \"reason\": \"Case-control study reporting odds ratio and 95% confidence interval for whole-grain consumption and colorectal adenocarcinoma risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"b3b15104b4387625b80670c14764b0f958b35eeefb33c9d74c40a298744c71a7\",\n      \"extraction\": {\n        \"effect_size\": 0.963,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 0.918,\n        \"ci_upper\": 1.01,\n        \"p_value\": 0.1213,\n        \"p_value_provenance\": {\n          \"exact\": true,\n          \"two_sided\": null,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"logistic regression\",\n          \"supporting_text\": \"Whole grains: OR (95 % CI) 0.963 (0.918-1.010), P-value 0.1213\",\n          \"test\": null\n        },\n        \"ci_provenance\": {\n          \"level\": 95,\n          \"two_sided\": true,\n          \"same_estimate\": true,\n          \"same_model\": true,\n          \"same_stratum\": true,\n          \"kind\": \"logistic regression CI\",\n          \"supporting_text\": \"Whole grains: OR (95 % CI) 0.963 (0.918-1.010)\",\n          \"method\": null\n        },\n        \"comparison_type\": \"per portion per month increase\",\n        \"comparison_direction\": \"per_unit_increase\",\n        \"comparison_group\": \"higher whole-grain intake\",\n        \"reference_group\": \"lower whole-grain intake\",\n        \"unit\": \"portions per month\",\n        \"scale\": \"ratio\",\n        \"adjusted_model\": \"logistic regression\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"design\": \"case-control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"South America\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"supporting_text\": \"Whole grains: Patients mean 1.2 ± 0.4, Controls mean 4.1 ± 1.0, OR (95 % CI) 0.963 (0.918-1.010), P-value 0.1213.\"\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"No\",\n          \"q2\": \"No\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Unclear\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        },\n        \"score_percent\": 70.0,\n        \"grade\": \"Moderate\"\n      }\n    }\n  ]\n}\n```"
+}
