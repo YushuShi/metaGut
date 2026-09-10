@@ -22,6 +22,7 @@ from digestive_cancer_config import (
     baseline_risk_for_disease,
     get_disease_alias as get_digestive_disease_alias,
 )
+from nonmalignant_disease_config import is_nonmalignant_disease
 
 _original_print = print
 def safe_print(*args, **kwargs):
@@ -259,7 +260,7 @@ def convert_effect_to_rr(effect_size, effect_type, disease):
     falling back to a generic cancer incidence.
     """
     baseline_risk = baseline_risk_for_disease(disease)
-    if baseline_risk is None:
+    if baseline_risk is None and not is_nonmalignant_disease(disease):
         raise ValueError(f"Unsupported digestive cancer scope: {disease}")
 
     if effect_size is None:
@@ -271,6 +272,10 @@ def convert_effect_to_rr(effect_size, effect_type, disease):
     normalized_type = normalize_effect_type(effect_type)
     if normalized_type not in RATIO_EFFECT_TYPES:
         raise ValueError(f"Unsupported effect type for RR pooling: {effect_type}")
+    if baseline_risk is None:
+        if normalized_type in {'RR', 'IRR'}:
+            return value
+        raise ValueError('A reference risk is required to convert OR/HR for this nonmalignant scope')
     if normalized_type == "OR":
         return value / (1 - baseline_risk + baseline_risk * value)
     if normalized_type == "HR":
@@ -918,6 +923,31 @@ def get_analysis_data(
         locale=locale,
     )
 
+def filter_nonmalignant_evidence(frame, *, for_pooling=False):
+    """Keep display eligibility separate from numerical eligibility at entry."""
+    result = frame.copy(deep=True)
+    blocked = pd.Series(False, index=result.index)
+    excluded_statuses = {'exclude', 'excluded', 'pending_manual_review', 'human_review', 'unresolved_r3'}
+    statuses = excluded_statuses | ({'eligible_not_poolable', 'eligible_but_not_poolable'} if for_pooling else set())
+    for field in ('final_status', 'final_classification', 'screening_status'):
+        if field in result.columns:
+            normalized = result[field].fillna('').astype(str).str.strip().str.casefold().str.replace(r'[\s-]+', '_', regex=True)
+            blocked |= normalized.isin(statuses)
+    flags = ('display', 'display_status') if not for_pooling else (
+        'display', 'display_status', 'pool', 'pool_eligible', 'pooling_status',
+        'policy_poolable', 'manual_poolable', 'manual_pooling_eligible',
+        'scientific_pooling_eligible', 'included_in_parent_meta_analysis', 'Primary Estimate',
+    )
+    for field in flags:
+        if field in result.columns:
+            blocked |= result[field].eq(False)
+    if for_pooling:
+        for field in ('ui_display_only', 'display_only', 'full_text_pooling_block', 'manual_review_hold'):
+            if field in result.columns:
+                blocked |= result[field].eq(True)
+    return result.loc[~blocked].copy()
+
+
 def perform_meta_analysis(
     df_clean,
     disease,
@@ -936,6 +966,26 @@ def perform_meta_analysis(
     """
     if df_all is None:
         df_all = df_clean
+
+    if is_nonmalignant_disease(disease):
+        df_all = filter_nonmalignant_evidence(df_all)
+        df_clean = filter_nonmalignant_evidence(df_clean, for_pooling=True)
+        if baseline_risk_for_disease(disease) is None:
+            # Preserve Gut's established RR/IRR identity rule; converting OR/HR
+            # requires a reference risk. User-supplied request risks still work.
+            for current in (df_all, df_clean):
+                if current.empty:
+                    continue
+                kinds = current.get('Effect Type', pd.Series('', index=current.index)).map(normalize_effect_type)
+                blocked = ~kinds.isin({'RR', 'IRR'})
+                current.loc[blocked, 'ui_display_only'] = True
+                current.loc[blocked, 'poolability_reason'] = 'No reference risk is available for the existing effect-size conversion.'
+            if 'ui_display_only' in df_clean:
+                df_clean = df_clean.loc[~df_clean['ui_display_only'].eq(True)].copy()
+        if df_clean.empty:
+            return {'success': True, 'studies': df_all.to_dict(orient='records'),
+                    'headline': None, 'plot_url': None, 'funnel_plot_url': None, 'baujat_plot_url': None,
+                    'summary_html': '<p>Eligible studies are displayed; none meet the quantitative pooling criteria.</p>'}
 
     if 'subexposure_pooling_selected' in df_clean.columns:
         df_clean = df_clean.loc[df_clean['subexposure_pooling_selected'].ne(False)].copy()
@@ -976,7 +1026,7 @@ def perform_meta_analysis(
     # Meta-Analysis
     # Log transformation logic (using Estimated RR for pooling)
     p0 = baseline_risk_for_disease(disease)
-    if p0 is None and not settings_active():
+    if p0 is None and not settings_active() and not is_nonmalignant_disease(disease):
         return {"error": f"Unsupported digestive cancer scope: {disease}"}
 
     # Convert the estimate and both confidence bounds through the same public
@@ -1459,6 +1509,12 @@ def perform_meta_analysis(
         
         provenance_fields = ['include_subexposures', 'subexposure_source', 'subexposure_inherited', 'subexposure_projection_id', 'subexposure_pooling_selected', 'subexposure_pooling_reason', 'ui_display_only', 'ui_projection_version', 'ui_display_reason', 'screening_status', 'context_id', 'hierarchy_inherited', 'effect_record_id', 'direct_exposure', 'inherited_exposure_memberships', 'comparison_direction', 'comparison_direction_imputed', 'comparison_type_imputed', 'reference_category_imputed', 'comparison_imputation_method', 'ci_level_imputed', 'effect_size_imputed', 'effect_adjusted', 'poolability_policy_version', 'policy_derivations', 'Estimated Cases Method']
         provenance_fields.extend(dietary.AUDIT_FIELDS)
+        if is_nonmalignant_disease(disease):
+            provenance_fields.extend(field for field in (
+                'final_status', 'final_classification', 'final_decision_source', 'display',
+                'pool', 'policy_poolable', 'scientific_pooling_eligible', 'Primary Estimate',
+                'poolability_reason', 'reconciliation_scenario',
+            ) if field not in provenance_fields)
         cols_to_keep.extend(provenance_fields)
         for field in provenance_fields:
             if field not in df_all.columns:
@@ -1489,7 +1545,11 @@ def perform_meta_analysis(
                 "disease_scope": disease,
                 "baseline_lifetime_risk": float(p0) if p0 is not None else None,
                 "baseline_lifetime_risk_percent": float(p0 * 100) if p0 is not None else None,
-                "baseline_source": "digestive_cancer_types.csv: 50:50 lifetime risk (%)",
+                "baseline_source": (("Analysis settings reference risk" if p0 is not None else "No supplied nonmalignant reference risk") if is_nonmalignant_disease(disease)
+                                    else "digestive_cancer_types.csv: 50:50 lifetime risk (%)"),
+                **({'baseline_available': p0 is not None,
+                    'unavailable_baseline_method': 'Native RR/IRR unchanged; OR/HR retained for display pending a reference risk.'}
+                   if is_nonmalignant_disease(disease) and p0 is None else {}),
                 "or_to_rr_formula": "OR / (1 - p0 + p0 * OR)",
                 "hr_to_rr_formula": "(1 - (1 - p0) ** HR) / p0",
                 "irr_treatment": "IRR is treated as RR",

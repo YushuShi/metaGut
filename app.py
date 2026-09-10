@@ -1,5 +1,6 @@
 from flask import has_request_context, Flask, render_template, request, jsonify, send_from_directory
 import meta_analysis
+from nonmalignant_disease_config import canonical_disease, is_nonmalignant_disease, ui_scope_records
 from scripts.ui_exposure_catalog import (
     build_ui_exposure_catalog,
     build_ui_synonym_catalog,
@@ -237,7 +238,7 @@ def load_disease_scopes():
             parent_scopes[id(matching_parent)]["children"].append(child_scope)
         else:
             scopes.append(child_scope)
-    return scopes
+    return scopes + ui_scope_records()
 
 def _safe_email_value(value, fallback="Not available"):
     """Return a one-line value that is safe to place in an email body."""
@@ -384,6 +385,7 @@ def model_cache_priority(requested_model):
 # Main and summary pages share one saved combined review view.
 from scripts import provisional_ui_runtime
 PROVISIONAL_UI_DIR = os.path.join(BASE_DIR, 'combined', 'provisional_ui')
+NONMALIGNANT_RESULTS_DIR = os.path.join(BASE_DIR, 'combined', 'nonmalignant_extension_2026-09-10')
 CACHE_DIR = PROVISIONAL_UI_DIR
 PLOT_DIR = os.path.join(PROVISIONAL_UI_DIR, 'subexposure_views', 'yes', 'Plot')
 SUBEXPOSURE_ROOT = os.path.join(PROVISIONAL_UI_DIR, 'subexposure_views')
@@ -433,6 +435,11 @@ def provisional_assets(mode, filename):
         return jsonify({'error': 'Plot not found.'}), 404
     return send_from_directory(os.path.join(PROVISIONAL_UI_DIR, 'static', mode), filename)
 
+
+@app.route('/nonmalignant-assets/<path:filename>')
+def nonmalignant_assets(filename):
+    return send_from_directory(os.path.join(NONMALIGNANT_RESULTS_DIR, 'static'), filename)
+
 def requested_subexposures():
     if not has_request_context():
         return True
@@ -474,6 +481,16 @@ def get_cache_path(disease, exposure, outcome, exclude_meta, use_downstream=Fals
     """Construct a file path for the specific analysis cache and resolve synonyms."""
     # Resolve canonical name first to avoid DHEA vs dehydroepiandrosterone duplicate caches
     canonical_exposure = meta_analysis.get_canonical_name(exposure)
+    new_disease = canonical_disease(disease)
+    if new_disease is not None:
+        # A new-scope cache can never resolve to a historical scientific file.
+        slug = lambda value: re.sub(r'[^a-z0-9]+', '_', str(value).lower()).strip('_')
+        mode_root = os.path.join(NONMALIGNANT_RESULTS_DIR, 'subexposure_views',
+                                 'yes' if requested_subexposures() else 'no', 'Cached_results')
+        cache_root = mode_root if os.path.isdir(mode_root) else os.path.join(NONMALIGNANT_RESULTS_DIR, 'Cached_results')
+        suffix = 'all' if use_downstream else 'core'
+        filename = f'{slug(new_disease)}_{slug(outcome)}_true_{suffix}.json'
+        return os.path.join(cache_root, slug(canonical_exposure), filename)
     safe_exposure = safe_path_component(canonical_exposure)
     
     downstream_tag = "all" if use_downstream else "core"
@@ -831,7 +848,7 @@ def analyze():
             log_event(f"  - Final Extracted Studies: {screening_stats.get('extracted', 0)}")
             log_event("="*60 + "\n")
 
-        result = _regenerate_cached_localized_plots(
+        result = result if is_nonmalignant_disease(disease) else _regenerate_cached_localized_plots(
             result,
             disease,
             meta_analysis.get_canonical_name(exposure),
@@ -930,7 +947,8 @@ def analyze():
         f"[MetaGut] Analyze complete in {time.time() - started_at:.1f}s: "
         f"studies={len(result.get('studies', []))}, error={result.get('error')}"
     )
-    result = provisional_ui_runtime.ensure_plots(result, BASE_DIR, 'yes' if requested_subexposures() else 'no', data, meta_analysis)
+    if not is_nonmalignant_disease(disease):
+        result = provisional_ui_runtime.ensure_plots(result, BASE_DIR, 'yes' if requested_subexposures() else 'no', data, meta_analysis)
     result = provisional_ui_runtime.identify_rows(result, BASE_DIR, 'yes' if requested_subexposures() else 'no')
     return jsonify(sanitize_data(result))
 
@@ -1142,6 +1160,11 @@ def reanalyze():
             df[col] = pd.to_numeric(df[col], errors='coerce')
             
     request_digest = hashlib.sha256(json.dumps({'mode': requested_subexposures(), 'disease': disease, 'exposure': exposure, 'studies': studies}, sort_keys=True, default=str).encode()).hexdigest()[:20]
+    plot_root = os.path.join(subexposure_view_root(), 'static', 'reanalysis', request_digest)
+    plot_prefix = 'subexposure-assets/' + ('yes' if requested_subexposures() else 'no') + '/reanalysis/' + request_digest
+    if is_nonmalignant_disease(disease):
+        plot_root = os.path.join(NONMALIGNANT_RESULTS_DIR, 'static', 'reanalysis', request_digest)
+        plot_prefix = 'nonmalignant-assets/reanalysis/' + request_digest
     result = meta_analysis.perform_meta_analysis(
         df,
         disease,
@@ -1149,8 +1172,8 @@ def reanalyze():
         outcome=data.get('outcome', 'Incidence'),
         exclude_meta=data.get('exclude_meta', False),
         locale=_requested_analysis_locale(data),
-        plot_output_root=os.path.join(subexposure_view_root(), 'static', 'reanalysis', request_digest),
-        plot_url_prefix='subexposure-assets/' + ('yes' if requested_subexposures() else 'no') + '/reanalysis/' + request_digest,
+        plot_output_root=plot_root,
+        plot_url_prefix=plot_prefix,
     )
     result['include_subexposures'] = 'yes' if requested_subexposures() else 'no'
     return jsonify(sanitize_data(result))
@@ -1254,6 +1277,7 @@ def get_disease_scopes():
         return jsonify({"error": str(exc), "scopes": []}), 500
     return jsonify({
         "source": "digestive_cancer_types.csv",
+        "additional_source": "nonmalignant_disease_config.py",
         "incidence_field": "50:50 lifetime risk (%)",
         "parent_incidence_method": "explicit_csv_parent_row",
         "scopes": scopes,

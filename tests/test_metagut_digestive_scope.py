@@ -9,6 +9,7 @@ import pandas as pd
 
 import app as web_app
 import meta_analysis
+from nonmalignant_disease_config import NEW_DISEASES
 from scripts import monthly_evidence_update
 from digestive_cancer_config import (
     baseline_risk_for_disease,
@@ -35,9 +36,9 @@ class DigestiveScopeTests(unittest.TestCase):
             flattened.append(scope["value"])
             flattened.extend(child["value"] for child in scope["children"])
 
-        self.assertEqual(len(scopes), 11)
+        self.assertEqual(len(scopes), 15)
         self.assertEqual(sum(bool(scope["children"]) for scope in scopes), 6)
-        self.assertEqual(flattened, expected)
+        self.assertEqual(flattened, expected + list(NEW_DISEASES))
         self.assertEqual(payload["parent_incidence_method"], "explicit_csv_parent_row")
 
     def test_every_scope_has_a_pubmed_alias_and_explicit_baseline(self):

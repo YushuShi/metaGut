@@ -390,6 +390,15 @@ def get_disease_alias(disease: str) -> dict[str, object]:
     key = str(disease or "").strip().casefold()
     alias = _ALIASES.get(key)
     if alias is None:
+        from nonmalignant_disease_config import DISEASES, canonical_disease
+        canonical = canonical_disease(disease)
+        if canonical is not None:
+            record = DISEASES[canonical]
+            alias = _alias(
+                phrases=record["aliases"], terms=record["aliases"],
+                mesh=next(iter(record["mesh_terms"]), None),
+            )
+    if alias is None:
         escaped = re.escape(key)
         return {
             "query": _fielded_phrases(str(disease or "").strip()),

@@ -1090,6 +1090,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     function formatLifetimeIncidence(value) {
+        if (value === null || value === undefined || value === '') return '';
         const numericValue = Number(value);
         return Number.isFinite(numericValue) ? numericValue.toFixed(3) : '';
     }
@@ -1102,9 +1103,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     function selectDiseaseScope(scope, optionButton, closeAfterSelect = true) {
         if (!scope || !elements.disease) return;
-        const incidence = Number(scope.incidence_percent);
+        const incidence = scope.incidence_percent === null || scope.incidence_percent === undefined || scope.incidence_percent === '' ? NaN : Number(scope.incidence_percent);
         elements.disease.value = scope.value;
         elements.disease.dataset.incidencePercent = Number.isFinite(incidence) ? String(incidence) : '';
+        elements.disease.dataset.nonmalignant = String(scope.nonmalignant === true);
         elements.disease.dataset.scopeLabel = scope.label;
         elements.disease.dataset.scopeLevel = Array.isArray(scope.children) && scope.children.length > 0 ? 'category' : 'subtype';
         if (elements.diseaseTriggerLabel) {
@@ -1482,7 +1484,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
             if (!Number.isFinite(estCasesVal)) delete study['Estimated Cases'];
             const finalCasesVal = !isNaN(casesVal) ? casesVal : (!isNaN(estCasesVal) ? estCasesVal : NaN);
-            const displayOnly = study.subexposure_pooling_selected === false || study.ui_display_only === true || (String(study['Quality Score'] || '').toLowerCase() === 'fair' && !study.fair_quality_opted_in);
+            const status = String(study.final_classification || study.final_status || study.screening_status || '').trim().toLowerCase().replace(/[\s-]+/g, '_');
+            const newDisease = elements.disease?.dataset.nonmalignant === 'true';
+            const nonpoolable = newDisease && (status === 'eligible_not_poolable' || status === 'eligible_but_not_poolable');
+            const nonmalignantPoolingBlock = newDisease && (study.pool === false || study.policy_poolable === false || study.scientific_pooling_eligible === false);
+            const displayOnly = nonpoolable || nonmalignantPoolingBlock || study.subexposure_pooling_selected === false || study.ui_display_only === true || (String(study['Quality Score'] || '').toLowerCase() === 'fair' && !study.fair_quality_opted_in);
             const eligibleQuality = matchesQualitySelection(study);
             const isARR = false;
             const minCases = elements.filterMinCases ? (parseInt(elements.filterMinCases.value) || 0) : 50;
@@ -1494,7 +1500,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             // Build Exclusion Reason Title
             let unselectedReason = "";
             if (!isChecked) {
-                if (displayOnly) unselectedReason = study.subexposure_pooling_reason || study.ui_display_reason || 'Eligible; JBI Fair — shown for review, not pooled';
+                if (displayOnly) unselectedReason = nonpoolable ? (study.poolability_reason || 'Eligible but not poolable') : (study.subexposure_pooling_reason || study.ui_display_reason || 'Eligible; JBI Fair — shown for review, not pooled');
                 else if (!eligibleQuality) unselectedReason = 'Not pooled: JBI rating is below Moderate';
                 else if (isNaN(finalCasesVal)) unselectedReason = uiText('Excluded: Cases not specified or invalid');
                 else if (finalCasesVal <= minCases) {
@@ -1535,7 +1541,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <td><input type="checkbox" class="study-checkbox" data-index="${index}" ${isChecked} ${displayOnly ? 'disabled' : ''} title="${unselectedReason}"></td>
                 <td>${index + 1}</td>
                 <td title="${unselectedReason}">
-                    ${displayOnly ? (String(study['Quality Score'] || '').toLowerCase() === 'fair' ? '<small style="display:block">Eligible · JBI Fair · not pooled</small>' : '<small style="display:block">Overlapping estimate · not pooled</small>') : ''}
+                    ${nonpoolable ? '<small style="display:block">Eligible but not poolable</small>' : (displayOnly ? (String(study['Quality Score'] || '').toLowerCase() === 'fair' ? '<small style="display:block">Eligible · JBI Fair · not pooled</small>' : '<small style="display:block">Overlapping estimate · not pooled</small>') : '')}
                     ${study.subexposure_inherited ? `<small style="display:block">Subexposure: ${study.subexposure_source}</small>` : ''}
                     <a href="${study.Link}" target="_blank" class="notranslate" translate="no" style="color: var(--primary); text-decoration: none; font-weight: 800;">
                         ${(() => {
