@@ -4,8 +4,8 @@
   "screening_stats": null,
   "studies": [
     {
-      "Record ID": "combined:f6bef3c5a97222e07f6c",
-      "Effect ID": "combined:f6bef3c5a97222e07f6c",
+      "Record ID": "combined:67fec918e1deba36d88d",
+      "Effect ID": "combined:67fec918e1deba36d88d",
       "context_id": "11169948|Insoluble dietary fiber intake|Esophagus cancer",
       "PMID": "11169948",
       "PMCID": "",
@@ -31,12 +31,12 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 2254,
-      "Cases": 304,
+      "Cases": 304.0,
       "SE": null,
       "Quality Score": "Moderate",
-      "Quality %": 80.0,
+      "Quality %": 70.0,
       "JBI": {
-        "q1": "Yes",
+        "q1": "Unclear",
         "q2": "Unclear",
         "q3": "Yes",
         "q4": "Yes",
@@ -66,14 +66,9 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "subgroup",
-          "value": "esophageal cancer"
-        }
-      ],
+      "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
@@ -92,7 +87,7 @@
         "unit": "quintile",
         "scale": "categorical",
         "adjusted_model": "Adjusted for age, sex, and other potential confounding factors, including alcohol consumption, tobacco consumption, and energy intake",
-        "subgroup": "esophageal cancer",
+        "subgroup": null,
         "stratum": "esophageal cancer",
         "design": "hospital-based case-control study",
         "timing": "Cases and controls were interviewed during their hospital stay; cases had incident cancer",
@@ -101,6 +96,9 @@
         "needs_inversion": false,
         "supporting_text": "The Italian case-control study included 304 patients with incident, histologically confirmed esophageal cancer and 1,950 hospital controls; dietary intake was assessed using a validated food frequency questionnaire. A combined oral, pharyngeal, and esophageal cancer OR of 0.33 was reported for total insoluble fiber, but the esophageal-specific OR was not given.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "90dcb0d209715fc15df5da032e1fe81a008123fe982b9711c8b56d9ba46f12c4",
+        "estimate_bundle_digest": "cacbc5bf7e1150cc464c31783530eff927aaad15e07ced0d5f4a04e3da676086",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -120,26 +118,7 @@
           "exposure": "Insoluble dietary fiber intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "90dcb0d209715fc15df5da032e1fe81a008123fe982b9711c8b56d9ba46f12c4",
-          "estimate_bundle_digest": "cacbc5bf7e1150cc464c31783530eff927aaad15e07ced0d5f4a04e3da676086",
-          "numeric_fields": {
-            "total_n": 2254.0,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": "esophageal cancer",
-            "subgroup": null,
-            "comparison_type": "highest versus lowest quintile",
-            "adjusted_model": "Adjusted for age, sex, and other potential confounding factors, including alcohol consumption, tobacco consumption, and energy intake"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -161,49 +140,78 @@
       "unit": "quintile",
       "scale": "categorical",
       "adjusted_model": "Adjusted for age, sex, and other potential confounding factors, including alcohol consumption, tobacco consumption, and energy intake",
-      "subgroup": "esophageal cancer",
+      "subgroup": null,
       "stratum": "esophageal cancer",
-      "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
-      "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": null,
-        "extraction": null,
-        "higher_jbi": {
-          "checklist_type": "case_control",
-          "answers": {
-            "q1": "Yes",
-            "q2": "Unclear",
-            "q3": "Yes",
-            "q4": "Yes",
-            "q5": "Yes",
-            "q6": "Yes",
-            "q7": "Yes",
-            "q8": "Yes",
-            "q9": "Unclear",
-            "q10": "Yes"
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 17,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_unit",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
           },
-          "score_percent": 80.0,
-          "grade": "Moderate"
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
         },
-        "higher_jbi_grade": "Moderate",
-        "review_ids": [
-          "metaGut-0095"
-        ],
-        "source_fingerprint": "b539c7e2e453e207a91a48d72dfe330f3771ca6d44e48e1fe2d17295cded0647",
-        "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": false,
-        "reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates."
+        "equal_information": false
       },
-      "manual_poolable": false,
-      "display_only_reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates.",
-      "Estimated Cases": null,
+      "inherited_exposure_memberships": [],
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Insoluble dietary fiber intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "7fab4725867f2047fbbbfdadb2f44c381bd0d208b3c0766889f1030357052138",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "45ed6c0d10306c7e01c4b6049b03466061306b6d112afac77bf479ba59a47ba2"
     }
   ],
   "exposure": "Insoluble dietary fiber intake",
@@ -215,9 +223,10 @@
   "plot_url": null,
   "funnel_plot_url": null,
   "baujat_plot_url": null,
-  "requires_key_review": true,
+  "requires_key_review": false,
   "combined_reconciliation": {
     "source": "outputs/track_comparison_2026-09-07/discrepancies.json",
     "original_screening_tracks_unchanged": true
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

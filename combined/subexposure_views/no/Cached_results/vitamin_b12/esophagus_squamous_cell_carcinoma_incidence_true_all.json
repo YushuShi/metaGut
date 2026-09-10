@@ -48,7 +48,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": null,
-      "Cases": 206,
+      "Cases": 206.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 80.0,
@@ -85,41 +85,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "OR",
@@ -146,53 +113,16 @@
         "needs_inversion": false,
         "supporting_text": "esophageal squamous cell carcinoma (n = 206) ... dietary cholesterol, animal protein, and vitamin B12 were significantly positively associated with risk of all four tumor types.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "005a658c08c80df30baa1af10e14239c09db08849efd85e3ce60af96a6b3ac57",
+        "estimate_bundle_digest": "af11c69856f8b6570114f8401876b9e497460a797a7d169f48ca98f7356b2e68",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "005a658c08c80df30baa1af10e14239c09db08849efd85e3ce60af96a6b3ac57",
-          "estimate_bundle_digest": "af11c69856f8b6570114f8401876b9e497460a797a7d169f48ca98f7356b2e68",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": "esophageal squamous cell carcinoma",
-            "subgroup": null,
-            "comparison_type": "75th vs 25th percentile of nutrient intake",
-            "adjusted_model": "adjusted odds ratios (covariates not specified in abstract)"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -203,15 +133,71 @@
       "adjusted_model": "adjusted odds ratios (covariates not specified in abstract)",
       "subgroup": null,
       "stratum": "esophageal squamous cell carcinoma",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Vitamin B12",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "23cf19109b6ff298741305bc16febd6d3dabd80641281e24195323bd5617b071",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "c1404298c6f48a25810920b368c6b1c32ecd4868f6e3fafb7ccdb00c062fcfda"
     },
     {
       "Record ID": "combined:5bbea824dfb29e7c45c1",
@@ -701,12 +687,12 @@
       "subexposure_pooling_selected": true
     },
     {
-      "Record ID": "combined:4ce9c1545bf589ca0e00",
-      "Effect ID": "combined:4ce9c1545bf589ca0e00",
+      "Record ID": "combined:5acfa828360d19ccce3f",
+      "Effect ID": "combined:5acfa828360d19ccce3f",
       "context_id": "28568053|Vitamin B12|Esophagus squamous cell carcinoma",
       "PMID": "28568053",
       "PMCID": "PMC5550828",
-      "Study": "Miranti EH et al. (2017) [PMID: 28568053] — estimate 1 · Male",
+      "Study": "Miranti EH et al. (2017) [PMID: 28568053] — estimate 1",
       "Reference": "Low vitamin B<sub>12</sub> increases risk of gastric cancer: A prospective study of one-carbon metabolism nutrients and risk of upper gastrointestinal tract cancer.",
       "Title": "Low vitamin B<sub>12</sub> increases risk of gastric cancer: A prospective study of one-carbon metabolism nutrients and risk of upper gastrointestinal tract cancer.",
       "Authors": "Miranti EH, Stolzenberg-Solomon R, Weinstein SJ, Selhub J, Männistö S, Taylor PR, Freedman ND, Albanes D, Abnet CC, Murphy G",
@@ -729,12 +715,12 @@
         "method": "Reciprocal ratio and reversed reciprocal CI bounds, matching the saved source inversion flag.",
         "source_needs_inversion": true
       },
-      "P Value": 0.9884754487557138,
-      "Sample Size": null,
-      "Cases": null,
+      "P Value": 0.35,
+      "Sample Size": 386,
+      "Cases": 60.0,
       "SE": 0.6888718813988788,
       "Quality Score": "Good",
-      "Quality %": 100.0,
+      "Quality %": 90.0,
       "JBI": {
         "q1": "Yes",
         "q2": "Yes",
@@ -745,370 +731,112 @@
         "q7": "Yes",
         "q8": "Yes",
         "q9": "Yes",
-        "q10": "Yes"
+        "q10": "Unclear"
       },
-      "Design": "Nested case-control",
-      "Timing": null,
-      "Continent": null,
-      "Population": "Male Finnish smokers",
-      "Gender": "Male",
+      "Design": "Nested case-control study",
+      "Timing": "Prediagnostic fasting serum measured at baseline, up to 17 years before diagnosis",
+      "Continent": "Europe",
+      "Population": null,
+      "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "Q1 versus Q4",
-      "exposure_measurement_type": "circulating_biomarker",
+      "comparison_type": "Lowest vitamin B12 quartile (<291 pmol/L) versus highest quartile (>438 pmol/L)",
+      "exposure_measurement_type": "serum biomarker",
       "exposure_subtype": null,
-      "extraction_evidence": {
-        "effect_size": {
-          "source": "pmc_full_text",
-          "excerpt": "[rowspan=6] Vitamin B12 (pmol/L) | Q1 (<291) | 54/81 | 5.67 (2.77, 12.05) | 5.77 (2.65, 12.56) | 7.24 (2.12, 24.73) | 17/81 | 1.48 (0.64, 3.45) | 0.90 (0.35, 2.34) | 0.85 (0.12, 6.08) | 19/81 | 1.39 (0.65, 3.00) | 1.43 (0.62, 3.27) | 1.01 (0.26, 3.87)",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-          "section": "Table 3",
-          "pmcid": "PMC5550828",
-          "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-        },
-        "ci_lower": {
-          "source": "pmc_full_text",
-          "excerpt": "[rowspan=6] Vitamin B12 (pmol/L) | Q1 (<291) | 54/81 | 5.67 (2.77, 12.05) | 5.77 (2.65, 12.56) | 7.24 (2.12, 24.73) | 17/81 | 1.48 (0.64, 3.45) | 0.90 (0.35, 2.34) | 0.85 (0.12, 6.08) | 19/81 | 1.39 (0.65, 3.00) | 1.43 (0.62, 3.27) | 1.01 (0.26, 3.87)",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-          "section": "Table 3",
-          "pmcid": "PMC5550828",
-          "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-        },
-        "ci_upper": {
-          "source": "pmc_full_text",
-          "excerpt": "[rowspan=6] Vitamin B12 (pmol/L) | Q1 (<291) | 54/81 | 5.67 (2.77, 12.05) | 5.77 (2.65, 12.56) | 7.24 (2.12, 24.73) | 17/81 | 1.48 (0.64, 3.45) | 0.90 (0.35, 2.34) | 0.85 (0.12, 6.08) | 19/81 | 1.39 (0.65, 3.00) | 1.43 (0.62, 3.27) | 1.01 (0.26, 3.87)",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-          "section": "Table 3",
-          "pmcid": "PMC5550828",
-          "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-        },
-        "comparison_group": {
-          "source": "pmc_full_text",
-          "excerpt": "[rowspan=6] Vitamin B12 (pmol/L) | Q1 (<291) | 54/81 | 5.67 (2.77, 12.05) | 5.77 (2.65, 12.56) | 7.24 (2.12, 24.73) | 17/81 | 1.48 (0.64, 3.45) | 0.90 (0.35, 2.34) | 0.85 (0.12, 6.08) | 19/81 | 1.39 (0.65, 3.00) | 1.43 (0.62, 3.27) | 1.01 (0.26, 3.87)",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-          "section": "Table 3",
-          "pmcid": "PMC5550828",
-          "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-        },
-        "reference_group": {
-          "source": "pmc_full_text",
-          "excerpt": "Q4 (>438) | 10/82 | 1.0 (ref) | 1.0 (ref) | 1.0 (ref) | 10/82 | 1.0 (ref) | 1.0 (ref) | 1.0 (ref) | 14/82 | 1.0 (ref) | 1.0 (ref) | 1.0 (ref)",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-          "section": "Table 3",
-          "pmcid": "PMC5550828",
-          "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-        },
-        "p_value_targets_selected_estimate": {
-          "source": "pmc_full_text",
-          "excerpt": "Ptrend |  | <0.001 | <0.001 | 0.002 |  | 0.19 | 0.91 | 0.99 |  | 0.35 | 0.35 | 0.89",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-          "section": "Table 3",
-          "pmcid": "PMC5550828",
-          "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-        },
-        "adjusted_model": {
-          "source": "pmc_full_text",
-          "excerpt": "3Additional adj = Multivariable adjusted odds ratios are from conditional logistic regression models (conditioned on batch) adjusted for age, BMI, number of cigarettes smoked, years of cigarette smoking, educational attainment, alcohol consumption, energy intake, fruit, vegetables, as well as H. pylori positivity by multiplex and low pepsinogen.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-          "section": "Table 3 note",
-          "pmcid": "PMC5550828",
-          "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-        },
-        "effect_is_adjusted": {
-          "source": "pmc_full_text",
-          "excerpt": "3Additional adj = Multivariable adjusted odds ratios are from conditional logistic regression models (conditioned on batch) adjusted for age, BMI, number of cigarettes smoked, years of cigarette smoking, educational attainment, alcohol consumption, energy intake, fruit, vegetables, as well as H. pylori positivity by multiplex and low pepsinogen.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-          "section": "Table 3 note",
-          "pmcid": "PMC5550828",
-          "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-        },
-        "total_n_basis": {
-          "source": "pmc_full_text",
-          "excerpt": "3H. pylori status was assessed in 64 controls, 115 NCGA cases, 44 EGJA cases, and 56 ESCC cases",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-          "section": "Table 1 note",
-          "pmcid": "PMC5550828",
-          "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-        },
-        "ci_level": {
-          "source": "pmc_full_text",
-          "excerpt": "Odds ratios (ORs) and 95% confidence intervals (CIs) for serum one-carbon nutrient concentration (quartiles4 and continuous5) and the risk of non-cardia gastric adenocarcinoma (NCGA), esophago-gastric junctional carcinoma (EGJA), or esophageal squamous cell carcinoma (ESCC), in the ATBC Study",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-          "section": "Table 3 title",
-          "pmcid": "PMC5550828",
-          "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-        },
-        "stratum": {
-          "source": "pmc_full_text",
-          "excerpt": "Odds ratios (ORs) and 95% confidence intervals (CIs) for serum one-carbon nutrient concentration (quartiles4 and continuous5) and the risk of non-cardia gastric adenocarcinoma (NCGA), esophago-gastric junctional carcinoma (EGJA), or esophageal squamous cell carcinoma (ESCC), in the ATBC Study",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-          "section": "Table 3 title",
-          "pmcid": "PMC5550828",
-          "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-        },
-        "confidence_interval": {
-          "source": "pmc_full_text",
-          "excerpt": "[rowspan=6] Vitamin B12 (pmol/L) | Q1 (<291) | 54/81 | 5.67 (2.77, 12.05) | 5.77 (2.65, 12.56) | 7.24 (2.12, 24.73) | 17/81 | 1.48 (0.64, 3.45) | 0.90 (0.35, 2.34) | 0.85 (0.12, 6.08) | 19/81 | 1.39 (0.65, 3.00) | 1.43 (0.62, 3.27) | 1.01 (0.26, 3.87)",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-          "section": "Table 3",
-          "pmcid": "PMC5550828",
-          "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-        }
-      },
-      "extraction_supporting_text": {
-        "effect_size": "[rowspan=6] Vitamin B12 (pmol/L) | Q1 (<291) | 54/81 | 5.67 (2.77, 12.05) | 5.77 (2.65, 12.56) | 7.24 (2.12, 24.73) | 17/81 | 1.48 (0.64, 3.45) | 0.90 (0.35, 2.34) | 0.85 (0.12, 6.08) | 19/81 | 1.39 (0.65, 3.00) | 1.43 (0.62, 3.27) | 1.01 (0.26, 3.87)",
-        "ci_lower": "[rowspan=6] Vitamin B12 (pmol/L) | Q1 (<291) | 54/81 | 5.67 (2.77, 12.05) | 5.77 (2.65, 12.56) | 7.24 (2.12, 24.73) | 17/81 | 1.48 (0.64, 3.45) | 0.90 (0.35, 2.34) | 0.85 (0.12, 6.08) | 19/81 | 1.39 (0.65, 3.00) | 1.43 (0.62, 3.27) | 1.01 (0.26, 3.87)",
-        "ci_upper": "[rowspan=6] Vitamin B12 (pmol/L) | Q1 (<291) | 54/81 | 5.67 (2.77, 12.05) | 5.77 (2.65, 12.56) | 7.24 (2.12, 24.73) | 17/81 | 1.48 (0.64, 3.45) | 0.90 (0.35, 2.34) | 0.85 (0.12, 6.08) | 19/81 | 1.39 (0.65, 3.00) | 1.43 (0.62, 3.27) | 1.01 (0.26, 3.87)",
-        "comparison_group": "[rowspan=6] Vitamin B12 (pmol/L) | Q1 (<291) | 54/81 | 5.67 (2.77, 12.05) | 5.77 (2.65, 12.56) | 7.24 (2.12, 24.73) | 17/81 | 1.48 (0.64, 3.45) | 0.90 (0.35, 2.34) | 0.85 (0.12, 6.08) | 19/81 | 1.39 (0.65, 3.00) | 1.43 (0.62, 3.27) | 1.01 (0.26, 3.87)",
-        "reference_group": "Q4 (>438) | 10/82 | 1.0 (ref) | 1.0 (ref) | 1.0 (ref) | 10/82 | 1.0 (ref) | 1.0 (ref) | 1.0 (ref) | 14/82 | 1.0 (ref) | 1.0 (ref) | 1.0 (ref)",
-        "p_value_targets_selected_estimate": "Ptrend |  | <0.001 | <0.001 | 0.002 |  | 0.19 | 0.91 | 0.99 |  | 0.35 | 0.35 | 0.89",
-        "adjusted_model": "3Additional adj = Multivariable adjusted odds ratios are from conditional logistic regression models (conditioned on batch) adjusted for age, BMI, number of cigarettes smoked, years of cigarette smoking, educational attainment, alcohol consumption, energy intake, fruit, vegetables, as well as H. pylori positivity by multiplex and low pepsinogen.",
-        "effect_is_adjusted": "3Additional adj = Multivariable adjusted odds ratios are from conditional logistic regression models (conditioned on batch) adjusted for age, BMI, number of cigarettes smoked, years of cigarette smoking, educational attainment, alcohol consumption, energy intake, fruit, vegetables, as well as H. pylori positivity by multiplex and low pepsinogen.",
-        "total_n_basis": "3H. pylori status was assessed in 64 controls, 115 NCGA cases, 44 EGJA cases, and 56 ESCC cases",
-        "ci_level": "Odds ratios (ORs) and 95% confidence intervals (CIs) for serum one-carbon nutrient concentration (quartiles4 and continuous5) and the risk of non-cardia gastric adenocarcinoma (NCGA), esophago-gastric junctional carcinoma (EGJA), or esophageal squamous cell carcinoma (ESCC), in the ATBC Study",
-        "stratum": "Odds ratios (ORs) and 95% confidence intervals (CIs) for serum one-carbon nutrient concentration (quartiles4 and continuous5) and the risk of non-cardia gastric adenocarcinoma (NCGA), esophago-gastric junctional carcinoma (EGJA), or esophageal squamous cell carcinoma (ESCC), in the ATBC Study",
-        "confidence_interval": "[rowspan=6] Vitamin B12 (pmol/L) | Q1 (<291) | 54/81 | 5.67 (2.77, 12.05) | 5.77 (2.65, 12.56) | 7.24 (2.12, 24.73) | 17/81 | 1.48 (0.64, 3.45) | 0.90 (0.35, 2.34) | 0.85 (0.12, 6.08) | 19/81 | 1.39 (0.65, 3.00) | 1.43 (0.62, 3.27) | 1.01 (0.26, 3.87)"
-      },
+      "extraction_evidence": {},
+      "extraction_supporting_text": {},
       "exposure_measurement_supporting_text": null,
       "policy_poolable": false,
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "astra_fulltext",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
-        "total_n": null,
-        "cases": null,
         "effect_size": 1.01,
+        "effect_type": "OR",
         "ci_lower": 0.26,
         "ci_upper": 3.87,
-        "ci_level": 95.0,
-        "p_value": 0.9884754487557138,
-        "effect_type": "OR",
-        "reported_effect_type": "Multivariable adjusted odds ratio",
-        "comparison_type": "Q1 versus Q4",
-        "comparison_group": "Serum vitamin B12 <291 pmol/L",
-        "reference_group": "Serum vitamin B12 >438 pmol/L",
-        "population": "Male Finnish smokers",
-        "stratum": "ESCC",
-        "subgroup": null,
-        "gender": "Male",
-        "adjusted_model": "Additional adjustment, including H. pylori and low pepsinogen",
-        "design": "Nested case-control",
-        "exposure_measurement_type": "circulating_biomarker",
-        "unit": "pmol/L",
-        "scale": null,
-        "country": "Finland",
-        "follow_up": "Median 13 years; maximum 17 years",
-        "total_n_basis": null,
-        "ci_scale": "original",
-        "p_value_relation": "derived_exact",
-        "comparison_direction": "lower_vs_higher",
-        "effect_is_adjusted": true,
-        "p_value_targets_selected_estimate": false,
-        "ci_targets_selected_estimate": true,
-        "wald_inputs_same_estimate": false,
-        "direction_imputed": false,
-        "ci_level_assumed": false,
-        "derivations": [],
-        "ci_confidence_level": 95.0,
-        "poolability_policy_version": "manual-poolability-2026-09-05-v1",
+        "p_value": 0.35,
+        "total_n": 386,
+        "cases": 60,
+        "comparison_type": "Lowest vitamin B12 quartile (<291 pmol/L) versus highest quartile (>438 pmol/L)",
+        "design": "Nested case-control study",
+        "timing": "Prediagnostic fasting serum measured at baseline, up to 17 years before diagnosis",
+        "continent": "Europe",
+        "exposure_measurement_type": "serum biomarker",
         "needs_inversion": true,
-        "astra_fulltext_quantitative_complete": false,
-        "evidence": {
-          "effect_size": {
-            "source": "pmc_full_text",
-            "excerpt": "[rowspan=6] Vitamin B12 (pmol/L) | Q1 (<291) | 54/81 | 5.67 (2.77, 12.05) | 5.77 (2.65, 12.56) | 7.24 (2.12, 24.73) | 17/81 | 1.48 (0.64, 3.45) | 0.90 (0.35, 2.34) | 0.85 (0.12, 6.08) | 19/81 | 1.39 (0.65, 3.00) | 1.43 (0.62, 3.27) | 1.01 (0.26, 3.87)",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-            "section": "Table 3",
-            "pmcid": "PMC5550828",
-            "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-          },
-          "ci_lower": {
-            "source": "pmc_full_text",
-            "excerpt": "[rowspan=6] Vitamin B12 (pmol/L) | Q1 (<291) | 54/81 | 5.67 (2.77, 12.05) | 5.77 (2.65, 12.56) | 7.24 (2.12, 24.73) | 17/81 | 1.48 (0.64, 3.45) | 0.90 (0.35, 2.34) | 0.85 (0.12, 6.08) | 19/81 | 1.39 (0.65, 3.00) | 1.43 (0.62, 3.27) | 1.01 (0.26, 3.87)",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-            "section": "Table 3",
-            "pmcid": "PMC5550828",
-            "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-          },
-          "ci_upper": {
-            "source": "pmc_full_text",
-            "excerpt": "[rowspan=6] Vitamin B12 (pmol/L) | Q1 (<291) | 54/81 | 5.67 (2.77, 12.05) | 5.77 (2.65, 12.56) | 7.24 (2.12, 24.73) | 17/81 | 1.48 (0.64, 3.45) | 0.90 (0.35, 2.34) | 0.85 (0.12, 6.08) | 19/81 | 1.39 (0.65, 3.00) | 1.43 (0.62, 3.27) | 1.01 (0.26, 3.87)",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-            "section": "Table 3",
-            "pmcid": "PMC5550828",
-            "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-          },
-          "comparison_group": {
-            "source": "pmc_full_text",
-            "excerpt": "[rowspan=6] Vitamin B12 (pmol/L) | Q1 (<291) | 54/81 | 5.67 (2.77, 12.05) | 5.77 (2.65, 12.56) | 7.24 (2.12, 24.73) | 17/81 | 1.48 (0.64, 3.45) | 0.90 (0.35, 2.34) | 0.85 (0.12, 6.08) | 19/81 | 1.39 (0.65, 3.00) | 1.43 (0.62, 3.27) | 1.01 (0.26, 3.87)",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-            "section": "Table 3",
-            "pmcid": "PMC5550828",
-            "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-          },
-          "reference_group": {
-            "source": "pmc_full_text",
-            "excerpt": "Q4 (>438) | 10/82 | 1.0 (ref) | 1.0 (ref) | 1.0 (ref) | 10/82 | 1.0 (ref) | 1.0 (ref) | 1.0 (ref) | 14/82 | 1.0 (ref) | 1.0 (ref) | 1.0 (ref)",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-            "section": "Table 3",
-            "pmcid": "PMC5550828",
-            "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-          },
-          "p_value_targets_selected_estimate": {
-            "source": "pmc_full_text",
-            "excerpt": "Ptrend |  | <0.001 | <0.001 | 0.002 |  | 0.19 | 0.91 | 0.99 |  | 0.35 | 0.35 | 0.89",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-            "section": "Table 3",
-            "pmcid": "PMC5550828",
-            "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-          },
-          "adjusted_model": {
-            "source": "pmc_full_text",
-            "excerpt": "3Additional adj = Multivariable adjusted odds ratios are from conditional logistic regression models (conditioned on batch) adjusted for age, BMI, number of cigarettes smoked, years of cigarette smoking, educational attainment, alcohol consumption, energy intake, fruit, vegetables, as well as H. pylori positivity by multiplex and low pepsinogen.",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-            "section": "Table 3 note",
-            "pmcid": "PMC5550828",
-            "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-          },
-          "effect_is_adjusted": {
-            "source": "pmc_full_text",
-            "excerpt": "3Additional adj = Multivariable adjusted odds ratios are from conditional logistic regression models (conditioned on batch) adjusted for age, BMI, number of cigarettes smoked, years of cigarette smoking, educational attainment, alcohol consumption, energy intake, fruit, vegetables, as well as H. pylori positivity by multiplex and low pepsinogen.",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-            "section": "Table 3 note",
-            "pmcid": "PMC5550828",
-            "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-          },
-          "total_n_basis": {
-            "source": "pmc_full_text",
-            "excerpt": "3H. pylori status was assessed in 64 controls, 115 NCGA cases, 44 EGJA cases, and 56 ESCC cases",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-            "section": "Table 1 note",
-            "pmcid": "PMC5550828",
-            "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-          },
-          "ci_level": {
-            "source": "pmc_full_text",
-            "excerpt": "Odds ratios (ORs) and 95% confidence intervals (CIs) for serum one-carbon nutrient concentration (quartiles4 and continuous5) and the risk of non-cardia gastric adenocarcinoma (NCGA), esophago-gastric junctional carcinoma (EGJA), or esophageal squamous cell carcinoma (ESCC), in the ATBC Study",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-            "section": "Table 3 title",
-            "pmcid": "PMC5550828",
-            "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-          },
-          "stratum": {
-            "source": "pmc_full_text",
-            "excerpt": "Odds ratios (ORs) and 95% confidence intervals (CIs) for serum one-carbon nutrient concentration (quartiles4 and continuous5) and the risk of non-cardia gastric adenocarcinoma (NCGA), esophago-gastric junctional carcinoma (EGJA), or esophageal squamous cell carcinoma (ESCC), in the ATBC Study",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-            "section": "Table 3 title",
-            "pmcid": "PMC5550828",
-            "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-          },
-          "confidence_interval": {
-            "source": "pmc_full_text",
-            "excerpt": "[rowspan=6] Vitamin B12 (pmol/L) | Q1 (<291) | 54/81 | 5.67 (2.77, 12.05) | 5.77 (2.65, 12.56) | 7.24 (2.12, 24.73) | 17/81 | 1.48 (0.64, 3.45) | 0.90 (0.35, 2.34) | 0.85 (0.12, 6.08) | 19/81 | 1.39 (0.65, 3.00) | 1.43 (0.62, 3.27) | 1.01 (0.26, 3.87)",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-            "section": "Table 3",
-            "pmcid": "PMC5550828",
-            "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-          }
-        },
-        "astra_fulltext_provenance": {
-          "id": "metaGut-1248",
-          "model": "gpt-6-astra",
-          "source_scope": "PMC_FULL_TEXT_TEXT_ONLY",
-          "source": {
-            "pmid": "28568053",
-            "pmcid": "PMC5550828",
-            "text_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641",
-            "text_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/screening_status_reports/astra_fulltext_adjudication_2026-09-07/sources/articles/PMC5550828/article.txt",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-            "source_format": "jats_xml",
-            "raw_sha256": "b36c18eaad9e2b2a9177359a7af719cc2eda07427a349a1f1c5d6641220d4706"
-          },
-          "source_fingerprint": "9efec1054066a627a2c606b9fb727abedab6e015aebd03bbe7b8d814a934772e",
-          "reason": "B's effect and CI are directly reported for additional adjustment. Model-specific N is unavailable because adjustment biomarkers were measured in subsets. The candidate p=0.35 is a different model's trend test; neither it nor the additional-model trend p=0.89 is estimate-specific.",
-          "reported_extraction": {
-            "total_n": null,
-            "cases": null,
-            "effect_size": 1.01,
-            "ci_lower": 0.26,
-            "ci_upper": 3.87,
-            "ci_level": 95,
-            "p_value": null,
-            "effect_type": "OR",
-            "reported_effect_type": "Multivariable adjusted odds ratio",
-            "comparison_type": "Q1 versus Q4",
-            "comparison_group": "Serum vitamin B12 <291 pmol/L",
-            "reference_group": "Serum vitamin B12 >438 pmol/L",
-            "population": "Male Finnish smokers",
-            "stratum": "ESCC",
-            "subgroup": null,
-            "gender": "Male",
-            "adjusted_model": "Additional adjustment, including H. pylori and low pepsinogen",
-            "design": "Nested case-control",
-            "exposure_measurement_type": "circulating_biomarker",
-            "unit": "pmol/L",
-            "scale": null,
-            "country": "Finland",
-            "follow_up": "Median 13 years; maximum 17 years",
-            "total_n_basis": null,
-            "ci_scale": "original",
-            "p_value_relation": null,
-            "comparison_direction": "lower_vs_higher",
-            "effect_is_adjusted": true,
-            "p_value_targets_selected_estimate": false,
-            "ci_targets_selected_estimate": true,
-            "wald_inputs_same_estimate": false,
-            "direction_imputed": false,
-            "ci_level_assumed": false,
-            "derivations": []
-          }
-        },
-        "astra_fulltext_numeric_matches_sources": {
-          "chatgpt": false,
-          "claude_gemini": false
-        },
-        "exposure_unit": null,
-        "exposure_scale": null,
-        "subgroup_or_stratum": null,
-        "p_value_method": "two-sided log-Wald p from CI (user assumption)",
-        "policy_derivations": [
-          {
-            "field": "p_value",
-            "method": "two_sided_log_wald_from_ci",
-            "policy_version": "manual-poolability-2026-09-05-v1",
-            "source": {
-              "effect_size": 1.01,
-              "lower": 0.26,
-              "upper": 3.87
-            }
-          }
-        ]
+        "supporting_text": "For ESCC, the additionally adjusted OR for Q1 versus Q4 serum vitamin B12 was 1.01 (95% CI 0.26–3.87), with P trend=0.35; 60 cases and 326 controls were analyzed."
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "direction_imputed": false,
-      "ci_level_assumed": false,
-      "effect_is_adjusted": true,
-      "comparison_direction": "lower_vs_higher",
-      "comparison_group": "Serum vitamin B12 <291 pmol/L",
-      "reference_group": "Serum vitamin B12 >438 pmol/L",
-      "unit": "pmol/L",
-      "scale": null,
-      "adjusted_model": "Additional adjustment, including H. pylori and low pepsinogen",
-      "subgroup": null,
-      "stratum": "ESCC",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_measurement_type",
+                "p_value",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 11,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Vitamin B12",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "05127c0a8e64763cfe8485fa08bad020416185e36d179ce72ab47819d21128e9",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "b40a5f7daeafac8bda7901dac337a7a0e60d7f628688b4677e91c04a7c3fa883"
     },
     {
       "Record ID": "combined:97f4541c59ff803a5e30",
@@ -1138,7 +866,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 398,
-      "Cases": 198,
+      "Cases": 198.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 60.0,
@@ -1155,7 +883,7 @@
         "q10": "Unclear"
       },
       "Design": "case-control",
-      "Timing": "Dietary intake and serum were assessed in recruited cases and controls, but the relevant exposure period was not reported",
+      "Timing": null,
       "Continent": "Asia",
       "Population": null,
       "Gender": null,
@@ -1175,31 +903,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "timing",
-          "value": "Dietary intake and serum were assessed in recruited cases and controls, but the relevant exposure period was not reported"
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -1220,12 +925,15 @@
         "subgroup": null,
         "stratum": "ESCC",
         "design": "case-control",
-        "timing": "Dietary intake and serum were assessed in recruited cases and controls, but the relevant exposure period was not reported",
+        "timing": null,
         "continent": "Asia",
         "exposure_measurement_type": "human_biospecimen",
         "needs_inversion": false,
         "supporting_text": "Folic acid, vitamin B12, and DNMT1 levels were measured in serum samples obtained from cases and controls.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "032587fa4a219010a0406c5b4d67a15fc4fdb749ad10a5899b6f47061ed8cabf",
+        "estimate_bundle_digest": "c843ced780dc24c26ffa86368a4ac720a8cd741ccb7fe342502e4611c9ad85d9",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -1241,39 +949,7 @@
         "comparison_type_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "032587fa4a219010a0406c5b4d67a15fc4fdb749ad10a5899b6f47061ed8cabf",
-          "estimate_bundle_digest": "c843ced780dc24c26ffa86368a4ac720a8cd741ccb7fe342502e4611c9ad85d9",
-          "numeric_fields": {
-            "total_n": 398.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": "ESCC",
-            "subgroup": null,
-            "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -1284,15 +960,70 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": "ESCC",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Vitamin B12",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "e7561619efeadc11c705629f26570c1ff3a383bc337bfb04eabed9be6230ff06",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "a57c74ec346c4b5f955fd7fd9fae6c4a2ae1501a30f03ff414728e7a22fac440"
     },
     {
       "Record ID": "combined:f2bd515086ba5ed4bf14",
@@ -1631,5 +1362,6 @@
     "mode": "no",
     "table_rows": 6,
     "pooling_rows": 1
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

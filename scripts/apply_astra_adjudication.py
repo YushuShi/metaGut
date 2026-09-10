@@ -77,6 +77,19 @@ def candidate_receipt(item):
 def candidates_for_record(record,tracks):
     """Recover each saved estimate's provenance without rebuilding its numbers."""
     cid=record['context_id'];gpt=tracks['chatgpt'].get(cid);cg=tracks['claude_gemini'].get(cid)
+    if record.get('nonpoolable_status_resolution') and not human(record):
+        resolution = policy.nonpoolable_status_resolution(gpt,cg)
+        if resolution and resolution.get('resolution_kind') == 'both_eligible_not_poolable' and record.get('nonpoolable_status_resolution') != resolution:
+            return reconcile.reconcile_context(gpt,cg)[1]
+        items = [reconcile.candidate(record, extraction,
+            record['nonpoolable_status_resolution']['retained_track'], index, source_index=index)
+            for index, extraction in enumerate(policy.extracts(record))]
+        if record.get('manual_review_pending') and record.get('requires_key_review'):
+            for item in items:
+                item.update(requires_key_review=True,manual_review_pending=True,
+                    provisional_ui_selection={'pending':True,'selected_track':item['source'],
+                    'selection_poolable_candidate':False,'reason':'Independent scientific/manual adjudication remains pending.'})
+        return items
     _,original,_=reconcile.reconcile_context(gpt,cg)
     baseline=[item for item in original if not item['requires_key_review']]
     receipts=record.get('combined_accepted_estimate_sources') or []
@@ -204,6 +217,17 @@ def apply_context(record,tracks,entries):
     original=copy.deepcopy(record);items=candidates_for_record(record,tracks);audit=[]
     if human(record) or any(human(tracks[track].get(record['context_id'])) for track in tracks):
         return original,items,[{'id':entry['id'],'applied':False,'reason':'Existing human/manual authority preserved.','follow_up_required':False} for entry in entries]
+    a,b=(tracks[track].get(record['context_id']) for track in ('chatgpt','claude_gemini'))
+    if policy.nonpoolable_status_resolution(a,b):
+        resolved, candidates, _ = reconcile.reconcile_context(a,b)
+        independent_ids = reconcile.preserve_independent_review(resolved,candidates,entries)
+        existing_resolution = original.get('nonpoolable_status_resolution') or {}
+        resolution = resolved['nonpoolable_status_resolution']
+        unchanged_retention = (resolution.get('resolution_kind') == 'both_eligible_not_poolable' and existing_resolution == resolution)
+        previous = original.get('prior_automated_adjudication') if unchanged_retention else original
+        if previous is not None:resolved['prior_automated_adjudication'] = copy.deepcopy(previous)
+        return resolved, candidates, [{'id': entry['id'], 'applied': False, 'follow_up_required': entry['id'] in independent_ids,
+            'reason': ('Independent scientific/manual adjudication remains pending.' if entry['id'] in independent_ids else resolved['poolability_reason'])} for entry in entries]
     accepted=[item for item in items if not item['requires_key_review']]
     pending=[item for item in items if item['requires_key_review']]
     expected_pairs={item['pair_index'] for item in pending}

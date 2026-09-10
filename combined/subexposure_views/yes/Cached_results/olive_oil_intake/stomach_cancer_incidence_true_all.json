@@ -9,8 +9,8 @@
   "outcome": "Incidence",
   "studies": [
     {
-      "Record ID": "combined:adacf26dcb6f8a61547d",
-      "Effect ID": "combined:adacf26dcb6f8a61547d",
+      "Record ID": "combined:5c49b378e93e445a4bf4",
+      "Effect ID": "combined:5c49b378e93e445a4bf4",
       "context_id": "24615521|Olive oil intake|Stomach cancer",
       "PMID": "24615521",
       "PMCID": "",
@@ -39,21 +39,21 @@
       "Cases": null,
       "SE": null,
       "Quality Score": "Fair",
-      "Quality %": 20.0,
+      "Quality %": 10.0,
       "JBI": {
         "q1": "Unclear",
         "q2": "Unclear",
         "q3": "Unclear",
-        "q4": "Yes",
+        "q4": "Unclear",
         "q5": "Yes",
-        "q6": "No",
-        "q7": "No",
+        "q6": "Unclear",
+        "q7": "Unclear",
         "q8": "Unclear",
         "q9": "Unclear",
         "q10": "Unclear"
       },
-      "Design": "case-control",
-      "Timing": "unclear (retrospective food frequency survey)",
+      "Design": "case-control study",
+      "Timing": "prediagnostic dietary intake assessed by food-frequency survey in cases and controls",
       "Continent": "Africa",
       "Population": null,
       "Gender": null,
@@ -70,36 +70,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -119,17 +94,28 @@
         "adjusted_model": null,
         "subgroup": null,
         "stratum": null,
-        "design": "case-control",
-        "timing": "unclear (retrospective food frequency survey)",
+        "design": "case-control study",
+        "timing": "prediagnostic dietary intake assessed by food-frequency survey in cases and controls",
         "continent": "Africa",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "while the consumption of citrus and olive oil is protective against gastric cancer",
+        "supporting_text": "The food frequency survey method was used to obtain dietary intake information, and the abstract states that consumption of olive oil was protective against gastric cancer.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "29442b35bf49163a6d15aeb3bb6254420fbb450a4167e44fa04922ed66f5a296",
+        "estimate_bundle_digest": "cea09a618103ff37746c432340365ac208e1a06ef1459e51f71a27646c0152ab",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
+        "comparison_direction_imputed": true,
+        "policy_derivations": [
+          {
+            "field": "comparison_direction",
+            "method": "default_higher_or_yes_versus_lower_or_no",
+            "policy_version": "manual-poolability-2026-09-05-v1"
+          }
+        ],
         "comparison_type_imputed": true,
         "comparison_group_imputed": true,
         "reference_group_imputed": true,
@@ -148,45 +134,7 @@
           "exposure": "Olive oil intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "29442b35bf49163a6d15aeb3bb6254420fbb450a4167e44fa04922ed66f5a296",
-          "estimate_bundle_digest": "cea09a618103ff37746c432340365ac208e1a06ef1459e51f71a27646c0152ab",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -210,19 +158,71 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 11,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 11,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "direction_imputed": true,
+      "comparison_direction_imputed": true,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Olive oil intake",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "b34c106ce8f153a4ee51ac1a0ca4703da7d01c28fde26253fa0cc499894e70ea",
-      "subexposure_pooling_selected": false,
-      "direction_imputed": true,
-      "comparison_direction_imputed": true
+      "subexposure_projection_id": "1998046b3ecf1f6cb28f4b948cef2ad3815b14750df20f03cde1c65a2b2a8983"
     },
     {
-      "Record ID": "combined:e1eedbd0a7778fb8da7c",
-      "Effect ID": "combined:e1eedbd0a7778fb8da7c",
+      "Record ID": "combined:d5b29a33dfd5fc110a29",
+      "Effect ID": "combined:d5b29a33dfd5fc110a29",
       "context_id": "2793233|Olive oil intake|Stomach cancer",
       "PMID": "2793233",
       "PMCID": "",
@@ -248,15 +248,15 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 2175,
-      "Cases": 1016,
+      "Cases": 1016.0,
       "SE": null,
-      "Quality Score": "Good",
-      "Quality %": 90.0,
+      "Quality Score": "Moderate",
+      "Quality %": 60.0,
       "JBI": {
-        "q1": "Yes",
+        "q1": "No",
         "q2": "Yes",
-        "q3": "Yes",
-        "q4": "Yes",
+        "q3": "Unclear",
+        "q4": "Unclear",
         "q5": "Yes",
         "q6": "Yes",
         "q7": "Yes",
@@ -264,15 +264,15 @@
         "q9": "Unclear",
         "q10": "Yes"
       },
-      "Design": "case-control",
-      "Timing": "pre-diagnostic usual diet recall",
+      "Design": "population-based case-control study",
+      "Timing": "usual dietary consumption assessed by interview in a case-control study",
       "Continent": "Europe",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "frequency of olive oil consumption categories",
+      "comparison_type": "increasing frequency of consumption",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -282,21 +282,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -307,25 +297,25 @@
         "cases": 1016.0,
         "p_value_provenance": null,
         "ci_provenance": null,
-        "comparison_type": "frequency of olive oil consumption categories",
+        "comparison_type": "increasing frequency of consumption",
         "comparison_direction": "higher_vs_lower",
         "comparison_group": "Higher/greater exposure",
         "reference_group": "Lower/smaller exposure",
         "unit": null,
         "scale": null,
-        "adjusted_model": "adjusted for social class, area of residence, family history of gastric cancer (as described)",
+        "adjusted_model": "Adjusted for social class, rural residence, and familial history of gastric cancer",
         "subgroup": null,
         "stratum": null,
-        "design": "case-control",
-        "timing": "pre-diagnostic usual diet recall",
+        "design": "population-based case-control study",
+        "timing": "usual dietary consumption assessed by interview in a case-control study",
         "continent": "Europe",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "Lowered risk was also related to consumption of spices, olive oil and garlic.",
+        "supporting_text": "Personal interviews with 1,016 histologically confirmed gastric cancer cases and 1,159 population controls assessed usual consumption of 146 foods; lowered risk was related to olive oil consumption after adjustment for stated factors.",
         "standard_error": null,
         "inversion_applied": false,
-        "estimate_identity_digest": "09808d4289b618d0f9e55e69b91c9771077585d0dae6994caaa1da096127418e",
-        "estimate_bundle_digest": "4db4fff0ab857c109c5dd327c5e729a462c15f414c736b05b5df77356ec90549",
+        "estimate_identity_digest": "4c588f74f87876f3af8236477ebec05be7f18b4a248e1c47ace85d44f0715cb9",
+        "estimate_bundle_digest": "b7256f05a217c3c68c1272fb1e51353defcaa16150b63a1deea921beb21a7a42",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -347,17 +337,6 @@
           "exposure": "Olive oil intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
         }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
@@ -379,20 +358,78 @@
       "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
-      "adjusted_model": "adjusted for social class, area of residence, family history of gastric cancer (as described)",
+      "adjusted_model": "Adjusted for social class, rural residence, and familial history of gastric cancer",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Olive oil intake",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "cad8feaa775f45b2e27c1bf96e03b771cd965faeb3111e3feeee0f1ab929fe1c",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "61a0dd8a75d1ce25ad342b77b50aa1561d575e3960c8fc18ea4a6d6d3a491a79"
     },
     {
-      "Record ID": "combined:dd843a2bc50eebebc6df",
-      "Effect ID": "combined:dd843a2bc50eebebc6df",
+      "Record ID": "combined:dc9763253639ba9065c4",
+      "Effect ID": "combined:dc9763253639ba9065c4",
       "context_id": "28134423|Olive oil intake|Stomach cancer",
       "PMID": "28134423",
       "PMCID": "",
@@ -418,7 +455,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 210,
-      "Cases": 70,
+      "Cases": 70.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 40.0,
@@ -434,7 +471,7 @@
         "q9": "Unclear",
         "q10": "Yes"
       },
-      "Design": "case_control",
+      "Design": "hospital-based case-control study",
       "Timing": "dietary consumption assessed by interview in a case-control study",
       "Continent": "Asia",
       "Population": null,
@@ -442,7 +479,7 @@
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "frequent consumption versus less frequent consumption",
+      "comparison_type": "frequent versus less frequent consumption",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -452,26 +489,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "timing",
-          "value": "dietary consumption assessed by interview in a case-control study"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -482,22 +504,25 @@
         "cases": 70.0,
         "p_value_provenance": null,
         "ci_provenance": null,
-        "comparison_type": "frequent consumption versus less frequent consumption",
+        "comparison_type": "frequent versus less frequent consumption",
         "comparison_direction": "higher_vs_lower",
-        "comparison_group": "frequent olive oil consumers",
+        "comparison_group": "frequent olive oil consumption",
         "reference_group": "Lower/smaller exposure",
         "unit": null,
         "scale": null,
         "adjusted_model": null,
         "subgroup": null,
         "stratum": null,
-        "design": "case_control",
+        "design": "hospital-based case-control study",
         "timing": "dietary consumption assessed by interview in a case-control study",
         "continent": "Asia",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "Frequent consumption of ... legumes and olive oil were associated significantly with decreased risk of gastric cancer.",
+        "supporting_text": "The study included 70 gastric cancer cases and 140 controls, and reported that frequent olive oil consumption was significantly associated with decreased gastric cancer risk; olive oil was not listed among the final multiple-logistic-regression associations.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "a4ec999283af2cab62c887c85a27d5f67cea03ce9c063ce874b13a3533fb744a",
+        "estimate_bundle_digest": "8a762a56861fa29498f99a44c627b13f2f0436f30b0f90773af5550205a76772",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -518,37 +543,7 @@
           "exposure": "Olive oil intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "7ca50beb1e6d3c9c7e86becfb4c89fd111e9be0583c7fddd55e376e07ea29315",
-          "estimate_bundle_digest": "00d49ec2527471c7f2db1888acc4d14e639154ab3e823673058af950fa3bdb65",
-          "numeric_fields": {
-            "total_n": 210.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "frequent consumption versus less frequent consumption",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -565,20 +560,75 @@
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "frequent olive oil consumers",
+      "comparison_group": "frequent olive oil consumption",
       "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Olive oil intake",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "de66e0e3a6d1f7639425b45ed2c1e20a2a1895f93d6e6e48443cda28e0f54d19",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "f652bf773f76dbf442c8d46352829d1b2fd9030000a26f96e9cac94f6336e21c"
     }
   ],
   "canonical_track": "combined",
@@ -592,5 +642,6 @@
     "mode": "yes",
     "table_rows": 3,
     "pooling_rows": 0
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

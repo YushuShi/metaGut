@@ -617,7 +617,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 272,
-      "Cases": 136,
+      "Cases": 136.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 70.0,
@@ -654,41 +654,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -715,6 +682,9 @@
         "needs_inversion": false,
         "supporting_text": "A significant decrease in GC risk was observed with increased intake of Baiechu kimchi ..., garlic, mushroom and soybean milk.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "8d6f6242dac9604e6d99b2352a77c32a9da23cc5b73950b8a77dc754d99091de",
+        "estimate_bundle_digest": "efa1e56079b0baed2a05831255b978f98a27871713bae9c33c17843d0d72dc7c",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -734,47 +704,7 @@
           "exposure": "Garlic",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "8d6f6242dac9604e6d99b2352a77c32a9da23cc5b73950b8a77dc754d99091de",
-          "estimate_bundle_digest": "efa1e56079b0baed2a05831255b978f98a27871713bae9c33c17843d0d72dc7c",
-          "numeric_fields": {
-            "total_n": 272.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "increased vs lower intake (categories not specified)",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -798,15 +728,68 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Garlic",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "20bec1e6f9e2215a46cf02d205edd92edbc9bc27aaa89d942d884acc58a0f15b",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "fab54092b01e89c217edd4071624bdb6459592946547d0b6b50cf4cefd381edd"
     },
     {
       "Record ID": "combined:bb7fc50dc453d11b470c",
@@ -1520,8 +1503,8 @@
       "subexposure_pooling_selected": false
     },
     {
-      "Record ID": "combined:6c9703e9a749452be9fb",
-      "Effect ID": "combined:6c9703e9a749452be9fb",
+      "Record ID": "combined:67a56ac24572ce696513",
+      "Effect ID": "combined:67a56ac24572ce696513",
       "context_id": "16849680|Garlic|Stomach cancer",
       "PMID": "16849680",
       "PMCID": "",
@@ -1558,23 +1541,23 @@
         "q4": "Yes",
         "q5": "Unclear",
         "q6": "Unclear",
-        "q7": "Unclear",
+        "q7": "Yes",
         "q8": "Unclear",
         "q9": "Unclear",
         "q10": "Yes",
         "q11": "Yes",
         "q12": "Yes",
-        "q13": "Yes"
+        "q13": "Unclear"
       },
-      "Design": "randomized double-blind factorial trial",
-      "Timing": "pre-diagnosis (intervention 1995, endoscopy follow-up 1999 and 2003)",
+      "Design": "randomized double-blind placebo-controlled factorial trial",
+      "Timing": "garlic supplementation for 7.3 years",
       "Continent": "Asia",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "intervention vs placebo",
+      "comparison_type": "aged garlic extract plus steam-distilled garlic oil versus placebo",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -1584,44 +1567,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -1630,31 +1580,42 @@
         "p_value": null,
         "total_n": 3365.0,
         "cases": null,
-        "p_value_provenance": null,
-        "ci_provenance": null,
-        "comparison_type": "intervention vs placebo",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "aged garlic extract and steam-distilled garlic oil for 7.3 years",
-        "reference_group": "placebo",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup": null,
-        "stratum": null,
-        "design": "randomized double-blind factorial trial",
-        "timing": "pre-diagnosis (intervention 1995, endoscopy follow-up 1999 and 2003)",
+        "comparison_type": "aged garlic extract plus steam-distilled garlic oil versus placebo",
+        "design": "randomized double-blind placebo-controlled factorial trial",
+        "timing": "garlic supplementation for 7.3 years",
         "continent": "Asia",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "Long-term vitamin or garlic supplementation had no beneficial effects on the prevalence of precancerous gastric lesions or on gastric cancer incidence.",
-        "standard_error": null,
+        "supporting_text": "A total of 3365 eligible subjects were randomly assigned in a factorial design, including aged garlic extract and steam-distilled garlic oil for 7.3 years; long-term garlic supplementation had no beneficial effect on gastric cancer incidence.",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
+        "subgroup": null,
+        "stratum": null,
+        "comparison_direction_imputed": true,
+        "policy_derivations": [
+          {
+            "field": "comparison_direction",
+            "method": "default_higher_or_yes_versus_lower_or_no",
+            "policy_version": "manual-poolability-2026-09-05-v1"
+          }
+        ],
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "Higher/greater exposure",
+        "comparison_group_imputed": true,
+        "reference_group": "Lower/smaller exposure",
+        "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "6f0105480d1337f131d91d9e89136c233a349b2b4b1309f1825aa645cea103c4",
+        "estimate_bundle_digest": "9646c683880876ccc6293aeb8bf0eaf5ac7ee02793a1de61b45803e3483d3804",
         "estimated_cases": 27,
         "estimated_cases_method": "Total N × configured disease-specific lifetime risk; display estimate, not observed study cases",
         "estimated_cases_lifetime_risk": 0.008,
@@ -1671,47 +1632,7 @@
           "exposure": "Garlic",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "a95a1573816fb4ac9056f099b06c3015b14cb0e4d5c592c309e37c69c9e44439",
-          "estimate_bundle_digest": "83458b1da24dbf48a60e89a4c39f2b09020d0bd6c8f4e2df6a162342d25bfc63",
-          "numeric_fields": {
-            "total_n": 3365.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "intervention vs placebo",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -1728,22 +1649,76 @@
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "aged garlic extract and steam-distilled garlic oil for 7.3 years",
-      "reference_group": "placebo",
+      "comparison_group": "Higher/greater exposure",
+      "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": 27,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Garlic",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "5c541ba7345fc677e50017d9656cbe8d82d05f1dcd7645e517dba937040d48e7",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "8ff469a49ad874af6ebf06bc61fa77fbe3d5f799bcf08ee7151b8e420c494882"
     },
     {
       "Record ID": "combined:ec6d7da27a854710d849",
@@ -1808,7 +1783,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "claude_gemini",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -1887,7 +1862,7 @@
       "subgroup": null,
       "stratum": null,
       "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -1973,13 +1948,29 @@
         "overrides_pending_astra_partial": false
       },
       "manual_poolable": false,
-      "display_only_reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "Estimated Cases": null,
       "subexposure_source": "Garlic",
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "d966d57425caf07540f80c38cc443fc9ef4d328492659354d9269daef078e104",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
       "Record ID": "combined:39f85253506b7e3a6485",
@@ -2333,7 +2324,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "claude_gemini",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -2412,7 +2403,7 @@
       "subgroup": null,
       "stratum": "total gastric cancer",
       "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -2499,13 +2490,29 @@
         "overrides_pending_astra_partial": false
       },
       "manual_poolable": false,
-      "display_only_reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "Estimated Cases": null,
       "subexposure_source": "Garlic",
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "6b8fbe75577ba89c6bb07d4383831f4947ee7521f918bd829f87b1f09bdac02b",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
       "Record ID": "combined:d6a1d8794a97a599aa61",
@@ -2535,7 +2542,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 212,
-      "Cases": 106,
+      "Cases": 106.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 70.0,
@@ -2572,41 +2579,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 0.795,
         "effect_type": "OR",
@@ -2633,6 +2607,9 @@
         "needs_inversion": false,
         "supporting_text": "Frequent consumption of green vegetables, onion, garlic and dried fruits (ORs=0.569, 0.092, 0.795 and 0.041) was non-significantly associated with decreased risk.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "745396b8dba6335569ea2a250ad56f606b3c4343b41fb5a21c28ae02b0917f56",
+        "estimate_bundle_digest": "f2e8773532eb1728caacf004004156255145ea66f1d093ab437e779bb86e2875",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -2652,47 +2629,7 @@
           "exposure": "Garlic",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "745396b8dba6335569ea2a250ad56f606b3c4343b41fb5a21c28ae02b0917f56",
-          "estimate_bundle_digest": "f2e8773532eb1728caacf004004156255145ea66f1d093ab437e779bb86e2875",
-          "numeric_fields": {
-            "total_n": 212.0,
-            "effect_type": "OR",
-            "effect_size": 0.795,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "frequent garlic consumption vs infrequent",
-            "adjusted_model": "adjusted odds ratios from logistic regression"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -2716,15 +2653,74 @@
       "adjusted_model": "adjusted odds ratios from logistic regression",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Garlic",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "6f54b369ddcecebdbe84250f146a4d1e18ff5350bd4ca562e2e7ae51193bbf40",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "f868f6a6601226210e884f30d890eead74914baf9de53d307d16ca12021232c3"
     },
     {
       "Record ID": "combined:3edc9dbca89336790734",
@@ -2754,7 +2750,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 2175,
-      "Cases": 1016,
+      "Cases": 1016.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 90.0,
@@ -2791,33 +2787,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -2844,6 +2815,9 @@
         "needs_inversion": false,
         "supporting_text": "Lowered risk was also related to consumption of spices, olive oil and garlic.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "00c4c0923881e86bfed1f2c98a0321e0514a577e118c2f936a61530294800376",
+        "estimate_bundle_digest": "4edcebb84ec19ef4ec3d458b7bc8ae9d38e955871502906283547bb4a235b8d1",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -2865,45 +2839,7 @@
           "exposure": "Garlic",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "00c4c0923881e86bfed1f2c98a0321e0514a577e118c2f936a61530294800376",
-          "estimate_bundle_digest": "4edcebb84ec19ef4ec3d458b7bc8ae9d38e955871502906283547bb4a235b8d1",
-          "numeric_fields": {
-            "total_n": 2175.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "frequency of garlic consumption categories",
-            "adjusted_model": "adjusted for social class, area of residence, family history of gastric cancer (as described)"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -2927,15 +2863,70 @@
       "adjusted_model": "adjusted for social class, area of residence, family history of gastric cancer (as described)",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Garlic",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "0c133abc0dc30faebe93fe0e2a89766b62823c1c5dddf03234482eae7f894db7",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "c72e0d2abeca0afeae64e92a55a2854f1f917130adbd47f3bcf0ea1a4fc1fe37"
     },
     {
       "Record ID": "combined:a3557d72d36c7b0c9c96",
@@ -2965,7 +2956,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1695,
-      "Cases": 564,
+      "Cases": 564.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 20.0,
@@ -3000,7 +2991,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "claude_gemini",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -3076,47 +3067,68 @@
       "adjusted_model": null,
       "subgroup": "garlic",
       "stratum": null,
-      "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
-      "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": null,
-        "extraction": null,
-        "higher_jbi": {
-          "checklist_type": "case_control",
-          "answers": {
-            "q1": "Yes",
-            "q2": "Unclear",
-            "q3": "Unclear",
-            "q4": "Yes",
-            "q5": "Unclear",
-            "q6": "Unclear",
-            "q7": "Unclear",
-            "q8": "Unclear",
-            "q9": "Unclear",
-            "q10": "Unclear"
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 11,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "exposure_measurement_type",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
           },
-          "score_percent": 20.0,
-          "grade": "Fair"
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
         },
-        "higher_jbi_grade": "Fair",
-        "review_ids": [
-          "metaGut-1272"
-        ],
-        "source_fingerprint": "87f0742771f91c9e0104f0514e47ebb621f7c7676ea42f0915f513dbd60365fe",
-        "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": false,
-        "reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates."
+        "equal_information": false
       },
-      "manual_poolable": false,
-      "display_only_reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates.",
-      "Estimated Cases": null,
+      "inherited_exposure_memberships": [],
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Garlic",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "bf52b666f0753062e44520935b0be6b39c4ac779dbc1b44d82eee152aca2201d",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "15aef7a2937bb96c8cc659937798e55041c4c4182121cdc925ef7b873d9549c9"
     },
     {
       "Record ID": "combined:57ada90e310a5b98db5d",
@@ -4555,7 +4567,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 120852,
-      "Cases": 139,
+      "Cases": 139.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 81.8,
@@ -4593,41 +4605,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -4654,6 +4633,9 @@
         "needs_inversion": false,
         "supporting_text": "The consumption of leeks and the use of garlic supplements were not associated with stomach carcinoma risk.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "cc1db945cb23ddc5668e69062f324c402862323409201a5d0ed649ee44d248b0",
+        "estimate_bundle_digest": "732ce0df8c326342f502369f4278f3de82256f7992a0c9b92b8a77028b238d00",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -4673,47 +4655,7 @@
           "exposure": "Garlic",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "cc1db945cb23ddc5668e69062f324c402862323409201a5d0ed649ee44d248b0",
-          "estimate_bundle_digest": "732ce0df8c326342f502369f4278f3de82256f7992a0c9b92b8a77028b238d00",
-          "numeric_fields": {
-            "total_n": 120852.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "garlic supplement use categories",
-            "adjusted_model": "adjusted for other risk factors (per stated cohort analysis)"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -4737,15 +4679,70 @@
       "adjusted_model": "adjusted for other risk factors (per stated cohort analysis)",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Garlic",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "ce272b33ca4711e719b778d88e8156a1191c35c00048935b4e515bbdd07b4d41",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "fa0440eba894f36aa2d4782174ba4533515cbe7e07be26fabc0004f10a2d65f2"
     }
   ],
   "exposure": "Garlic",
@@ -4757,9 +4754,11 @@
   "plot_url": null,
   "funnel_plot_url": null,
   "baujat_plot_url": null,
-  "requires_key_review": true,
+  "requires_key_review": false,
   "combined_reconciliation": {
     "source": "outputs/track_comparison_2026-09-07/discrepancies.json",
     "original_screening_tracks_unchanged": true
-  }
+  },
+  "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

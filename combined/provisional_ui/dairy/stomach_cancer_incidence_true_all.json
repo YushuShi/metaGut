@@ -80,7 +80,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": null,
-      "Cases": 220,
+      "Cases": 220.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 80.0,
@@ -117,41 +117,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 2.7,
         "effect_type": "OR",
@@ -178,6 +145,9 @@
         "needs_inversion": false,
         "supporting_text": "Odds ratios were also significantly elevated for frequent consumption of dairy products (OR = 2.7)... adjusted for age, gender, calories, chili pepper intake, cigarette smoking, socioeconomic status, added salt, and history of peptic ulcer disease.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "08fb04dae80d83cdc9801bbdf203f88decfe19e1345ce29c852df6e1fe3baca9",
+        "estimate_bundle_digest": "dcd26c66930f0399ef08966b361047d67249fc8cde66b74341e6e85656421ec2",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -197,47 +167,7 @@
           "exposure": "Dairy",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "08fb04dae80d83cdc9801bbdf203f88decfe19e1345ce29c852df6e1fe3baca9",
-          "estimate_bundle_digest": "dcd26c66930f0399ef08966b361047d67249fc8cde66b74341e6e85656421ec2",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": "OR",
-            "effect_size": 2.7,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "quartile",
-            "adjusted_model": "age, gender, calories, chili pepper intake, cigarette smoking, socioeconomic status, added salt, history of peptic ulcer disease"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -261,15 +191,72 @@
       "adjusted_model": "age, gender, calories, chili pepper intake, cigarette smoking, socioeconomic status, added salt, history of peptic ulcer disease",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Dairy",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "4bcd2ffeedefc753abf54f234d0f31797bf4b4f255bfaeb310dd4363870d4605",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "47d4291c0a08e44e3846053e90274254384e78613b4ef4ec6fe7047e9b4e875b"
     },
     {
       "Record ID": "combined:f5aed92e5d538c11efc6",
@@ -334,7 +321,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -421,7 +408,7 @@
       "subgroup": null,
       "stratum": null,
       "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -515,7 +502,7 @@
         "overrides_pending_astra_partial": false
       },
       "manual_poolable": false,
-      "display_only_reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "direction_imputed": true,
       "comparison_direction_imputed": true,
       "Estimated Cases": null,
@@ -523,7 +510,23 @@
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "5d99fe1cb1016dc495262d84d92145688a7bf39bc9ed8bf8ff7c8103ec3c05ef",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
       "Record ID": "combined:9a95ed2eabe8fd339ada",
@@ -588,7 +591,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "claude_gemini",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -667,7 +670,7 @@
       "subgroup": "distal stomach adenocarcinoma",
       "stratum": null,
       "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -753,13 +756,29 @@
         "overrides_pending_astra_partial": false
       },
       "manual_poolable": false,
-      "display_only_reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "Estimated Cases": null,
       "subexposure_source": "Dairy",
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "35ffd850ec15840e9d131bbc57bdbb2830c93876bb9c192937e83d655a3b4682",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
       "Record ID": "combined:4395096eb55f7c43550c",
@@ -789,7 +808,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 861,
-      "Cases": 252,
+      "Cases": 252.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 40.0,
@@ -826,41 +845,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "RR",
@@ -887,6 +873,9 @@
         "needs_inversion": false,
         "supporting_text": "Although an increased relative risk was noted between gastric cancer and the amount of milk and meat consumed, this appears to have been fortuitous: an increased consumption of milk may have been due to patients attempts to alleviate symptoms.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "1f90be0c1ba9e89a78f81348ed4b8449f905b978138e8b05753adbaf8a3b0208",
+        "estimate_bundle_digest": "f8120d0ac6c8aca39e80a4212efc564a45e9e4bb6dfaf83bd1fb51b01a841b61",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -906,47 +895,7 @@
           "exposure": "Dairy",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "1f90be0c1ba9e89a78f81348ed4b8449f905b978138e8b05753adbaf8a3b0208",
-          "estimate_bundle_digest": "f8120d0ac6c8aca39e80a4212efc564a45e9e4bb6dfaf83bd1fb51b01a841b61",
-          "numeric_fields": {
-            "total_n": 861.0,
-            "effect_type": "RR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "consumption amount categories (unspecified)",
-            "adjusted_model": "age- and gender-matched controls"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -970,15 +919,71 @@
       "adjusted_model": "age- and gender-matched controls",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Dairy",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "0aa32aa00f8bd1ee8866f9cab4508e3ae344d27b5a49d46a93fbf1e5ea1e1447",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "9b1d71d16d23558c470e46672350cb20b693c48f81b14991a549bf11434fbe93"
     },
     {
       "Record ID": "combined:490dbde4bde5beadc031",
@@ -1234,7 +1239,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 756,
-      "Cases": 189,
+      "Cases": 189.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 60.0,
@@ -1271,41 +1276,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -1332,6 +1304,9 @@
         "needs_inversion": false,
         "supporting_text": "high consumption of fresh fruits and vegetables, bean and dairy products, and good meal habits were protective factors against gastric cancer.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "73d632ae069229b31c7b2b7c0a794a425584f66ecaf087f4f6ac2bfcfc3c5b22",
+        "estimate_bundle_digest": "fa3dfa0d50dec010c184bf181e0cd3dc47e55b9625be1d187e0ff925e438d518",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -1351,47 +1326,7 @@
           "exposure": "Dairy",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "73d632ae069229b31c7b2b7c0a794a425584f66ecaf087f4f6ac2bfcfc3c5b22",
-          "estimate_bundle_digest": "fa3dfa0d50dec010c184bf181e0cd3dc47e55b9625be1d187e0ff925e438d518",
-          "numeric_fields": {
-            "total_n": 756.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "high vs low consumption of dairy products",
-            "adjusted_model": "multivariate unconditional logistic regression"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -1415,19 +1350,73 @@
       "adjusted_model": "multivariate unconditional logistic regression",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Dairy",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "38c79878f518bfc6cc899a66e81c6e7510cc30ed92990b30dc9f1d355270f76c",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "55a769af814450ec4e2647a0d0c7da284eae14a9645b302aa6309bccac6fad40"
     },
     {
-      "Record ID": "combined:d347e9e456012f2bab88",
-      "Effect ID": "combined:d347e9e456012f2bab88",
+      "Record ID": "combined:acd50088c245ccd9814a",
+      "Effect ID": "combined:acd50088c245ccd9814a",
       "context_id": "18065592|Dairy|Stomach cancer",
       "PMID": "18065592",
       "PMCID": "",
@@ -1455,30 +1444,30 @@
       "Sample Size": 4383,
       "Cases": null,
       "SE": null,
-      "Quality Score": "Good",
-      "Quality %": 81.8,
+      "Quality Score": "Moderate",
+      "Quality %": 63.6,
       "JBI": {
         "q1": "Yes",
         "q2": "Yes",
         "q3": "No",
         "q4": "Yes",
         "q5": "Yes",
-        "q6": "Yes",
+        "q6": "Unclear",
         "q7": "Yes",
         "q8": "Yes",
-        "q9": "Yes",
+        "q9": "No",
         "q10": "Unclear",
         "q11": "Yes"
       },
-      "Design": "prospective cohort with 65-y follow-up (Boyd Orr cohort)",
-      "Timing": "childhood household dietary exposure 1937-1939; cancer registrations/deaths 1948-2005",
+      "Design": "Prospective cohort",
+      "Timing": "Childhood intake assessed in 1937-1939; adult cancer outcomes ascertained from 1948 through 2005",
       "Continent": "Europe",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "high vs low childhood dairy intake category",
+      "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -1488,48 +1477,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -1538,31 +1490,43 @@
         "p_value": null,
         "total_n": 4383.0,
         "cases": null,
-        "p_value_provenance": null,
-        "ci_provenance": null,
-        "comparison_type": "high vs low childhood dairy intake category",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "high childhood dairy intake",
-        "reference_group": "low childhood dairy intake",
-        "unit": null,
-        "scale": "categorical intake groups",
-        "adjusted_model": null,
-        "subgroup": null,
-        "stratum": null,
-        "design": "prospective cohort with 65-y follow-up (Boyd Orr cohort)",
-        "timing": "childhood household dietary exposure 1937-1939; cancer registrations/deaths 1948-2005",
+        "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
+        "design": "Prospective cohort",
+        "timing": "Childhood intake assessed in 1937-1939; adult cancer outcomes ascertained from 1948 through 2005",
         "continent": "Europe",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "Childhood dairy intake was not associated with breast and stomach cancer risk.",
-        "standard_error": null,
+        "supporting_text": "Childhood dairy intake was not associated with stomach cancer risk, but no stomach-cancer-specific estimate was provided.",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
+        "subgroup": null,
+        "stratum": null,
+        "comparison_direction_imputed": true,
+        "policy_derivations": [
+          {
+            "field": "comparison_direction",
+            "method": "default_higher_or_yes_versus_lower_or_no",
+            "policy_version": "manual-poolability-2026-09-05-v1"
+          }
+        ],
+        "comparison_direction": "higher_vs_lower",
+        "comparison_type_imputed": true,
+        "comparison_group": "Higher/greater exposure",
+        "comparison_group_imputed": true,
+        "reference_group": "Lower/smaller exposure",
+        "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "257cb9c46cec082c7b98682a4762185b35ab8e261b261768a6d70e376d4d71d0",
+        "estimate_bundle_digest": "989aa0cd247c9f21a5887db9783bc461332e0fce21be5d322799dea7d62a6771",
         "estimated_cases": 35,
         "estimated_cases_method": "Total N × configured disease-specific lifetime risk; display estimate, not observed study cases",
         "estimated_cases_lifetime_risk": 0.008,
@@ -1579,48 +1543,7 @@
           "exposure": "Dairy",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "051d950e4f5a8031c617fda35a976e03e74e7f60bfa0b979910b9f66f0ea1c3a",
-          "estimate_bundle_digest": "a3234f587827c02b179bc7a2009ce1dec41e7194e7b92e7e3f549d95655602e6",
-          "numeric_fields": {
-            "total_n": 4383.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "high vs low childhood dairy intake category",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -1637,22 +1560,76 @@
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "high childhood dairy intake",
-      "reference_group": "low childhood dairy intake",
+      "comparison_group": "Higher/greater exposure",
+      "reference_group": "Lower/smaller exposure",
       "unit": null,
-      "scale": "categorical intake groups",
+      "scale": null,
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": 35,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Dairy",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "3096d3772acc8536851b18137add93d041fe886d586964f086e4200ac78e6409",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "e42d9de13984c6ef5fd334a4658f6d995b1d8f0ab78e6962ab28f53f62085e69"
     },
     {
       "Record ID": "combined:829fe46f0cebd3fe20be",
@@ -1956,7 +1933,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1482,
-      "Cases": 741,
+      "Cases": 741.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 70.0,
@@ -1993,41 +1970,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -2054,6 +1998,9 @@
         "needs_inversion": false,
         "supporting_text": "increased consumption of cheese products, nonwhite bread, vegetables, and fruit was associated with decreased risk.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "2c4e8920ecdb95ecd7d94d5cf5bc6b28cc9e8fd9dfc8e2f62ef1e97f199ce2e4",
+        "estimate_bundle_digest": "ab8ab145702712ded8b328b43b48f1146a91e1a882ce64c574f8e39e41dd24db",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -2073,47 +2020,7 @@
           "exposure": "Dairy",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "2c4e8920ecdb95ecd7d94d5cf5bc6b28cc9e8fd9dfc8e2f62ef1e97f199ce2e4",
-          "estimate_bundle_digest": "ab8ab145702712ded8b328b43b48f1146a91e1a882ce64c574f8e39e41dd24db",
-          "numeric_fields": {
-            "total_n": 1482.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "intestinal and diffuse histologic types showed same pattern",
-            "comparison_type": "higher vs lower cheese product consumption frequency",
-            "adjusted_model": "controlled for sex, age, occupation, education, residency"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -2137,15 +2044,70 @@
       "adjusted_model": "controlled for sex, age, occupation, education, residency",
       "subgroup": "intestinal and diffuse histologic types showed same pattern",
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Dairy",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "7faf7365a4a0f9c4063c603e97cdbd4b9b9e1f7b4f8cf459f97b13a41a3cf3c1",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "21e18e94fd129ea9751dde07ab0334208491f2a98d408f2380839aeffe4e5874"
     },
     {
       "Record ID": "combined:f30288f5cd242d7b6f59",
@@ -2212,45 +2174,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -2277,6 +2202,9 @@
         "needs_inversion": false,
         "supporting_text": "Fruit, yellow-green vegetables, boiled butter, and breads baked by animal manure consumptions and no refrigeration are found to be statistically significant etiologic factors for gastric carcinogenesis.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "e0ee88e88160c4b19d87096ad907ddd6cc184f6ffe434466fe0fc910faa3c9ab",
+        "estimate_bundle_digest": "f32d150fb73882293bd0c51a3cbf48ea53a8640feb3a373cdd1a1dc814adfd6f",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -2296,48 +2224,7 @@
           "exposure": "Dairy",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "e0ee88e88160c4b19d87096ad907ddd6cc184f6ffe434466fe0fc910faa3c9ab",
-          "estimate_bundle_digest": "f32d150fb73882293bd0c51a3cbf48ea53a8640feb3a373cdd1a1dc814adfd6f",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "boiled butter consumption vs none",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -2361,15 +2248,64 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 10,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 11,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Dairy",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "5222494d2b2124b465336986d1bfc03864abb69118bf04e852b4cb0c533ba9f3",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "5222494d2b2124b465336986d1bfc03864abb69118bf04e852b4cb0c533ba9f3"
     },
     {
       "Record ID": "combined:616273d16af9c99ebcb8",
@@ -2399,7 +2335,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 611,
-      "Cases": 217,
+      "Cases": 217.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 70.0,
@@ -2436,45 +2372,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 2.28,
         "effect_type": "OR",
@@ -2501,6 +2400,9 @@
         "needs_inversion": false,
         "supporting_text": "consumption of red meat (OR = 3.40) and dairy products (OR = 2.28) were positively associated with the risk of GC",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "5a30464703246f2b34a0bfdf4ac1ed5b87bd4201e741a4dc3f0756c9bdb6a0f6",
+        "estimate_bundle_digest": "3daaf9df6cc7abfcba708d1bb1d78dfd168831fa9bb0abfe643067d4d8762ba2",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -2520,48 +2422,7 @@
           "exposure": "Dairy",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "5a30464703246f2b34a0bfdf4ac1ed5b87bd4201e741a4dc3f0756c9bdb6a0f6",
-          "estimate_bundle_digest": "3daaf9df6cc7abfcba708d1bb1d78dfd168831fa9bb0abfe643067d4d8762ba2",
-          "numeric_fields": {
-            "total_n": 611.0,
-            "effect_type": "OR",
-            "effect_size": 2.28,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "consumption category",
-            "adjusted_model": "multivariate analysis (diet, H. pylori and other factors)"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -2585,15 +2446,73 @@
       "adjusted_model": "multivariate analysis (diet, H. pylori and other factors)",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Dairy",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "1de257379eaff55e482aa14aa4a04e99fd27ae10b36ecc79ef4215f28560f801",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "fa68340e6849216e27eef22ca3ebad01b1cc2f7bdd5884bbc9f0cda06bf143ef"
     },
     {
       "Record ID": "combined:8aee5c0c7493c7326d46",
@@ -2623,7 +2542,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 722,
-      "Cases": 143,
+      "Cases": 143.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 60.0,
@@ -2660,41 +2579,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -2721,6 +2607,9 @@
         "needs_inversion": false,
         "supporting_text": "For food groups, increased consumption of fruit, citrus fruit, cheese and whole-meal bread were associated with decreased risk.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "7d24d48518dc5eef4c65069672b83111114c16b65159d84700bddc56e8d2c56c",
+        "estimate_bundle_digest": "838ab080ea08548ef11933f5f05ff085d16d87c35a5bbfd28b6cb97942a05ef3",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -2740,47 +2629,7 @@
           "exposure": "Dairy",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "7d24d48518dc5eef4c65069672b83111114c16b65159d84700bddc56e8d2c56c",
-          "estimate_bundle_digest": "838ab080ea08548ef11933f5f05ff085d16d87c35a5bbfd28b6cb97942a05ef3",
-          "numeric_fields": {
-            "total_n": 722.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "higher versus lower food group consumption",
-            "adjusted_model": "multivariate analysis (details not specified in abstract)"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -2804,15 +2653,70 @@
       "adjusted_model": "multivariate analysis (details not specified in abstract)",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Dairy",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "e8f6de6bf1b4046740fe3eeaa0bb0ab9a21e11723ecc3c209f22607ed89a6c91",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "3175ed3e3507232585361c2a1ccc1c93df38b318f96dd3c713a4825bdaf45fb7"
     },
     {
       "Record ID": "combined:f2d73909c05a846531fe",
@@ -3068,18 +2972,18 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 192,
-      "Cases": 96,
+      "Cases": 96.0,
       "SE": null,
-      "Quality Score": "Moderate",
-      "Quality %": 60.0,
+      "Quality Score": "Fair",
+      "Quality %": 40.0,
       "JBI": {
         "q1": "Unclear",
         "q2": "Yes",
         "q3": "Unclear",
         "q4": "Unclear",
         "q5": "Yes",
-        "q6": "Yes",
-        "q7": "Yes",
+        "q6": "Unclear",
+        "q7": "Unclear",
         "q8": "Yes",
         "q9": "Unclear",
         "q10": "Yes"
@@ -3103,10 +3007,8 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
-      "key_differences": [
-        "effect_size"
-      ],
+      "requires_key_review": false,
+      "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
@@ -3189,229 +3091,74 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
-      "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": null,
-        "extraction": null,
-        "higher_jbi": {
-          "checklist_type": "case_control",
-          "answers": {
-            "q1": "Unclear",
-            "q2": "Yes",
-            "q3": "Unclear",
-            "q4": "Unclear",
-            "q5": "Yes",
-            "q6": "Yes",
-            "q7": "Yes",
-            "q8": "Yes",
-            "q9": "Unclear",
-            "q10": "Yes"
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
           },
-          "score_percent": 60.0,
-          "grade": "Moderate"
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
         },
-        "higher_jbi_grade": "Moderate",
-        "review_ids": [
-          "metaGut-0844"
-        ],
-        "source_fingerprint": "b0e238af0c967c05fec49805bec5b556221cb36cbc449f4f27c517f441e97242",
-        "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": false,
-        "reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates."
+        "equal_information": false
       },
-      "manual_poolable": false,
-      "display_only_reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates.",
+      "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Dairy",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "8ab0690564d3f4b74b32ceeb2998dfdaf914d949b6da6c2be9ef0fb892cf6f74",
-      "subexposure_pooling_selected": false
-    },
-    {
-      "Record ID": "combined:41168dd8b66931b9aecf",
-      "Effect ID": "combined:41168dd8b66931b9aecf",
-      "context_id": "22476179|Dairy|Stomach cancer",
-      "PMID": "22476179",
-      "PMCID": "",
-      "Study": "Chirinos JL et al. (2012) [PMID: 22476179] — estimate 1",
-      "Reference": "[Gastric cancer: epidemiologic profile 2001-2007 in Lima, Peru].",
-      "Title": "[Gastric cancer: epidemiologic profile 2001-2007 in Lima, Peru].",
-      "Authors": "Chirinos JL, Carbajal LA, Segura MD, Combe J, Akiba S",
-      "Journal": "Revista de gastroenterologia del Peru : organo oficial de la Sociedad de Gastroenterologia del Peru",
-      "Year": "2012",
-      "Link": "https://pubmed.ncbi.nlm.nih.gov/22476179/",
-      "Direct Exposure": "Dairy",
-      "direct_exposure": "Dairy",
-      "Displayed Exposure": "Dairy",
-      "Effect Type": "OR",
-      "Effect Size": null,
-      "Lower CI": null,
-      "Upper CI": null,
-      "Original Effect Size": null,
-      "Original Lower CI": null,
-      "Original Upper CI": null,
-      "Original Effect Type": "OR",
-      "effect_inverted": false,
-      "combined_direction_harmonization": null,
-      "P Value": null,
-      "Sample Size": 192,
-      "Cases": 96,
-      "SE": null,
-      "Quality Score": "Moderate",
-      "Quality %": 60.0,
-      "JBI": {
-        "q1": "Unclear",
-        "q2": "Yes",
-        "q3": "Unclear",
-        "q4": "Unclear",
-        "q5": "Yes",
-        "q6": "Yes",
-        "q7": "Yes",
-        "q8": "Yes",
-        "q9": "Unclear",
-        "q10": "Yes"
-      },
-      "Design": "case_control",
-      "Timing": "retrospective questionnaire-based exposure assessment",
-      "Continent": "South America",
-      "Population": null,
-      "Gender": null,
-      "Ethnicity": null,
-      "Smoking Status": null,
-      "Stage": null,
-      "comparison_type": "milk or cheese consumption less than once a day vs more frequent consumption",
-      "exposure_measurement_type": "dietary_intake",
-      "exposure_subtype": null,
-      "extraction_evidence": {},
-      "extraction_supporting_text": {},
-      "exposure_measurement_supporting_text": null,
-      "policy_poolable": false,
-      "Primary Estimate": false,
-      "combined_source_estimate_index": 0,
-      "canonical_track": "combined",
-      "combined_source": "claude_gemini",
-      "requires_key_review": true,
-      "key_differences": [
-        "effect_size"
-      ],
-      "combined_nonkey_fills": [],
-      "combined_p_value_resolution": null,
-      "combined_source_extraction": {
-        "effect_size": null,
-        "effect_type": "OR",
-        "ci_lower": null,
-        "ci_upper": null,
-        "p_value": null,
-        "total_n": 192.0,
-        "cases": 96.0,
-        "p_value_provenance": null,
-        "ci_provenance": null,
-        "comparison_type": "milk or cheese consumption less than once a day vs more frequent consumption",
-        "comparison_direction": "lower_vs_higher",
-        "comparison_group": "milk or cheese less than once a day",
-        "reference_group": "more frequent milk or cheese consumption",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup": null,
-        "stratum": null,
-        "design": "case_control",
-        "timing": "retrospective questionnaire-based exposure assessment",
-        "continent": "South America",
-        "exposure_measurement_type": "dietary_intake",
-        "needs_inversion": false,
-        "supporting_text": "There were significant differences in ... fruit or vegetables intake, milk or cheese consumption (minus of once a day) (OR 2, 3, 2, 57 and 2, 9 respectively) — numeric values garbled and not separably attributable in the abstract.",
-        "standard_error": null,
-        "inversion_applied": false,
-        "estimate_identity_digest": "5cefd734df1734da2b8465cd8a1836f6c5becefcd5f63428d19f2d296bf8fba4",
-        "estimate_bundle_digest": "4885bee6b673430ddc220e60f98f8a19520536da48a62f68b490ce5a8d652f64",
-        "poolability_policy_version": "manual-poolability-2026-09-05-v1",
-        "exposure_unit": null,
-        "exposure_scale": null,
-        "subgroup_or_stratum": null,
-        "exposure_measurement_original_fields": {
-          "exposure_measurement_type": "dietary_intake"
-        },
-        "exposure_measurement_type_original": "dietary_intake",
-        "exposure_measurement_overridden": true,
-        "exposure_measurement_policy": {
-          "id": "dietary-only-exposures-2026-09-05",
-          "version": 1,
-          "source": "user_confirmed_project_classification",
-          "exposure": "Dairy",
-          "label": "Dietary intake only",
-          "reason": "User-approved classification for this exposure; original source classification is retained."
-        }
-      },
-      "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "exposure_measurement_type_original": "dietary_intake",
-      "exposure_measurement_original_fields": {
-        "exposure_measurement_type": "dietary_intake"
-      },
-      "exposure_measurement_overridden": true,
-      "exposure_measurement_policy": {
-        "id": "dietary-only-exposures-2026-09-05",
-        "version": 1,
-        "source": "user_confirmed_project_classification",
-        "exposure": "Dairy",
-        "label": "Dietary intake only",
-        "reason": "User-approved classification for this exposure; original source classification is retained."
-      },
-      "comparison_direction": "lower_vs_higher",
-      "comparison_group": "milk or cheese less than once a day",
-      "reference_group": "more frequent milk or cheese consumption",
-      "unit": null,
-      "scale": null,
-      "adjusted_model": null,
-      "subgroup": null,
-      "stratum": null,
-      "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
-      "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": null,
-        "extraction": null,
-        "higher_jbi": {
-          "checklist_type": "case_control",
-          "answers": {
-            "q1": "Unclear",
-            "q2": "Yes",
-            "q3": "Unclear",
-            "q4": "Unclear",
-            "q5": "Yes",
-            "q6": "Yes",
-            "q7": "Yes",
-            "q8": "Yes",
-            "q9": "Unclear",
-            "q10": "Yes"
-          },
-          "score_percent": 60.0,
-          "grade": "Moderate"
-        },
-        "higher_jbi_grade": "Moderate",
-        "review_ids": [
-          "metaGut-0844"
-        ],
-        "source_fingerprint": "b0e238af0c967c05fec49805bec5b556221cb36cbc449f4f27c517f441e97242",
-        "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": false,
-        "reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates."
-      },
-      "manual_poolable": false,
-      "display_only_reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates.",
-      "Estimated Cases": null,
-      "subexposure_source": "Dairy",
-      "subexposure_inherited": false,
-      "include_subexposures": "no",
-      "subexposure_projection_id": "19bdfd07a7fb8950d6b63b87d71715b21d775f5973a829872ee66510a5323c33",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "a3021ba8404fbfe4a4e87ccfc11a19524478cdfde5786b721cb194782242d3d0"
     },
     {
       "Record ID": "combined:2d06ee92a6f4fd1c928e",
@@ -3441,7 +3188,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 200,
-      "Cases": 100,
+      "Cases": 100.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 50.0,
@@ -3479,17 +3226,7 @@
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -3549,17 +3286,6 @@
           "exposure": "Dairy",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
         }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
@@ -3584,19 +3310,74 @@
       "adjusted_model": "matched on age, sex, and residential area",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Dairy",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "7e1041c67d9a7fbe9e6501ac8b0da8eb5b77493875eac881555883dfb535ee32",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "040741b1e18da69d0b6ce9992f7bdef69b24f9d8899d1221191eb05c50aa0cb0"
     },
     {
-      "Record ID": "combined:9eb985b619654b132f8a",
-      "Effect ID": "combined:9eb985b619654b132f8a",
+      "Record ID": "combined:bc6e6fef71f295af02fc",
+      "Effect ID": "combined:bc6e6fef71f295af02fc",
       "context_id": "2382983|Dairy|Stomach cancer",
       "PMID": "2382983",
       "PMCID": "",
@@ -3625,28 +3406,28 @@
       "Cases": null,
       "SE": null,
       "Quality Score": "Fair",
-      "Quality %": 20.0,
+      "Quality %": 10.0,
       "JBI": {
         "q1": "Unclear",
         "q2": "Yes",
         "q3": "Unclear",
         "q4": "Unclear",
         "q5": "Unclear",
-        "q6": "Yes",
+        "q6": "Unclear",
         "q7": "Unclear",
         "q8": "Unclear",
         "q9": "Unclear",
         "q10": "Unclear"
       },
-      "Design": "case_control",
-      "Timing": "prediagnostic exposure recall",
+      "Design": "Hospital-based matched case-control study",
+      "Timing": "Prediagnostic consumption assessed retrospectively",
       "Continent": "Asia",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
+      "comparison_type": "Higher versus lower milk consumption; categories unspecified",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -3656,44 +3437,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -3702,32 +3450,42 @@
         "p_value": null,
         "total_n": null,
         "cases": null,
-        "p_value_provenance": null,
-        "ci_provenance": null,
-        "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "higher milk consumption",
-        "reference_group": "lower/no milk consumption",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup": null,
-        "stratum": null,
-        "design": "case_control",
-        "timing": "prediagnostic exposure recall",
+        "comparison_type": "Higher versus lower milk consumption; categories unspecified",
+        "design": "Hospital-based matched case-control study",
+        "timing": "Prediagnostic consumption assessed retrospectively",
         "continent": "Asia",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "There was also a significant negative association between the disease and the consumption of milk.",
-        "standard_error": null,
+        "supporting_text": "A hospital-based matched case-control study carried out in Taipei metropolitan areas reported a significant negative association between stomach cancer and milk consumption.",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
-        "comparison_type_imputed": true,
+        "subgroup": null,
+        "stratum": null,
+        "comparison_direction_imputed": true,
+        "policy_derivations": [
+          {
+            "field": "comparison_direction",
+            "method": "default_higher_or_yes_versus_lower_or_no",
+            "policy_version": "manual-poolability-2026-09-05-v1"
+          }
+        ],
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "Higher/greater exposure",
+        "comparison_group_imputed": true,
+        "reference_group": "Lower/smaller exposure",
+        "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "a97b91f95900c32cf1a3feb335b243f53d46138fc42b74ca26874b14df81ea54",
+        "estimate_bundle_digest": "ca7d5e52f6cb5ed7fc36e809abcd353c0fa5be7389e871cec04ac39398b5228e",
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -3740,47 +3498,7 @@
           "exposure": "Dairy",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "61d715cfb8ae551902d162d4bb3b5a0b19373c3814c39659e27cbeac41e2f946",
-          "estimate_bundle_digest": "71f91c1015611ad5ce9f2681e3ab394a23136fb5d534dceb2f881284ad8e2b00",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -3797,22 +3515,74 @@
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "higher milk consumption",
-      "reference_group": "lower/no milk consumption",
+      "comparison_group": "Higher/greater exposure",
+      "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 11,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 11,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Dairy",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "9dc8bcaa461878e902bbf909ae761a709957dd8acd430bdca3f5729b39e27340",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "0e2d42cc26f45cca5b26fc44106582f0e51786b5318e19c1cd59e956975b7612"
     },
     {
       "Record ID": "combined:7b16b279aefe60289248",
@@ -3842,21 +3612,21 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 450,
-      "Cases": 150,
+      "Cases": 150.0,
       "SE": null,
       "Quality Score": "Fair",
-      "Quality %": 50.0,
+      "Quality %": 10.0,
       "JBI": {
         "q1": "Unclear",
         "q2": "Unclear",
-        "q3": "Yes",
+        "q3": "Unclear",
         "q4": "Unclear",
-        "q5": "Yes",
+        "q5": "Unclear",
         "q6": "Yes",
         "q7": "Unclear",
-        "q8": "Yes",
+        "q8": "Unclear",
         "q9": "Unclear",
-        "q10": "Yes"
+        "q10": "Unclear"
       },
       "Design": "Case-control study",
       "Timing": "Retrospective case-control assessment; reference period not stated",
@@ -3877,7 +3647,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -3963,53 +3733,73 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
-      "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": null,
-        "extraction": null,
-        "higher_jbi": {
-          "checklist_type": "case_control",
-          "answers": {
-            "q1": "Unclear",
-            "q2": "Unclear",
-            "q3": "Yes",
-            "q4": "Unclear",
-            "q5": "Yes",
-            "q6": "Yes",
-            "q7": "Unclear",
-            "q8": "Yes",
-            "q9": "Unclear",
-            "q10": "Yes"
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
           },
-          "score_percent": 50.0,
-          "grade": "Fair"
+          "claude_gemini": {
+            "score": 11,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
         },
-        "higher_jbi_grade": "Fair",
-        "review_ids": [
-          "metaGut-1074"
-        ],
-        "source_fingerprint": "e312275f1da34fcf3209af5a263cfddf16fa477bf2985d9a94d6f25c1b60e638",
-        "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": false,
-        "reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates."
+        "equal_information": false
       },
-      "manual_poolable": false,
-      "display_only_reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates.",
+      "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Dairy",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "89009c65bd0faeef14c38cd754f8726b7b862a317d668f646ab2625b87370d8c",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "7d30e538c7d7b936505a11229f8b4276de097a320fb1b0677e136dac341a9494"
     },
     {
-      "Record ID": "combined:b2041cf940e0a65969c9",
-      "Effect ID": "combined:b2041cf940e0a65969c9",
+      "Record ID": "combined:14ddfd2674c07a04f0d1",
+      "Effect ID": "combined:14ddfd2674c07a04f0d1",
       "context_id": "25640366|Dairy|Stomach cancer",
       "PMID": "25640366",
       "PMCID": "",
@@ -4035,7 +3825,7 @@
       "combined_direction_harmonization": null,
       "P Value": 0.007047368539589714,
       "Sample Size": 616,
-      "Cases": 212,
+      "Cases": 212.0,
       "SE": 0.9402876413326492,
       "Quality Score": "Fair",
       "Quality %": 40.0,
@@ -4072,12 +3862,7 @@
       "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "adjusted_model",
-          "value": "conditional logistic regression, adjusted ORs (covariates not specified in abstract)"
-        }
-      ],
+      "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 12.6,
@@ -4100,7 +3885,7 @@
         "exposure_scale": null,
         "unit": null,
         "scale": null,
-        "adjusted_model": "conditional logistic regression, adjusted ORs (covariates not specified in abstract)",
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
         "subgroup": null,
         "stratum": null,
@@ -4127,8 +3912,11 @@
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
         "ci_level_imputed": true,
-        "ci_level": 95.0,
+        "ci_level": 95,
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "91bccdeabb4acb10c5cf2bcdd202621393f77413749f2ba0c2812ec8ddd4c6fa",
+        "estimate_bundle_digest": "644a43a13d95f17f1e424928a8adb33923913d8db949a5d812c839ac5a488a48",
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -4141,26 +3929,7 @@
           "exposure": "Dairy",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "91bccdeabb4acb10c5cf2bcdd202621393f77413749f2ba0c2812ec8ddd4c6fa",
-          "estimate_bundle_digest": "644a43a13d95f17f1e424928a8adb33923913d8db949a5d812c839ac5a488a48",
-          "numeric_fields": {
-            "total_n": 616.0,
-            "effect_type": "OR",
-            "effect_size": 12.6,
-            "ci_lower": 1.99,
-            "ci_upper": 79.36,
-            "p_value": 0.007047368539589714,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -4181,18 +3950,81 @@
       "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
-      "adjusted_model": "conditional logistic regression, adjusted ORs (covariates not specified in abstract)",
+      "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 18,
+            "extraction_fields": [
+              [
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Dairy",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "a6024f2920dd435ffd33dbc16071011eb4216a7f59b3b7920d512f3358f26a8f",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "ed5b3d1df4ae80d9e66815c7cebc4c5c818e9b6987f4cfcb468a0f579395082b"
     },
     {
       "Record ID": "combined:cc7c4a0d7087fc0e4a6b",
@@ -4255,7 +4087,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -4342,7 +4174,7 @@
       "subgroup": null,
       "stratum": null,
       "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -4434,7 +4266,7 @@
         "overrides_pending_astra_partial": false
       },
       "manual_poolable": false,
-      "display_only_reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "direction_imputed": true,
       "comparison_direction_imputed": true,
       "Estimated Cases": null,
@@ -4442,11 +4274,27 @@
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "1f22816a617d738c2a7d94167d29304523f35925e435758da3390b8c9d69a97d",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
-      "Record ID": "combined:9972ae8f4d6f20e0fdd4",
-      "Effect ID": "combined:9972ae8f4d6f20e0fdd4",
+      "Record ID": "combined:9fe457c8e2264df635ef",
+      "Effect ID": "combined:9fe457c8e2264df635ef",
       "context_id": "28134423|Dairy|Stomach cancer",
       "PMID": "28134423",
       "PMCID": "",
@@ -4472,23 +4320,23 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 210,
-      "Cases": 70,
+      "Cases": 70.0,
       "SE": null,
       "Quality Score": "Fair",
-      "Quality %": 40.0,
+      "Quality %": 20.0,
       "JBI": {
         "q1": "Unclear",
         "q2": "Unclear",
         "q3": "Unclear",
         "q4": "Unclear",
-        "q5": "Yes",
-        "q6": "Yes",
+        "q5": "Unclear",
+        "q6": "Unclear",
         "q7": "Yes",
         "q8": "Unclear",
         "q9": "Unclear",
         "q10": "Yes"
       },
-      "Design": "case_control",
+      "Design": "Hospital-based case-control study",
       "Timing": "Retrospective dietary assessment in a case-control study; exposure reference period not stated",
       "Continent": "Asia",
       "Population": null,
@@ -4496,7 +4344,7 @@
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "frequent consumption versus less frequent consumption",
+      "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -4506,48 +4354,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "timing",
-          "value": "Retrospective dietary assessment in a case-control study; exposure reference period not stated"
-        },
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -4556,32 +4367,43 @@
         "p_value": null,
         "total_n": 210.0,
         "cases": 70.0,
-        "p_value_provenance": null,
-        "ci_provenance": null,
-        "comparison_type": "frequent consumption versus less frequent consumption",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "frequent consumers of cheese/milk",
-        "reference_group": "Lower/smaller exposure",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup": null,
-        "stratum": null,
-        "design": "case_control",
+        "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
+        "design": "Hospital-based case-control study",
         "timing": "Retrospective dietary assessment in a case-control study; exposure reference period not stated",
         "continent": "Asia",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "Frequent consumption of chicken, cheese, milk, starchy vegetables ... were associated significantly with decreased risk of gastric cancer.",
-        "standard_error": null,
+        "supporting_text": "A hospital-based case-control study included 70 gastric cancer cases and 140 controls; frequent consumption of cheese and milk was significantly associated with decreased gastric cancer risk.",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
+        "subgroup": null,
+        "stratum": null,
+        "comparison_direction_imputed": true,
+        "policy_derivations": [
+          {
+            "field": "comparison_direction",
+            "method": "default_higher_or_yes_versus_lower_or_no",
+            "policy_version": "manual-poolability-2026-09-05-v1"
+          }
+        ],
+        "comparison_direction": "higher_vs_lower",
+        "comparison_type_imputed": true,
+        "comparison_group": "Higher/greater exposure",
+        "comparison_group_imputed": true,
+        "reference_group": "Lower/smaller exposure",
         "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "fefe5c52a1c869cf0a9e2dc93c20e1d2738e517241209a697c2d26e3fd9a3907",
+        "estimate_bundle_digest": "d27a8e24f891b8484fda67bd79e459727a1f92b149964b77b76449b45d5193ec",
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -4594,47 +4416,7 @@
           "exposure": "Dairy",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "15ff2239dcb05a40d12193405746235e75381de7aec30c709dd791c1d770689c",
-          "estimate_bundle_digest": "3fea839e2b7f4c49bd95bca1d0fbc2d5dc0644d9189968fadd5c6a4695a70c0f",
-          "numeric_fields": {
-            "total_n": 210.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "frequent consumption versus less frequent consumption",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -4651,22 +4433,77 @@
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "frequent consumers of cheese/milk",
+      "comparison_group": "Higher/greater exposure",
       "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Dairy",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "837cf2e2f260d71ceba8684fdcc8e2e5c6d3635bdf43d8e12e66652b3d984e15",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "e50fef44a6470482522766f5ea1d82c389f5437255f6ba620b212f077de3c34b"
     },
     {
       "Record ID": "combined:2ce8868c58c449b9d214",
@@ -4696,7 +4533,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1045,
-      "Cases": 354,
+      "Cases": 354.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 80.0,
@@ -4733,37 +4570,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -4790,6 +4598,9 @@
         "needs_inversion": false,
         "supporting_text": "In both cities, consumption of processed and ultra-processed foods, especially salted bread, yellow cheese, fried and roasted meats, fish fried, processed meat, and sweets, was independently associated with the chance of having stomach adenocarcinoma.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "e9e8768971e265165898051cf0717d6fee464a4268548551dd234510d1f0a001",
+        "estimate_bundle_digest": "147990d34b59000b68af9a5f2d250a15033faa7046754f0799bdc79d30f66c11",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -4811,46 +4622,7 @@
           "exposure": "Dairy",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "e9e8768971e265165898051cf0717d6fee464a4268548551dd234510d1f0a001",
-          "estimate_bundle_digest": "147990d34b59000b68af9a5f2d250a15033faa7046754f0799bdc79d30f66c11",
-          "numeric_fields": {
-            "total_n": 1045.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "yellow cheese",
-            "comparison_type": "intake category (higher vs lower consumption)",
-            "adjusted_model": "multivariable binomial logistic regression"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -4874,15 +4646,71 @@
       "adjusted_model": "multivariable binomial logistic regression",
       "subgroup": "yellow cheese",
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Dairy",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "ecea890f2bb1a7eae201d371ec09a69d51f509b096b26dbb7febf51ac0f70a32",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "d98930b981981f17f30c8aded0e487ab8eb078bbc8275fa8eef46a641886d3f1"
     },
     {
       "Record ID": "combined:a7de03d9d536aa2ccf80",
@@ -6253,7 +6081,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -6344,7 +6172,7 @@
       "subgroup": null,
       "stratum": null,
       "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -6440,7 +6268,7 @@
         "overrides_pending_astra_partial": false
       },
       "manual_poolable": false,
-      "display_only_reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "direction_imputed": true,
       "comparison_direction_imputed": true,
       "Estimated Cases": 37,
@@ -6448,7 +6276,23 @@
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "b5b7c90e3814947297771bb47a78514b7243fbd4b78dadb7b5fb94903c1e6d2e",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
       "Record ID": "combined:37d3e544c6a0543b9681",
@@ -6478,7 +6322,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1007,
-      "Cases": 338,
+      "Cases": 338.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 90.0,
@@ -6515,41 +6359,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -6576,6 +6387,9 @@
         "needs_inversion": false,
         "supporting_text": "In addition, cheese, fish and tea had a protective effect during adolescence. Increased gastric-cancer risk was related to whole-milk consumption, but this association decreased substantially in a multivariate analysis including vegetables.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "945f6c169f35c27414673d08c6ee8b244389c4427a3c207568dc04ad9ffa4ef2",
+        "estimate_bundle_digest": "33511a0b1412bda441727bc5245fbde8e470f566c968fa02f2545a011bd4863a",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -6595,47 +6409,7 @@
           "exposure": "Dairy",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "945f6c169f35c27414673d08c6ee8b244389c4427a3c207568dc04ad9ffa4ef2",
-          "estimate_bundle_digest": "33511a0b1412bda441727bc5245fbde8e470f566c968fa02f2545a011bd4863a",
-          "numeric_fields": {
-            "total_n": 1007.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "consumption level categories",
-            "adjusted_model": "multivariate logistic regression including vegetables"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -6659,15 +6433,70 @@
       "adjusted_model": "multivariate logistic regression including vegetables",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Dairy",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "f7c0c68ab87d2b7931d025c37a85a30b935c1a518511c89715a2031b4491bd5a",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "2a48a4ef4dab2e3266bbf16f1f4119775ea92e17a506cdc73e62ede5c62dc238"
     }
   ],
   "exposure": "Dairy",
@@ -6679,9 +6508,11 @@
   "plot_url": null,
   "funnel_plot_url": null,
   "baujat_plot_url": null,
-  "requires_key_review": true,
+  "requires_key_review": false,
   "combined_reconciliation": {
     "source": "outputs/track_comparison_2026-09-07/discrepancies.json",
     "original_screening_tracks_unchanged": true
-  }
+  },
+  "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

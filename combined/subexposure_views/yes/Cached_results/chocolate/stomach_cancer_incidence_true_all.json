@@ -36,7 +36,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1073,
-      "Cases": 258,
+      "Cases": 258.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 30.0,
@@ -73,45 +73,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -138,6 +101,9 @@
         "needs_inversion": false,
         "supporting_text": "258 cases of ... gastric cardia adenocarcinoma ... and 815 controls. ... we found no association between dietary factors known to cause LES relaxation and the risk of adenocarcinoma of the esophagus or gastric cardia.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "86b7bc6e8436ad834755c5048fbf8f552b0e0fcbca4cf61c48379d2c449efd00",
+        "estimate_bundle_digest": "865a8464849b11c342c75d500fb731d9d04531b78e281b648c7cc0b538bfe02d",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -157,48 +123,7 @@
           "exposure": "Chocolate",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "86b7bc6e8436ad834755c5048fbf8f552b0e0fcbca4cf61c48379d2c449efd00",
-          "estimate_bundle_digest": "865a8464849b11c342c75d500fb731d9d04531b78e281b648c7cc0b538bfe02d",
-          "numeric_fields": {
-            "total_n": 1073.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "gastric cardia adenocarcinoma",
-            "comparison_type": "intake of LES-relaxing foods including chocolate",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -222,15 +147,69 @@
       "adjusted_model": null,
       "subgroup": "gastric cardia adenocarcinoma",
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Chocolate",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "314f02edc402eb81ad66b9e4bb0dd9c26b27df3a6b2c7299dac27b3a1d4b3399",
-      "subexposure_pooling_selected": false,
-      "direction_imputed": true,
-      "comparison_direction_imputed": true
+      "subexposure_projection_id": "cb6c788bce7d4b1cab57eab41154f3b685e8f189ac1278c0dc8c888eb6ffd9cf"
     },
     {
       "Record ID": "combined:154915a333f388af5fdf",
@@ -584,8 +563,8 @@
       "comparison_direction_imputed": true
     },
     {
-      "Record ID": "combined:48f58477fb792f0be5a4",
-      "Effect ID": "combined:48f58477fb792f0be5a4",
+      "Record ID": "combined:93cf89f6f4d603e33792",
+      "Effect ID": "combined:93cf89f6f4d603e33792",
       "context_id": "3679429|Chocolate|Stomach cancer",
       "PMID": "3679429",
       "PMCID": "",
@@ -614,12 +593,12 @@
       "Cases": null,
       "SE": null,
       "Quality Score": "Moderate",
-      "Quality %": 70.0,
+      "Quality %": 60.0,
       "JBI": {
         "q1": "Yes",
         "q2": "Yes",
         "q3": "Unclear",
-        "q4": "Yes",
+        "q4": "Unclear",
         "q5": "Yes",
         "q6": "Yes",
         "q7": "Yes",
@@ -627,15 +606,15 @@
         "q9": "Unclear",
         "q10": "Yes"
       },
-      "Design": "case-control",
-      "Timing": "prediagnostic dietary history interview",
+      "Design": "matched case-control study",
+      "Timing": "retrospective dietary history; reference period not stated",
       "Continent": null,
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "continuous average daily consumption",
+      "comparison_type": "dose-response trend with increasing average daily chocolate consumption; unit unspecified",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -645,64 +624,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group",
-          "value": "Higher/greater exposure"
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group",
-          "value": "Lower/smaller exposure"
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_category",
-          "value": "Lower/smaller exposure"
-        },
-        {
-          "field": "reference_category_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_imputation_method",
-          "value": "default_higher_or_yes_versus_lower_or_no"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -711,28 +637,42 @@
         "p_value": null,
         "total_n": null,
         "cases": null,
-        "p_value_provenance": null,
-        "ci_provenance": null,
-        "comparison_type": "continuous average daily consumption",
-        "comparison_direction": "per_unit_increase",
-        "comparison_group": "Higher/greater exposure",
-        "reference_group": "Lower/smaller exposure",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": "conditional logistic regression, matched on age, sex, area of residence",
-        "subgroup": null,
-        "stratum": null,
-        "design": "case-control",
-        "timing": "prediagnostic dietary history interview",
+        "comparison_type": "dose-response trend with increasing average daily chocolate consumption; unit unspecified",
+        "design": "matched case-control study",
+        "timing": "retrospective dietary history; reference period not stated",
         "continent": null,
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "Average daily consumption of nitrite, chocolate and carbohydrate was associated with increasing trends in risk.",
-        "standard_error": null,
+        "supporting_text": "Controls were individually matched by age, sex and area of residence, and a standardized quantitative dietary history questionnaire was used; average daily consumption of chocolate was associated with an increasing trend in gastric cancer risk.",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
+        "subgroup": null,
+        "stratum": null,
+        "comparison_direction_imputed": true,
+        "policy_derivations": [
+          {
+            "field": "comparison_direction",
+            "method": "default_higher_or_yes_versus_lower_or_no",
+            "policy_version": "manual-poolability-2026-09-05-v1"
+          }
+        ],
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "Higher/greater exposure",
+        "comparison_group_imputed": true,
+        "reference_group": "Lower/smaller exposure",
+        "reference_group_imputed": true,
+        "reference_category": "Lower/smaller exposure",
+        "reference_category_imputed": true,
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "baf540dde29ffb060579578ac938f972c83b568627993ddcd0075557fc43e88c",
+        "estimate_bundle_digest": "df3eba2936aabe29930d20de7acfa3d27b7029fb5fb0fab68313ca02ba9877f5",
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -745,50 +685,7 @@
           "exposure": "Chocolate",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "9b783be7ea2ef2041410e78f7a0ebcfe5a71cc35bcec3f41b3d7632107034096",
-          "estimate_bundle_digest": "4ed9562c379a2e1d9f447c8d1e04dec71a083c6d9d51f47e1b236a694f65f08a",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "continuous average daily consumption",
-            "adjusted_model": "conditional logistic regression, matched on age, sex, area of residence"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -804,23 +701,72 @@
         "label": "Dietary intake only",
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
-      "comparison_direction": "per_unit_increase",
+      "comparison_direction": "higher_vs_lower",
       "comparison_group": "Higher/greater exposure",
       "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
-      "adjusted_model": "conditional logistic regression, matched on age, sex, area of residence",
+      "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 10,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 9,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "comparison_type",
+                "design",
+                "exposure_measurement_type",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "direction_imputed": true,
+      "comparison_direction_imputed": true,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Chocolate",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "df3c71695dd0e71b0b9bc81b98a27dfdc5873220464d68435b1660895f73f37e",
-      "subexposure_pooling_selected": false,
-      "direction_imputed": true,
-      "comparison_direction_imputed": true
+      "subexposure_projection_id": "ba800d141bee215a5b18286d352fce04c734fab683d27462e2c1210db567b11a"
     }
   ],
   "canonical_track": "combined",
@@ -834,5 +780,6 @@
     "mode": "yes",
     "table_rows": 4,
     "pooling_rows": 0
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

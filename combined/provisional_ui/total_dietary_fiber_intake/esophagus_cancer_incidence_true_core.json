@@ -53,8 +53,8 @@
   "screening_stats": null,
   "studies": [
     {
-      "Record ID": "combined:788fdc53f2bb6cd9f1fe",
-      "Effect ID": "combined:788fdc53f2bb6cd9f1fe",
+      "Record ID": "combined:bf0669c49529a5bad0ed",
+      "Effect ID": "combined:bf0669c49529a5bad0ed",
       "context_id": "11159879|Total dietary fiber intake|Esophagus cancer",
       "PMID": "11159879",
       "PMCID": "",
@@ -68,14 +68,14 @@
       "Direct Exposure": "Total dietary fiber intake",
       "direct_exposure": "Total dietary fiber intake",
       "Displayed Exposure": "Total dietary fiber intake",
-      "Effect Type": "OR",
+      "Effect Type": null,
       "Effect Size": null,
       "Lower CI": null,
       "Upper CI": null,
       "Original Effect Size": null,
       "Original Lower CI": null,
       "Original Upper CI": null,
-      "Original Effect Type": "OR",
+      "Original Effect Type": null,
       "effect_inverted": false,
       "combined_direction_harmonization": null,
       "P Value": null,
@@ -117,52 +117,11 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "effect_type",
-          "value": "OR"
-        },
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
-        "effect_type": "OR",
+        "effect_type": null,
         "ci_lower": null,
         "ci_upper": null,
         "p_value": null,
@@ -186,6 +145,9 @@
         "needs_inversion": false,
         "supporting_text": "High intake of cereal fiber was also associated with a moderately decreased risk of esophageal adenocarcinoma, but no linear dose-risk trend was observed.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "48b18bee9f4451ccdf5634551e8f1f5efc28bf22d722a6eb0303dad619174437",
+        "estimate_bundle_digest": "569084d6a0890fa8fc4aeecb038b993352c865640fa4475d279a8187658980ab",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -205,48 +167,7 @@
           "exposure": "Total dietary fiber intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "48b18bee9f4451ccdf5634551e8f1f5efc28bf22d722a6eb0303dad619174437",
-          "estimate_bundle_digest": "569084d6a0890fa8fc4aeecb038b993352c865640fa4475d279a8187658980ab",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "esophageal adenocarcinoma",
-            "comparison_type": "quartiles of dietary fiber intake",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -270,15 +191,65 @@
       "adjusted_model": null,
       "subgroup": "esophageal adenocarcinoma",
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 10,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Total dietary fiber intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "8508dbdc8f0661731e6576ca26da48fa92767813559ba5c1e1bed745025b24ee",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "f63d924daa667e03eaa90e2513d2f7af45bbabd52c1c4364d06812c08a019563"
     },
     {
       "Record ID": "combined:85ed81c634af4c262de8",
@@ -308,7 +279,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 2254,
-      "Cases": 304,
+      "Cases": 304.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 80.0,
@@ -343,7 +314,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -419,51 +390,80 @@
       "adjusted_model": "Allowed for age, sex, alcohol consumption, tobacco consumption, energy intake, and other potential confounding factors",
       "subgroup": "Esophageal cancer",
       "stratum": null,
-      "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
-      "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": null,
-        "extraction": null,
-        "higher_jbi": {
-          "checklist_type": "case_control",
-          "answers": {
-            "q1": "Yes",
-            "q2": "Unclear",
-            "q3": "Yes",
-            "q4": "Yes",
-            "q5": "Yes",
-            "q6": "Yes",
-            "q7": "Yes",
-            "q8": "Yes",
-            "q9": "Unclear",
-            "q10": "Yes"
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 17,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_unit",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
           },
-          "score_percent": 80.0,
-          "grade": "Moderate"
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
         },
-        "higher_jbi_grade": "Moderate",
-        "review_ids": [
-          "metaGut-0097"
-        ],
-        "source_fingerprint": "4d772ceeb63c1204d92a42a4a7a46c25081f12b088cc982453a60159bfa040cc",
-        "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": false,
-        "reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates."
+        "equal_information": false
       },
-      "manual_poolable": false,
-      "display_only_reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates.",
-      "Estimated Cases": null,
+      "inherited_exposure_memberships": [],
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Total dietary fiber intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "6b30d0dd2cc34be674869562184b0732b6ad97b8eae905de97ec805417d65840",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "a37273489a4bd42da8abbc542ab9c443f1862d26497cb58321277c1aecb44fe5"
     },
     {
-      "Record ID": "combined:5da922a519470504c397",
-      "Effect ID": "combined:5da922a519470504c397",
+      "Record ID": "combined:3f97755934dbfd259ae3",
+      "Effect ID": "combined:3f97755934dbfd259ae3",
       "context_id": "12235648|Total dietary fiber intake|Esophagus cancer",
       "PMID": "12235648",
       "PMCID": "",
@@ -489,7 +489,7 @@
       "combined_direction_harmonization": null,
       "P Value": 0.05,
       "Sample Size": 573,
-      "Cases": 124,
+      "Cases": 124.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 80.0,
@@ -526,27 +526,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "p_value_provenance.test",
-          "value": "P for trend"
-        },
-        {
-          "field": "stratum",
-          "value": "Eastern Nebraska"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": 0.05,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 0.5,
         "effect_type": "OR",
@@ -563,7 +544,7 @@
           "same_stratum": true,
           "kind": "trend",
           "supporting_text": "dietary fiber (OR = 0.5, P = 0.05)",
-          "test": "P for trend"
+          "test": null
         },
         "ci_provenance": null,
         "comparison_type": "highest vs lowest energy-adjusted quartile",
@@ -574,7 +555,7 @@
         "scale": "ratio",
         "adjusted_model": "multivariate odds ratio, energy-adjusted (residual method)",
         "subgroup": "esophageal adenocarcinoma",
-        "stratum": "Eastern Nebraska",
+        "stratum": null,
         "design": "case_control",
         "timing": "prediagnostic dietary recall (case-control interview)",
         "continent": "North America",
@@ -582,6 +563,9 @@
         "needs_inversion": false,
         "supporting_text": "124 esophageal adenocarcinoma cases ... dietary fiber (OR = 0.5, P = 0.05)",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "b446304699da88b6f7de97027bf7d941f1e4a8b918883615f902193f7ca3d8eb",
+        "estimate_bundle_digest": "c27632771176fb4aa03349207abe98db9417dd58ff7210ff3c4b7c696d4be15c",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -601,37 +585,7 @@
           "exposure": "Total dietary fiber intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": 0.05,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "b446304699da88b6f7de97027bf7d941f1e4a8b918883615f902193f7ca3d8eb",
-          "estimate_bundle_digest": "c27632771176fb4aa03349207abe98db9417dd58ff7210ff3c4b7c696d4be15c",
-          "numeric_fields": {
-            "total_n": 573.0,
-            "effect_type": "OR",
-            "effect_size": 0.5,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": 0.05,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "esophageal adenocarcinoma",
-            "comparison_type": "highest vs lowest energy-adjusted quartile",
-            "adjusted_model": "multivariate odds ratio, energy-adjusted (residual method)"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -654,14 +608,79 @@
       "scale": "ratio",
       "adjusted_model": "multivariate odds ratio, energy-adjusted (residual method)",
       "subgroup": "esophageal adenocarcinoma",
-      "stratum": "Eastern Nebraska",
+      "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 17,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "stratum",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 18,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Total dietary fiber intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "cb1d2d2475c1f08a2cec43dca0af3821a45592d94d0ddf2943627aee14ade7ae",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "18da319d11ff379fbf7c2bc551c963a3bce33781469a0a9dd75762028a5bde00"
     },
     {
       "Record ID": "combined:743eac6c5dac3a54fb48",
@@ -919,24 +938,24 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 480,
-      "Cases": 224,
+      "Cases": 224.0,
       "SE": null,
       "Quality Score": "Moderate",
-      "Quality %": 70.0,
+      "Quality %": 60.0,
       "JBI": {
-        "q1": "Unclear",
+        "q1": "Yes",
         "q2": "Unclear",
         "q3": "Yes",
-        "q4": "Yes",
+        "q4": "Unclear",
         "q5": "Yes",
         "q6": "Yes",
         "q7": "Yes",
-        "q8": "Yes",
+        "q8": "Unclear",
         "q9": "Unclear",
         "q10": "Yes"
       },
       "Design": "case-control study",
-      "Timing": "retrospective dietary assessment in cases and population-based controls",
+      "Timing": null,
       "Continent": "Europe",
       "Population": null,
       "Gender": null,
@@ -954,14 +973,9 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "timing",
-          "value": "retrospective dietary assessment in cases and population-based controls"
-        }
-      ],
+      "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
@@ -983,12 +997,15 @@
         "subgroup": "esophageal adenocarcinoma",
         "stratum": null,
         "design": "case-control study",
-        "timing": "retrospective dietary assessment in cases and population-based controls",
+        "timing": null,
         "continent": "Europe",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
         "supporting_text": "Dietary information was collected from 224 patients with esophageal adenocarcinoma and 256 population-based controls; fiber intake was associated with a reduced risk of esophageal adenocarcinoma.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "5b8eba15e59f08f621aac8865f186e83b6725368f142f64b2789063a583aacfc",
+        "estimate_bundle_digest": "6f04f89952a97e0c6d86502c7c6851e26999ab38cd2e68777dad154c932d7115",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -1019,26 +1036,7 @@
           "exposure": "Total dietary fiber intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "5b8eba15e59f08f621aac8865f186e83b6725368f142f64b2789063a583aacfc",
-          "estimate_bundle_digest": "6f04f89952a97e0c6d86502c7c6851e26999ab38cd2e68777dad154c932d7115",
-          "numeric_fields": {
-            "total_n": 480.0,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "esophageal adenocarcinoma",
-            "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-            "adjusted_model": "Multiple logistic regression adjusted for potential confounders"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -1062,49 +1060,75 @@
       "adjusted_model": "Multiple logistic regression adjusted for potential confounders",
       "subgroup": "esophageal adenocarcinoma",
       "stratum": null,
-      "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
-      "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": null,
-        "extraction": null,
-        "higher_jbi": {
-          "checklist_type": "case_control",
-          "answers": {
-            "q1": "Unclear",
-            "q2": "Unclear",
-            "q3": "Yes",
-            "q4": "Yes",
-            "q5": "Yes",
-            "q6": "Yes",
-            "q7": "Yes",
-            "q8": "Yes",
-            "q9": "Unclear",
-            "q10": "Yes"
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
           },
-          "score_percent": 70.0,
-          "grade": "Moderate"
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
         },
-        "higher_jbi_grade": "Moderate",
-        "review_ids": [
-          "metaGut-0553"
-        ],
-        "source_fingerprint": "78e20511eaf867d5836e3cba4a735eb6f297983aae969bbd8cb71a9453ba3d43",
-        "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": false,
-        "reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates."
+        "equal_information": true
       },
-      "manual_poolable": false,
-      "display_only_reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates.",
+      "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Total dietary fiber intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "262551dfb46e18bda817d5b575fb30fbf59603886272eb327c34de6b086219cc",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "dc28102c6d55c5247be416c4cdd73cb8d660e1a672f5d15757ca5fac6fc4d7e5"
     },
     {
       "Record ID": "combined:43588bd12029d53098a9",
@@ -1325,8 +1349,8 @@
       "subexposure_pooling_selected": true
     },
     {
-      "Record ID": "combined:c2d27aa20de72c128264",
-      "Effect ID": "combined:c2d27aa20de72c128264",
+      "Record ID": "combined:73521f23a668a016d57c",
+      "Effect ID": "combined:73521f23a668a016d57c",
       "context_id": "24035237|Total dietary fiber intake|Esophagus cancer",
       "PMID": "24035237",
       "PMCID": "",
@@ -1350,33 +1374,33 @@
       "Original Effect Type": "OR",
       "effect_inverted": false,
       "combined_direction_harmonization": null,
-      "P Value": 0.00011723764939405485,
+      "P Value": 0.004,
       "Sample Size": 739,
-      "Cases": 359,
+      "Cases": 359.0,
       "SE": 0.19601651047119795,
       "Quality Score": "Fair",
-      "Quality %": 50.0,
+      "Quality %": 40.0,
       "JBI": {
-        "q1": "Unclear",
+        "q1": "Yes",
         "q2": "Unclear",
         "q3": "Unclear",
-        "q4": "Yes",
+        "q4": "Unclear",
         "q5": "Yes",
         "q6": "Unclear",
-        "q7": "Yes",
-        "q8": "Yes",
-        "q9": "Unclear",
+        "q7": "Unclear",
+        "q8": "Unclear",
+        "q9": "Yes",
         "q10": "Yes"
       },
-      "Design": "case_control",
-      "Timing": "prediagnostic dietary recall via interview",
+      "Design": "hospital-based case-control",
+      "Timing": "habitual dietary intake assessed by interview in incident cases and controls",
       "Continent": "Asia",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "tertile",
+      "comparison_type": "highest versus lowest tertile",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -1386,74 +1410,58 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "p_value_provenance",
-          "value": {
-            "exact": false,
-            "two_sided": null,
-            "same_estimate": false,
-            "same_model": null,
-            "same_stratum": true,
-            "kind": "dose-response trend",
-            "supporting_text": "The adjusted odds ratio was 0.47 (95% confidence interval 0.32-0.69) for the highest versus lowest tertile, with a significant dose-response relationship (p=0.004).",
-            "test": "dose-response trend test"
-          }
-        },
-        {
-          "field": "stratum",
-          "value": "overall esophageal cancer"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": true,
-        "wald_p_value": 0.00011723764939405485,
-        "chatgpt_matches": false,
-        "claude_gemini_matches": true,
-        "matching_source": "claude_gemini",
-        "combined_p_value": 0.00011723764939405485,
-        "combined_p_value_relation": "=",
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "computed_two_sided_wald"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 0.47,
         "effect_type": "OR",
         "ci_lower": 0.32,
         "ci_upper": 0.69,
-        "p_value": 0.00011723764939405485,
+        "p_value": 0.004,
         "total_n": 739.0,
         "cases": 359.0,
-        "p_value_provenance": "combined_two_sided_wald",
+        "p_value_provenance": {
+          "exact": false,
+          "two_sided": null,
+          "same_estimate": false,
+          "same_model": null,
+          "same_stratum": true,
+          "kind": "dose-response trend",
+          "supporting_text": "The adjusted odds ratio was 0.47 (95% confidence interval 0.32-0.69) for the highest versus lowest tertile, with a significant dose-response relationship (p=0.004).",
+          "test": "dose-response trend test"
+        },
         "ci_provenance": {
           "level": 95,
-          "two_sided": false,
+          "two_sided": null,
           "same_estimate": true,
           "same_model": true,
           "same_stratum": true,
-          "kind": "confidence_interval",
-          "supporting_text": "the adjusted odds ratio being 0.47 (95% confidence interval 0.32-0.69)",
+          "kind": "confidence interval",
+          "supporting_text": "The adjusted odds ratio being 0.47 (95% confidence interval 0.32-0.69) for the highest (>27 g) versus the lowest (<16 g) tertile of daily intake.",
           "method": null
         },
-        "comparison_type": "tertile",
+        "comparison_type": "highest versus lowest tertile",
         "comparison_direction": "higher_vs_lower",
-        "comparison_group": "highest tertile of daily total dietary fibre intake (>27 g)",
-        "reference_group": "lowest tertile (<16 g)",
+        "comparison_group": "highest tertile, >27 g/day",
+        "reference_group": "lowest tertile, <16 g/day",
         "unit": "g/day",
-        "scale": "ratio",
-        "adjusted_model": "adjusted odds ratio (covariates not specified in abstract)",
+        "scale": "tertiles",
+        "adjusted_model": "adjusted model; covariates not reported in the abstract",
         "subgroup": null,
         "stratum": "overall esophageal cancer",
-        "design": "case_control",
-        "timing": "prediagnostic dietary recall via interview",
+        "design": "hospital-based case-control",
+        "timing": "habitual dietary intake assessed by interview in incident cases and controls",
         "continent": "Asia",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "Overall, regular intake of fibre was inversely associated with the oesophageal cancer risk, the adjusted odds ratio being 0.47 (95% confidence interval 0.32-0.69) for the highest (>27 g) versus the lowest (<16 g) tertile of daily intake, with a significant dose-response relationship (p=0.004).",
+        "supporting_text": "Among 359 incident esophageal cancer cases and 380 hospital controls in Xinjiang, the adjusted OR for the highest versus lowest total dietary fiber tertile was 0.47 (95% CI 0.32-0.69); p for dose response was 0.004.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "28246581f49d60973e90a2bdf265661d59d71ca63d7d132658ac6ad6f6ce946f",
+        "estimate_bundle_digest": "2c8d3e1ebce3fb0648a36fcf356e21929aa448ff983a9265608fdf6fe35952c0",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -1462,20 +1470,6 @@
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
         "ci_level": 95.0,
-        "p_value_relation": "=",
-        "p_value_method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "policy_derivations": [
-          {
-            "field": "p_value",
-            "method": "two_sided_log_wald_from_ci",
-            "policy_version": "manual-poolability-2026-09-05-v1",
-            "source": {
-              "effect_size": 0.47,
-              "lower": 0.32,
-              "upper": 0.69
-            }
-          }
-        ],
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -1488,39 +1482,7 @@
           "exposure": "Total dietary fiber intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_original_p_value": 0.00011723764939405485,
-        "p_value_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": true,
-          "wald_p_value": 0.00011723764939405485,
-          "chatgpt_matches": false,
-          "claude_gemini_matches": true,
-          "matching_source": "claude_gemini",
-          "combined_p_value": 0.00011723764939405485,
-          "combined_p_value_relation": "=",
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "computed_two_sided_wald"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "320a22e9f8180e6b2ebf29d51e017ee65b2eb6428f93e33953f23b8e530463bd",
-          "estimate_bundle_digest": "47a73c90defedee2030e5fcd9ade8d9388da1282301d408b78bf6ca9c7ac0f97",
-          "numeric_fields": {
-            "total_n": 739.0,
-            "effect_type": "OR",
-            "effect_size": 0.47,
-            "ci_lower": 0.32,
-            "ci_upper": 0.69,
-            "p_value": 0.00011723764939405485,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "tertile",
-            "adjusted_model": "adjusted odds ratio (covariates not specified in abstract)"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -1537,20 +1499,91 @@
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "highest tertile of daily total dietary fibre intake (>27 g)",
-      "reference_group": "lowest tertile (<16 g)",
+      "comparison_group": "highest tertile, >27 g/day",
+      "reference_group": "lowest tertile, <16 g/day",
       "unit": "g/day",
-      "scale": "ratio",
-      "adjusted_model": "adjusted odds ratio (covariates not specified in abstract)",
+      "scale": "tertiles",
+      "adjusted_model": "adjusted model; covariates not reported in the abstract",
       "subgroup": null,
       "stratum": "overall esophageal cancer",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 21,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_unit",
+                "p_value",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 20,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_unit",
+                "p_value",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Total dietary fiber intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "95943ad50c0e0b5348882e43d099a114ff911933115454dca66ad9b5e4204c42",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "f7ccc935f1e88fef85a8c9a065bb0b9f3f15f06abb9df9eb379296c3a15b6802"
     },
     {
       "Record ID": "combined:775e4977e6d8e963b0ca",
@@ -2308,8 +2341,8 @@
       "subexposure_pooling_selected": true
     },
     {
-      "Record ID": "combined:1f19a2ed9e80f4ddd4f6",
-      "Effect ID": "combined:1f19a2ed9e80f4ddd4f6",
+      "Record ID": "combined:f2f4b71146afa1d3eab5",
+      "Effect ID": "combined:f2f4b71146afa1d3eab5",
       "context_id": "40878106|Total dietary fiber intake|Esophagus cancer",
       "PMID": "40878106",
       "PMCID": "",
@@ -2337,23 +2370,23 @@
       "Sample Size": null,
       "Cases": null,
       "SE": null,
-      "Quality Score": "Good",
-      "Quality %": 81.8,
+      "Quality Score": "Fair",
+      "Quality %": 36.4,
       "JBI": {
         "q1": "Yes",
         "q2": "Yes",
-        "q3": "Yes",
-        "q4": "Yes",
-        "q5": "Yes",
-        "q6": "Yes",
-        "q7": "Yes",
+        "q3": "Unclear",
+        "q4": "Unclear",
+        "q5": "Unclear",
+        "q6": "Unclear",
+        "q7": "Unclear",
         "q8": "Yes",
         "q9": "Unclear",
         "q10": "Unclear",
         "q11": "Yes"
       },
       "Design": "prospective cohort",
-      "Timing": "baseline dietary assessment, average 12.5 y follow-up",
+      "Timing": "prediagnostic dietary exposure; mean follow-up 12.5 years",
       "Continent": "Europe",
       "Population": null,
       "Gender": null,
@@ -2370,21 +2403,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -2405,11 +2428,11 @@
         "total_n": null,
         "cases": null,
         "design": "prospective cohort",
-        "timing": "baseline dietary assessment, average 12.5 y follow-up",
+        "timing": "prediagnostic dietary exposure; mean follow-up 12.5 years",
         "continent": "Europe",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "we identified ... 539 cases of EA... higher dietary fiber consumption was inversely associated with the risks (... HR = 0.81 for EA, CI: 0.68, 0.97).",
+        "supporting_text": "The prospective cohort study included 502,412 participants from the UK Biobank; 539 incident cases of EA were identified, and higher dietary fiber consumption was inversely associated with EA risk (HR = 0.81, CI: 0.68, 0.97).",
         "standard_error": null,
         "inversion_applied": false,
         "estimate_identity_digest": "29442b35bf49163a6d15aeb3bb6254420fbb450a4167e44fa04922ed66f5a296",
@@ -2444,17 +2467,6 @@
           "exposure": "Total dietary fiber intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
         }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
@@ -2479,19 +2491,71 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 11,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 11,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Total dietary fiber intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "8e720c8e99f5c135d55c2680a04cb14f497c8a65bef4f9f26d98d807aac1fbcc",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "6601a2135bd7184c256c43d2d42481bb5385f27d8a1baf5db3f2c5015188a4a1"
     },
     {
-      "Record ID": "combined:a41393851eca84490a05",
-      "Effect ID": "combined:a41393851eca84490a05",
+      "Record ID": "combined:48b4282e640d5fcd4ba8",
+      "Effect ID": "combined:48b4282e640d5fcd4ba8",
       "context_id": "7707381|Total dietary fiber intake|Esophagus cancer",
       "PMID": "7707381",
       "PMCID": "",
@@ -2517,7 +2581,7 @@
       "combined_direction_harmonization": null,
       "P Value": 0.004,
       "Sample Size": 924,
-      "Cases": 174,
+      "Cases": 174.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 60.0,
@@ -2554,27 +2618,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "p_value_provenance.test",
-          "value": "trend test"
-        },
-        {
-          "field": "stratum",
-          "value": "white men"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": 0.004,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "OR",
@@ -2591,7 +2636,7 @@
           "same_stratum": true,
           "kind": "trend",
           "supporting_text": "a significant protective effect was associated with increasing intake of dietary fiber (P for trend = .004)",
-          "test": "trend test"
+          "test": null
         },
         "ci_provenance": null,
         "comparison_type": "increasing dietary fiber intake (trend across categories)",
@@ -2602,7 +2647,7 @@
         "scale": null,
         "adjusted_model": null,
         "subgroup": "white men with esophageal adenocarcinoma",
-        "stratum": "white men",
+        "stratum": null,
         "design": "population-based case-control",
         "timing": "interviews 1986-1989, prediagnostic dietary recall",
         "continent": "North America",
@@ -2610,6 +2655,9 @@
         "needs_inversion": false,
         "supporting_text": "a significant protective effect was associated with increasing intake of dietary fiber (P for trend = .004)",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "07ba7011dac33ed53aaba43eaf786630badb123b810e39ec6fafa251a0b4f5af",
+        "estimate_bundle_digest": "e0a4c2690bd7428b7cb72f6ecf941a6a37d64a4ae6d87349885b5651639824dd",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -2629,37 +2677,7 @@
           "exposure": "Total dietary fiber intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": 0.004,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "07ba7011dac33ed53aaba43eaf786630badb123b810e39ec6fafa251a0b4f5af",
-          "estimate_bundle_digest": "e0a4c2690bd7428b7cb72f6ecf941a6a37d64a4ae6d87349885b5651639824dd",
-          "numeric_fields": {
-            "total_n": 924.0,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": 0.004,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "white men with esophageal adenocarcinoma",
-            "comparison_type": "increasing dietary fiber intake (trend across categories)",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -2682,14 +2700,75 @@
       "scale": null,
       "adjusted_model": null,
       "subgroup": "white men with esophageal adenocarcinoma",
-      "stratum": "white men",
+      "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Total dietary fiber intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "1f304353f3beb02bdc6d7a398ee48c6acf66928e779d772edc572d16ad71ea3a",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "b2899380dfafd3865fca21ed84198e0a01f4a54e4d0e97bd5afaabbaa952cc14"
     },
     {
       "Record ID": "combined:7b4f7efab0022a8ddfb0",
@@ -2754,7 +2833,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "claude_gemini",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -2843,7 +2922,7 @@
       "subgroup": "males, adenocarcinoma of distal esophagus/cardia",
       "stratum": null,
       "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -2939,7 +3018,7 @@
         "overrides_pending_astra_partial": false
       },
       "manual_poolable": false,
-      "display_only_reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "direction_imputed": true,
       "comparison_direction_imputed": true,
       "Estimated Cases": null,
@@ -2947,7 +3026,23 @@
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "4ac2bffff713c0e301202b93b35d75352868a933e0bba26032e3efa8d72dfd9d",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     }
   ],
   "exposure": "Total dietary fiber intake",
@@ -2959,9 +3054,11 @@
   "plot_url": null,
   "funnel_plot_url": null,
   "baujat_plot_url": null,
-  "requires_key_review": true,
+  "requires_key_review": false,
   "combined_reconciliation": {
     "source": "outputs/track_comparison_2026-09-07/discrepancies.json",
     "original_screening_tracks_unchanged": true
-  }
+  },
+  "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

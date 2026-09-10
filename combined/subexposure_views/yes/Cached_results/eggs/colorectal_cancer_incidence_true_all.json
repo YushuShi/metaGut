@@ -120,7 +120,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 480,
-      "Cases": 171,
+      "Cases": 171.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 50.0,
@@ -157,41 +157,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 1.1,
         "effect_type": "OR",
@@ -218,6 +185,9 @@
         "needs_inversion": false,
         "supporting_text": "There was no association with consumption of fresh meat (OR4 = 1.2), fish (OR4 = 1.5), egg (OR4 = 1.1) or dairy products (OR4 = 1.0).",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "c91c6d55bbd52f2b9cb6495f8f3be4537a7fc18d7916d78df7bbb3f090acd12e",
+        "estimate_bundle_digest": "e78d524b625ecd2db530919def8d10746295b010c0457cf95c539c4f8b31a297",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -237,47 +207,7 @@
           "exposure": "Eggs",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "c91c6d55bbd52f2b9cb6495f8f3be4537a7fc18d7916d78df7bbb3f090acd12e",
-          "estimate_bundle_digest": "e78d524b625ecd2db530919def8d10746295b010c0457cf95c539c4f8b31a297",
-          "numeric_fields": {
-            "total_n": 480.0,
-            "effect_type": "OR",
-            "effect_size": 1.1,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "fourth vs first quartile of intake",
-            "adjusted_model": "logistic regression with sex-specific intake categories"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -301,15 +231,73 @@
       "adjusted_model": "logistic regression with sex-specific intake categories",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Eggs",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "50624b5bf434860e8ec85c1a32560cb54bdaf15a9700adcb882e2b76305ecd40",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "227d4678c356d8abee15591f820d71c647487c8ff20c027149c45b4bfad5a9f8"
     },
     {
       "Record ID": "combined:569bc07bbac2bafb6f51",
@@ -852,8 +840,8 @@
       "subexposure_pooling_selected": false
     },
     {
-      "Record ID": "combined:8d3da480873e25c4ab26",
-      "Effect ID": "combined:8d3da480873e25c4ab26",
+      "Record ID": "combined:71de06fedb3a999870e2",
+      "Effect ID": "combined:71de06fedb3a999870e2",
       "context_id": "12665213|Eggs|Colorectal cancer",
       "PMID": "12665213",
       "PMCID": "",
@@ -879,472 +867,29 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": null,
-      "Cases": 37000,
+      "Cases": 37000.0,
       "SE": null,
       "Quality Score": "Fair",
-      "Quality %": 50.0,
+      "Quality %": 25.0,
       "JBI": {
         "q1": "Unclear",
         "q2": "Yes",
-        "q3": "No",
-        "q4": "Yes",
-        "q5": "No",
-        "q6": "No",
-        "q7": "Yes",
+        "q3": "Unclear",
+        "q4": "Unclear",
+        "q5": "Unclear",
+        "q6": "Unclear",
+        "q7": "Unclear",
         "q8": "Yes"
       },
-      "Design": "ecological correlation study",
-      "Timing": "1972-1997 incidence data with 1978-97 dietary data",
+      "Design": "Ecological correlation analysis",
+      "Timing": "Colorectal cancer incidence from 1972-1997 related to per-capita food consumption trends during 1978-1997",
       "Continent": "Asia",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "ecologic correlation of per capita consumption with incidence rates",
-      "exposure_measurement_type": "dietary_intake",
-      "exposure_subtype": null,
-      "extraction_evidence": {},
-      "extraction_supporting_text": {},
-      "exposure_measurement_supporting_text": null,
-      "policy_poolable": false,
-      "Primary Estimate": false,
-      "combined_source_estimate_index": 0,
-      "canonical_track": "combined",
-      "combined_source": "claude_gemini",
-      "requires_key_review": false,
-      "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
-      "combined_source_extraction": {
-        "effect_size": null,
-        "effect_type": null,
-        "ci_lower": null,
-        "ci_upper": null,
-        "p_value": null,
-        "total_n": null,
-        "cases": 37000.0,
-        "p_value_provenance": null,
-        "ci_provenance": null,
-        "comparison_type": "ecologic correlation of per capita consumption with incidence rates",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "higher per capita fresh egg consumption",
-        "reference_group": "lower per capita fresh egg consumption",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup": null,
-        "stratum": null,
-        "design": "ecological correlation study",
-        "timing": "1972-1997 incidence data with 1978-97 dietary data",
-        "continent": "Asia",
-        "exposure_measurement_type": "dietary_intake",
-        "needs_inversion": false,
-        "supporting_text": "Statistically significant positive associations were observed between colon cancer rates and per capita consumption of vegetable oil, poultry, fresh eggs and pork.",
-        "standard_error": null,
-        "poolability_policy_version": "manual-poolability-2026-09-05-v1",
-        "exposure_unit": null,
-        "exposure_scale": null,
-        "subgroup_or_stratum": null,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "exposure_measurement_original_fields": {
-          "exposure_measurement_type": "dietary_intake"
-        },
-        "exposure_measurement_type_original": "dietary_intake",
-        "exposure_measurement_overridden": true,
-        "exposure_measurement_policy": {
-          "id": "dietary-only-exposures-2026-09-05",
-          "version": 1,
-          "source": "user_confirmed_project_classification",
-          "exposure": "Eggs",
-          "label": "Dietary intake only",
-          "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "206632ace5cc61ebae0c1b279c90eea524e0073aeb53a7b1d62aeeeb7dbae28f",
-          "estimate_bundle_digest": "2fb80203e758cb779fbcd8aff43c799d5d508b903e47c95c04821cbbb8f4d33c",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "ecologic correlation of per capita consumption with incidence rates",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
-      },
-      "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "exposure_measurement_type_original": "dietary_intake",
-      "exposure_measurement_original_fields": {
-        "exposure_measurement_type": "dietary_intake"
-      },
-      "exposure_measurement_overridden": true,
-      "exposure_measurement_policy": {
-        "id": "dietary-only-exposures-2026-09-05",
-        "version": 1,
-        "source": "user_confirmed_project_classification",
-        "exposure": "Eggs",
-        "label": "Dietary intake only",
-        "reason": "User-approved classification for this exposure; original source classification is retained."
-      },
-      "comparison_direction": "higher_vs_lower",
-      "comparison_group": "higher per capita fresh egg consumption",
-      "reference_group": "lower per capita fresh egg consumption",
-      "unit": null,
-      "scale": null,
-      "adjusted_model": null,
-      "subgroup": null,
-      "stratum": null,
-      "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
-      "subexposure_source": "Eggs",
-      "subexposure_inherited": false,
-      "include_subexposures": "yes",
-      "subexposure_projection_id": "cc79bdf3ecc76070ecba7726341302493d8622eeb683224064601d2b3662b38e",
-      "subexposure_pooling_selected": false
-    },
-    {
-      "Record ID": "combined:e74e4e0be988cc1e44fe",
-      "Effect ID": "combined:e74e4e0be988cc1e44fe",
-      "context_id": "1639534|Eggs|Colorectal cancer",
-      "PMID": "1639534",
-      "PMCID": "",
-      "Study": "Iscovich JM et al. (1992) [PMID: 1639534] — estimate 1",
-      "Reference": "Colon cancer in Argentina. I: Risk from intake of dietary items.",
-      "Title": "Colon cancer in Argentina. I: Risk from intake of dietary items.",
-      "Authors": "Iscovich JM, L'Abbé KA, Castelleto R, Calzona A, Bernedo A, Chopita NA, Jmelnitzsky AC, Kaldor J",
-      "Journal": "International journal of cancer",
-      "Year": "1992",
-      "Link": "https://pubmed.ncbi.nlm.nih.gov/1639534/",
-      "Direct Exposure": "Eggs",
-      "direct_exposure": "Eggs",
-      "Displayed Exposure": "Eggs",
-      "Effect Type": "OR",
-      "Effect Size": 4.66,
-      "Lower CI": null,
-      "Upper CI": null,
-      "Original Effect Size": 4.66,
-      "Original Lower CI": null,
-      "Original Upper CI": null,
-      "Original Effect Type": "OR",
-      "effect_inverted": false,
-      "combined_direction_harmonization": null,
-      "P Value": null,
-      "Sample Size": 330,
-      "Cases": 110,
-      "SE": null,
-      "Quality Score": "Good",
-      "Quality %": 90.0,
-      "JBI": {
-        "q1": "Yes",
-        "q2": "Yes",
-        "q3": "Yes",
-        "q4": "Unclear",
-        "q5": "Yes",
-        "q6": "Yes",
-        "q7": "Yes",
-        "q8": "Yes",
-        "q9": "Yes",
-        "q10": "Yes"
-      },
-      "Design": "case-control",
-      "Timing": "prediagnostic dietary recall (5-year period up to 6 months before interview)",
-      "Continent": "South America",
-      "Population": null,
-      "Gender": null,
-      "Ethnicity": null,
-      "Smoking Status": null,
-      "Stage": null,
-      "comparison_type": "quartiles of intake",
-      "exposure_measurement_type": "dietary_intake",
-      "exposure_subtype": null,
-      "extraction_evidence": {},
-      "extraction_supporting_text": {},
-      "exposure_measurement_supporting_text": null,
-      "policy_poolable": false,
-      "Primary Estimate": false,
-      "combined_source_estimate_index": 0,
-      "canonical_track": "combined",
-      "combined_source": "claude_gemini",
-      "requires_key_review": false,
-      "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
-      "combined_source_extraction": {
-        "effect_size": 4.66,
-        "effect_type": "OR",
-        "ci_lower": null,
-        "ci_upper": null,
-        "p_value": null,
-        "total_n": 330.0,
-        "cases": 110.0,
-        "p_value_provenance": null,
-        "ci_provenance": null,
-        "comparison_type": "quartiles of intake",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "highest quartile of egg consumption",
-        "reference_group": "lowest quartile of egg consumption",
-        "unit": null,
-        "scale": "quartile",
-        "adjusted_model": "multivariate conditional logistic regression (matched on age, sex, residence)",
-        "subgroup": null,
-        "stratum": null,
-        "design": "case-control",
-        "timing": "prediagnostic dietary recall (5-year period up to 6 months before interview)",
-        "continent": "South America",
-        "exposure_measurement_type": "dietary_intake",
-        "needs_inversion": false,
-        "supporting_text": "consumption of eggs is associated with increased risk for colon cancer (odds ratios by quartile: 1.0, 1.58, 2.02, 4.66)",
-        "standard_error": null,
-        "poolability_policy_version": "manual-poolability-2026-09-05-v1",
-        "exposure_unit": null,
-        "exposure_scale": null,
-        "subgroup_or_stratum": null,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "exposure_measurement_original_fields": {
-          "exposure_measurement_type": "dietary_intake"
-        },
-        "exposure_measurement_type_original": "dietary_intake",
-        "exposure_measurement_overridden": true,
-        "exposure_measurement_policy": {
-          "id": "dietary-only-exposures-2026-09-05",
-          "version": 1,
-          "source": "user_confirmed_project_classification",
-          "exposure": "Eggs",
-          "label": "Dietary intake only",
-          "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "0145b41a2118eb77910dda257ebeb9568809df63ecf92d8b6e12c05a781afdb9",
-          "estimate_bundle_digest": "60a5871c5ae6923fc96e43bd81fdcd62e1aa656b0f3cf081404a34befb22d6d2",
-          "numeric_fields": {
-            "total_n": 330.0,
-            "effect_type": "OR",
-            "effect_size": 4.66,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "quartiles of intake",
-            "adjusted_model": "multivariate conditional logistic regression (matched on age, sex, residence)"
-          }
-        },
-        "combined_derived_estimate": true
-      },
-      "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "exposure_measurement_type_original": "dietary_intake",
-      "exposure_measurement_original_fields": {
-        "exposure_measurement_type": "dietary_intake"
-      },
-      "exposure_measurement_overridden": true,
-      "exposure_measurement_policy": {
-        "id": "dietary-only-exposures-2026-09-05",
-        "version": 1,
-        "source": "user_confirmed_project_classification",
-        "exposure": "Eggs",
-        "label": "Dietary intake only",
-        "reason": "User-approved classification for this exposure; original source classification is retained."
-      },
-      "comparison_direction": "higher_vs_lower",
-      "comparison_group": "highest quartile of egg consumption",
-      "reference_group": "lowest quartile of egg consumption",
-      "unit": null,
-      "scale": "quartile",
-      "adjusted_model": "multivariate conditional logistic regression (matched on age, sex, residence)",
-      "subgroup": null,
-      "stratum": null,
-      "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
-      "subexposure_source": "Eggs",
-      "subexposure_inherited": false,
-      "include_subexposures": "yes",
-      "subexposure_projection_id": "e9538d01fd0ee9891f9568eb0f65eab7fa0eb33119fb4b1614d4e3d01c2ca5bb",
-      "subexposure_pooling_selected": false
-    },
-    {
-      "Record ID": "combined:63f6bf75ed302eafb5bc",
-      "Effect ID": "combined:63f6bf75ed302eafb5bc",
-      "context_id": "1730516|Eggs|Colorectal cancer",
-      "PMID": "1730516",
-      "PMCID": "",
-      "Study": "Bidoli E et al. (1992) [PMID: 1730516] — estimate 1 · ChatGPT review candidate",
-      "Reference": "Food consumption and cancer of the colon and rectum in north-eastern Italy.",
-      "Title": "Food consumption and cancer of the colon and rectum in north-eastern Italy.",
-      "Authors": "Bidoli E, Franceschi S, Talamini R, Barra S, La Vecchia C",
-      "Journal": "International journal of cancer",
-      "Year": "1992",
-      "Link": "https://pubmed.ncbi.nlm.nih.gov/1730516/",
-      "Direct Exposure": "Eggs",
-      "direct_exposure": "Eggs",
-      "Displayed Exposure": "Eggs",
-      "Effect Type": "OR",
-      "Effect Size": null,
-      "Lower CI": null,
-      "Upper CI": null,
-      "Original Effect Size": null,
-      "Original Lower CI": null,
-      "Original Upper CI": null,
-      "Original Effect Type": "OR",
-      "effect_inverted": false,
-      "combined_direction_harmonization": null,
-      "P Value": null,
-      "Sample Size": 947,
-      "Cases": 248,
-      "SE": null,
-      "Quality Score": "Fair",
-      "Quality %": 20.0,
-      "JBI": {
-        "q1": "Unclear",
-        "q2": "No",
-        "q3": "Unclear",
-        "q4": "Unclear",
-        "q5": "Yes",
-        "q6": "Unclear",
-        "q7": "Unclear",
-        "q8": "Unclear",
-        "q9": "Unclear",
-        "q10": "Yes"
-      },
-      "Design": "hospital-based case-control study",
-      "Timing": null,
-      "Continent": "Europe",
-      "Population": null,
-      "Gender": null,
-      "Ethnicity": null,
-      "Smoking Status": null,
-      "Stage": null,
-      "comparison_type": "highest versus lowest tertile of consumption",
+      "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -1355,27 +900,25 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
-      "key_differences": [
-        "effect_size"
-      ],
+      "requires_key_review": false,
+      "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
-        "effect_type": "OR",
+        "effect_type": null,
         "ci_lower": null,
         "ci_upper": null,
         "p_value": null,
-        "total_n": 947.0,
-        "cases": 248.0,
-        "comparison_type": "highest versus lowest tertile of consumption",
-        "design": "hospital-based case-control study",
-        "timing": null,
-        "continent": "Europe",
+        "total_n": null,
+        "cases": 37000.0,
+        "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
+        "design": "Ecological correlation analysis",
+        "timing": "Colorectal cancer incidence from 1972-1997 related to per-capita food consumption trends during 1978-1997",
+        "continent": "Asia",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "The study included 123 colon cancer cases, 125 rectal cancer cases, and 699 controls; for eggs, the highest versus lowest tertile OR was 2.5 for colon cancer and 1.9 for rectal cancer.",
+        "supporting_text": "Based on incidence data on 37000 colorectal cancers, statistically significant positive associations were observed between colon cancer rates and per-capita consumption of fresh eggs.",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -1394,6 +937,7 @@
           }
         ],
         "comparison_direction": "higher_vs_lower",
+        "comparison_type_imputed": true,
         "comparison_group": "Higher/greater exposure",
         "comparison_group_imputed": true,
         "reference_group": "Lower/smaller exposure",
@@ -1403,8 +947,8 @@
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
         "standard_error": null,
         "inversion_applied": false,
-        "estimate_identity_digest": "b88cab493f0454bd85e687ba64d379c64234e0b5bea20c7dbc4b6e63f947f5df",
-        "estimate_bundle_digest": "4f8763a3f2b5c2e5b45c4979fe9d36352a2528f49a4142a8ca97b741a4149b17",
+        "estimate_identity_digest": "c2091f3cb0e603b63ebc15086531832bd65c9c23c3bc19c4fd1fd1b36e4c788c",
+        "estimate_bundle_digest": "4a78249a73493d41edf54f9ae7be80586616933de5a4232d6f3ffe0590b16ce8",
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -1441,17 +985,277 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
-      "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Eggs",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "c0d145474cec9c6c3f60e17a9ab34981c2242b1ceaac23ce50abc7702fb7ee21",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "d3f8b3b25d46b0462e7c29d6179719d2ef987243995f009dbca5a8f32424b449"
+    },
+    {
+      "Record ID": "combined:e74e4e0be988cc1e44fe",
+      "Effect ID": "combined:e74e4e0be988cc1e44fe",
+      "context_id": "1639534|Eggs|Colorectal cancer",
+      "PMID": "1639534",
+      "PMCID": "",
+      "Study": "Iscovich JM et al. (1992) [PMID: 1639534] — estimate 1",
+      "Reference": "Colon cancer in Argentina. I: Risk from intake of dietary items.",
+      "Title": "Colon cancer in Argentina. I: Risk from intake of dietary items.",
+      "Authors": "Iscovich JM, L'Abbé KA, Castelleto R, Calzona A, Bernedo A, Chopita NA, Jmelnitzsky AC, Kaldor J",
+      "Journal": "International journal of cancer",
+      "Year": "1992",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/1639534/",
+      "Direct Exposure": "Eggs",
+      "direct_exposure": "Eggs",
+      "Displayed Exposure": "Eggs",
+      "Effect Type": "OR",
+      "Effect Size": 4.66,
+      "Lower CI": null,
+      "Upper CI": null,
+      "Original Effect Size": 4.66,
+      "Original Lower CI": null,
+      "Original Upper CI": null,
+      "Original Effect Type": "OR",
+      "effect_inverted": false,
+      "combined_direction_harmonization": null,
+      "P Value": null,
+      "Sample Size": 330,
+      "Cases": 110.0,
+      "SE": null,
+      "Quality Score": "Good",
+      "Quality %": 90.0,
+      "JBI": {
+        "q1": "Yes",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Unclear",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Yes",
+        "q10": "Yes"
+      },
+      "Design": "case-control",
+      "Timing": "prediagnostic dietary recall (5-year period up to 6 months before interview)",
+      "Continent": "South America",
+      "Population": null,
+      "Gender": null,
+      "Ethnicity": null,
+      "Smoking Status": null,
+      "Stage": null,
+      "comparison_type": "quartiles of intake",
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_subtype": null,
+      "extraction_evidence": {},
+      "extraction_supporting_text": {},
+      "exposure_measurement_supporting_text": null,
+      "policy_poolable": false,
+      "Primary Estimate": false,
+      "combined_source_estimate_index": 0,
+      "canonical_track": "combined",
+      "combined_source": "claude_gemini",
+      "requires_key_review": false,
+      "key_differences": [],
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
+      "combined_source_extraction": {
+        "effect_size": 4.66,
+        "effect_type": "OR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 330.0,
+        "cases": 110.0,
+        "p_value_provenance": null,
+        "ci_provenance": null,
+        "comparison_type": "quartiles of intake",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "highest quartile of egg consumption",
+        "reference_group": "lowest quartile of egg consumption",
+        "unit": null,
+        "scale": "quartile",
+        "adjusted_model": "multivariate conditional logistic regression (matched on age, sex, residence)",
+        "subgroup": null,
+        "stratum": null,
+        "design": "case-control",
+        "timing": "prediagnostic dietary recall (5-year period up to 6 months before interview)",
+        "continent": "South America",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "supporting_text": "consumption of eggs is associated with increased risk for colon cancer (odds ratios by quartile: 1.0, 1.58, 2.02, 4.66)",
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "0145b41a2118eb77910dda257ebeb9568809df63ecf92d8b6e12c05a781afdb9",
+        "estimate_bundle_digest": "60a5871c5ae6923fc96e43bd81fdcd62e1aa656b0f3cf081404a34befb22d6d2",
+        "poolability_policy_version": "manual-poolability-2026-09-05-v1",
+        "exposure_unit": null,
+        "exposure_scale": null,
+        "subgroup_or_stratum": null,
+        "reference_category": "Lower/smaller exposure",
+        "reference_category_imputed": true,
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
+        "exposure_measurement_original_fields": {
+          "exposure_measurement_type": "dietary_intake"
+        },
+        "exposure_measurement_type_original": "dietary_intake",
+        "exposure_measurement_overridden": true,
+        "exposure_measurement_policy": {
+          "id": "dietary-only-exposures-2026-09-05",
+          "version": 1,
+          "source": "user_confirmed_project_classification",
+          "exposure": "Eggs",
+          "label": "Dietary intake only",
+          "reason": "User-approved classification for this exposure; original source classification is retained."
+        }
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Eggs",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "comparison_direction": "higher_vs_lower",
+      "comparison_group": "highest quartile of egg consumption",
+      "reference_group": "lowest quartile of egg consumption",
+      "unit": null,
+      "scale": "quartile",
+      "adjusted_model": "multivariate conditional logistic regression (matched on age, sex, residence)",
+      "subgroup": null,
+      "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "inherited_exposure_memberships": [],
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
+      "subexposure_source": "Eggs",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "5efee8c5a9c05971b2af757fadefc8e4862a0e0e66f8b0c2e7787262206d4252"
     },
     {
       "Record ID": "combined:c84801e53cf27c8ffe61",
@@ -1459,7 +1263,7 @@
       "context_id": "1730516|Eggs|Colorectal cancer",
       "PMID": "1730516",
       "PMCID": "",
-      "Study": "Bidoli E et al. (1992) [PMID: 1730516] — estimate 1 · Claude+Gemini review candidate",
+      "Study": "Bidoli E et al. (1992) [PMID: 1730516] — estimate 1",
       "Reference": "Food consumption and cancer of the colon and rectum in north-eastern Italy.",
       "Title": "Food consumption and cancer of the colon and rectum in north-eastern Italy.",
       "Authors": "Bidoli E, Franceschi S, Talamini R, Barra S, La Vecchia C",
@@ -1481,7 +1285,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 947,
-      "Cases": 248,
+      "Cases": 248.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 70.0,
@@ -1516,10 +1320,8 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "claude_gemini",
-      "requires_key_review": true,
-      "key_differences": [
-        "effect_size"
-      ],
+      "requires_key_review": false,
+      "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
@@ -1594,19 +1396,76 @@
       "adjusted_model": null,
       "subgroup": "colon cancer (rectum OR = 1.9)",
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Eggs",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "d6f26364b80377459baf64fa6860e054b7e15805b8d0605561b9c7a61f11420b",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "fcd569e8f1cca6ab7c3d3068d2e7c8948c89d20639eef2d0f57523020cd07e88"
     },
     {
-      "Record ID": "combined:72717cfcef7a4b1488e7",
-      "Effect ID": "combined:72717cfcef7a4b1488e7",
+      "Record ID": "combined:8a3fd6ed9e172b63c353",
+      "Effect ID": "combined:8a3fd6ed9e172b63c353",
       "context_id": "17590100|Eggs|Colorectal cancer",
       "PMID": "17590100",
       "PMCID": "",
@@ -1632,7 +1491,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 414,
-      "Cases": null,
+      "Cases": 531.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 50.0,
@@ -1667,70 +1526,7 @@
       "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction",
-          "value": "higher_vs_lower"
-        },
-        {
-          "field": "comparison_group",
-          "value": "Higher/greater exposure"
-        },
-        {
-          "field": "reference_group",
-          "value": "Lower/smaller exposure"
-        },
-        {
-          "field": "estimate_identity_digest",
-          "value": "29442b35bf49163a6d15aeb3bb6254420fbb450a4167e44fa04922ed66f5a296"
-        },
-        {
-          "field": "estimate_bundle_digest",
-          "value": "cea09a618103ff37746c432340365ac208e1a06ef1459e51f71a27646c0152ab"
-        },
-        {
-          "field": "poolability_policy_version",
-          "value": "manual-poolability-2026-09-05-v1"
-        },
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_category",
-          "value": "Lower/smaller exposure"
-        },
-        {
-          "field": "reference_category_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_imputation_method",
-          "value": "default_higher_or_yes_versus_lower_or_no"
-        }
-      ],
+      "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 2.95,
@@ -1738,8 +1534,8 @@
         "ci_lower": null,
         "ci_upper": null,
         "p_value": null,
-        "total_n": 414.0,
-        "cases": null,
+        "total_n": 414,
+        "cases": 531,
         "comparison_type": "higher egg and omelette intake versus an unspecified reference",
         "design": "ecological cross-sectional study",
         "timing": "Dietary survey conducted after ascertainment of area-level colorectal cancer incidence for 1992-1999",
@@ -1759,52 +1555,7 @@
           "exposure": "Eggs",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "Higher/greater exposure",
-        "reference_group": "Lower/smaller exposure",
-        "poolability_policy_version": "manual-poolability-2026-09-05-v1",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "combined_source_estimate_provenance": {
-          "estimate_identity_digest": null,
-          "estimate_bundle_digest": null,
-          "numeric_fields": {
-            "total_n": 414,
-            "effect_type": null,
-            "effect_size": 2.95,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "higher egg and omelette intake versus an unspecified reference",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true,
-        "exposure_unit": null,
-        "exposure_scale": null,
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup_or_stratum": null,
-        "subgroup": null,
-        "stratum": null,
-        "reported_cases_not_used": 531.0
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -1820,27 +1571,70 @@
         "label": "Dietary intake only",
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
-      "comparison_direction": "higher_vs_lower",
-      "comparison_group": "Higher/greater exposure",
-      "reference_group": "Lower/smaller exposure",
-      "unit": null,
-      "scale": null,
-      "adjusted_model": null,
-      "subgroup": null,
-      "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "exposure_measurement_type",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 11,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": 16,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Eggs",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "a12d74c398d7f1243a0541a77b6ba8329d61660a00746b7fda37338ebc718f71",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "eeb333ee57433a9ece275418bbc0451b7bc121e0379d393670ce1d41f458f995"
     },
     {
-      "Record ID": "combined:250a0a5edbb7dffaec15",
-      "Effect ID": "combined:250a0a5edbb7dffaec15",
+      "Record ID": "combined:d109240df3e0f6dc6b74",
+      "Effect ID": "combined:d109240df3e0f6dc6b74",
       "context_id": "1917235|Eggs|Colorectal cancer",
       "PMID": "1917235",
       "PMCID": "",
@@ -1866,7 +1660,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 672,
-      "Cases": 336,
+      "Cases": 336.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 50.0,
@@ -1882,8 +1676,8 @@
         "q9": "Unclear",
         "q10": "Yes"
       },
-      "Design": "case_control",
-      "Timing": "retrospective dietary history before diagnosis",
+      "Design": "hospital-based case-control study",
+      "Timing": "retrospective dietary history; prediagnostic reference period unclear",
       "Continent": "Asia",
       "Population": null,
       "Gender": null,
@@ -1900,64 +1694,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "effect_type",
-          "value": "OR"
-        },
-        {
-          "field": "comparison_type",
-          "value": "reduced versus higher egg consumption"
-        },
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_category",
-          "value": "Lower/smaller exposure"
-        },
-        {
-          "field": "reference_category_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_imputation_method",
-          "value": "default_higher_or_yes_versus_lower_or_no"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "OR",
@@ -1966,28 +1707,42 @@
         "p_value": null,
         "total_n": 672.0,
         "cases": 336.0,
-        "p_value_provenance": null,
-        "ci_provenance": null,
         "comparison_type": "reduced versus higher egg consumption",
-        "comparison_direction": "lower_vs_higher",
-        "comparison_group": "reduced egg consumption",
-        "reference_group": "higher egg consumption",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": "multiple regression for risk status",
-        "subgroup": "rectal cancer",
-        "stratum": null,
-        "design": "case_control",
-        "timing": "retrospective dietary history before diagnosis",
+        "design": "hospital-based case-control study",
+        "timing": "retrospective dietary history; prediagnostic reference period unclear",
         "continent": "Asia",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "Reduced consumption of meat, eggs, bean products and grain was associated with increasing risk for cancer of the rectum.",
-        "standard_error": null,
+        "supporting_text": "Among 336 incident colorectal cancer cases and 336 controls, dietary history was collected by questionnaire; reduced consumption of eggs was associated with increasing risk of rectal cancer, but the egg-specific odds ratio and confidence interval were not reported.",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
+        "subgroup": null,
+        "stratum": null,
+        "comparison_direction_imputed": true,
+        "policy_derivations": [
+          {
+            "field": "comparison_direction",
+            "method": "default_higher_or_yes_versus_lower_or_no",
+            "policy_version": "manual-poolability-2026-09-05-v1"
+          }
+        ],
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "Higher/greater exposure",
+        "comparison_group_imputed": true,
+        "reference_group": "Lower/smaller exposure",
+        "reference_group_imputed": true,
+        "reference_category": "Lower/smaller exposure",
+        "reference_category_imputed": true,
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "9de3dd19264b132fd37448433bbc633f591a93a34965cd79e49adf99d87c15ef",
+        "estimate_bundle_digest": "857bbd38e3198eb3ce3096cad7593a989649d35b60da2f8e657618f0b649000c",
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -2000,50 +1755,7 @@
           "exposure": "Eggs",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "930c5cbad2702c19e525f6c9b98815e20126618b36d830e8f6fe8dd1e7c43b34",
-          "estimate_bundle_digest": "0bd0971f25b6dede8fe4d8c8b9d6b5f70a6974415aef33cf15d2f1385f99e2b8",
-          "numeric_fields": {
-            "total_n": 672.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "rectal cancer",
-            "comparison_type": null,
-            "adjusted_model": "multiple regression for risk status"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -2059,23 +1771,81 @@
         "label": "Dietary intake only",
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
-      "comparison_direction": "lower_vs_higher",
-      "comparison_group": "reduced egg consumption",
-      "reference_group": "higher egg consumption",
+      "comparison_direction": "higher_vs_lower",
+      "comparison_group": "Higher/greater exposure",
+      "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
-      "adjusted_model": "multiple regression for risk status",
-      "subgroup": "rectal cancer",
+      "adjusted_model": null,
+      "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Eggs",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "3011f4acc38ce444382ae4475b60affade6fe06ffbf7a74c1b5b9dc4ba36065a",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "9c08699cd3bac932c2610785d4c538fc8ea118aeeb7e0049659e3afb0e79da1c"
     },
     {
       "Record ID": "combined:faaad02cd387fbeac5e6",
@@ -2538,8 +2308,8 @@
       "subexposure_pooling_selected": true
     },
     {
-      "Record ID": "combined:6382135c6bb0b980c26e",
-      "Effect ID": "combined:6382135c6bb0b980c26e",
+      "Record ID": "combined:e3ad4619d474102de005",
+      "Effect ID": "combined:e3ad4619d474102de005",
       "context_id": "21432494|Eggs|Colorectal cancer",
       "PMID": "21432494",
       "PMCID": "PMC2723363",
@@ -2553,19 +2323,19 @@
       "Direct Exposure": "Eggs",
       "direct_exposure": "Eggs",
       "Displayed Exposure": "Eggs",
-      "Effect Type": "OR",
+      "Effect Type": null,
       "Effect Size": null,
       "Lower CI": null,
       "Upper CI": null,
       "Original Effect Size": null,
       "Original Lower CI": null,
       "Original Upper CI": null,
-      "Original Effect Type": "OR",
+      "Original Effect Type": null,
       "effect_inverted": false,
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 400,
-      "Cases": 100,
+      "Cases": 100.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 40.0,
@@ -2602,16 +2372,11 @@
       "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "adjusted_model",
-          "value": "multi-factorial logistic regression (matched on age, sex, local area, checkup date)"
-        }
-      ],
+      "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
-        "effect_type": "OR",
+        "effect_type": null,
         "ci_lower": null,
         "ci_upper": null,
         "p_value": null,
@@ -2629,7 +2394,7 @@
         "exposure_scale": null,
         "unit": null,
         "scale": null,
-        "adjusted_model": "multi-factorial logistic regression (matched on age, sex, local area, checkup date)",
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
         "subgroup": null,
         "stratum": null,
@@ -2650,6 +2415,9 @@
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "7d7b36b8a189146fd36ad9fcfd1194bdce4e42ee5429c549afe9b202c804d646",
+        "estimate_bundle_digest": "2dad883f96aaa063e5f8fb7dfd986da22dd2fb2461e38a16a6640f60c069014c",
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -2662,27 +2430,7 @@
           "exposure": "Eggs",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "effect_type_source": "Validated title/abstract adjudication",
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "7d7b36b8a189146fd36ad9fcfd1194bdce4e42ee5429c549afe9b202c804d646",
-          "estimate_bundle_digest": "2dad883f96aaa063e5f8fb7dfd986da22dd2fb2461e38a16a6640f60c069014c",
-          "numeric_fields": {
-            "total_n": 400.0,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "egg intake categories not specified",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -2703,18 +2451,74 @@
       "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
-      "adjusted_model": "multi-factorial logistic regression (matched on age, sex, local area, checkup date)",
+      "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Eggs",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "bed82e6ec1060a36e78cb8259c37dce5abcdb2cbbca51ba0755e8b86e0b8bb1a",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "a4d129bb3a14a0c20f935b9f4b11b427aa41c300a6768d20761f7a6d4dbefa10"
     },
     {
       "Record ID": "combined:af338f006d48869f920a",
@@ -2744,7 +2548,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 784,
-      "Cases": 286,
+      "Cases": 286.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 80.0,
@@ -2781,41 +2585,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -2842,6 +2613,9 @@
         "needs_inversion": false,
         "supporting_text": "univariate analyses of food groups also suggested significant increases in risk of colorectal cancer for increasing consumption of cereals, potatoes, pastry, eggs and number of meals per day",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "bd59e576f14b63b51a1532a38b6c273779ab612993bedfbb0b628c323f618d4b",
+        "estimate_bundle_digest": "179ea698b934b7afbef97277e4e512356cb33265027a3316fe601c48cca1ef52",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -2861,47 +2635,7 @@
           "exposure": "Eggs",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "bd59e576f14b63b51a1532a38b6c273779ab612993bedfbb0b628c323f618d4b",
-          "estimate_bundle_digest": "179ea698b934b7afbef97277e4e512356cb33265027a3316fe601c48cca1ef52",
-          "numeric_fields": {
-            "total_n": 784.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "colorectal cancer",
-            "comparison_type": "increasing egg consumption",
-            "adjusted_model": "univariate"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -2925,15 +2659,71 @@
       "adjusted_model": "univariate",
       "subgroup": "colorectal cancer",
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Eggs",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "53b75fd4830361cf7ba97eb2fbd1559d208f15334a0c5b8d0239d3d61c3cf7d3",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "6dddcf606e7058a280109f00ffd1ad38233bd3013a822daa51a0e8da7fab17ba"
     },
     {
       "Record ID": "combined:d94ba1c472b25008cfec",
@@ -3355,7 +3145,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 4838,
-      "Cases": 2062,
+      "Cases": 2062.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 60.0,
@@ -3392,41 +3182,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -3453,6 +3210,9 @@
         "needs_inversion": false,
         "supporting_text": "variables ... whose selection was verified by bootstrap sampling ... were family history, dietary energy, 'high-energy snack foods', eggs, juice, sugar-sweetened beverages and white fish (associated with an increased CRC risk)",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "7d0986991bd0b7dc178252d08f27315f8e6dad81f15cd579fb6dac8e2cd5306a",
+        "estimate_bundle_digest": "f58eba5e0de8109c41e41679c15cf67799b55e9b58639bbebd804e9f860f9dea",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -3473,47 +3233,7 @@
           "exposure": "Eggs",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "7d0986991bd0b7dc178252d08f27315f8e6dad81f15cd579fb6dac8e2cd5306a",
-          "estimate_bundle_digest": "f58eba5e0de8109c41e41679c15cf67799b55e9b58639bbebd804e9f860f9dea",
-          "numeric_fields": {
-            "total_n": 4838.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-            "adjusted_model": "forward/backward stepwise regression models with bootstrap validation"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -3537,15 +3257,70 @@
       "adjusted_model": "forward/backward stepwise regression models with bootstrap validation",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Eggs",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "01c87fbc1c31e0e98b7449494ea1d30f562d576a851b532967e9728a78938eee",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "a064f3531cfd143eeabf10637abbba996795d5dd55a40fb6b6e1f69e48700109"
     },
     {
       "Record ID": "combined:3cb647930bba1df7a079",
@@ -3819,7 +3594,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 798,
-      "Cases": 399,
+      "Cases": 399.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 80.0,
@@ -3857,17 +3632,7 @@
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -3927,17 +3692,6 @@
           "exposure": "Eggs",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
         }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
@@ -3962,15 +3716,72 @@
       "adjusted_model": "matched for age and sex",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Eggs",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "460cc31d904598c61f7efe672b65beb391186e5bf0988bb6063450abe6521269",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "39d1b4dd390e01c5e1ae1d5662a830be51c90d04bcc55e544004b1c621e0c2e7"
     },
     {
       "Record ID": "combined:a7c1dcaecea955f6c1d8",
@@ -5362,7 +5173,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1619,
-      "Cases": 542,
+      "Cases": 542.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 50.0,
@@ -5399,41 +5210,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -5460,6 +5238,9 @@
         "needs_inversion": false,
         "supporting_text": "For males, consumption of eggs, beef and veal significantly increased risk... while for females, there was a non-significant increase in risk with consumption of eggs",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "e60ba1452791810e93a9dc06a64aa2dd35e4972a03c38571312ad0fd4d1c7ac6",
+        "estimate_bundle_digest": "d02c548ed3722a5ebdf4517dc4e12f32078452bb7ab74a1b92dd4377d535197d",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -5479,47 +5260,7 @@
           "exposure": "Eggs",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "e60ba1452791810e93a9dc06a64aa2dd35e4972a03c38571312ad0fd4d1c7ac6",
-          "estimate_bundle_digest": "d02c548ed3722a5ebdf4517dc4e12f32078452bb7ab74a1b92dd4377d535197d",
-          "numeric_fields": {
-            "total_n": 1619.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": "sex-specific",
-            "subgroup": "rectal cancer, males and females",
-            "comparison_type": "consumption categories",
-            "adjusted_model": "regression analysis controlling for other food items/saturated fat"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -5543,15 +5284,69 @@
       "adjusted_model": "regression analysis controlling for other food items/saturated fat",
       "subgroup": "rectal cancer, males and females",
       "stratum": "sex-specific",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 11,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Eggs",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "38d84e802275d9cc0b378b88375857ad0f212c4779466621d10e4801d3bedd03",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "1e0956150c20a1750ff609716eea6f723d908176ea616a4eef791f93837b2bc3"
     },
     {
       "Record ID": "combined:0620e251fc66e3a0e223",
@@ -5807,7 +5602,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 6107,
-      "Cases": 1953,
+      "Cases": 1953.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 70.0,
@@ -5844,45 +5639,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "OR",
@@ -5909,6 +5667,9 @@
         "needs_inversion": false,
         "supporting_text": "Consumption of eggs and meat (white, red or processed meats) seemed uninfluential.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "93809df4834ad82dac41567cb4c2f86a1dd230286e31c8dfe398b9edaeae7c7c",
+        "estimate_bundle_digest": "75bfa385155c54b43f5c012c1d176de66f3242d010b829858511355ef389812c",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -5928,48 +5689,7 @@
           "exposure": "Eggs",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "93809df4834ad82dac41567cb4c2f86a1dd230286e31c8dfe398b9edaeae7c7c",
-          "estimate_bundle_digest": "75bfa385155c54b43f5c012c1d176de66f3242d010b829858511355ef389812c",
-          "numeric_fields": {
-            "total_n": 6107.0,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "quintiles of intake (highest vs lowest)",
-            "adjusted_model": "adjusted for non-dietary confounding factors and total energy intake"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -5993,15 +5713,71 @@
       "adjusted_model": "adjusted for non-dietary confounding factors and total energy intake",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Eggs",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "a1da3f2c133c070cad161ba179840b84ff526459e36917c5dfab500d4a5cc3a1",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "cf3b3f7f2f571393fc41c02329dc44a9663d77a501edc40c3a99621eb190718c"
     },
     {
       "Record ID": "combined:5c54ab6cdcb2e3e40f8e",
@@ -6292,41 +6068,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -6353,6 +6096,9 @@
         "needs_inversion": false,
         "supporting_text": "correlation coefficients were calculated for per capita consumption patterns of eight foods (rice, pork, beef, poultry, saltwater fish, freshwater fish, fresh vegetables, and eggs) and cancer incidence data of the same year or 10 years later.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "9ad46e422da22b4c3324188b40ec43db077c1e3f28a8be221a61b8f2272cc64b",
+        "estimate_bundle_digest": "4ed6f57a52855fab8bb079fc90304718632d102121eb3e57895549e2d23343c3",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -6372,47 +6118,7 @@
           "exposure": "Eggs",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "9ad46e422da22b4c3324188b40ec43db077c1e3f28a8be221a61b8f2272cc64b",
-          "estimate_bundle_digest": "4ed6f57a52855fab8bb079fc90304718632d102121eb3e57895549e2d23343c3",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": "colon and rectum sites",
-            "subgroup": null,
-            "comparison_type": "ecological correlation of per capita food consumption with cancer incidence rates",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -6436,15 +6142,67 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": "colon and rectum sites",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 11,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_unit",
+                "reference_category",
+                "stratum",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Eggs",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "5eb187cc19cc8ff33e09ceaab534d4a71e7dd39840aed66a6430ba9702e5b301",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "5eb187cc19cc8ff33e09ceaab534d4a71e7dd39840aed66a6430ba9702e5b301"
     }
   ],
   "canonical_track": "combined",
@@ -6456,7 +6214,8 @@
   "astra_adjudication_version": "astra-pmc-fulltext-2026-09-07-v1",
   "subexposure_projection": {
     "mode": "yes",
-    "table_rows": 28,
+    "table_rows": 27,
     "pooling_rows": 9
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

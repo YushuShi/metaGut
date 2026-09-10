@@ -31,7 +31,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 480,
-      "Cases": 160,
+      "Cases": 160.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 80.0,
@@ -68,45 +68,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "OR",
@@ -133,6 +96,9 @@
         "needs_inversion": false,
         "supporting_text": "Neither tubers nor pulses were associated with gastric cancer risk.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "a8a18c3b682bad96d14123311a7ea7391c68ad847be6b9949f8159c2bfc39fa5",
+        "estimate_bundle_digest": "c55ddcceecbb5a0add9cf78a1099ce2fe37c2d6f9aa2859206a39c89b00326f9",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -152,48 +118,7 @@
           "exposure": "Legumes",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "a8a18c3b682bad96d14123311a7ea7391c68ad847be6b9949f8159c2bfc39fa5",
-          "estimate_bundle_digest": "c55ddcceecbb5a0add9cf78a1099ce2fe37c2d6f9aa2859206a39c89b00326f9",
-          "numeric_fields": {
-            "total_n": 480.0,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "high vs low pulses intake",
-            "adjusted_model": "adjusted for total energy and total fruit consumption (per reported analyses)"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -217,15 +142,70 @@
       "adjusted_model": "adjusted for total energy and total fruit consumption (per reported analyses)",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Legumes",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "947f1f7630a662f44bdae906bc1ecc3dec1146191f67500b5c740d9412be67a8",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "f84bc88b9e50345ae37b66660e23b51f97f908c72a42dc36ee28cc33f61ca788"
     },
     {
       "Record ID": "combined:618ec99b55b9d3731f42",
@@ -255,7 +235,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1200,
-      "Cases": 240,
+      "Cases": 240.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 40.0,
@@ -292,41 +272,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -353,6 +300,9 @@
         "needs_inversion": false,
         "supporting_text": "raw vegetables, total fruits, legumes, and black tea were inversely associated with risk of gastric cancer; 240 cases and 960 controls; food groups categorized in tertiles",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "88acff3df2a611ba4c236d7e8e48c76f32d5ce15c02b892b5fde433f65634763",
+        "estimate_bundle_digest": "4844290087aca02f5a9cbfe308528f2efbe471055dddf4a138d7fb4be2890352",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -372,47 +322,7 @@
           "exposure": "Legumes",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "88acff3df2a611ba4c236d7e8e48c76f32d5ce15c02b892b5fde433f65634763",
-          "estimate_bundle_digest": "4844290087aca02f5a9cbfe308528f2efbe471055dddf4a138d7fb4be2890352",
-          "numeric_fields": {
-            "total_n": 1200.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "tertiles of intake",
-            "adjusted_model": "multiple unconditional logistic regression"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -436,15 +346,69 @@
       "adjusted_model": "multiple unconditional logistic regression",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Legumes",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "c38b9183fae4dcf47d4c819b2effea6178a518fe81d22ac538ccf30ab428299d",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "68ce10a9f983964bc64517aed7d6b5208083b6d809ce709aea89fba995a98e7a"
     },
     {
       "Record ID": "combined:d72640215464d7873ad7",
@@ -727,7 +691,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 306,
-      "Cases": 102,
+      "Cases": 102.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 80.0,
@@ -764,45 +728,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -829,6 +756,9 @@
         "needs_inversion": false,
         "supporting_text": "Intake of bread, dairy, fish, legumes and raw and cooked vegetables was not significantly related with gastric cancer risk.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "4128ec5f7d1820981069be3a1530e4104f1a0e7b2e322efb88eb7f3103f97bcb",
+        "estimate_bundle_digest": "21dea04c99b0977ff97ee57a8bc85b58647b37507ceb51ff71bcc67e989a2087",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -848,48 +778,7 @@
           "exposure": "Legumes",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "4128ec5f7d1820981069be3a1530e4104f1a0e7b2e322efb88eb7f3103f97bcb",
-          "estimate_bundle_digest": "21dea04c99b0977ff97ee57a8bc85b58647b37507ceb51ff71bcc67e989a2087",
-          "numeric_fields": {
-            "total_n": 306.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "tertiles of intake",
-            "adjusted_model": "multivariate logistic regression"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -913,15 +802,69 @@
       "adjusted_model": "multivariate logistic regression",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Legumes",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "9be82f6cd6eee4e49f5b8c9805a6d11dca9037990e4185103057d14f9c587cae",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "13bf28c999753eb6e024f4f6ae189cdb8ce8d7ffe8bf9c124322cd0698639281"
     },
     {
       "Record ID": "combined:dd1308f73c4058f3f9fc",
@@ -988,41 +931,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -1049,6 +959,9 @@
         "needs_inversion": false,
         "supporting_text": "positive association of stomach cancer with ... consumption of salted meat, cured meat, smoked food, fried food and fermented beans",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "b7d3b68b704f95fe99ccfc5ec45e9c79ec7171504e67f6a2d2501091f6a4bed9",
+        "estimate_bundle_digest": "45918841b8edc6c106c3011ff42c4318bab535f91d5df10c252312212eb2b647",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -1069,47 +982,7 @@
           "exposure": "Legumes",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "b7d3b68b704f95fe99ccfc5ec45e9c79ec7171504e67f6a2d2501091f6a4bed9",
-          "estimate_bundle_digest": "45918841b8edc6c106c3011ff42c4318bab535f91d5df10c252312212eb2b647",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -1133,19 +1006,68 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 10,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 11,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Legumes",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "9c88282e844aad006244ca1ddd38fc3142372d4d0519302bbb9ffaa345390f7a",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "9c88282e844aad006244ca1ddd38fc3142372d4d0519302bbb9ffaa345390f7a"
     },
     {
-      "Record ID": "combined:a82a71e185c68fe03c5f",
-      "Effect ID": "combined:a82a71e185c68fe03c5f",
+      "Record ID": "combined:64b70279cb7e6f4ff4d4",
+      "Effect ID": "combined:64b70279cb7e6f4ff4d4",
       "context_id": "28134423|Legumes|Stomach cancer",
       "PMID": "28134423",
       "PMCID": "",
@@ -1171,7 +1093,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 210,
-      "Cases": 70,
+      "Cases": 70.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 40.0,
@@ -1187,7 +1109,7 @@
         "q9": "Unclear",
         "q10": "Yes"
       },
-      "Design": "case_control",
+      "Design": "Hospital-based case-control study",
       "Timing": "Dietary information collected by direct interview; reference period not stated",
       "Continent": "Asia",
       "Population": null,
@@ -1195,7 +1117,7 @@
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "frequent consumption versus less frequent consumption",
+      "comparison_type": "Frequent versus less frequent legume consumption; exact categories and reference group not stated",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -1205,44 +1127,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "timing",
-          "value": "Dietary information collected by direct interview; reference period not stated"
-        },
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -1251,32 +1140,42 @@
         "p_value": null,
         "total_n": 210.0,
         "cases": 70.0,
-        "p_value_provenance": null,
-        "ci_provenance": null,
-        "comparison_type": "frequent consumption versus less frequent consumption",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "frequent legume consumers",
-        "reference_group": "Lower/smaller exposure",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup": null,
-        "stratum": null,
-        "design": "case_control",
+        "comparison_type": "Frequent versus less frequent legume consumption; exact categories and reference group not stated",
+        "design": "Hospital-based case-control study",
         "timing": "Dietary information collected by direct interview; reference period not stated",
         "continent": "Asia",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "Frequent consumption of ... legumes and olive oil were associated significantly with decreased risk of gastric cancer.",
-        "standard_error": null,
+        "supporting_text": "The study included 70 gastric cancer cases and 140 controls in Yemen, and frequent consumption of legumes was significantly associated with decreased gastric cancer risk.",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
+        "subgroup": null,
+        "stratum": null,
+        "comparison_direction_imputed": true,
+        "policy_derivations": [
+          {
+            "field": "comparison_direction",
+            "method": "default_higher_or_yes_versus_lower_or_no",
+            "policy_version": "manual-poolability-2026-09-05-v1"
+          }
+        ],
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "Higher/greater exposure",
+        "comparison_group_imputed": true,
+        "reference_group": "Lower/smaller exposure",
         "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "3b5c1f63411a48d2f9d4bef1ff69b2d5a241a0f4fe1a8e6b70691c37c7c231b9",
+        "estimate_bundle_digest": "3109cce5299b0cb78699d7a68207d080d1e86ebce3f91bb9710fe29acf582010",
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -1289,46 +1188,7 @@
           "exposure": "Legumes",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "047c47aecd147743a67a7b21883a9dbb931b24314f504decbe39f3adf4df908c",
-          "estimate_bundle_digest": "4f9d0400748cd3a2d688f7d1b0148727314159b33a9d8abb02ec2b40e51c4071",
-          "numeric_fields": {
-            "total_n": 210.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "frequent consumption versus less frequent consumption",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -1345,26 +1205,81 @@
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "frequent legume consumers",
+      "comparison_group": "Higher/greater exposure",
       "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Legumes",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "1844db23b496c1a07b40c25b179b7f557f81493c152d0c1032815132f61fcaf2",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "59c96abfe9c3ec30dbe50cf2a48f2ed3169149b2cea43c4203b897c682bbef6d"
     },
     {
-      "Record ID": "combined:48b31ac253fbdd22209f",
-      "Effect ID": "combined:48b31ac253fbdd22209f",
+      "Record ID": "combined:a6f87b973c05e5e5b116",
+      "Effect ID": "combined:a6f87b973c05e5e5b116",
       "context_id": "28542079|Legumes|Stomach cancer",
       "PMID": "28542079",
       "PMCID": "",
@@ -1390,31 +1305,31 @@
       "combined_direction_harmonization": null,
       "P Value": 3.8533961139863774e-07,
       "Sample Size": 446,
-      "Cases": 223,
+      "Cases": 223.0,
       "SE": 0.4019299265665208,
       "Quality Score": "Fair",
-      "Quality %": 50.0,
+      "Quality %": 30.0,
       "JBI": {
         "q1": "Unclear",
         "q2": "Unclear",
-        "q3": "Yes",
+        "q3": "Unclear",
         "q4": "Yes",
         "q5": "Yes",
         "q6": "Unclear",
         "q7": "Unclear",
-        "q8": "Yes",
+        "q8": "Unclear",
         "q9": "Unclear",
         "q10": "Yes"
       },
-      "Design": "case-control",
-      "Timing": "prediagnostic dietary recall via food frequency questionnaire",
+      "Design": "Case-control study",
+      "Timing": "Dietary intake assessed by interview in an incident case-control study; dietary reference period not stated",
       "Continent": "Europe",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "categorical intake contrast",
+      "comparison_type": "High legume consumption versus an unspecified reference consumption category",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -1424,34 +1339,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": 3.8533961139863774e-07,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": 3.8533961139863774e-07,
-        "combined_p_value_relation": "derived_exact",
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 0.13,
         "effect_type": "OR",
@@ -1460,55 +1352,50 @@
         "p_value": 3.8533961139863774e-07,
         "total_n": 446.0,
         "cases": 223.0,
-        "p_value_provenance": null,
-        "ci_provenance": {
-          "level": 95,
-          "two_sided": false,
-          "same_estimate": true,
-          "same_model": true,
-          "same_stratum": true,
-          "kind": "confidence_interval",
-          "supporting_text": "legumes (OR: 0.13; 95% CI: 0.06-0.29)",
-          "method": null
-        },
-        "comparison_type": "categorical intake contrast",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "high legume consumption",
-        "reference_group": "low legume consumption",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup": null,
-        "stratum": null,
-        "design": "case-control",
-        "timing": "prediagnostic dietary recall via food frequency questionnaire",
+        "comparison_type": "High legume consumption versus an unspecified reference consumption category",
+        "design": "Case-control study",
+        "timing": "Dietary intake assessed by interview in an incident case-control study; dietary reference period not stated",
         "continent": "Europe",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "A high consumption of vegetables (OR: 0.34; 95% CI: 0.14-0.85), legumes (OR: 0.13; 95% CI: 0.06-0.29), and fish (OR: 0.33; 95% CI: 0.15-0.68)",
-        "standard_error": null,
+        "supporting_text": "A total of 223 incident cases and 223 controls were interviewed; dietary intake was assessed through a validated food frequency questionnaire, and high consumption of legumes was associated with lower gastric cancer risk (OR 0.13, 95% CI 0.06-0.29).",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
+        "subgroup": null,
+        "stratum": null,
+        "comparison_direction_imputed": true,
+        "policy_derivations": [
+          {
+            "field": "comparison_direction",
+            "method": "default_higher_or_yes_versus_lower_or_no",
+            "policy_version": "manual-poolability-2026-09-05-v1"
+          },
+          {
+            "field": "ci_level",
+            "method": "unreported_confidence_level_assumed_95",
+            "policy_version": "manual-poolability-2026-09-05-v1"
+          }
+        ],
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "Higher/greater exposure",
+        "comparison_group_imputed": true,
+        "reference_group": "Lower/smaller exposure",
+        "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "ci_level": 95.0,
-        "p_value_relation": "derived_exact",
-        "p_value_method": "two-sided log-Wald p from CI (user assumption)",
-        "policy_derivations": [
-          {
-            "field": "p_value",
-            "method": "two_sided_log_wald_from_ci",
-            "policy_version": "manual-poolability-2026-09-05-v1",
-            "source": {
-              "effect_size": 0.13,
-              "lower": 0.06,
-              "upper": 0.29
-            }
-          }
-        ],
+        "ci_level_imputed": true,
+        "ci_level": 95,
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "1d5b109632e9c26d5c457484e03beaae2238ff22cc65fec1792aa5cd1120acf0",
+        "estimate_bundle_digest": "038d1b97e982fb224efc704c89dc46323b88c4877adb257e96e4ac1c06a44149",
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -1521,40 +1408,7 @@
           "exposure": "Legumes",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": 3.8533961139863774e-07,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": 3.8533961139863774e-07,
-          "combined_p_value_relation": "derived_exact",
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "4c8a60e0572ad18061648187e29af0a82e122bcb804d3691f4eefd48b19c08f0",
-          "estimate_bundle_digest": "3310dffef55587f14d9eab8d2b54ee71d8564b4b2d51e2d4cfd101c12ce5453d",
-          "numeric_fields": {
-            "total_n": 446.0,
-            "effect_type": "OR",
-            "effect_size": 0.13,
-            "ci_lower": 0.06,
-            "ci_upper": 0.29,
-            "p_value": 3.8533961139863774e-07,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "categorical intake contrast",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -1571,22 +1425,88 @@
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "high legume consumption",
-      "reference_group": "low legume consumption",
+      "comparison_group": "Higher/greater exposure",
+      "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 18,
+            "extraction_fields": [
+              [
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 18,
+            "extraction_fields": [
+              [
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Legumes",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "c041709acc377e4fda8a1b2310de4e2deb9aea6e27eaf2f41b0a44e9eda1ea61",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "7ae569044cc37709e8e597428d80e8b64f2fa8109173118461612c2550642a7d"
     },
     {
       "Record ID": "combined:462df2049a337811bee9",
@@ -1888,7 +1808,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": null,
-      "Cases": 110,
+      "Cases": 110.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 40.0,
@@ -1925,41 +1845,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -1986,6 +1873,9 @@
         "needs_inversion": false,
         "supporting_text": "Cases reported ... independently, significantly more frequent consumption of pasta, beans and nuts.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "e51e9b6c25cd92d83d8296e3075edf57f3b1d1a25a3603f5ea6b5cd3037084c0",
+        "estimate_bundle_digest": "22089c2b00277445549c2322280ff1259b886e2ecab98ba4783cccfb36ed4c32",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -2005,47 +1895,7 @@
           "exposure": "Legumes",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "e51e9b6c25cd92d83d8296e3075edf57f3b1d1a25a3603f5ea6b5cd3037084c0",
-          "estimate_bundle_digest": "22089c2b00277445549c2322280ff1259b886e2ecab98ba4783cccfb36ed4c32",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "frequency of consumption categories",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -2069,19 +1919,70 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 11,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Legumes",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "e1446e9476618b19ed8b580c3c2b3f30adc2c99e8994e0f523c9f752d14e647f",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "8056b6c358a04739d6f5fb5966293d149e97ebfebd99bfa028518a03929d0f4b"
     },
     {
-      "Record ID": "combined:511a636ba66821d2bc74",
-      "Effect ID": "combined:511a636ba66821d2bc74",
+      "Record ID": "combined:9ebe08e8d15768a5a15c",
+      "Effect ID": "combined:9ebe08e8d15768a5a15c",
       "context_id": "9801014|Legumes|Stomach cancer",
       "PMID": "9801014",
       "PMCID": "",
@@ -2107,32 +2008,32 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 120852,
-      "Cases": 282,
+      "Cases": 282.0,
       "SE": null,
-      "Quality Score": "Good",
-      "Quality %": 81.8,
+      "Quality Score": "Fair",
+      "Quality %": 45.5,
       "JBI": {
         "q1": "Yes",
         "q2": "Yes",
-        "q3": "Yes",
-        "q4": "Yes",
+        "q3": "Unclear",
+        "q4": "Unclear",
         "q5": "Yes",
-        "q6": "Yes",
-        "q7": "Yes",
+        "q6": "Unclear",
+        "q7": "Unclear",
         "q8": "Yes",
         "q9": "Unclear",
         "q10": "Unclear",
         "q11": "Yes"
       },
-      "Design": "prospective cohort",
-      "Timing": "prediagnostic dietary assessment at baseline, 6.3 years follow-up",
+      "Design": "prospective cohort study",
+      "Timing": "prediagnostic baseline dietary assessment with 6.3 years of follow-up",
       "Continent": "Europe",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "quantiles of intake",
+      "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -2142,52 +2043,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "effect_type",
-          "value": "RR"
-        },
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "RR",
@@ -2196,31 +2056,43 @@
         "p_value": null,
         "total_n": 120852.0,
         "cases": 282.0,
-        "p_value_provenance": null,
-        "ci_provenance": null,
-        "comparison_type": "quantiles of intake",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "higher pulse (legume) consumption",
-        "reference_group": "lowest pulse (legume) consumption",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": "multivariate model (age, sex and other covariates)",
-        "subgroup": null,
-        "stratum": null,
-        "design": "prospective cohort",
-        "timing": "prediagnostic dietary assessment at baseline, 6.3 years follow-up",
+        "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
+        "design": "prospective cohort study",
+        "timing": "prediagnostic baseline dietary assessment with 6.3 years of follow-up",
         "continent": "Europe",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "inverse associations for total vegetables, pulses, raw leafy vegetables, total fruit, citrus fruit, and apples and pears that were observed in crude analyses became weaker or disappeared in multivariate analyses; analyses based on 282 incident stomach cancer cases among 120,852 men and women",
-        "standard_error": null,
+        "supporting_text": "Among 120,852 Dutch men and women, 282 incident stomach cancer cases occurred after 6.3 years; inverse associations for pulses observed in crude analyses became weaker or disappeared in multivariate analyses.",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
+        "subgroup": null,
+        "stratum": null,
+        "comparison_direction_imputed": true,
+        "policy_derivations": [
+          {
+            "field": "comparison_direction",
+            "method": "default_higher_or_yes_versus_lower_or_no",
+            "policy_version": "manual-poolability-2026-09-05-v1"
+          }
+        ],
+        "comparison_direction": "higher_vs_lower",
+        "comparison_type_imputed": true,
+        "comparison_group": "Higher/greater exposure",
+        "comparison_group_imputed": true,
+        "reference_group": "Lower/smaller exposure",
+        "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "11ce6190cd51ca85b4b6a654aa8a133a88cb5e0bbb04d372210ba0b255613d3f",
+        "estimate_bundle_digest": "b6cd8f7fd9f47293fef79cd8db8b95d0a98424da4533404d4ca702514a62da6f",
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -2233,48 +2105,7 @@
           "exposure": "Legumes",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "5331629e0fd45af78114c5155ff6f7cdaebd1a9d2498a9b3207e6fb69d56dd9d",
-          "estimate_bundle_digest": "d60ad860023d2cc0016b2253793452e176622342194938c3c988536bef13f5a3",
-          "numeric_fields": {
-            "total_n": 120852.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "quantiles of intake",
-            "adjusted_model": "multivariate model (age, sex and other covariates)"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -2291,22 +2122,80 @@
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "higher pulse (legume) consumption",
-      "reference_group": "lowest pulse (legume) consumption",
+      "comparison_group": "Higher/greater exposure",
+      "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
-      "adjusted_model": "multivariate model (age, sex and other covariates)",
+      "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Legumes",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "43ccc56f161408451c9266c89bd025bf8ee8bcad31308eac84022b6e7db322f6",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "dab57420dd502863658b6dcbfd105d8216609a4ae363beffdbaa07b6bbb59a2e"
     }
   ],
   "exposure": "Legumes",
@@ -2322,5 +2211,6 @@
   "combined_reconciliation": {
     "source": "outputs/track_comparison_2026-09-07/discrepancies.json",
     "original_screening_tracks_unchanged": true
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

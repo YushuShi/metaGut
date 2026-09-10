@@ -74,6 +74,15 @@ def select_pending_pair(chatgpt_record, claude_gemini_record, chatgpt_estimate,
         result.update(reason='Existing human decision remains authoritative.', higher_jbi=None,
                       higher_jbi_grade=None, protect_adjudicated_quantities=True)
         return result
+    resolution = policy.nonpoolable_status_resolution(chatgpt_record, claude_gemini_record)
+    if resolution:
+        selected = resolution['retained_track']
+        result.update(pending=False, selected_track=selected,
+                      extraction=_normalized(chatgpt_estimate if selected == 'chatgpt' else claude_gemini_estimate),
+                      higher_jbi=None, higher_jbi_grade=None, selection_poolable_candidate=False,
+                      nonpoolable_status_resolution=copy.deepcopy(resolution),
+                      reason=('Both pipelines classify this study as eligible, not poolable. Retain the more informative single-pipeline record for display only.' if resolution.get('resolution_kind') == 'both_eligible_not_poolable' else 'The screening-status pair resolves to eligible, not poolable; no manual comparison is required.'))
+        return result
     applied_partial = any((entry.get('application') or {}).get('applied') for entry in entries)
     source_records = [chatgpt_record, claude_gemini_record]
     normalized = [_normalized(chatgpt_estimate), _normalized(claude_gemini_estimate)]

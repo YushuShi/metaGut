@@ -36,7 +36,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 75089,
-      "Cases": 534,
+      "Cases": 534.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 81.8,
@@ -74,45 +74,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -139,6 +102,9 @@
         "needs_inversion": false,
         "supporting_text": "The aim of this study was to compare the impact of fermented and unfermented soy intake, based on the following soy-derived products: tofu, soymilk, natto, and miso, on the risk of liver cancer among Japanese adults.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "0554385926ea120ddad8fc789f5f1f0998bad4a61a41d9257f46dbde5a81397c",
+        "estimate_bundle_digest": "617f57056a88b3939cc73613d3f66c36dc1acf0880611dab5b401dad599b8f9a",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -158,48 +124,7 @@
           "exposure": "Natto",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "0554385926ea120ddad8fc789f5f1f0998bad4a61a41d9257f46dbde5a81397c",
-          "estimate_bundle_digest": "617f57056a88b3939cc73613d3f66c36dc1acf0880611dab5b401dad599b8f9a",
-          "numeric_fields": {
-            "total_n": 75089.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "quantile",
-            "adjusted_model": "multivariate-adjusted Cox proportional hazards"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -223,15 +148,70 @@
       "adjusted_model": "multivariate-adjusted Cox proportional hazards",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Natto",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "8b12a5b9460480748ab4f492ec20bd4a42fdef2cb901e4f164fe0fbd101eadb7",
-      "subexposure_pooling_selected": false,
-      "direction_imputed": true,
-      "comparison_direction_imputed": true
+      "subexposure_projection_id": "4cd9ebc61ecea157953ef0a3e28f5211dab5ab0e73b085fc12611cd4a5e6d78a"
     }
   ],
   "canonical_track": "combined",
@@ -245,5 +225,6 @@
     "mode": "no",
     "table_rows": 1,
     "pooling_rows": 0
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

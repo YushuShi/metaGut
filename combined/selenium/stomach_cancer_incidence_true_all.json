@@ -80,7 +80,7 @@
       "combined_direction_harmonization": null,
       "P Value": 1.2653279464961727e-05,
       "Sample Size": null,
-      "Cases": 402,
+      "Cases": 402.0,
       "SE": 0.17293167470835832,
       "Quality Score": "Good",
       "Quality %": 81.8,
@@ -118,31 +118,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": 1.2653279464961727e-05,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": 1.2653279464961727e-05,
-        "combined_p_value_relation": "derived_exact",
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 0.47,
         "effect_type": "RR",
@@ -178,6 +155,9 @@
         "needs_inversion": false,
         "supporting_text": "highly significant inverse associations ... gastric cardia (P for trend <10(-6)) cancers ... 0.47 (95% CI = 0.33-0.65) for gastric cardia cancer; no evidence for a gradient ... gastric non-cardia cancer ... RR of 1.07 (95% CI = 0.55-2.08).",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "634d9b92d0c8a082c9d86adea7ffee4de76c5f29b467f7573dcd701e3004ca1a",
+        "estimate_bundle_digest": "0eed4450cc081efc7597e7308518b4bac44313923475e15bfb8a13073a084049",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -199,40 +179,7 @@
               "upper": 0.65
             }
           }
-        ],
-        "comparison_direction_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": 1.2653279464961727e-05,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": 1.2653279464961727e-05,
-          "combined_p_value_relation": "derived_exact",
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "634d9b92d0c8a082c9d86adea7ffee4de76c5f29b467f7573dcd701e3004ca1a",
-          "estimate_bundle_digest": "0eed4450cc081efc7597e7308518b4bac44313923475e15bfb8a13073a084049",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": "RR",
-            "effect_size": 0.47,
-            "ci_lower": 0.33,
-            "ci_upper": 0.65,
-            "p_value": 1.2653279464961727e-05,
-            "gender": null,
-            "stratum": "gastric cardia",
-            "subgroup": "gastric cardia cancer (non-cardia RR 1.07, 95% CI 0.55-2.08; 87 cases)",
-            "comparison_type": "quartile",
-            "adjusted_model": "Cox proportional hazards models within stratified case-cohort design (strata: sex and three age categories)"
-          }
-        },
-        "combined_derived_estimate": true
+        ]
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -243,15 +190,79 @@
       "adjusted_model": "Cox proportional hazards models within stratified case-cohort design (strata: sex and three age categories)",
       "subgroup": "gastric cardia cancer (non-cardia RR 1.07, 95% CI 0.55-2.08; 87 cases)",
       "stratum": "gastric cardia",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 17,
+            "extraction_fields": [
+              [
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 19,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "stratum",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Selenium",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "a26d9b8fa899dffce23a35e5c22b26567ba24d8a98654d644c4b6fbf8403e8fe",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "d88aa18cd2024c05d33f953fded8502c6b8dda2727e40671c0e9907d28b30faa"
     },
     {
       "Record ID": "combined:3ad6a651422430924a71",
@@ -384,7 +395,25 @@
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "880d810b29be020fe740fe1202fc95c4b342a87abf494b52f6c9d589d320e2ca",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": false,
+        "manual_review_pending": null
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      },
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required."
     },
     {
       "Record ID": "combined:ee6f218de20f2d4c5a9e",
@@ -2165,7 +2194,25 @@
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "e1824f8f88183093e061f53539a3fb65022230500416cf99f1f38e155497a7da",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": false,
+        "manual_review_pending": null
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      },
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required."
     },
     {
       "Record ID": "combined:398399ab4e772e2c6a83",
@@ -2195,7 +2242,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 486,
-      "Cases": 173,
+      "Cases": 173.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 80.0,
@@ -2232,41 +2279,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "OR",
@@ -2293,53 +2307,16 @@
         "needs_inversion": false,
         "supporting_text": "GC was inversely associated with the consumption of vitamin A, beta-carotene, vitamins D, E, K, B2, B3, B6, B12, and C, folate, chromium, iodine, and selenium.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "98f1c87737f4753ef856c43ad7794a6168921977ed99286ebef8d374ff198b9a",
+        "estimate_bundle_digest": "94b45472e49717fef02f427a95b4263d946407f31375f694447307064cca74f2",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "98f1c87737f4753ef856c43ad7794a6168921977ed99286ebef8d374ff198b9a",
-          "estimate_bundle_digest": "94b45472e49717fef02f427a95b4263d946407f31375f694447307064cca74f2",
-          "numeric_fields": {
-            "total_n": 486.0,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "tertiles of dietary intake",
-            "adjusted_model": "multinomial logistic regression (ORs with 95% CIs)"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -2350,15 +2327,70 @@
       "adjusted_model": "multinomial logistic regression (ORs with 95% CIs)",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Selenium",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "33a97cad0e977230de4d7153c2e1b9ba09c4bb47cc755aa84a83377c7b6a201b",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "5308430eff4db65ba9c99c1cdff2df8cd2402579d2efaeadd6f7ad9f337f719d"
     },
     {
       "Record ID": "combined:9db32d5ff689b90e9df3",
@@ -2710,11 +2742,29 @@
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "274d9b5dac26c9269acbaa0026439022f2a01c59a84adb78150c771a9e971b70",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": false,
+        "manual_review_pending": null
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      },
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required."
     },
     {
-      "Record ID": "combined:bb7abc71c3b5cfde22a9",
-      "Effect ID": "combined:bb7abc71c3b5cfde22a9",
+      "Record ID": "combined:56ddbbf3e6f6208933e4",
+      "Effect ID": "combined:56ddbbf3e6f6208933e4",
       "context_id": "8000296|Selenium|Stomach cancer",
       "PMID": "8000296",
       "PMCID": "",
@@ -2740,31 +2790,31 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": null,
-      "Cases": 208,
+      "Cases": 208.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 70.0,
       "JBI": {
         "q1": "Yes",
         "q2": "Yes",
-        "q3": "Yes",
-        "q4": "Yes",
+        "q3": "Unclear",
+        "q4": "Unclear",
         "q5": "Yes",
-        "q6": "Unclear",
+        "q6": "Yes",
         "q7": "Yes",
         "q8": "Unclear",
-        "q9": "Unclear",
+        "q9": "Yes",
         "q10": "Yes"
       },
-      "Design": "nested case-control",
-      "Timing": "prediagnostic serum collected 1970-1972",
+      "Design": "Matched case-control study using prospectively collected serum samples",
+      "Timing": "Serum collected in 1970-1972 before stomach cancer developed in 1973-1983",
       "Continent": "Asia",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "quartiles of serum selenium",
+      "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
       "exposure_measurement_type": "human_biospecimen",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -2774,60 +2824,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_category",
-          "value": "Lower/smaller exposure"
-        },
-        {
-          "field": "reference_category_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_imputation_method",
-          "value": "default_higher_or_yes_versus_lower_or_no"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 1.0,
         "effect_type": "OR",
@@ -2836,28 +2837,22 @@
         "p_value": null,
         "total_n": null,
         "cases": 208.0,
-        "p_value_provenance": null,
-        "ci_provenance": null,
-        "comparison_type": "quartiles of serum selenium",
-        "comparison_direction": "lower_vs_higher",
-        "comparison_group": "lowest quartile of serum selenium",
-        "reference_group": "higher quartiles",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup": null,
-        "stratum": null,
-        "design": "nested case-control",
-        "timing": "prediagnostic serum collected 1970-1972",
+        "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
+        "design": "Matched case-control study using prospectively collected serum samples",
+        "timing": "Serum collected in 1970-1972 before stomach cancer developed in 1973-1983",
         "continent": "Asia",
         "exposure_measurement_type": "human_biospecimen",
         "needs_inversion": false,
-        "supporting_text": "Little or no excess risk of stomach cancer was observed among those with lowest levels of selenium (OR = 1.0) or zinc (OR = 1.2).",
-        "standard_error": null,
+        "supporting_text": "Serum samples were collected in Hiroshima and Nagasaki, Japan, from 1970 to 1972 for 208 persons who in 1973-1983 developed stomach cancer and for matched controls; little or no excess risk was observed among those with lowest selenium levels (OR = 1.0).",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
+        "subgroup": null,
+        "stratum": null,
         "comparison_direction_imputed": true,
         "policy_derivations": [
           {
@@ -2866,61 +2861,96 @@
             "policy_version": "manual-poolability-2026-09-05-v1"
           }
         ],
+        "comparison_direction": "higher_vs_lower",
         "comparison_type_imputed": true,
+        "comparison_group": "Higher/greater exposure",
         "comparison_group_imputed": true,
+        "reference_group": "Lower/smaller exposure",
         "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "db45fd7592fd0c7e1f805b6ca304458eef370acb03473b7d8c94d214a0775510",
-          "estimate_bundle_digest": "961df988e1557c83f76ccbfa89ca86ee31669edbaa1779d84fd8075037675b45",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": "OR",
-            "effect_size": 1.0,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "quartiles of serum selenium",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "9d08c01b2668a22149c08733f434ed6dbc06b89e4529adef0411f9daab9ef62c",
+        "estimate_bundle_digest": "b89b5887bbcf7d7792dc46dc0286a37276108fea11efde917bd8e6120738ae2d"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "comparison_direction": "lower_vs_higher",
-      "comparison_group": "lowest quartile of serum selenium",
-      "reference_group": "higher quartiles",
+      "comparison_direction": "higher_vs_lower",
+      "comparison_group": "Higher/greater exposure",
+      "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Selenium",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "534034ad9ef0d7e0499ef8f26ea3fb45de0e91cccb3bcfbe13c6221675497e36",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "61c006bce9baae86662fac627ce74d4832bae44b94b9d6619c98b62b8703c58d"
     },
     {
       "Record ID": "combined:e6a2c6bdfeb63935660b",
@@ -2928,7 +2958,7 @@
       "context_id": "8423627|Selenium|Stomach cancer",
       "PMID": "8423627",
       "PMCID": "",
-      "Study": "van den Brandt PA et al. (1993) [PMID: 8423627] — estimate 1 · ChatGPT review candidate",
+      "Study": "van den Brandt PA et al. (1993) [PMID: 8423627] — estimate 1",
       "Reference": "A prospective cohort study on toenail selenium levels and risk of gastrointestinal cancer.",
       "Title": "A prospective cohort study on toenail selenium levels and risk of gastrointestinal cancer.",
       "Authors": "van den Brandt PA, Goldbohm RA, van 't Veer P, Bode P, Dorant E, Hermus RJ, Sturmans F",
@@ -2986,12 +3016,8 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
-      "key_differences": [
-        "total_n",
-        "effect_size",
-        "ci"
-      ],
+      "requires_key_review": false,
+      "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
@@ -3059,145 +3085,79 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 17,
+            "extraction_fields": [
+              [
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 17,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
-      "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": 466,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Selenium",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "7dfda09fd3dd8eadf09ca74059b0dcd933ca9a34fd76f58a6f506e83bf0a60bb",
-      "subexposure_pooling_selected": false
-    },
-    {
-      "Record ID": "combined:2c1af3b09eae539f92fe",
-      "Effect ID": "combined:2c1af3b09eae539f92fe",
-      "context_id": "8423627|Selenium|Stomach cancer",
-      "PMID": "8423627",
-      "PMCID": "",
-      "Study": "van den Brandt PA et al. (1993) [PMID: 8423627] — estimate 1 · Claude+Gemini review candidate",
-      "Reference": "A prospective cohort study on toenail selenium levels and risk of gastrointestinal cancer.",
-      "Title": "A prospective cohort study on toenail selenium levels and risk of gastrointestinal cancer.",
-      "Authors": "van den Brandt PA, Goldbohm RA, van 't Veer P, Bode P, Dorant E, Hermus RJ, Sturmans F",
-      "Journal": "Journal of the National Cancer Institute",
-      "Year": "1993",
-      "Link": "https://pubmed.ncbi.nlm.nih.gov/8423627/",
-      "Direct Exposure": "Selenium",
-      "direct_exposure": "Selenium",
-      "Displayed Exposure": "Selenium",
-      "Effect Type": "RR",
-      "Effect Size": 0.64,
-      "Lower CI": null,
-      "Upper CI": null,
-      "Original Effect Size": 0.64,
-      "Original Lower CI": null,
-      "Original Upper CI": null,
-      "Original Effect Type": "RR",
-      "effect_inverted": false,
-      "combined_direction_harmonization": null,
-      "P Value": null,
-      "Sample Size": 3500,
-      "Cases": 104,
-      "SE": null,
-      "Quality Score": "Good",
-      "Quality %": 81.8,
-      "JBI": {
-        "q1": "Yes",
-        "q2": "Yes",
-        "q3": "Yes",
-        "q4": "Yes",
-        "q5": "Yes",
-        "q6": "Yes",
-        "q7": "Yes",
-        "q8": "Yes",
-        "q9": "Unclear",
-        "q10": "Unclear",
-        "q11": "Yes"
-      },
-      "Design": "prospective cohort (case-cohort analysis)",
-      "Timing": "prediagnostic",
-      "Continent": "Europe",
-      "Population": null,
-      "Gender": null,
-      "Ethnicity": null,
-      "Smoking Status": null,
-      "Stage": null,
-      "comparison_type": "quintiles of toenail selenium",
-      "exposure_measurement_type": "human_biospecimen",
-      "exposure_subtype": null,
-      "extraction_evidence": {},
-      "extraction_supporting_text": {},
-      "exposure_measurement_supporting_text": null,
-      "policy_poolable": false,
-      "Primary Estimate": false,
-      "combined_source_estimate_index": 0,
-      "canonical_track": "combined",
-      "combined_source": "claude_gemini",
-      "requires_key_review": true,
-      "key_differences": [
-        "total_n",
-        "effect_size",
-        "ci"
-      ],
-      "combined_nonkey_fills": [],
-      "combined_p_value_resolution": null,
-      "combined_source_extraction": {
-        "effect_size": 0.64,
-        "effect_type": "RR",
-        "ci_lower": null,
-        "ci_upper": null,
-        "p_value": null,
-        "total_n": 3500.0,
-        "cases": 104.0,
-        "p_value_provenance": null,
-        "ci_provenance": null,
-        "comparison_type": "quintiles of toenail selenium",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "highest quintile of toenail selenium",
-        "reference_group": "lowest quintile of toenail selenium",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": "multivariate case-cohort analysis",
-        "subgroup": "overall (men and women); men-only RR 0.40 (95% CI 0.17-0.96)",
-        "stratum": null,
-        "design": "prospective cohort (case-cohort analysis)",
-        "timing": "prediagnostic",
-        "continent": "Europe",
-        "exposure_measurement_type": "human_biospecimen",
-        "needs_inversion": false,
-        "supporting_text": "In a multivariate analysis, the relative rates (RRs) of stomach cancer for subjects in increasing quintiles of toenail selenium level were 1.00, 0.44, 0.59, 0.84, and 0.64 (trend, P = .491)... For men, the RR for those in the highest compared with the lowest quintile of toenail selenium was 0.40 (95% confidence interval = 0.17-0.96).",
-        "standard_error": null,
-        "inversion_applied": false,
-        "estimate_identity_digest": "94239b3c4a1565cb395d87e6577dd5f27b8c977b8ce7aced0ee22e4d7103799d",
-        "estimate_bundle_digest": "8cc3a92091acb0e6c95a6c10d0cb29f08c6cfd4c61c22d552a3305d167caac20",
-        "poolability_policy_version": "manual-poolability-2026-09-05-v1",
-        "exposure_unit": null,
-        "exposure_scale": null,
-        "subgroup_or_stratum": null,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
-      },
-      "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "comparison_direction": "higher_vs_lower",
-      "comparison_group": "highest quintile of toenail selenium",
-      "reference_group": "lowest quintile of toenail selenium",
-      "unit": null,
-      "scale": null,
-      "adjusted_model": "multivariate case-cohort analysis",
-      "subgroup": "overall (men and women); men-only RR 0.40 (95% CI 0.17-0.96)",
-      "stratum": null,
-      "inherited_exposure_memberships": [],
-      "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
-      "Estimated Cases": null,
-      "subexposure_source": "Selenium",
-      "subexposure_inherited": false,
-      "include_subexposures": "no",
-      "subexposure_projection_id": "3e6caf74bcf4925d5c49b6b1fd0374363235d8709dba78a9ceafe12447e08f23",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "7dfda09fd3dd8eadf09ca74059b0dcd933ca9a34fd76f58a6f506e83bf0a60bb"
     }
   ],
   "exposure": "Selenium",
@@ -3209,9 +3169,11 @@
   "plot_url": null,
   "funnel_plot_url": null,
   "baujat_plot_url": null,
-  "requires_key_review": true,
+  "requires_key_review": false,
   "combined_reconciliation": {
     "source": "outputs/track_comparison_2026-09-07/discrepancies.json",
     "original_screening_tracks_unchanged": true
-  }
+  },
+  "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

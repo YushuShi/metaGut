@@ -85,6 +85,17 @@ def apply_context(prior, tracks, entries):
             {'id': row['id'], 'context_id': cid, 'pending': True,
              'changed': False, 'reason': 'Existing human decision remains authoritative.'}
             for row in entries]
+    if policy.nonpoolable_status_resolution(a, b):
+        resolved, candidates, _ = reconcile.reconcile_context(a, b)
+        independent_ids = reconcile.preserve_independent_review(resolved,candidates,entries)
+        existing_resolution = prior.get('nonpoolable_status_resolution') or {}
+        resolution = resolved['nonpoolable_status_resolution']
+        unchanged_retention = (resolution.get('resolution_kind') == 'both_eligible_not_poolable' and existing_resolution == resolution)
+        previous = prior.get('prior_automated_adjudication') if unchanged_retention else prior
+        if previous is not None:resolved['prior_automated_adjudication'] = copy.deepcopy(previous)
+        return resolved, candidates, [{'id': entry['id'], 'context_id': cid, 'pending': entry['id'] in independent_ids,
+            'changed': True, 'reason': ('Independent scientific/manual adjudication remains pending.' if entry['id'] in independent_ids else resolved['poolability_reason']),
+            'display_candidates': len(candidates), 'pooling_candidates': 0} for entry in entries]
     pairs = policy.compare_context(a, b)['pairs']
     grouped = defaultdict(list)
     for entry in entries:

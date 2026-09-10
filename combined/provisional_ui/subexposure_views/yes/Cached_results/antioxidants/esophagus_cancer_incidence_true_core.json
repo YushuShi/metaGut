@@ -83,7 +83,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "claude_gemini",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -166,7 +166,7 @@
       "subgroup": "antioxidant nutrients",
       "stratum": "all upper aerodigestive tract cancers combined (oral cavity, pharynx, larynx, esophagus)",
       "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -267,17 +267,33 @@
         "overrides_pending_astra_partial": false
       },
       "manual_poolable": false,
-      "display_only_reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "Estimated Cases": null,
       "subexposure_source": "Antioxidants",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
       "subexposure_projection_id": "e9cb28a7eae99cde751470159f0d7cd8149298c84705f07cca2a413c9a857ec3",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
-      "Record ID": "combined:80b8da03e66d1c071a78",
-      "Effect ID": "combined:80b8da03e66d1c071a78",
+      "Record ID": "combined:873c0c286ebede93e834",
+      "Effect ID": "combined:873c0c286ebede93e834",
       "context_id": "10925371|Antioxidants|Esophagus cancer",
       "PMID": "10925371",
       "PMCID": "",
@@ -302,8 +318,8 @@
       "effect_inverted": false,
       "combined_direction_harmonization": null,
       "P Value": null,
-      "Sample Size": 1165,
-      "Cases": 350,
+      "Sample Size": 1423,
+      "Cases": 350.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 60.0,
@@ -319,15 +335,15 @@
         "q9": "Unclear",
         "q10": "Yes"
       },
-      "Design": "Nationwide population-based case-control study",
-      "Timing": "Prediagnostic dietary intake assessed in a case-control study",
+      "Design": "case_control",
+      "Timing": "prediagnostic dietary recall",
       "Continent": "Europe",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "High parallel intake of vitamin C, beta-carotene, and alpha-tocopherol versus low parallel intake",
+      "comparison_type": "high vs low parallel antioxidant intake",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -337,19 +353,10 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "chatgpt",
-      "requires_key_review": true,
+      "combined_source": "claude_gemini",
+      "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "adjusted_model",
-          "value": "multivariate"
-        },
-        {
-          "field": "subgroup",
-          "value": "esophageal cancer (both histologic types)"
-        }
-      ],
+      "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
@@ -357,117 +364,115 @@
         "ci_lower": null,
         "ci_upper": null,
         "p_value": null,
-        "total_n": 1165.0,
+        "total_n": 1423.0,
         "cases": 350.0,
-        "comparison_type": "High parallel intake of vitamin C, beta-carotene, and alpha-tocopherol versus low parallel intake",
-        "design": "Nationwide population-based case-control study",
-        "timing": "Prediagnostic dietary intake assessed in a case-control study",
-        "continent": "Europe",
-        "exposure_measurement_type": "dietary_intake",
-        "needs_inversion": false,
-        "supporting_text": "The study included 185 esophageal adenocarcinoma cases, 165 esophageal squamous-cell carcinoma cases, and 815 controls; high parallel antioxidant intake was associated with a 40-50% decreased risk, without an exact estimate or confidence interval.",
-        "poolability_policy_version": "manual-poolability-2026-09-05-v1",
-        "exposure_unit": null,
-        "exposure_scale": null,
+        "p_value_provenance": null,
+        "ci_provenance": null,
+        "comparison_type": "high vs low parallel antioxidant intake",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "high parallel antioxidant intake",
+        "reference_group": "low parallel antioxidant intake",
         "unit": null,
         "scale": null,
         "adjusted_model": "multivariate",
-        "subgroup_or_stratum": null,
         "subgroup": "esophageal cancer (both histologic types)",
         "stratum": null,
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "Higher/greater exposure",
-        "comparison_group_imputed": true,
-        "reference_group": "Lower/smaller exposure",
-        "reference_group_imputed": true,
+        "design": "case_control",
+        "timing": "prediagnostic dietary recall",
+        "continent": "Europe",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "supporting_text": "Subjects with a high parallel intake of vitamin C, beta-carotene, and alpha-tocopherol showed a 40-50% decreased risk of both histological types of esophageal cancer.",
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "7715cae7f110ff251754537ca4f7d5c255cd2aa01ac6b4b13c8ae7fcc93f933b",
+        "estimate_bundle_digest": "de96a32f943884ff8b0641356df7e56f87572d4f9678e4e57af450c99c1f9fd0",
+        "poolability_policy_version": "manual-poolability-2026-09-05-v1",
+        "exposure_unit": null,
+        "exposure_scale": null,
+        "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "standard_error": null,
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "94aa2ac6a3bbc906fae8f0280d07c02ec2e1e4f1a41b13a9cba96a0e05ec5ae5",
-          "estimate_bundle_digest": "5a3ba2056e4338374cc0c5886bf70945cd6c99929a6e3754ac09b4df3f98170b",
-          "numeric_fields": {
-            "total_n": 1165.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "High parallel intake of vitamin C, beta-carotene, and alpha-tocopherol versus low parallel intake",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "Higher/greater exposure",
-      "reference_group": "Lower/smaller exposure",
+      "comparison_group": "high parallel antioxidant intake",
+      "reference_group": "low parallel antioxidant intake",
       "unit": null,
       "scale": null,
       "adjusted_model": "multivariate",
       "subgroup": "esophageal cancer (both histologic types)",
       "stratum": null,
-      "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
-      "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": null,
-        "extraction": null,
-        "higher_jbi": {
-          "checklist_type": "case_control",
-          "answers": {
-            "q1": "Yes",
-            "q2": "Unclear",
-            "q3": "Yes",
-            "q4": "Unclear",
-            "q5": "Unclear",
-            "q6": "Yes",
-            "q7": "Yes",
-            "q8": "Yes",
-            "q9": "Unclear",
-            "q10": "Yes"
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
           },
-          "score_percent": 60.0,
-          "grade": "Moderate"
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
         },
-        "higher_jbi_grade": "Moderate",
-        "review_ids": [
-          "metaGut-0074"
-        ],
-        "source_fingerprint": "24f23e943f95f844193b974723437807fcfd94a56019c60b6f1024e099b84adf",
-        "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": false,
-        "reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates."
+        "equal_information": false
       },
-      "manual_poolable": false,
-      "display_only_reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates.",
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "inherited_exposure_memberships": [],
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Antioxidants",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "4de24d818708d77cc34ab43dd1850f4f7917312e755e43a90be33efaf735ecea",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "0411aa3376f37fd86d2872a48076a3401454aa99f6340b137692fb3b6acf4da6"
     },
     {
-      "Record ID": "combined:1beed0934394eb4527e8",
-      "Effect ID": "combined:1beed0934394eb4527e8",
+      "Record ID": "combined:2f32733029304b7ea422",
+      "Effect ID": "combined:2f32733029304b7ea422",
       "context_id": "11341040|Antioxidants|Esophagus cancer",
       "PMID": "11341040",
       "PMCID": "",
@@ -493,7 +498,7 @@
       "combined_direction_harmonization": null,
       "P Value": 1.7874922707535308e-06,
       "Sample Size": 555,
-      "Cases": 111,
+      "Cases": 111.0,
       "SE": 0.3837002640457286,
       "Quality Score": "Fair",
       "Quality %": 50.0,
@@ -510,7 +515,7 @@
         "q10": "Yes"
       },
       "Design": "Case-control study",
-      "Timing": "prediagnostic usual diet reported retrospectively",
+      "Timing": null,
       "Continent": "South America",
       "Population": null,
       "Gender": null,
@@ -530,16 +535,7 @@
       "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "adjusted_model",
-          "value": "adjusted, some models further adjusted for total vegetables and fruits"
-        },
-        {
-          "field": "timing",
-          "value": "prediagnostic usual diet reported retrospectively"
-        }
-      ],
+      "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 0.16,
@@ -551,7 +547,7 @@
         "cases": 111.0,
         "comparison_type": "High beta-cryptoxanthin intake versus an unspecified reference intake category",
         "design": "Case-control study",
-        "timing": "prediagnostic usual diet reported retrospectively",
+        "timing": null,
         "continent": "South America",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
@@ -562,7 +558,7 @@
         "exposure_scale": null,
         "unit": null,
         "scale": null,
-        "adjusted_model": "adjusted, some models further adjusted for total vegetables and fruits",
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
         "subgroup": null,
         "stratum": null,
@@ -588,27 +584,11 @@
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
         "ci_level_imputed": true,
-        "ci_level": 95.0,
+        "ci_level": 95,
         "standard_error": null,
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "fcb7e38262d643d2ed17595ac4841669383d261239c36124aaea6add0b315c94",
-          "estimate_bundle_digest": "f4545dde908378ad5693cc79667717a4eee72677153dde35fa5bff3af2d42570",
-          "numeric_fields": {
-            "total_n": 555.0,
-            "effect_type": "OR",
-            "effect_size": 0.16,
-            "ci_lower": 0.08,
-            "ci_upper": 0.36,
-            "p_value": 1.7874922707535308e-06,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "High beta-cryptoxanthin intake versus an unspecified reference intake category",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        "inversion_applied": false,
+        "estimate_identity_digest": "fcb7e38262d643d2ed17595ac4841669383d261239c36124aaea6add0b315c94",
+        "estimate_bundle_digest": "f4545dde908378ad5693cc79667717a4eee72677153dde35fa5bff3af2d42570"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -616,18 +596,79 @@
       "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
-      "adjusted_model": "adjusted, some models further adjusted for total vegetables and fruits",
+      "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 17,
+            "extraction_fields": [
+              [
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Antioxidants",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "9003c62a4eeca3b4b022604394ccfb2ccfd40ae7b1b76487b93519a07bf335d6",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "858c1f77d08d38fd49a7f8ac2f458f364866ea4f1fecb8f09c5063cecab27cb6"
     },
     {
       "Record ID": "combined:efbca32a7a7dc4fe3252",
@@ -1505,11 +1546,13 @@
   "plot_url": null,
   "funnel_plot_url": null,
   "baujat_plot_url": null,
-  "requires_key_review": true,
+  "requires_key_review": false,
   "astra_adjudication_version": "provisional-human-review-2026-09-07-v2",
   "subexposure_projection": {
     "mode": "yes",
     "table_rows": 7,
     "pooling_rows": 1
-  }
+  },
+  "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

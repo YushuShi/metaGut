@@ -36,7 +36,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": null,
-      "Cases": 190,
+      "Cases": 190.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 70.0,
@@ -73,53 +73,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_category",
-          "value": "Lower/smaller exposure"
-        },
-        {
-          "field": "reference_category_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_imputation_method",
-          "value": "default_higher_or_yes_versus_lower_or_no"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "OR",
@@ -146,53 +101,13 @@
         "needs_inversion": false,
         "supporting_text": "Leucine, lysine, glutamine and the ratio of branched chain to aromatic AA (Fischer's ratio) were inversely... associated with HCC risk; for the other cancers no significant associations were observed.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "2ffc0232c28592ae44c6736d5137cb06e104d0b36a2ebdc5ff396f9d1434c6ea",
+        "estimate_bundle_digest": "3ce37becc019c37c7061f4f90d46270efc9de2a7539eb813ecabca1a9dd7250c",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
-        "subgroup_or_stratum": null,
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "2ffc0232c28592ae44c6736d5137cb06e104d0b36a2ebdc5ff396f9d1434c6ea",
-          "estimate_bundle_digest": "3ce37becc019c37c7061f4f90d46270efc9de2a7539eb813ecabca1a9dd7250c",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": "HCC (147 cases) and IHBC (43 cases) analysed separately",
-            "subgroup": null,
-            "comparison_type": "continuous per 1 SD of log-transformed standardised serum leucine",
-            "adjusted_model": "multivariable conditional logistic regression (with consideration of hepatitis status and liver enzymes)"
-          }
-        },
-        "combined_derived_estimate": true
+        "subgroup_or_stratum": null
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "per_unit_increase",
@@ -203,19 +118,73 @@
       "adjusted_model": "multivariable conditional logistic regression (with consideration of hepatitis status and liver enzymes)",
       "subgroup": null,
       "stratum": "HCC (147 cases) and IHBC (43 cases) analysed separately",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 11,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_unit",
+                "reference_category",
+                "stratum",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Leucine",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "54f8e38179420208c6b8d851d2f7efdcb7c5cf86fee125f536bdf42210948d61",
-      "subexposure_pooling_selected": false,
-      "direction_imputed": true,
-      "comparison_direction_imputed": true
+      "subexposure_projection_id": "c9d722845a63dff6d0ac70c8ea1cd434e20361a97fb52a15238100e8133c6ae7"
     },
     {
-      "Record ID": "combined:f5dc4dd03883e0edd65f",
-      "Effect ID": "combined:f5dc4dd03883e0edd65f",
+      "Record ID": "combined:2ba102471604d87bf876",
+      "Effect ID": "combined:2ba102471604d87bf876",
       "context_id": "29500188|Leucine|Liver and intrahepatic bile duct cancer",
       "PMID": "29500188",
       "PMCID": "",
@@ -241,31 +210,31 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 209,
-      "Cases": 75,
+      "Cases": 75.0,
       "SE": null,
       "Quality Score": "Moderate",
-      "Quality %": 80.0,
+      "Quality %": 70.0,
       "JBI": {
-        "q1": "Yes",
+        "q1": "Unclear",
         "q2": "Yes",
-        "q3": "Unclear",
-        "q4": "Yes",
+        "q3": "Yes",
+        "q4": "Unclear",
         "q5": "Yes",
-        "q6": "Unclear",
+        "q6": "Yes",
         "q7": "Yes",
-        "q8": "Yes",
+        "q8": "Unclear",
         "q9": "Yes",
         "q10": "Yes"
       },
-      "Design": "nested case-control within prospective cohort",
-      "Timing": "prediagnostic baseline serum, mean 7-year follow-up",
+      "Design": "Nested case-control analysis within a prospective cohort",
+      "Timing": "Baseline serum measured before incident HCC; mean follow-up 7 years",
       "Continent": "Asia",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "cases vs matched controls (serum metabolite level)",
+      "comparison_type": "Incident HCC cases versus age- and gender-matched cancer-free controls",
       "exposure_measurement_type": "human_biospecimen",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -275,44 +244,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -321,31 +257,22 @@
         "p_value": null,
         "total_n": 209.0,
         "cases": 75.0,
-        "p_value_provenance": null,
-        "ci_provenance": null,
-        "comparison_type": "cases vs matched controls (serum metabolite level)",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "incident HCC cases",
-        "reference_group": "cancer-free matched controls",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup": null,
-        "stratum": null,
-        "design": "nested case-control within prospective cohort",
-        "timing": "prediagnostic baseline serum, mean 7-year follow-up",
+        "comparison_type": "Incident HCC cases versus age- and gender-matched cancer-free controls",
+        "design": "Nested case-control analysis within a prospective cohort",
+        "timing": "Baseline serum measured before incident HCC; mean follow-up 7 years",
         "continent": "Asia",
         "exposure_measurement_type": "human_biospecimen",
         "needs_inversion": false,
-        "supporting_text": "the HCC group showed significantly higher levels of 9 metabolites, including leucine, 5-hydroxyhexanoic acid, phenylalanine, tyrosine, arachidonic acid",
-        "standard_error": null,
+        "supporting_text": "Baseline serum samples were obtained from 75 subjects with incident HCC and 134 matched cancer-free subjects; the HCC group had significantly higher baseline leucine levels.",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
+        "subgroup": null,
+        "stratum": null,
         "comparison_direction_imputed": true,
         "policy_derivations": [
           {
@@ -354,57 +281,93 @@
             "policy_version": "manual-poolability-2026-09-05-v1"
           }
         ],
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "Higher/greater exposure",
         "comparison_group_imputed": true,
+        "reference_group": "Lower/smaller exposure",
         "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "651763f49256d7aaaa338d90c22cbad0a5ba2821f84f3ed35601dd30f62e11f5",
-          "estimate_bundle_digest": "6f193a697b99917427f3ba1c76f068da29d6757c15b76576ccf0f1e3f3a0936c",
-          "numeric_fields": {
-            "total_n": 209.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "cases vs matched controls (serum metabolite level)",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        "reference_category": "Lower/smaller exposure",
+        "reference_category_imputed": true,
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "0fde9adec8d1d838cb3b94466f686267df55835611d00bae37b0cf7a6b40f8f1",
+        "estimate_bundle_digest": "c8ec52fa33c5b584b226d432783f38654fed1266a555611ec217b8854ecd8e4a"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "incident HCC cases",
-      "reference_group": "cancer-free matched controls",
+      "comparison_group": "Higher/greater exposure",
+      "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "direction_imputed": true,
+      "comparison_direction_imputed": true,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Leucine",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "57a6e4373c16c556aadcdcd19d3382fddb362b0826838de3b61703872b07e0c6",
-      "subexposure_pooling_selected": false,
-      "direction_imputed": true,
-      "comparison_direction_imputed": true
+      "subexposure_projection_id": "871e854989ef3d00c1354348cc4a134529736f03ee6bcd385da42f4cbdaadd40"
     },
     {
       "Record ID": "combined:1320157ee931058761e0",
@@ -434,7 +397,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": null,
-      "Cases": 853,
+      "Cases": 853.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 80.0,
@@ -471,61 +434,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group",
-          "value": "Higher/greater exposure"
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group",
-          "value": "Lower/smaller exposure"
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_category",
-          "value": "Lower/smaller exposure"
-        },
-        {
-          "field": "reference_category_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_imputation_method",
-          "value": "default_higher_or_yes_versus_lower_or_no"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "OR",
@@ -538,8 +448,8 @@
         "ci_provenance": null,
         "comparison_type": "per doubling in metabolite level",
         "comparison_direction": "per_unit_increase",
-        "comparison_group": "Higher/greater exposure",
-        "reference_group": "Lower/smaller exposure",
+        "comparison_group": null,
+        "reference_group": null,
         "unit": "doubling in circulating metabolite level",
         "scale": null,
         "adjusted_model": "multivariable conditional logistic regression, matched sets",
@@ -552,72 +462,86 @@
         "needs_inversion": false,
         "supporting_text": "Multivariable conditional logistic regression estimated adjusted odds ratios for associations between metabolites (per doubling in levels) and liver cancer risk.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "86d96920c30096f9ff5e5dd12934939e5ea57899e4d6b13556ef1a59ea092240",
+        "estimate_bundle_digest": "702bcdcf77c3e96a6d004ba11ab210a763dc0fce5a0473137873617ef396f992",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
-        "subgroup_or_stratum": null,
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "86d96920c30096f9ff5e5dd12934939e5ea57899e4d6b13556ef1a59ea092240",
-          "estimate_bundle_digest": "702bcdcf77c3e96a6d004ba11ab210a763dc0fce5a0473137873617ef396f992",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": "HCC and ICC combined site",
-            "subgroup": null,
-            "comparison_type": "per doubling in metabolite level",
-            "adjusted_model": "multivariable conditional logistic regression, matched sets"
-          }
-        },
-        "combined_derived_estimate": true
+        "subgroup_or_stratum": null
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "per_unit_increase",
-      "comparison_group": "Higher/greater exposure",
-      "reference_group": "Lower/smaller exposure",
+      "comparison_group": null,
+      "reference_group": null,
       "unit": "doubling in circulating metabolite level",
       "scale": null,
       "adjusted_model": "multivariable conditional logistic regression, matched sets",
       "subgroup": null,
       "stratum": "HCC and ICC combined site",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_measurement_type",
+                "exposure_unit",
+                "stratum",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Leucine",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "94af544e1db64640be478722c025a336c840826e352db154d32d4c22034d3a8b",
-      "subexposure_pooling_selected": false,
-      "direction_imputed": true,
-      "comparison_direction_imputed": true
+      "subexposure_projection_id": "41f14c81fcbef93f9f5e9f8129c34e4fc85aa968c515331f1feabe82d6256b18"
     }
   ],
   "canonical_track": "combined",
@@ -631,5 +555,6 @@
     "mode": "yes",
     "table_rows": 3,
     "pooling_rows": 0
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

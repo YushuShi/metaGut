@@ -255,8 +255,8 @@
       "subexposure_pooling_selected": true
     },
     {
-      "Record ID": "combined:467b62f04b3dafbf23f7",
-      "Effect ID": "combined:467b62f04b3dafbf23f7",
+      "Record ID": "combined:178a9669b07a97a065e0",
+      "Effect ID": "combined:178a9669b07a97a065e0",
       "context_id": "41591507|Paleo diet|Colorectal cancer",
       "PMID": "41591507",
       "PMCID": "",
@@ -282,10 +282,10 @@
       "combined_direction_harmonization": null,
       "P Value": 0.00016314607551736282,
       "Sample Size": 5577,
-      "Cases": 2792,
+      "Cases": 2792.0,
       "SE": 0.08347421528901292,
       "Quality Score": "Fair",
-      "Quality %": 40.0,
+      "Quality %": 50.0,
       "JBI": {
         "q1": "Yes",
         "q2": "Yes",
@@ -293,20 +293,20 @@
         "q4": "Unclear",
         "q5": "Yes",
         "q6": "Unclear",
-        "q7": "Unclear",
+        "q7": "Yes",
         "q8": "Unclear",
         "q9": "Unclear",
         "q10": "Yes"
       },
-      "Design": "case_control",
-      "Timing": "prediagnostic dietary assessment (retrospective)",
+      "Design": "matched case-control study",
+      "Timing": null,
       "Continent": "Asia",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "quartile",
+      "comparison_type": "highest versus lowest quartile",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -316,30 +316,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "unit",
-          "value": "quartile"
-        },
-        {
-          "field": "stratum",
-          "value": "overall colorectal cancer"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": 0.00016314607551736282,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": 0.00016314607551736282,
-        "combined_p_value_relation": "derived_exact",
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 0.73,
         "effect_type": "OR",
@@ -351,30 +332,33 @@
         "p_value_provenance": null,
         "ci_provenance": {
           "level": 95,
-          "two_sided": true,
+          "two_sided": null,
           "same_estimate": true,
           "same_model": true,
           "same_stratum": true,
-          "kind": "reported",
-          "supporting_text": "Participants in the highest quartile of PD adherence had a significantly lower CRC risk compared to those in the lowest quartile (OR 0.73; 95% CI 0.62–0.86).",
-          "method": "Wald (assumed)"
+          "kind": "confidence interval",
+          "supporting_text": "OR 0.73; 95% CI 0.62–0.86",
+          "method": null
         },
-        "comparison_type": "quartile",
+        "comparison_type": "highest versus lowest quartile",
         "comparison_direction": "higher_vs_lower",
-        "comparison_group": "highest quartile of paleolithic diet score",
-        "reference_group": "lowest quartile of paleolithic diet score",
+        "comparison_group": "highest quartile of Paleolithic diet adherence",
+        "reference_group": "lowest quartile of Paleolithic diet adherence",
         "unit": "quartile",
-        "scale": "ratio",
-        "adjusted_model": "multivariable unconditional logistic regression",
+        "scale": "Paleolithic diet score constructed from 14 dietary components",
+        "adjusted_model": "multivariable unconditional logistic regression model",
         "subgroup": null,
         "stratum": "overall colorectal cancer",
-        "design": "case_control",
-        "timing": "prediagnostic dietary assessment (retrospective)",
+        "design": "matched case-control study",
+        "timing": null,
         "continent": "Asia",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "We analyzed data from 2792 CRC cases and 2785 matched controls... Participants in the highest quartile of PD adherence had a significantly lower CRC risk compared to those in the lowest quartile (OR 0.73; 95% CI 0.62–0.86).",
+        "supporting_text": "The analysis included 2,792 CRC cases and 2,785 matched controls; the highest versus lowest quartile of PD adherence was associated with OR 0.73 (95% CI 0.62–0.86).",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "7d76d8928f73873bebcfc9349ebaab39ea9fd92690a95399f3b582d0ff92fb7c",
+        "estimate_bundle_digest": "58e9a49a5e4490b69425defbddca16740e6460f692dc99f5a52c68586b4768ba",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -409,37 +393,7 @@
           "exposure": "Paleo diet",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": 0.00016314607551736282,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": 0.00016314607551736282,
-          "combined_p_value_relation": "derived_exact",
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "416e09c1e8830ce846aaa13076f76cfb82768a1aaeee69b9d4abc252acd6deb4",
-          "estimate_bundle_digest": "92a67e9de6cf73b07b31e4935c63af71ea99eae6aa330544f2b58e04b35df808",
-          "numeric_fields": {
-            "total_n": 5577.0,
-            "effect_type": "OR",
-            "effect_size": 0.73,
-            "ci_lower": 0.62,
-            "ci_upper": 0.86,
-            "p_value": 0.00016314607551736282,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "quartile",
-            "adjusted_model": "multivariable unconditional logistic regression"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -456,20 +410,89 @@
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "highest quartile of paleolithic diet score",
-      "reference_group": "lowest quartile of paleolithic diet score",
+      "comparison_group": "highest quartile of Paleolithic diet adherence",
+      "reference_group": "lowest quartile of Paleolithic diet adherence",
       "unit": "quartile",
-      "scale": "ratio",
-      "adjusted_model": "multivariable unconditional logistic regression",
+      "scale": "Paleolithic diet score constructed from 14 dietary components",
+      "adjusted_model": "multivariable unconditional logistic regression model",
       "subgroup": null,
       "stratum": "overall colorectal cancer",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 20,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_unit",
+                "p_value",
+                "reference_category",
+                "stratum",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 19,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Paleo diet",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "71c78cb7247237077de306e2b37665aa03508c62a232f2867123ebce0309ea4c",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "a01995bee841766359851e83efce369aabd4eff35b7b4c3382e7603a9921acff"
     }
   ],
   "canonical_track": "combined",
@@ -483,5 +506,6 @@
     "mode": "no",
     "table_rows": 2,
     "pooling_rows": 1
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

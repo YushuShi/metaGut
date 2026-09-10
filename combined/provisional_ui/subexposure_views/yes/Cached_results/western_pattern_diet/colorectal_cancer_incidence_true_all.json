@@ -172,17 +172,7 @@
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -246,17 +236,6 @@
           "exposure": "Western pattern diet",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
         }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
@@ -281,15 +260,72 @@
       "adjusted_model": "classification tree (multilevel interactions)",
       "subgroup": "NSAID users",
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": 174,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Western pattern diet",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "c46698c983531cf374ffc5fecd159632d40b84f0f3933957f9bdb86b6179729c",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "c46698c983531cf374ffc5fecd159632d40b84f0f3933957f9bdb86b6179729c"
     },
     {
       "Record ID": "combined:c34504797fd79e9d44cb",
@@ -521,8 +557,8 @@
       "subexposure_pooling_selected": true
     },
     {
-      "Record ID": "combined:8d06fdaa0ab4ab6e7e0a",
-      "Effect ID": "combined:8d06fdaa0ab4ab6e7e0a",
+      "Record ID": "combined:afddc8b26d8ab798105f",
+      "Effect ID": "combined:afddc8b26d8ab798105f",
       "context_id": "15577287|Western pattern diet|Colorectal cancer",
       "PMID": "15577287",
       "PMCID": "",
@@ -546,34 +582,34 @@
       "Original Effect Type": "RR",
       "effect_inverted": false,
       "combined_direction_harmonization": null,
-      "P Value": 0.09758676675659694,
+      "P Value": 0.05,
       "Sample Size": null,
-      "Cases": 561,
+      "Cases": 561.0,
       "SE": 0.1442757438188221,
-      "Quality Score": "Moderate",
-      "Quality %": 63.6,
+      "Quality Score": "Fair",
+      "Quality %": 45.5,
       "JBI": {
         "q1": "Yes",
         "q2": "Yes",
         "q3": "Unclear",
         "q4": "Yes",
         "q5": "Yes",
-        "q6": "Yes",
-        "q7": "Yes",
+        "q6": "Unclear",
+        "q7": "Unclear",
         "q8": "Unclear",
         "q9": "Unclear",
         "q10": "Unclear",
         "q11": "Yes"
       },
-      "Design": "prospective cohort",
-      "Timing": "prediagnostic dietary assessment by food frequency questionnaire",
+      "Design": "prospective cohort study",
+      "Timing": "prediagnostic dietary assessment in a follow-up cohort",
       "Continent": "North America",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "quintile of western dietary pattern score",
+      "comparison_type": "highest versus lowest quintile of Western dietary-pattern score",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -583,78 +619,58 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "p_value_provenance",
-          "value": {
-            "exact": false,
-            "two_sided": null,
-            "same_estimate": false,
-            "same_model": true,
-            "same_stratum": true,
-            "kind": "trend",
-            "supporting_text": "colon cancer: RR = 1.27 (95% CI = 0.96-1.69), p(trend) = 0.05",
-            "test": "trend test"
-          }
-        },
-        {
-          "field": "unit",
-          "value": "quintile"
-        },
-        {
-          "field": "scale",
-          "value": "Western dietary-pattern score"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": true,
-        "wald_p_value": 0.09758676675659694,
-        "chatgpt_matches": false,
-        "claude_gemini_matches": true,
-        "matching_source": "claude_gemini",
-        "combined_p_value": 0.09758676675659694,
-        "combined_p_value_relation": "=",
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "computed_two_sided_wald"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 1.27,
         "effect_type": "RR",
         "ci_lower": 0.96,
         "ci_upper": 1.69,
-        "p_value": 0.09758676675659694,
+        "p_value": 0.05,
         "total_n": null,
         "cases": 561.0,
-        "p_value_provenance": "combined_two_sided_wald",
+        "p_value_provenance": {
+          "exact": false,
+          "two_sided": null,
+          "same_estimate": false,
+          "same_model": true,
+          "same_stratum": true,
+          "kind": "trend",
+          "supporting_text": "colon cancer: RR = 1.27 (95% CI = 0.96-1.69), p(trend) = 0.05",
+          "test": "trend test"
+        },
         "ci_provenance": {
           "level": 95,
-          "two_sided": true,
+          "two_sided": null,
           "same_estimate": true,
           "same_model": true,
           "same_stratum": true,
-          "kind": "reported CI for point estimate",
-          "supporting_text": "colon cancer: RR = 1.27 (95% CI = 0.96-1.69), p(trend) = 0.05",
+          "kind": "confidence interval",
+          "supporting_text": "colon cancer: RR = 1.27 (95% CI = 0.96-1.69)",
           "method": null
         },
-        "comparison_type": "quintile of western dietary pattern score",
+        "comparison_type": "highest versus lowest quintile of Western dietary-pattern score",
         "comparison_direction": "higher_vs_lower",
-        "comparison_group": "highest quintile of western pattern score",
-        "reference_group": "lowest quintile of western pattern score",
+        "comparison_group": "highest quintile",
+        "reference_group": "lowest quintile",
         "unit": "quintile",
         "scale": "Western dietary-pattern score",
-        "adjusted_model": "multivariate adjusted (age, physical activity, smoking, and other covariates)",
-        "subgroup": "men (health professionals)",
+        "adjusted_model": "multivariate adjusted",
+        "subgroup": "men",
         "stratum": "colon cancer",
-        "design": "prospective cohort",
-        "timing": "prediagnostic dietary assessment by food frequency questionnaire",
+        "design": "prospective cohort study",
+        "timing": "prediagnostic dietary assessment in a follow-up cohort",
         "continent": "North America",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "Our findings suggest a moderately increased risk of colon cancer and distal adenoma with higher western pattern scores (colon cancer: RR = 1.27 (95% CI = 0.96-1.69), p(trend) = 0.05...) in 561 colon cancer cases.",
+        "supporting_text": "In the Health Professionals Follow-up cohort, the highest versus lowest quintile of Western pattern score was associated with colon cancer risk (multivariate adjusted RR 1.27, 95% CI 0.96-1.69; p for trend 0.05) among 561 colon cancer cases.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "ea090bad220b092ba1af67b9967db57e0470277580e0edcda2527aec44938c14",
+        "estimate_bundle_digest": "d8a308a30c883f6fa325bbcf8e14e15ad3a41a944721aaf579016579793903b7",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -663,20 +679,6 @@
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
         "ci_level": 95.0,
-        "p_value_relation": "=",
-        "p_value_method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "policy_derivations": [
-          {
-            "field": "p_value",
-            "method": "two_sided_log_wald_from_ci",
-            "policy_version": "manual-poolability-2026-09-05-v1",
-            "source": {
-              "effect_size": 1.27,
-              "lower": 0.96,
-              "upper": 1.69
-            }
-          }
-        ],
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -689,39 +691,7 @@
           "exposure": "Western pattern diet",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_original_p_value": 0.09758676675659694,
-        "p_value_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": true,
-          "wald_p_value": 0.09758676675659694,
-          "chatgpt_matches": false,
-          "claude_gemini_matches": true,
-          "matching_source": "claude_gemini",
-          "combined_p_value": 0.09758676675659694,
-          "combined_p_value_relation": "=",
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "computed_two_sided_wald"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "d02d89e02c672615121cf463f0605bcd053f0099e20fe95a281a4db41ffa8a1b",
-          "estimate_bundle_digest": "19798a474ce3578577611f06f8e968f1959e941b4192899c71204589d9b9ebdd",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": "RR",
-            "effect_size": 1.27,
-            "ci_lower": 0.96,
-            "ci_upper": 1.69,
-            "p_value": 0.09758676675659694,
-            "gender": null,
-            "stratum": "colon cancer",
-            "subgroup": "men (health professionals)",
-            "comparison_type": "quintile of western dietary pattern score",
-            "adjusted_model": "multivariate adjusted (age, physical activity, smoking, and other covariates)"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -738,20 +708,89 @@
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "highest quintile of western pattern score",
-      "reference_group": "lowest quintile of western pattern score",
+      "comparison_group": "highest quintile",
+      "reference_group": "lowest quintile",
       "unit": "quintile",
       "scale": "Western dietary-pattern score",
-      "adjusted_model": "multivariate adjusted (age, physical activity, smoking, and other covariates)",
-      "subgroup": "men (health professionals)",
+      "adjusted_model": "multivariate adjusted",
+      "subgroup": "men",
       "stratum": "colon cancer",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 20,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_unit",
+                "p_value",
+                "reference_category",
+                "stratum",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 19,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "stratum",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Western pattern diet",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "0387fea11873541f6978edfd5b11186b03ec9f312af9d0d989c9c65f0973742b",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "038dea74bd2ac63da9530c5f0935d005f0a13a9d97fb60f4dc9f55ebb4460d8b"
     },
     {
       "Record ID": "combined:f572f329417087465b64",
@@ -1494,7 +1533,25 @@
       "subexposure_inherited": false,
       "include_subexposures": "yes",
       "subexposure_projection_id": "f1dc0b1680fca239372e52ae40b57fa7fd19af1cb5cd744d678f8703813d5f94",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": false,
+        "manual_review_pending": null
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      },
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required."
     },
     {
       "Record ID": "combined:2620df4fc718a0491fc7",
@@ -1937,8 +1994,8 @@
       "subexposure_pooling_selected": true
     },
     {
-      "Record ID": "combined:5024baa454c0bf854809",
-      "Effect ID": "combined:5024baa454c0bf854809",
+      "Record ID": "combined:9706ddb4bfceaaff9f76",
+      "Effect ID": "combined:9706ddb4bfceaaff9f76",
       "context_id": "28125762|Western pattern diet|Colorectal cancer",
       "PMID": "28125762",
       "PMCID": "PMC5502000",
@@ -1964,7 +2021,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 137217,
-      "Cases": 1019,
+      "Cases": 1019.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 100.0,
@@ -2002,45 +2059,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "scale",
-          "value": "Western dietary pattern score"
-        },
-        {
-          "field": "stratum",
-          "value": "Overall study population"
-        },
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -2056,10 +2076,10 @@
         "comparison_group": "Higher/greater exposure",
         "reference_group": "Lower/smaller exposure",
         "unit": null,
-        "scale": "Western dietary pattern score",
+        "scale": null,
         "adjusted_model": "multivariable Cox model (details not specified in abstract)",
         "subgroup": "analyses also stratified by tumor Fusobacterium nucleatum status",
-        "stratum": "Overall study population",
+        "stratum": null,
         "design": "prospective cohort (Nurses' Health Study and Health Professionals Follow-up Study)",
         "timing": "prediagnostic dietary assessment, 26-32 years follow-up",
         "continent": "North America",
@@ -2067,6 +2087,9 @@
         "needs_inversion": false,
         "supporting_text": "Western diets (rich in red and processed meat, refined grains, and desserts) ... A total of 1019 incident colon and rectal cancer cases ... There was no significant heterogeneity between the subgroups in relation to Western dietary pattern scores.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "27232683c5d0f1c9d5481702c25269686375591b4795c3a4b3ba4d4923d96f75",
+        "estimate_bundle_digest": "cb8ccca16abc1bb828465fc37ab9bbc6fde6d7813c2071db0d2de9eefbb97276",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -2088,46 +2111,7 @@
           "exposure": "Western pattern diet",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "27232683c5d0f1c9d5481702c25269686375591b4795c3a4b3ba4d4923d96f75",
-          "estimate_bundle_digest": "cb8ccca16abc1bb828465fc37ab9bbc6fde6d7813c2071db0d2de9eefbb97276",
-          "numeric_fields": {
-            "total_n": 137217.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "analyses also stratified by tumor Fusobacterium nucleatum status",
-            "comparison_type": "quartiles of Western dietary pattern score",
-            "adjusted_model": "multivariable Cox model (details not specified in abstract)"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -2147,19 +2131,76 @@
       "comparison_group": "Higher/greater exposure",
       "reference_group": "Lower/smaller exposure",
       "unit": null,
-      "scale": "Western dietary pattern score",
+      "scale": null,
       "adjusted_model": "multivariable Cox model (details not specified in abstract)",
       "subgroup": "analyses also stratified by tumor Fusobacterium nucleatum status",
-      "stratum": "Overall study population",
+      "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Western pattern diet",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "252c23aef7f2910f44db125de2fb19b65d8acc19bac891c66ed1a432625714c7",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "cfae67777b9b4988fc74ef46d4813043ae76aeb5eb4cd0fb9fa524dbd7b36365"
     },
     {
       "Record ID": "combined:3d96ecb473d805aaadcc",
@@ -4431,5 +4472,7 @@
     "mode": "yes",
     "table_rows": 17,
     "pooling_rows": 11
-  }
+  },
+  "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

@@ -36,7 +36,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 3152,
-      "Cases": 301,
+      "Cases": 301.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 70.0,
@@ -73,23 +73,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -116,44 +101,16 @@
         "needs_inversion": false,
         "supporting_text": "High intake of vitamin C, beta carotene and vitamins B1 (thiamine), B3 (nicotinic acid) or B6 (pyridoxine) was also associated with decreased risk",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "26274433ecc78c28a032c44b4b58cf22a93724a3e36e6e72129f099dcc428b38",
+        "estimate_bundle_digest": "f6aee62e7ca8070a8224bc41e768f3e0b21d990b9fc8dfd2733290b0e9ce483c",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "26274433ecc78c28a032c44b4b58cf22a93724a3e36e6e72129f099dcc428b38",
-          "estimate_bundle_digest": "f6aee62e7ca8070a8224bc41e768f3e0b21d990b9fc8dfd2733290b0e9ce483c",
-          "numeric_fields": {
-            "total_n": 3152.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "quartiles of energy-adjusted intake",
-            "adjusted_model": "energy-adjusted residuals / energy decomposition models"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -164,15 +121,71 @@
       "adjusted_model": "energy-adjusted residuals / energy decomposition models",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [
         "Vitamin B3"
       ],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Nicotinic acid",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "15b6615eaf03d0b0bf3135794ef49b9d2a2f497f99d088418dfa1c2c0239bb98",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "2cd043efa5ba721802187aa2adf4df23e1365e55c756d58974365855b91b0a72"
     }
   ],
   "canonical_track": "combined",
@@ -186,5 +199,6 @@
     "mode": "no",
     "table_rows": 1,
     "pooling_rows": 0
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

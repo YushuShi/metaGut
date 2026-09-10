@@ -29,8 +29,8 @@
   "outcome": "Incidence",
   "studies": [
     {
-      "Record ID": "combined:2f862303a98894dc3499",
-      "Effect ID": "combined:2f862303a98894dc3499",
+      "Record ID": "combined:bd259ab386d029852374",
+      "Effect ID": "combined:bd259ab386d029852374",
       "context_id": "10878650|Whole-grain intake|Esophagus cancer",
       "PMID": "10878650",
       "PMCID": "",
@@ -56,7 +56,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 450,
-      "Cases": 101,
+      "Cases": 101.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 50.0,
@@ -73,7 +73,7 @@
         "q10": "Yes"
       },
       "Design": "hospital-based case-control study",
-      "Timing": "prediagnostic dietary assessment via interview",
+      "Timing": null,
       "Continent": "Europe",
       "Population": null,
       "Gender": null,
@@ -91,18 +91,9 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "subgroup",
-          "value": "oesophageal cancer"
-        },
-        {
-          "field": "timing",
-          "value": "prediagnostic dietary assessment via interview"
-        }
-      ],
+      "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 0.3,
@@ -121,15 +112,18 @@
         "unit": "tertile",
         "scale": "highest versus lowest tertile",
         "adjusted_model": "Unconditional multiple logistic regression; adjustment variables not reported",
-        "subgroup": "oesophageal cancer",
+        "subgroup": null,
         "stratum": "esophageal cancer",
         "design": "hospital-based case-control study",
-        "timing": "prediagnostic dietary assessment via interview",
+        "timing": null,
         "continent": "Europe",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
         "supporting_text": "The study included 101 incident esophageal cancer cases and 349 controls; whole-grain cereals were protective for esophageal cancer (OR = 0.3) in analyses based on intake tertiles.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "cb576928d2266498349939bfd754f5cf0399f36ff4c4525ba2f45f80472ec9e0",
+        "estimate_bundle_digest": "b0f702adffc8498436f12952c3882f462b9b1641b20c762d64ac1b75bfd543aa",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -149,26 +143,7 @@
           "exposure": "Whole-grain intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "cb576928d2266498349939bfd754f5cf0399f36ff4c4525ba2f45f80472ec9e0",
-          "estimate_bundle_digest": "b0f702adffc8498436f12952c3882f462b9b1641b20c762d64ac1b75bfd543aa",
-          "numeric_fields": {
-            "total_n": 450.0,
-            "effect_type": "OR",
-            "effect_size": 0.3,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": "esophageal cancer",
-            "subgroup": null,
-            "comparison_type": "tertile comparison",
-            "adjusted_model": "Unconditional multiple logistic regression; adjustment variables not reported"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -190,49 +165,79 @@
       "unit": "tertile",
       "scale": "highest versus lowest tertile",
       "adjusted_model": "Unconditional multiple logistic regression; adjustment variables not reported",
-      "subgroup": "oesophageal cancer",
+      "subgroup": null,
       "stratum": "esophageal cancer",
-      "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
-      "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": null,
-        "extraction": null,
-        "higher_jbi": {
-          "checklist_type": "case_control",
-          "answers": {
-            "q1": "Yes",
-            "q2": "Unclear",
-            "q3": "Yes",
-            "q4": "Yes",
-            "q5": "Yes",
-            "q6": "Unclear",
-            "q7": "Unclear",
-            "q8": "Unclear",
-            "q9": "Unclear",
-            "q10": "Yes"
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 17,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_unit",
+                "reference_category",
+                "stratum",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
           },
-          "score_percent": 50.0,
-          "grade": "Fair"
+          "claude_gemini": {
+            "score": 17,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
         },
-        "higher_jbi_grade": "Fair",
-        "review_ids": [
-          "metaGut-0072"
-        ],
-        "source_fingerprint": "c7e5ec49d526cf8f031cac5a26dbf0990b9e4f34622162370b853d4a2469f909",
-        "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": false,
-        "reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates."
+        "equal_information": true
       },
-      "manual_poolable": false,
-      "display_only_reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates.",
-      "Estimated Cases": null,
+      "inherited_exposure_memberships": [],
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Whole-grain intake",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "f6d610244cf582ad6af4ccdec45668ff4ffb9420d2b39446d035b66b60da46a2",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "bd7c1fab63fd3947ce16435b987ec64baa20910fb62c4ec4ab26bb9b8cabe9e7"
     },
     {
       "Record ID": "combined:f0e3fd74bd38b019aa9d",
@@ -662,8 +667,8 @@
       "subexposure_pooling_selected": true
     },
     {
-      "Record ID": "combined:bee3ebcbe1b8ba6711fb",
-      "Effect ID": "combined:bee3ebcbe1b8ba6711fb",
+      "Record ID": "combined:7a02e07ba2a79a5507ec",
+      "Effect ID": "combined:7a02e07ba2a79a5507ec",
       "context_id": "3378219|Whole-grain intake|Esophagus cancer",
       "PMID": "3378219",
       "PMCID": "",
@@ -689,7 +694,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 550,
-      "Cases": 275,
+      "Cases": 275.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 70.0,
@@ -726,49 +731,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "stratum",
-          "value": "Overall"
-        },
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "reference_category",
-          "value": "Lower/smaller exposure"
-        },
-        {
-          "field": "reference_category_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_imputation_method",
-          "value": "default_higher_or_yes_versus_lower_or_no"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -787,7 +751,7 @@
         "scale": null,
         "adjusted_model": null,
         "subgroup": null,
-        "stratum": "Overall",
+        "stratum": null,
         "design": "case-control (neighborhood controls matched on age, race, sex)",
         "timing": "prediagnostic self-reported diet",
         "continent": "North America",
@@ -795,6 +759,9 @@
         "needs_inversion": false,
         "supporting_text": "cases ... were more likely to prefer white than whole grain bread.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "a03ca50f11e8202f953329364e79f214f39516a8da9ea1c695d7914390c2a4bb",
+        "estimate_bundle_digest": "238da551be1886ad4965f6b12b9c2a4541b2266c60f826ee6fb67edcc6789212",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -811,48 +778,7 @@
           "exposure": "Whole-grain intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "a03ca50f11e8202f953329364e79f214f39516a8da9ea1c695d7914390c2a4bb",
-          "estimate_bundle_digest": "238da551be1886ad4965f6b12b9c2a4541b2266c60f826ee6fb67edcc6789212",
-          "numeric_fields": {
-            "total_n": 550.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "bread type preference (white vs whole grain)",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -875,16 +801,69 @@
       "scale": null,
       "adjusted_model": null,
       "subgroup": null,
-      "stratum": "Overall",
+      "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Whole-grain intake",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "c2604bf292b5c16f90d0bfd680c90b2f9db6c3b4f12bf9a2fffb04c4cb59ea86",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "46fb1d615eedec3596891003d126e2cc1984efc2ad5f6b92e07f8a9db1c5a17a"
     }
   ],
   "canonical_track": "combined",
@@ -892,11 +871,12 @@
   "plot_url": null,
   "funnel_plot_url": null,
   "baujat_plot_url": null,
-  "requires_key_review": true,
+  "requires_key_review": false,
   "astra_adjudication_version": "provisional-human-review-2026-09-07-v2",
   "subexposure_projection": {
     "mode": "yes",
     "table_rows": 4,
     "pooling_rows": 2
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

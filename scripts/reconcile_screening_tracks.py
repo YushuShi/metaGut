@@ -42,7 +42,13 @@ def protected_sources():
 
 
 def manual(record):
-    return bool(record and (record.get('manual_review') or record.get('manual_adjudication') or record.get('decision_origin')=='human'))
+    if not record:return False
+    authority = str(record.get('decision_authority') or record.get('decision_origin') or '').casefold()
+    resolution = str((record.get('combined_adjudication') or {}).get('resolution') or '').upper()
+    return bool(authority in {'human','manual','human_manual_review'} or any(record.get(key) for key in
+        ('manual_review','manual_adjudication','human_adjudication','manual_full_text_review',
+         'manual_full_text_adjudication','combined_manual_authority')) or
+        ('PENDING' not in resolution and any(word in resolution for word in ('HUMAN','MANUAL'))))
 
 
 def scope(record):
@@ -112,15 +118,30 @@ def reconcile_context(gpt,cg):
     context=cg or gpt
     comparison=policy.compare_context(gpt,cg)
     human=gpt if manual(gpt) else cg if manual(cg) else None
-    preferred=human or cg or gpt
+    resolution = comparison.get('nonpoolable_status_resolution')
+    retained = {'chatgpt': gpt, 'claude_gemini': cg}.get((resolution or {}).get('retained_track'))
+    preferred=human or retained or cg or gpt
     other=cg if preferred is gpt else gpt
-    record,fills=policy.merge_missing_fields(preferred,other or {},protected_fields=('jbi','JBI','jbi_answers','jbi_grade','jbi_quality','manual_review','manual_adjudication'))
+    if (resolution or {}).get('resolution_kind') == 'both_eligible_not_poolable':
+        record, fills = copy.deepcopy(preferred), []
+    else:
+        record,fills=policy.merge_missing_fields(preferred,other or {},protected_fields=('jbi','JBI','jbi_answers','jbi_grade','jbi_quality','manual_review','manual_adjudication'))
     accepted=[];pending=[];discrepancies=[]
     if human:
         if not excluded(human):
             for i,extraction in enumerate(policy.extracts(human)):
                 accepted.append(candidate(record,extraction,'chatgpt' if human is gpt else 'claude_gemini',i))
         record['combined_manual_authority']=True
+    elif resolution:
+        record.update(eligibility='INCLUDE', final_status='ELIGIBLE_NOT_POOLABLE',
+                      full_text_status='ELIGIBLE_NOT_POOLABLE', scientific_pooling_eligible=False,
+                      nonpoolable_status_resolution=copy.deepcopy(resolution))
+        record['poolability_reason'] = ('Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display; no manual comparison or pooling is required.' if resolution.get('resolution_kind') == 'both_eligible_not_poolable' else 'EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.')
+        retained_extractions = policy.extracts(retained)
+        if not retained_extractions and resolution.get('resolution_kind') == 'both_eligible_not_poolable':
+            retained_extractions = [policy.normalise_estimate({})]
+        for index, extraction in enumerate(retained_extractions):
+            accepted.append(candidate(record, extraction, resolution['retained_track'], index, source_index=index))
     else:
         for i,pair in enumerate(comparison['pairs']):
             left,right=pair['chatgpt'],pair['claude_gemini']
@@ -154,13 +175,30 @@ def reconcile_context(gpt,cg):
     if not human and record['requires_key_review'] and not accepted:
         record['eligibility']='INCLUDE';record['final_status']='ELIGIBLE_NOT_POOLABLE'
         record['poolability_reason']='Key numeric results disagree between screening tracks; both candidates are retained for review.'
-    record['combined_numeric_consensus']=bool(accepted) and not record['requires_key_review']
+    record['combined_numeric_consensus']=bool(accepted) and not record['requires_key_review'] and not resolution
     record['combined_reconciliation_version']=policy.VERSION
     receipt_fields=[key for key in record if key in {'result_digest','packet_sha256','extraction_sha256','estimate_digest'}]
     if receipt_fields:
         record['combined_source_record_provenance']={key:record.pop(key) for key in receipt_fields}
     return record,accepted+pending,discrepancies
 
+
+
+def preserve_independent_review(record,candidates,entries):
+    """Keep explicitly separate scientific adjudication pending after status retention."""
+    ids=[entry.get('id') for entry in entries if entry.get('independent_scientific_review') is True
+         or str(entry.get('remaining_category') or '').casefold().startswith('independent scientific')
+         or '-additional-human-' in str(entry.get('id') or '')]
+    ids=[value for value in ids if value]
+    if not ids:return []
+    record.update(requires_key_review=True,manual_review_pending=True,independent_scientific_review_ids=ids)
+    for item in candidates:
+        item.update(requires_key_review=True,manual_review_pending=True)
+        item['source_record'].update(requires_key_review=True,manual_review_pending=True,independent_scientific_review_ids=ids)
+        item['provisional_ui_selection']={'pending':True,'review_ids':ids,
+            'selected_track':item['source'],'selection_poolable_candidate':False,
+            'reason':'Independent scientific/manual adjudication remains pending; this single-source record is display only.'}
+    return ids
 
 def number(value):
     try:
@@ -179,7 +217,7 @@ def app_row(item):
     if inverted:effect,lower,upper=1/effect,1/upper,1/lower
     valid=n is not None and n>0 and n.is_integer() and all(x is not None for x in [effect,lower,upper]) and lower<upper and (not ratio or lower>0)
     poolable=bool(valid and record.get('final_status')=='INCLUDE_META' and str(jbi.get('grade')).casefold() in ['good','moderate'] and not item['requires_key_review'])
-    for flag in ['manual_poolable','policy_poolable','included_in_parent_meta_analysis']:
+    for flag in ['manual_poolable','policy_poolable','included_in_parent_meta_analysis','scientific_pooling_eligible']:
         if record.get(flag) is False or e.get(flag) is False:poolable=False
     if record.get('full_text_pooling_block') or record.get('exposure_classification_ambiguous') or e.get('exposure_classification_ambiguous'):poolable=False
     if record.get('hierarchy_inherited') or record.get('broader_outcome_projection'):poolable=False
@@ -215,7 +253,7 @@ def app_row(item):
         'final_status':'INCLUDE_META' if poolable else 'ELIGIBLE_NOT_POOLABLE'}
     for key in [*dietary.AUDIT_FIELDS,'direction_imputed','ci_level_assumed','effect_size_imputed','effect_is_adjusted','comparison_direction','comparison_group','reference_group','unit','scale','adjusted_model','subgroup','stratum','independent_population_id','Independent Population ID']:
         if key in e:row[key]=copy.deepcopy(e[key])
-    for key in ['manual_review','manual_poolable','decision_origin','shared_outcome_estimate_id','broader_outcome_projection','hierarchy_inherited','inherited_exposure_memberships']:
+    for key in ['scientific_pooling_eligible','nonpoolable_status_resolution','manual_review','manual_poolable','decision_origin','shared_outcome_estimate_id','broader_outcome_projection','hierarchy_inherited','inherited_exposure_memberships']:
         if key in record:row[key]=copy.deepcopy(record[key])
     if item.get('manual_review_pending'):
         row['manual_review_pending']=True

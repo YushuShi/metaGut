@@ -9,8 +9,8 @@
   "outcome": "Incidence",
   "studies": [
     {
-      "Record ID": "combined:1673bd5becc4887efdd5",
-      "Effect ID": "combined:1673bd5becc4887efdd5",
+      "Record ID": "combined:9e7b0debc52fd32c02f2",
+      "Effect ID": "combined:9e7b0debc52fd32c02f2",
       "context_id": "30955365|Vitamin B3|Colorectal cancer",
       "PMID": "30955365",
       "PMCID": "",
@@ -36,7 +36,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 3185,
-      "Cases": 266,
+      "Cases": 266.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 63.6,
@@ -74,38 +74,7 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "stratum",
-          "value": "Age-stratified subcohorts"
-        },
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
+      "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
@@ -125,7 +94,7 @@
         "scale": null,
         "adjusted_model": "multivariable Cox proportional hazards regression modified for case-cohort design",
         "subgroup": "women",
-        "stratum": "Age-stratified subcohorts",
+        "stratum": null,
         "design": "case-cohort within prospective cohort",
         "timing": "prediagnostic dietary intake",
         "continent": "North America",
@@ -133,43 +102,16 @@
         "needs_inversion": false,
         "supporting_text": "Few studies have explored the associations of thiamin, niacin and riboflavin with risk of cancer... None of the B-vitamins were associated with risk of breast or colorectal cancers.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "cfedcdf0680ccfdd1d2e10ea46acbdb476691b400aa5f038d6c0fd1308184c2e",
+        "estimate_bundle_digest": "b35052eeaad127b00ca3cd9f829234b18fe8f6463af53d19b6af5755b2d59cbe",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "cfedcdf0680ccfdd1d2e10ea46acbdb476691b400aa5f038d6c0fd1308184c2e",
-          "estimate_bundle_digest": "b35052eeaad127b00ca3cd9f829234b18fe8f6463af53d19b6af5755b2d59cbe",
-          "numeric_fields": {
-            "total_n": 3185.0,
-            "effect_type": "HR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "women",
-            "comparison_type": "quartiles of dietary intake",
-            "adjusted_model": "multivariable Cox proportional hazards regression modified for case-cohort design"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -179,16 +121,75 @@
       "scale": null,
       "adjusted_model": "multivariable Cox proportional hazards regression modified for case-cohort design",
       "subgroup": "women",
-      "stratum": "Age-stratified subcohorts",
+      "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Vitamin B3",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "7f6b1c150b4a940ce1ab4a64764b55e379c897d6a88c91a4e8be117ccbdd9914",
-      "subexposure_pooling_selected": false,
-      "direction_imputed": true,
-      "comparison_direction_imputed": true
+      "subexposure_projection_id": "665d1dafd08d5ccaedc7c2e62eec00ea76c95abc48106d33fbb6e6ba248a8bbf"
     },
     {
       "Record ID": "combined:169a79b14d211d2cf3f8",
@@ -218,7 +219,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 4403,
-      "Cases": 1993,
+      "Cases": 1993.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 80.0,
@@ -255,23 +256,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -298,44 +284,16 @@
         "needs_inversion": false,
         "supporting_text": "such as vitamin B6, thiamin, and niacin (women only)--also were associated inversely with colon cancer.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "a254a0fac3daea15f754f096f04b13647cc43d5630a9de546795ff16ee063d8e",
+        "estimate_bundle_digest": "06c57c740072e4c5344cf12212478cfb39e34332ff77348c7888867019989cc4",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_type_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "a254a0fac3daea15f754f096f04b13647cc43d5630a9de546795ff16ee063d8e",
-          "estimate_bundle_digest": "06c57c740072e4c5344cf12212478cfb39e34332ff77348c7888867019989cc4",
-          "numeric_fields": {
-            "total_n": 4403.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": "women",
-            "subgroup": "women",
-            "comparison_type": "quantile of dietary intake",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -346,13 +304,70 @@
       "adjusted_model": null,
       "subgroup": "women",
       "stratum": "women",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Vitamin B3",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "d30094581291b4f5d4ed944eaf7d042f320d7a674301ed8f16a4184ca764a63d",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "cd65a9a6ad6f8e7d035dd9c521467463570b0437500f446ca5574bcaf29fb68d"
     }
   ],
   "canonical_track": "combined",
@@ -366,5 +381,6 @@
     "mode": "yes",
     "table_rows": 2,
     "pooling_rows": 0
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

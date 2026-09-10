@@ -127,7 +127,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "claude_gemini",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [
         "total_n",
         "effect_size",
@@ -209,13 +209,30 @@
       "stratum": null,
       "inherited_exposure_memberships": [],
       "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "Estimated Cases": null,
       "subexposure_source": "Red meat",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
       "subexposure_projection_id": "f959465c97ef15384ddde85e6cd48ce2d0a2d5cfe74089b93d9c7c3b4507e37b",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": null
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
       "Record ID": "combined:b8b8b022474da1d79370",
@@ -223,7 +240,7 @@
       "context_id": "10360817|Red meat|Esophagus cancer",
       "PMID": "10360817",
       "PMCID": "",
-      "Study": "De Stefani E et al. (1999) [PMID: 10360817] — estimate 1 · ChatGPT review candidate",
+      "Study": "De Stefani E et al. (1999) [PMID: 10360817] — estimate 1",
       "Reference": "Meat intake and risk of squamous cell esophageal cancer: a case-control study in Uruguay.",
       "Title": "Meat intake and risk of squamous cell esophageal cancer: a case-control study in Uruguay.",
       "Authors": "De Stefani E, Deneo-Pellegrini H, Boffetta P, Mendilaharsu M",
@@ -245,7 +262,7 @@
       "combined_direction_harmonization": null,
       "P Value": 0.016938599797111865,
       "Sample Size": 330,
-      "Cases": 82,
+      "Cases": 82.0,
       "SE": 0.38370026404572855,
       "Quality Score": "Fair",
       "Quality %": 40.0,
@@ -280,11 +297,8 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
-      "key_differences": [
-        "effect_size",
-        "ci"
-      ],
+      "requires_key_review": false,
+      "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
@@ -376,169 +390,78 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 18,
+            "extraction_fields": [
+              [
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Red meat",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "f2a6a162e33508da8eeceeff80137ab249c24ce1e04bcbcb438c5f9bdc1f6caa",
-      "subexposure_pooling_selected": false
-    },
-    {
-      "Record ID": "combined:3e3b89dd8ec22bd3c010",
-      "Effect ID": "combined:3e3b89dd8ec22bd3c010",
-      "context_id": "10360817|Red meat|Esophagus cancer",
-      "PMID": "10360817",
-      "PMCID": "",
-      "Study": "De Stefani E et al. (1999) [PMID: 10360817] — estimate 1 · Claude+Gemini review candidate",
-      "Reference": "Meat intake and risk of squamous cell esophageal cancer: a case-control study in Uruguay.",
-      "Title": "Meat intake and risk of squamous cell esophageal cancer: a case-control study in Uruguay.",
-      "Authors": "De Stefani E, Deneo-Pellegrini H, Boffetta P, Mendilaharsu M",
-      "Journal": "International journal of cancer",
-      "Year": "1999",
-      "Link": "https://pubmed.ncbi.nlm.nih.gov/10360817/",
-      "Direct Exposure": "Red meat",
-      "direct_exposure": "Red meat",
-      "Displayed Exposure": "Red meat",
-      "Effect Type": "OR",
-      "Effect Size": null,
-      "Lower CI": null,
-      "Upper CI": null,
-      "Original Effect Size": null,
-      "Original Lower CI": null,
-      "Original Upper CI": null,
-      "Original Effect Type": "OR",
-      "effect_inverted": false,
-      "combined_direction_harmonization": null,
-      "P Value": null,
-      "Sample Size": 330,
-      "Cases": 82,
-      "SE": null,
-      "Quality Score": "Fair",
-      "Quality %": 50.0,
-      "JBI": {
-        "q1": "Unclear",
-        "q2": "Yes",
-        "q3": "Yes",
-        "q4": "Yes",
-        "q5": "Unclear",
-        "q6": "Unclear",
-        "q7": "Unclear",
-        "q8": "Yes",
-        "q9": "Unclear",
-        "q10": "Yes"
-      },
-      "Design": "hospital-based case-control",
-      "Timing": "prediagnostic usual diet by food-frequency questionnaire",
-      "Continent": "South America",
-      "Population": null,
-      "Gender": null,
-      "Ethnicity": null,
-      "Smoking Status": null,
-      "Stage": null,
-      "comparison_type": "high vs low intake of specific meat items (levels not specified)",
-      "exposure_measurement_type": "dietary_intake",
-      "exposure_subtype": null,
-      "extraction_evidence": {},
-      "extraction_supporting_text": {},
-      "exposure_measurement_supporting_text": null,
-      "policy_poolable": false,
-      "Primary Estimate": false,
-      "combined_source_estimate_index": 0,
-      "canonical_track": "combined",
-      "combined_source": "claude_gemini",
-      "requires_key_review": true,
-      "key_differences": [
-        "effect_size",
-        "ci"
-      ],
-      "combined_nonkey_fills": [],
-      "combined_p_value_resolution": null,
-      "combined_source_extraction": {
-        "effect_size": null,
-        "effect_type": "OR",
-        "ci_lower": null,
-        "ci_upper": null,
-        "p_value": null,
-        "total_n": 330.0,
-        "cases": 82.0,
-        "p_value_provenance": null,
-        "ci_provenance": null,
-        "comparison_type": "high vs low intake of specific meat items (levels not specified)",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "high intake of lamb (OR 2.1) or beef from cow (OR 0.4)",
-        "reference_group": "low intake of the same meat item",
-        "unit": null,
-        "scale": "multiplicative",
-        "adjusted_model": null,
-        "subgroup": "squamous cell carcinoma of the esophagus",
-        "stratum": null,
-        "design": "hospital-based case-control",
-        "timing": "prediagnostic usual diet by food-frequency questionnaire",
-        "continent": "South America",
-        "exposure_measurement_type": "dietary_intake",
-        "needs_inversion": false,
-        "supporting_text": "increases in risk were observed for high intake of salted meat (OR 2.5, 95% CI 1.1-5.4) and lamb (OR 2.1, 95% CI 1.1-4.2), beef from cow was inversely associated with the risk of esophageal cancer (OR 0.4, 95% CI 0.2-0.9)... total meat intake was not associated.",
-        "standard_error": null,
-        "inversion_applied": false,
-        "estimate_identity_digest": "ae9f2983a19e104eb1d056339274b9cf8d507fd4519e527e73d25ade74ebcafe",
-        "estimate_bundle_digest": "a0420d8fda75f745d1559a7423698be6eaa3cf70b830f617bd32e37540da6917",
-        "poolability_policy_version": "manual-poolability-2026-09-05-v1",
-        "exposure_unit": null,
-        "exposure_scale": null,
-        "subgroup_or_stratum": null,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "exposure_measurement_original_fields": {
-          "exposure_measurement_type": "dietary_intake"
-        },
-        "exposure_measurement_type_original": "dietary_intake",
-        "exposure_measurement_overridden": true,
-        "exposure_measurement_policy": {
-          "id": "dietary-only-exposures-2026-09-05",
-          "version": 1,
-          "source": "user_confirmed_project_classification",
-          "exposure": "Red meat",
-          "label": "Dietary intake only",
-          "reason": "User-approved classification for this exposure; original source classification is retained."
-        }
-      },
-      "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "exposure_measurement_type_original": "dietary_intake",
-      "exposure_measurement_original_fields": {
-        "exposure_measurement_type": "dietary_intake"
-      },
-      "exposure_measurement_overridden": true,
-      "exposure_measurement_policy": {
-        "id": "dietary-only-exposures-2026-09-05",
-        "version": 1,
-        "source": "user_confirmed_project_classification",
-        "exposure": "Red meat",
-        "label": "Dietary intake only",
-        "reason": "User-approved classification for this exposure; original source classification is retained."
-      },
-      "comparison_direction": "higher_vs_lower",
-      "comparison_group": "high intake of lamb (OR 2.1) or beef from cow (OR 0.4)",
-      "reference_group": "low intake of the same meat item",
-      "unit": null,
-      "scale": "multiplicative",
-      "adjusted_model": null,
-      "subgroup": "squamous cell carcinoma of the esophagus",
-      "stratum": null,
-      "inherited_exposure_memberships": [],
-      "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
-      "Estimated Cases": null,
-      "subexposure_source": "Red meat",
-      "subexposure_inherited": false,
-      "include_subexposures": "yes",
-      "subexposure_projection_id": "c7ec7aa015577172c6717ea0fe646cf64e62b7115b4aed00fdaed72b30584e0d",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "0fc5a33b1ebcb4e21ce96ab8d0a78412ef25ea81525045efbb7057cc07bcd030"
     },
     {
       "Record ID": "combined:5af2d5c9a262bbdf1549",
@@ -568,7 +491,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 428,
-      "Cases": 101,
+      "Cases": 101.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 70.0,
@@ -605,53 +528,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_category",
-          "value": "Lower/smaller exposure"
-        },
-        {
-          "field": "reference_category_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_imputation_method",
-          "value": "default_higher_or_yes_versus_lower_or_no"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 1.7,
         "effect_type": "OR",
@@ -678,6 +556,9 @@
         "needs_inversion": false,
         "supporting_text": "Significant increased risks emerged for red meat (OR = 1.7 for an increase of one serving per day) ... 101 incident, histologically confirmed cases (92 squamous cell, 9 adenocarcinomas) and 327 controls.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "6be8efca3d0d663658adb1a9ca90ea6da601bd8eb2614076ca05c6b88c7f1d5d",
+        "estimate_bundle_digest": "bb1661d33735d6d738b01d630779311b255c6b3621973a772bb98cbd8ca00bf9",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -694,50 +575,7 @@
           "exposure": "Red meat",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "6be8efca3d0d663658adb1a9ca90ea6da601bd8eb2614076ca05c6b88c7f1d5d",
-          "estimate_bundle_digest": "bb1661d33735d6d738b01d630779311b255c6b3621973a772bb98cbd8ca00bf9",
-          "numeric_fields": {
-            "total_n": 428.0,
-            "effect_type": "OR",
-            "effect_size": 1.7,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "per serving per day increase",
-            "adjusted_model": "age, sex, tobacco, alcohol and non-alcohol energy"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -761,15 +599,74 @@
       "adjusted_model": "age, sex, tobacco, alcohol and non-alcohol energy",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 17,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_unit",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Red meat",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "f7cc9eebfe8894d069d801fe98030608295c9755061f1d0470fb9ad60228d6bc",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "dca143d3cacfc376694b3aba2aa0b2454349a87458480895c5469e73c3105858"
     },
     {
       "Record ID": "combined:3b9219121e06e7355154",
@@ -834,7 +731,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "claude_gemini",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [
         "total_n",
         "effect_size",
@@ -916,13 +813,30 @@
       "stratum": null,
       "inherited_exposure_memberships": [],
       "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "Estimated Cases": null,
       "subexposure_source": "Red meat",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
       "subexposure_projection_id": "fc28c8dce502050696219f8bf3b78dbe1b51478857f945947e0282c2d889a920",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": null
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
       "Record ID": "combined:ef8a3fbaab0e975d34ca",
@@ -1201,7 +1115,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 521457,
-      "Cases": 65,
+      "Cases": 65.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 81.8,
@@ -1239,57 +1153,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_category",
-          "value": "Lower/smaller exposure"
-        },
-        {
-          "field": "reference_category_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_imputation_method",
-          "value": "default_higher_or_yes_versus_lower_or_no"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "HR",
@@ -1316,6 +1181,9 @@
         "needs_inversion": false,
         "supporting_text": "Cox proportional hazard models were used to examine associations between meat intake and risks of cardia and gastric non-cardia cancers and esophageal adenocarcinoma.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "c1b651eb35434b367564d7e6b44bf7aa83f104f48fb19e7b2a118ccabfe4b661",
+        "estimate_bundle_digest": "da8110740f4c4d540060e08f4af1d517005c0bae136042f120990c6602ae804c",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -1332,51 +1200,7 @@
           "exposure": "Red meat",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "c1b651eb35434b367564d7e6b44bf7aa83f104f48fb19e7b2a118ccabfe4b661",
-          "estimate_bundle_digest": "da8110740f4c4d540060e08f4af1d517005c0bae136042f120990c6602ae804c",
-          "numeric_fields": {
-            "total_n": 521457.0,
-            "effect_type": "HR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": "esophageal adenocarcinoma only",
-            "subgroup": null,
-            "comparison_type": "continuous per 50 g/day increase (calibrated)",
-            "adjusted_model": "Cox proportional hazards with calibration for diet measurement error"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -1400,15 +1224,73 @@
       "adjusted_model": "Cox proportional hazards with calibration for diet measurement error",
       "subgroup": null,
       "stratum": "esophageal adenocarcinoma only",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 17,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_unit",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Red meat",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "d66acea1988c78b3065c745c1f9ae3e565ba0cf0abf7bd1587e4e3cdf144e420",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "e58d9011211665fb000a10ca752d53311fe5bc3c3908da8e77c7fc48d7c4c8af"
     },
     {
       "Record ID": "combined:3bc5cbe5531d7a52c91c",
@@ -2329,174 +2211,12 @@
       "subexposure_pooling_selected": true
     },
     {
-      "Record ID": "combined:c511dc517792917d9395",
-      "Effect ID": "combined:c511dc517792917d9395",
-      "context_id": "19230023|Red meat|Esophagus cancer",
-      "PMID": "19230023",
-      "PMCID": "",
-      "Study": "Lagiou P et al. (2009) [PMID: 19230023] — estimate 1 · ChatGPT review candidate",
-      "Reference": "Diet and upper-aerodigestive tract cancer in Europe: the ARCAGE study.",
-      "Title": "Diet and upper-aerodigestive tract cancer in Europe: the ARCAGE study.",
-      "Authors": "Lagiou P, Talamini R, Samoli E, Lagiou A, Ahrens W, Pohlabeln H, Benhamou S, Bouchardy C, Slamova A, Schejbalova M, Merletti F, Richiardi L, Kjaerheim K, Agudo A, Castellsague X, Macfarlane TV, Macfarlane GJ, Biggs AM, Barzan L, Canova C, Simonato L, Lowry RJ, Conway DI, McKinney PA, Znaor A, McCartan BE, Healy CM, Marron M, Hashibe M, Brennan P",
-      "Journal": "International journal of cancer",
-      "Year": "2009",
-      "Link": "https://pubmed.ncbi.nlm.nih.gov/19230023/",
-      "Direct Exposure": "Red meat",
-      "direct_exposure": "Red meat",
-      "Displayed Exposure": "Red meat",
-      "Effect Type": "OR",
-      "Effect Size": null,
-      "Lower CI": null,
-      "Upper CI": null,
-      "Original Effect Size": null,
-      "Original Lower CI": null,
-      "Original Upper CI": null,
-      "Original Effect Type": "OR",
-      "effect_inverted": false,
-      "combined_direction_harmonization": null,
-      "P Value": null,
-      "Sample Size": null,
-      "Cases": null,
-      "SE": null,
-      "Quality Score": "Fair",
-      "Quality %": 40.0,
-      "JBI": {
-        "q1": "Unclear",
-        "q2": "Unclear",
-        "q3": "Unclear",
-        "q4": "Unclear",
-        "q5": "Yes",
-        "q6": "Yes",
-        "q7": "Yes",
-        "q8": "Unclear",
-        "q9": "Unclear",
-        "q10": "Yes"
-      },
-      "Design": "multicenter case-control",
-      "Timing": null,
-      "Continent": "Europe",
-      "Population": null,
-      "Gender": null,
-      "Ethnicity": null,
-      "Smoking Status": null,
-      "Stage": null,
-      "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-      "exposure_measurement_type": "dietary_intake",
-      "exposure_subtype": null,
-      "extraction_evidence": {},
-      "extraction_supporting_text": {},
-      "exposure_measurement_supporting_text": null,
-      "policy_poolable": false,
-      "Primary Estimate": false,
-      "combined_source_estimate_index": 0,
-      "canonical_track": "combined",
-      "combined_source": "chatgpt",
-      "requires_key_review": true,
-      "key_differences": [
-        "total_n"
-      ],
-      "combined_nonkey_fills": [],
-      "combined_p_value_resolution": null,
-      "combined_source_extraction": {
-        "effect_size": null,
-        "effect_type": "OR",
-        "ci_lower": null,
-        "ci_upper": null,
-        "p_value": null,
-        "total_n": null,
-        "cases": null,
-        "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-        "design": "multicenter case-control",
-        "timing": null,
-        "continent": "Europe",
-        "exposure_measurement_type": "dietary_intake",
-        "needs_inversion": false,
-        "supporting_text": "Consumption of red meat was significantly associated with increased UADT cancer risk, and the association was somewhat stronger for esophageal cancer.",
-        "poolability_policy_version": "manual-poolability-2026-09-05-v1",
-        "exposure_unit": null,
-        "exposure_scale": null,
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup_or_stratum": null,
-        "subgroup": null,
-        "stratum": null,
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_direction": "higher_vs_lower",
-        "comparison_type_imputed": true,
-        "comparison_group": "Higher/greater exposure",
-        "comparison_group_imputed": true,
-        "reference_group": "Lower/smaller exposure",
-        "reference_group_imputed": true,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "standard_error": null,
-        "inversion_applied": false,
-        "estimate_identity_digest": "2852627910d61b31719784525b72d886ccbfe57fc190233e478dfd0e336d22e1",
-        "estimate_bundle_digest": "371111bfed1a7aa66f41fae7374d626fcc194062bede0a550deb238a62671086",
-        "exposure_measurement_original_fields": {
-          "exposure_measurement_type": "dietary_intake"
-        },
-        "exposure_measurement_type_original": "dietary_intake",
-        "exposure_measurement_overridden": true,
-        "exposure_measurement_policy": {
-          "id": "dietary-only-exposures-2026-09-05",
-          "version": 1,
-          "source": "user_confirmed_project_classification",
-          "exposure": "Red meat",
-          "label": "Dietary intake only",
-          "reason": "User-approved classification for this exposure; original source classification is retained."
-        }
-      },
-      "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "exposure_measurement_type_original": "dietary_intake",
-      "exposure_measurement_original_fields": {
-        "exposure_measurement_type": "dietary_intake"
-      },
-      "exposure_measurement_overridden": true,
-      "exposure_measurement_policy": {
-        "id": "dietary-only-exposures-2026-09-05",
-        "version": 1,
-        "source": "user_confirmed_project_classification",
-        "exposure": "Red meat",
-        "label": "Dietary intake only",
-        "reason": "User-approved classification for this exposure; original source classification is retained."
-      },
-      "comparison_direction": "higher_vs_lower",
-      "comparison_group": "Higher/greater exposure",
-      "reference_group": "Lower/smaller exposure",
-      "unit": null,
-      "scale": null,
-      "adjusted_model": null,
-      "subgroup": null,
-      "stratum": null,
-      "inherited_exposure_memberships": [],
-      "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
-      "subexposure_source": "Red meat",
-      "subexposure_inherited": false,
-      "include_subexposures": "yes",
-      "subexposure_projection_id": "abac556d4726283fdfc4aa4bfeeaeda037edff11f485e0537003dae73474f357",
-      "subexposure_pooling_selected": false
-    },
-    {
       "Record ID": "combined:9e82c39a83f9ba54c669",
       "Effect ID": "combined:9e82c39a83f9ba54c669",
       "context_id": "19230023|Red meat|Esophagus cancer",
       "PMID": "19230023",
       "PMCID": "",
-      "Study": "Lagiou P et al. (2009) [PMID: 19230023] — estimate 1 · Claude+Gemini review candidate",
+      "Study": "Lagiou P et al. (2009) [PMID: 19230023] — estimate 1",
       "Reference": "Diet and upper-aerodigestive tract cancer in Europe: the ARCAGE study.",
       "Title": "Diet and upper-aerodigestive tract cancer in Europe: the ARCAGE study.",
       "Authors": "Lagiou P, Talamini R, Samoli E, Lagiou A, Ahrens W, Pohlabeln H, Benhamou S, Bouchardy C, Slamova A, Schejbalova M, Merletti F, Richiardi L, Kjaerheim K, Agudo A, Castellsague X, Macfarlane TV, Macfarlane GJ, Biggs AM, Barzan L, Canova C, Simonato L, Lowry RJ, Conway DI, McKinney PA, Znaor A, McCartan BE, Healy CM, Marron M, Hashibe M, Brennan P",
@@ -2553,10 +2273,8 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "claude_gemini",
-      "requires_key_review": true,
-      "key_differences": [
-        "total_n"
-      ],
+      "requires_key_review": false,
+      "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
@@ -2635,15 +2353,70 @@
       "adjusted_model": "multiple logistic regression adjusted for alcohol intake, smoking and other potential confounders",
       "subgroup": "esophageal cancer",
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 11,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_unit",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
-      "Estimated Cases": 23,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Red meat",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "f72462248308af18729a261867e78f4a727d74ac6f2e3a8183271c4d1d1fa48e",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "f72462248308af18729a261867e78f4a727d74ac6f2e3a8183271c4d1d1fa48e"
     },
     {
       "Record ID": "combined:ce3fde2e7c84582813cc",
@@ -2985,7 +2758,25 @@
       "subexposure_inherited": false,
       "include_subexposures": "yes",
       "subexposure_projection_id": "8466326cff0c42363f7c5dd291b86e8e25661bbd6b70066f495b599b2dc19bdb",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": false,
+        "manual_review_pending": null
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      },
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required."
     },
     {
       "Record ID": "combined:28875cf79db5b7b8b8f4",
@@ -3246,7 +3037,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 2254,
-      "Cases": 234,
+      "Cases": 234.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 50.0,
@@ -3283,37 +3074,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -3340,6 +3102,9 @@
         "needs_inversion": false,
         "supporting_text": "Data included 234 newly diagnosed and microscopically examined ESCC and 2,020 controls... Red meat, lamb, and boiled meat were directly associated with the risk of ESCC.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "155f757db047c5f2e342693ed42397ad5c383b4fca20c5058345f9b6ef17f66b",
+        "estimate_bundle_digest": "56e21a383999c991dee3988216196526a8d26a8d5f213c84fb245e5001b50c22",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -3361,46 +3126,7 @@
           "exposure": "Red meat",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "155f757db047c5f2e342693ed42397ad5c383b4fca20c5058345f9b6ef17f66b",
-          "estimate_bundle_digest": "56e21a383999c991dee3988216196526a8d26a8d5f213c84fb245e5001b50c22",
-          "numeric_fields": {
-            "total_n": 2254.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "categorical intake levels (unspecified)",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -3424,19 +3150,72 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Red meat",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "acfe7488a97bc8660ac5cb85330e0a9314febeb8136083f1e2b28f46205383c4",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "25f86634bce9e628af17e59582a9c529b64d557afd764544a58a1eb2323e8b4a"
     },
     {
-      "Record ID": "combined:22ea7b75d66ee693eca0",
-      "Effect ID": "combined:22ea7b75d66ee693eca0",
+      "Record ID": "combined:430aee30d809c88a8acd",
+      "Effect ID": "combined:430aee30d809c88a8acd",
       "context_id": "22351741|Red meat|Esophagus cancer",
       "PMID": "22351741",
       "PMCID": "",
@@ -3462,7 +3241,7 @@
       "combined_direction_harmonization": null,
       "P Value": 0.06,
       "Sample Size": 120852,
-      "Cases": 107,
+      "Cases": 107.0,
       "SE": 0.529118956283068,
       "Quality Score": "Fair",
       "Quality %": 36.4,
@@ -3500,16 +3279,7 @@
       "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "scale",
-          "value": "ratio"
-        },
-        {
-          "field": "adjusted_model",
-          "value": "multivariable Cox model (case-cohort)"
-        }
-      ],
+      "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 2.66,
@@ -3530,8 +3300,8 @@
         "exposure_unit": null,
         "exposure_scale": null,
         "unit": null,
-        "scale": "ratio",
-        "adjusted_model": "multivariable Cox model (case-cohort)",
+        "scale": null,
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
         "subgroup": null,
         "stratum": null,
@@ -3557,8 +3327,11 @@
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
         "ci_level_imputed": true,
-        "ci_level": 95.0,
+        "ci_level": 95,
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "fac53e4bc6e8381ad7b86202279cadcd48de47a0c4037e8a10644f6501023154",
+        "estimate_bundle_digest": "49eaa783d0411eaf869792a83320a58a147925420fc820a794ea65ea7d1711ae",
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -3571,26 +3344,7 @@
           "exposure": "Red meat",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "fac53e4bc6e8381ad7b86202279cadcd48de47a0c4037e8a10644f6501023154",
-          "estimate_bundle_digest": "49eaa783d0411eaf869792a83320a58a147925420fc820a794ea65ea7d1711ae",
-          "numeric_fields": {
-            "total_n": 120852.0,
-            "effect_type": "HR",
-            "effect_size": 2.66,
-            "ci_lower": 0.94,
-            "ci_upper": 7.48,
-            "p_value": 0.06,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "highest versus lowest quintile among men",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -3610,19 +3364,82 @@
       "comparison_group": "Higher/greater exposure",
       "reference_group": "Lower/smaller exposure",
       "unit": null,
-      "scale": "ratio",
-      "adjusted_model": "multivariable Cox model (case-cohort)",
+      "scale": null,
+      "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 18,
+            "extraction_fields": [
+              [
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Red meat",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "e227cdeb9a4585f881824e52a5a897be69d288e84251e9edd74f76e3c62383c2",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "1544f33d1c751d4c05cd5c2e323d910ca6a7f9bd6577c15963223344b950d15b"
     },
     {
       "Record ID": "combined:3d91ec30a228f6200c48",
@@ -3652,7 +3469,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 481419,
-      "Cases": 137,
+      "Cases": 137.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 81.8,
@@ -3690,37 +3507,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -3747,6 +3535,9 @@
         "needs_inversion": false,
         "supporting_text": "we investigate the association between intake of different types of meats and heme iron intake and EAC risk in a larger number of cases from EPIC. The study included 481,419 individuals and 137 incident cases of EAC",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "ae00b9cb93cd25737738c36e3a688622d180f3e5f6cf42d9e167e6e9bc9b112f",
+        "estimate_bundle_digest": "c3eb460500fe5011f6333b21564f92379ba90987935057187d55cf86d1b33184",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -3768,46 +3559,7 @@
           "exposure": "Red meat",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "ae00b9cb93cd25737738c36e3a688622d180f3e5f6cf42d9e167e6e9bc9b112f",
-          "estimate_bundle_digest": "c3eb460500fe5011f6333b21564f92379ba90987935057187d55cf86d1b33184",
-          "numeric_fields": {
-            "total_n": 481419.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "esophageal adenocarcinoma",
-            "comparison_type": "tertiles of intake",
-            "adjusted_model": "adjusted for relevant confounders"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -3831,15 +3583,71 @@
       "adjusted_model": "adjusted for relevant confounders",
       "subgroup": "esophageal adenocarcinoma",
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Red meat",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "9940f1e1cd17a772fd90d1159e146a8657a65a49c7b0f7ad6a787d66af0b8479",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "900c11dd862f65039b38413bf49d0d098049a78b4a61afe4826b18d74aab3091"
     },
     {
       "Record ID": "combined:7993f9cfec4f66d7fdc8",
@@ -3869,7 +3677,7 @@
       "combined_direction_harmonization": null,
       "P Value": 1.2539336689200345e-05,
       "Sample Size": 1170,
-      "Cases": 234,
+      "Cases": 234.0,
       "SE": 0.21787072938601332,
       "Quality Score": "Fair",
       "Quality %": 30.0,
@@ -3906,35 +3714,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": 1.2539336689200345e-05,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": 1.2539336689200345e-05,
-        "combined_p_value_relation": "derived_exact",
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 2.59,
         "effect_type": "OR",
@@ -3970,6 +3751,9 @@
         "needs_inversion": false,
         "supporting_text": "Boiled red meat (OR 2.59, 95%CI 1.69-3.97), lamb meat (OR 1.64, 95%CI 1.07-2.51) ... significantly associated with risk of OESCC",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "4c8fb41aa86f47bf930ea61d4231d33483f9e3538e956f10fcff0383b3105275",
+        "estimate_bundle_digest": "72d14b48162892505bc35153d9fe79346a0899daabd2bbf9f9d5259ad1f36473",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -4004,41 +3788,7 @@
           "exposure": "Red meat",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": 1.2539336689200345e-05,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": 1.2539336689200345e-05,
-          "combined_p_value_relation": "derived_exact",
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "4c8fb41aa86f47bf930ea61d4231d33483f9e3538e956f10fcff0383b3105275",
-          "estimate_bundle_digest": "72d14b48162892505bc35153d9fe79346a0899daabd2bbf9f9d5259ad1f36473",
-          "numeric_fields": {
-            "total_n": 1170.0,
-            "effect_type": "OR",
-            "effect_size": 2.59,
-            "ci_lower": 1.69,
-            "ci_upper": 3.97,
-            "p_value": 1.2539336689200345e-05,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "boiled red meat",
-            "comparison_type": "consumption category (unspecified)",
-            "adjusted_model": "unconditional multiple logistic regression"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -4062,15 +3812,79 @@
       "adjusted_model": "unconditional multiple logistic regression",
       "subgroup": "boiled red meat",
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 17,
+            "extraction_fields": [
+              [
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 19,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "stratum",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Red meat",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "95275c38e516a56d86db9f48051eedfedadcf45d3c95a8afce9d48df1efee100",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "0410f661ec3170ae6f2bcc5d96d4c2b8d57fe85b0b8af065ad50127d65dfb5aa"
     },
     {
       "Record ID": "combined:cad683a7491c08ff98ec",
@@ -4331,7 +4145,7 @@
       "combined_direction_harmonization": null,
       "P Value": 0.04,
       "Sample Size": 283,
-      "Cases": 96,
+      "Cases": 96.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 50.0,
@@ -4368,33 +4182,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": 0.04,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -4430,6 +4219,9 @@
         "needs_inversion": false,
         "supporting_text": "We observed a positive association between red meat, processed meats (sausages), chicken with skin and the risk of EC. The use of lamb meat and fish had no significant association with the risk of EC.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "4822b9a93176f8e699ac78036533b478710428f44b9156456692ba6103ada333",
+        "estimate_bundle_digest": "807f5aa26afe416da5cf7fc75911de44c3b471bc8785037d3814278ebb139447",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -4452,45 +4244,7 @@
           "exposure": "Red meat",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": 0.04,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "4822b9a93176f8e699ac78036533b478710428f44b9156456692ba6103ada333",
-          "estimate_bundle_digest": "807f5aa26afe416da5cf7fc75911de44c3b471bc8785037d3814278ebb139447",
-          "numeric_fields": {
-            "total_n": 283.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": 0.04,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "beef (red meat); lamb reported separately as non-significant",
-            "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-            "adjusted_model": "adjusted for potential confounders (not specified in abstract)"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -4514,15 +4268,73 @@
       "adjusted_model": "adjusted for potential confounders (not specified in abstract)",
       "subgroup": "beef (red meat); lamb reported separately as non-significant",
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Red meat",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "4d935eed0338e6f5de4411c81382eedde556152e7e85eedd833bac5d612aecc9",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "02db736c3625533988a2462a8987a390a52bca166cf0fcdee9ed61ed1596830d"
     },
     {
       "Record ID": "combined:77141a28a09c9293c65f",
@@ -4895,7 +4707,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 3645000,
-      "Cases": 3550,
+      "Cases": 3550.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 72.7,
@@ -4933,45 +4745,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "HR",
@@ -4998,6 +4773,9 @@
         "needs_inversion": false,
         "supporting_text": "The effect of fruit and red meat intake on the gastric and esophageal cancer risk differed according to sex and smoking status.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "7ffbdf2370ed9cf33c2ef35a4a460aae77abb50376c076b228b7d2c9476d63ae",
+        "estimate_bundle_digest": "01eeaa0d637a18493bbeaf5075060c5fbb027089d275acd278bc7ac151f2fc0d",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -5017,48 +4795,7 @@
           "exposure": "Red meat",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "7ffbdf2370ed9cf33c2ef35a4a460aae77abb50376c076b228b7d2c9476d63ae",
-          "estimate_bundle_digest": "01eeaa0d637a18493bbeaf5075060c5fbb027089d275acd278bc7ac151f2fc0d",
-          "numeric_fields": {
-            "total_n": 3645000.0,
-            "effect_type": "HR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "categorical intake frequency",
-            "adjusted_model": "adjusted hazard ratio (aHR), covariates not specified in abstract"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -5082,15 +4819,72 @@
       "adjusted_model": "adjusted hazard ratio (aHR), covariates not specified in abstract",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_unit",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Red meat",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "f30254a0a7e0c541980fc6d36c29466cb11e0186eb8911ada881dbb72e7c6d69",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "45b460ee0f0b92937b1b56ec28916d2a427b0df7cc9f382455e5f858163e46ba"
     },
     {
       "Record ID": "combined:286953ab62377bf32f59",
@@ -5458,7 +5252,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 2454,
-      "Cases": 902,
+      "Cases": 902.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 80.0,
@@ -5495,41 +5289,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "OR",
@@ -5556,6 +5317,9 @@
         "needs_inversion": false,
         "supporting_text": "increasing consumption of fruits, dark orange vegetables and beef or mutton was associated with statistically significant decreasing trends in risk for esophageal cancer... risks were about 40% lower among those in the upper vs. lower quartiles of intake of these foods.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "15c64a633c86ba5f3a9f65a10f50237b5d6994ffd05047eafcf4e47350a5c040",
+        "estimate_bundle_digest": "01caf1b601514f948fa1b80dbe602a5aad4cb6751da2459a8da7d494735574fc",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -5575,47 +5339,7 @@
           "exposure": "Red meat",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "15c64a633c86ba5f3a9f65a10f50237b5d6994ffd05047eafcf4e47350a5c040",
-          "estimate_bundle_digest": "01caf1b601514f948fa1b80dbe602a5aad4cb6751da2459a8da7d494735574fc",
-          "numeric_fields": {
-            "total_n": 2454.0,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "upper vs lower quartile of intake",
-            "adjusted_model": "adjusted for cigarette smoking, alcohol consumption and other risk factors"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -5639,15 +5363,71 @@
       "adjusted_model": "adjusted for cigarette smoking, alcohol consumption and other risk factors",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Red meat",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "8d3ea746427325fa872208bfd956587f3c85bec7c37b85c1f5dfed9a282d191b",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "dfa91e96c70672c5ac7063f64b0c21c84750b84d9c56fec44faeb1c4091bff85"
     },
     {
       "Record ID": "combined:4758c2cd37a33c04c647",
@@ -5795,7 +5575,25 @@
       "subexposure_inherited": false,
       "include_subexposures": "yes",
       "subexposure_projection_id": "109771d761967bc7fb2ab1f82694e474c3de66eb862814210629de4b77d04700",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": false,
+        "manual_review_pending": null
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      },
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required."
     },
     {
       "Record ID": "combined:f130bae070c14fcda1a5",
@@ -5825,7 +5623,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 512,
-      "Cases": 131,
+      "Cases": 131.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 50.0,
@@ -5862,37 +5660,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -5919,6 +5688,9 @@
         "needs_inversion": false,
         "supporting_text": "After correcting for these and the consumption of other food groups, diets rich in fats and red meats, especially beef, were associated with esophageal cancer risk.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "ece123c1710b6cc539d17bf449baa3568a0679e6a6df738bfdc1b1c71b7346bd",
+        "estimate_bundle_digest": "410c5327209e1247c2c16b6435e46c8102719fad7bcaaef1498941ff6d030177",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -5940,46 +5712,7 @@
           "exposure": "Red meat",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "ece123c1710b6cc539d17bf449baa3568a0679e6a6df738bfdc1b1c71b7346bd",
-          "estimate_bundle_digest": "410c5327209e1247c2c16b6435e46c8102719fad7bcaaef1498941ff6d030177",
-          "numeric_fields": {
-            "total_n": 512.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "dietary intake category (unspecified)",
-            "adjusted_model": "adjusted for alcohol consumption, cigarette smoking, and consumption of other food groups"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -6003,15 +5736,70 @@
       "adjusted_model": "adjusted for alcohol consumption, cigarette smoking, and consumption of other food groups",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Red meat",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "5cd270673f8a9f8c538672b69dd2480a96fd9af1c211ac843338ad7defdead4e",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "2426f7f874dbed1d4881bbbb65624ed437dc67cbeb4512cad86102317a4771c5"
     },
     {
       "Record ID": "combined:fa21cc76d8e076eb5add",
@@ -6041,7 +5829,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 645,
-      "Cases": 143,
+      "Cases": 143.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 50.0,
@@ -6078,45 +5866,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -6143,6 +5894,9 @@
         "needs_inversion": false,
         "supporting_text": "High intake of red meat was associated with increased risks for both stomach and esophageal cancers. ... white men and women diagnosed with adenocarcinoma of the stomach (n = 176) and esophagus (n = 143) ... and 502 controls.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "a91eb83ac35ca5cf4c8188a703c84939557d55cd9fc7e0b0eaf1111a832d80b6",
+        "estimate_bundle_digest": "a27bb051327478226359d8e2d354f75fd0a094dff57ffa0583791e754e132bde",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -6162,48 +5916,7 @@
           "exposure": "Red meat",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "a91eb83ac35ca5cf4c8188a703c84939557d55cd9fc7e0b0eaf1111a832d80b6",
-          "estimate_bundle_digest": "a27bb051327478226359d8e2d354f75fd0a094dff57ffa0583791e754e132bde",
-          "numeric_fields": {
-            "total_n": 645.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": "esophageal adenocarcinoma",
-            "subgroup": null,
-            "comparison_type": "high vs low red meat intake",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -6227,15 +5940,70 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": "esophageal adenocarcinoma",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Red meat",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "1573072fe56d71c0168e0910d136e829be25bfb3c11d21c2f313b40f3f19a349",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "c701e95e99509882cbf59455f496950c0e2f0e832c64a9e8bb9c301f5ae54dd2"
     },
     {
       "Record ID": "combined:0503bb48e50c97d2b981",
@@ -6265,7 +6033,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1571,
-      "Cases": 333,
+      "Cases": 333.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 50.0,
@@ -6302,41 +6070,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 2.7,
         "effect_type": "OR",
@@ -6363,6 +6098,9 @@
         "needs_inversion": false,
         "supporting_text": "elevated risks were associated with high versus low intake of red meat (OR = 2.7 for blacks and 1.5 for whites)",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "2de20cc0a2919ed538d6df0906da015e976af191e6cfb38cf1ee806faef9552f",
+        "estimate_bundle_digest": "466508b873b4c269e22d7ed5b89274a8b598d7ab3eb1de2197e4653472cafcba",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -6382,47 +6120,7 @@
           "exposure": "Red meat",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "2de20cc0a2919ed538d6df0906da015e976af191e6cfb38cf1ee806faef9552f",
-          "estimate_bundle_digest": "466508b873b4c269e22d7ed5b89274a8b598d7ab3eb1de2197e4653472cafcba",
-          "numeric_fields": {
-            "total_n": 1571.0,
-            "effect_type": "OR",
-            "effect_size": 2.7,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": "black men",
-            "subgroup": "black men (OR=2.7); white men (OR=1.5)",
-            "comparison_type": "high vs low intake category",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -6446,15 +6144,73 @@
       "adjusted_model": null,
       "subgroup": "black men (OR=2.7); white men (OR=1.5)",
       "stratum": "black men",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Red meat",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "e6d5018a7323ba6db20dc2b46893e5f86010737c8bbe90b4610132464d7800e4",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "3942fa8caa37b0b673c170cd1d9e08c5f4e54bb84543b5d54d28539f1f3f9e3e"
     }
   ],
   "canonical_track": "combined",
@@ -6466,7 +6222,9 @@
   "astra_adjudication_version": "astra-pmc-fulltext-2026-09-07-v1",
   "subexposure_projection": {
     "mode": "yes",
-    "table_rows": 30,
+    "table_rows": 28,
     "pooling_rows": 5
-  }
+  },
+  "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

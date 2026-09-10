@@ -69,7 +69,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -148,7 +148,7 @@
       "subgroup": null,
       "stratum": "Japan national population",
       "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -229,13 +229,29 @@
         "overrides_pending_astra_partial": false
       },
       "manual_poolable": false,
-      "display_only_reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "Estimated Cases": null,
       "subexposure_source": "Animal protein intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "9d58bba6d1e0a1edd600cbfbfdec77de1e01c0ff2fb7dcb54530abbec1ca435c",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
       "Record ID": "combined:70117e7950e2f51e8da3",
@@ -265,19 +281,19 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 784,
-      "Cases": 286,
+      "Cases": 286.0,
       "SE": null,
-      "Quality Score": "Moderate",
-      "Quality %": 70.0,
+      "Quality Score": "Fair",
+      "Quality %": 40.0,
       "JBI": {
-        "q1": "Yes",
+        "q1": "Unclear",
         "q2": "Unclear",
         "q3": "Unclear",
-        "q4": "Yes",
+        "q4": "Unclear",
         "q5": "Yes",
         "q6": "Yes",
         "q7": "Yes",
-        "q8": "Yes",
+        "q8": "Unclear",
         "q9": "Unclear",
         "q10": "Yes"
       },
@@ -300,10 +316,8 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
-      "key_differences": [
-        "effect_size"
-      ],
+      "requires_key_review": false,
+      "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
@@ -378,230 +392,75 @@
       "adjusted_model": "Adjusted for total calorie intake and, for energy-supplying nutrients, calories from other sources",
       "subgroup": null,
       "stratum": "Majorca population",
-      "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
-      "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": null,
-        "extraction": null,
-        "higher_jbi": {
-          "checklist_type": "case_control",
-          "answers": {
-            "q1": "Yes",
-            "q2": "Unclear",
-            "q3": "Unclear",
-            "q4": "Yes",
-            "q5": "Yes",
-            "q6": "Yes",
-            "q7": "Yes",
-            "q8": "Yes",
-            "q9": "Unclear",
-            "q10": "Yes"
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
           },
-          "score_percent": 70.0,
-          "grade": "Moderate"
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
         },
-        "higher_jbi_grade": "Moderate",
-        "review_ids": [
-          "metaGut-0403"
-        ],
-        "source_fingerprint": "43410928b50ded72828adcb8902eb7fa7788abbecdb62b9aaed97f7b0cdedcb2",
-        "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": false,
-        "reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates."
+        "equal_information": true
       },
-      "manual_poolable": false,
-      "display_only_reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates.",
-      "Estimated Cases": null,
+      "inherited_exposure_memberships": [],
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Animal protein intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "fa303d2ea8072a3c659dc3dbfdf65f8b1e2e0d05f9e251c8a087cc36dcdfb8dc",
-      "subexposure_pooling_selected": false
-    },
-    {
-      "Record ID": "combined:a8e710d45870d787ef8c",
-      "Effect ID": "combined:a8e710d45870d787ef8c",
-      "context_id": "1652565|Animal protein intake|Colorectal cancer",
-      "PMID": "1652565",
-      "PMCID": "",
-      "Study": "Benito E et al. (1991) [PMID: 1652565] — estimate 1",
-      "Reference": "Nutritional factors in colorectal cancer risk: a case-control study in Majorca.",
-      "Title": "Nutritional factors in colorectal cancer risk: a case-control study in Majorca.",
-      "Authors": "Benito E, Stiggelbout A, Bosch FX, Obrador A, Kaldor J, Mulet M, Muñoz N",
-      "Journal": "International journal of cancer",
-      "Year": "1991",
-      "Link": "https://pubmed.ncbi.nlm.nih.gov/1652565/",
-      "Direct Exposure": "Animal protein intake",
-      "direct_exposure": "Animal protein intake",
-      "Displayed Exposure": "Animal protein intake",
-      "Effect Type": "RR",
-      "Effect Size": 2.5,
-      "Lower CI": null,
-      "Upper CI": null,
-      "Original Effect Size": 2.5,
-      "Original Lower CI": null,
-      "Original Upper CI": null,
-      "Original Effect Type": "RR",
-      "effect_inverted": false,
-      "combined_direction_harmonization": null,
-      "P Value": null,
-      "Sample Size": 784,
-      "Cases": 286,
-      "SE": null,
-      "Quality Score": "Moderate",
-      "Quality %": 70.0,
-      "JBI": {
-        "q1": "Yes",
-        "q2": "Unclear",
-        "q3": "Unclear",
-        "q4": "Yes",
-        "q5": "Yes",
-        "q6": "Yes",
-        "q7": "Yes",
-        "q8": "Yes",
-        "q9": "Unclear",
-        "q10": "Yes"
-      },
-      "Design": "population-based case-control",
-      "Timing": "prediagnostic dietary recall (1984-1988)",
-      "Continent": "Europe",
-      "Population": null,
-      "Gender": null,
-      "Ethnicity": null,
-      "Smoking Status": null,
-      "Stage": null,
-      "comparison_type": "quartiles of intake",
-      "exposure_measurement_type": "dietary_intake",
-      "exposure_subtype": null,
-      "extraction_evidence": {},
-      "extraction_supporting_text": {},
-      "exposure_measurement_supporting_text": null,
-      "policy_poolable": false,
-      "Primary Estimate": false,
-      "combined_source_estimate_index": 0,
-      "canonical_track": "combined",
-      "combined_source": "claude_gemini",
-      "requires_key_review": true,
-      "key_differences": [
-        "effect_size"
-      ],
-      "combined_nonkey_fills": [],
-      "combined_p_value_resolution": null,
-      "combined_source_extraction": {
-        "effect_size": 2.5,
-        "effect_type": "RR",
-        "ci_lower": null,
-        "ci_upper": null,
-        "p_value": null,
-        "total_n": 784.0,
-        "cases": 286.0,
-        "p_value_provenance": null,
-        "ci_provenance": null,
-        "comparison_type": "quartiles of intake",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "highest quartile of protein intake",
-        "reference_group": "lowest quartile of protein intake",
-        "unit": null,
-        "scale": "ratio",
-        "adjusted_model": "adjusted for calories from other sources",
-        "subgroup": null,
-        "stratum": null,
-        "design": "population-based case-control",
-        "timing": "prediagnostic dietary recall (1984-1988)",
-        "continent": "Europe",
-        "exposure_measurement_type": "dietary_intake",
-        "needs_inversion": false,
-        "supporting_text": "Among the main energy-supplying nutrients, after adjustment for calories from other sources, increased risks were found for protein (RRs = 1.0, 1.1, 1.7, 2.5), notably animal protein",
-        "standard_error": null,
-        "inversion_applied": false,
-        "estimate_identity_digest": "aea03ca18fe31b29a348d6f97cbdc11a83e678a2266ce044c71a75ddd453b8ac",
-        "estimate_bundle_digest": "953c36e358e98054257e3d335ae71a61daa57ba3e48a21a93948e1eae3be4abb",
-        "poolability_policy_version": "manual-poolability-2026-09-05-v1",
-        "exposure_unit": null,
-        "exposure_scale": null,
-        "subgroup_or_stratum": null,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "exposure_measurement_original_fields": {
-          "exposure_measurement_type": "dietary_intake"
-        },
-        "exposure_measurement_type_original": "dietary_intake",
-        "exposure_measurement_overridden": true,
-        "exposure_measurement_policy": {
-          "id": "dietary-only-exposures-2026-09-05",
-          "version": 1,
-          "source": "user_confirmed_project_classification",
-          "exposure": "Animal protein intake",
-          "label": "Dietary intake only",
-          "reason": "User-approved classification for this exposure; original source classification is retained."
-        }
-      },
-      "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "exposure_measurement_type_original": "dietary_intake",
-      "exposure_measurement_original_fields": {
-        "exposure_measurement_type": "dietary_intake"
-      },
-      "exposure_measurement_overridden": true,
-      "exposure_measurement_policy": {
-        "id": "dietary-only-exposures-2026-09-05",
-        "version": 1,
-        "source": "user_confirmed_project_classification",
-        "exposure": "Animal protein intake",
-        "label": "Dietary intake only",
-        "reason": "User-approved classification for this exposure; original source classification is retained."
-      },
-      "comparison_direction": "higher_vs_lower",
-      "comparison_group": "highest quartile of protein intake",
-      "reference_group": "lowest quartile of protein intake",
-      "unit": null,
-      "scale": "ratio",
-      "adjusted_model": "adjusted for calories from other sources",
-      "subgroup": null,
-      "stratum": null,
-      "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
-      "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": null,
-        "extraction": null,
-        "higher_jbi": {
-          "checklist_type": "case_control",
-          "answers": {
-            "q1": "Yes",
-            "q2": "Unclear",
-            "q3": "Unclear",
-            "q4": "Yes",
-            "q5": "Yes",
-            "q6": "Yes",
-            "q7": "Yes",
-            "q8": "Yes",
-            "q9": "Unclear",
-            "q10": "Yes"
-          },
-          "score_percent": 70.0,
-          "grade": "Moderate"
-        },
-        "higher_jbi_grade": "Moderate",
-        "review_ids": [
-          "metaGut-0403"
-        ],
-        "source_fingerprint": "43410928b50ded72828adcb8902eb7fa7788abbecdb62b9aaed97f7b0cdedcb2",
-        "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": false,
-        "reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates."
-      },
-      "manual_poolable": false,
-      "display_only_reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates.",
-      "Estimated Cases": null,
-      "subexposure_source": "Animal protein intake",
-      "subexposure_inherited": false,
-      "include_subexposures": "no",
-      "subexposure_projection_id": "1c3f7abdec390e6ed7f861bd2ae330818bfbe6bd372c8eeb83a2d0295b782c93",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "db830c4401fc8722b487568f1268c8b42efc9427fba50f6719bfcf1e8f55b776"
     },
     {
       "Record ID": "combined:d8403687d128ab05e724",
@@ -1197,41 +1056,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -1258,6 +1084,9 @@
         "needs_inversion": false,
         "supporting_text": "The correlation between cancer of the breast, colon and stomach dietary factors, and various indicators of standard of living was examined. Cancer of the breast and colon was highly correlated with fat and animal protein.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "d58752c52bd2fbd7749a8e882fec414415b165a2951c2a6df7b3bd652eb56104",
+        "estimate_bundle_digest": "2afa3b318c1b81b36f9885f3c51450cc55cefcd04babd817df5b26e8fe167bd5",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -1277,47 +1106,7 @@
           "exposure": "Animal protein intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "d58752c52bd2fbd7749a8e882fec414415b165a2951c2a6df7b3bd652eb56104",
-          "estimate_bundle_digest": "2afa3b318c1b81b36f9885f3c51450cc55cefcd04babd817df5b26e8fe167bd5",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "correlation of population animal protein availability with colon cancer rates",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -1341,15 +1130,62 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 9,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 10,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Animal protein intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "d867bd26c8e285b346671432e0ee192fa54700c7bab2735edff9e4ef89b3e6f8",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "d867bd26c8e285b346671432e0ee192fa54700c7bab2735edff9e4ef89b3e6f8"
     }
   ],
   "canonical_track": "combined",
@@ -1357,11 +1193,13 @@
   "plot_url": null,
   "funnel_plot_url": null,
   "baujat_plot_url": null,
-  "requires_key_review": true,
+  "requires_key_review": false,
   "astra_adjudication_version": "provisional-human-review-2026-09-07-v2",
   "subexposure_projection": {
     "mode": "no",
-    "table_rows": 6,
+    "table_rows": 5,
     "pooling_rows": 0
-  }
+  },
+  "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

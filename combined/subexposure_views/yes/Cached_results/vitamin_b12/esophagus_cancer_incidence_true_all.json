@@ -78,7 +78,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": null,
-      "Cases": 488,
+      "Cases": 488.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 80.0,
@@ -115,41 +115,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "OR",
@@ -176,53 +143,16 @@
         "needs_inversion": false,
         "supporting_text": "Interviews were completed for cases with histologically confirmed esophageal adenocarcinoma (n = 282) ... esophageal squamous cell carcinoma (n = 206) ... dietary cholesterol, animal protein, and vitamin B12 were significantly positively associated with risk of all four tumor types.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "e85865c60344bbced256eed0a25b99611747be483843119e8e2ca6dd7dc641f5",
+        "estimate_bundle_digest": "59e31de9f40851f767dda8f05771730eed2577d5073afdcbd69d751be74f5c1c",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "e85865c60344bbced256eed0a25b99611747be483843119e8e2ca6dd7dc641f5",
-          "estimate_bundle_digest": "59e31de9f40851f767dda8f05771730eed2577d5073afdcbd69d751be74f5c1c",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": "esophageal cancer (adenocarcinoma n=282 and squamous cell carcinoma n=206 reported separately)",
-            "subgroup": null,
-            "comparison_type": "75th vs 25th percentile of nutrient intake",
-            "adjusted_model": "adjusted odds ratios (covariates not specified in abstract)"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -233,23 +163,78 @@
       "adjusted_model": "adjusted odds ratios (covariates not specified in abstract)",
       "subgroup": null,
       "stratum": "esophageal cancer (adenocarcinoma n=282 and squamous cell carcinoma n=206 reported separately)",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Vitamin B12",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "5c3211ac98c0cb2d3434d19555688a970a2c78b0cf07b3d658f168b2591496f5",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "87c9e5ef921775b009f908fd99e4050140956a470e6e21e1dd94b29a4f1df14a"
     },
     {
-      "Record ID": "combined:da0b98e78a767960271e",
-      "Effect ID": "combined:da0b98e78a767960271e",
+      "Record ID": "combined:83d0b8c7d495c7fe0d72",
+      "Effect ID": "combined:83d0b8c7d495c7fe0d72",
       "context_id": "24481406|Vitamin B12|Esophagus cancer",
       "PMID": "24481406",
       "PMCID": "PMC3950867",
-      "Study": "Xiao Q et al. (2014) [PMID: 24481406] — estimate 1 · Both",
+      "Study": "Xiao Q et al. (2014) [PMID: 24481406] — estimate 1",
       "Reference": "Intakes of folate, methionine, vitamin B6, and vitamin B12 with risk of esophageal and gastric cancer in a large cohort study.",
       "Title": "Intakes of folate, methionine, vitamin B6, and vitamin B12 with risk of esophageal and gastric cancer in a large cohort study.",
       "Authors": "Xiao Q, Freedman ND, Ren J, Hollenbeck AR, Abnet CC, Park Y",
@@ -271,7 +256,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 492292,
-      "Cases": null,
+      "Cases": 759.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 100.0,
@@ -288,260 +273,76 @@
         "q10": "Yes",
         "q11": "Yes"
       },
-      "Design": "Prospective cohort",
-      "Timing": null,
-      "Continent": null,
-      "Population": "NIH-AARP analytical cohort of men and women",
-      "Gender": "Both",
+      "Design": "prospective cohort",
+      "Timing": "Vitamin B12 intake assessed at baseline in 1995–1996; cancer incidence followed through 31 December 2006",
+      "Continent": "North America",
+      "Population": null,
+      "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
       "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_type": "self-administered food-frequency questionnaire measuring dietary intake, energy-adjusted using the residual method",
       "exposure_subtype": null,
-      "extraction_evidence": {
-        "total_n": {
-          "source": "pmc_full_text",
-          "excerpt": "The analytical cohort consisted of 492 292 men and women.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Materials and methods",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        },
-        "population": {
-          "source": "pmc_full_text",
-          "excerpt": "The analytical cohort consisted of 492 292 men and women.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Materials and methods",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        },
-        "total_n_basis": {
-          "source": "pmc_full_text",
-          "excerpt": "The analytical cohort consisted of 492 292 men and women.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Materials and methods",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        },
-        "eligibility": {
-          "source": "pmc_full_text",
-          "excerpt": "Higher intakes of folate, methionine, vitamin B6, or vitamin B12 were not associated with either ESCC risk or EAC risk.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Results",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        },
-        "stratum": {
-          "source": "pmc_full_text",
-          "excerpt": "Age-adjusted and multivariate RRs and 95% CIs of risk of esophageal squamous cell carcinoma and esophageal adenocarcinoma for quintiles of dietary folate, methionine, and vitamin B6 intake in the NIH-AARP study",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Table 1 title",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        },
-        "exposure_measurement_type": {
-          "source": "pmc_full_text",
-          "excerpt": "Higher intakes of folate, methionine, vitamin B6, or vitamin B12 were not associated with either ESCC risk or EAC risk.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Results",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        },
-        "sample_size": {
-          "source": "pmc_full_text",
-          "excerpt": "The analytical cohort consisted of 492 292 men and women.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Materials and methods",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        }
-      },
-      "extraction_supporting_text": {
-        "total_n": "The analytical cohort consisted of 492 292 men and women.",
-        "population": "The analytical cohort consisted of 492 292 men and women.",
-        "total_n_basis": "The analytical cohort consisted of 492 292 men and women.",
-        "eligibility": "Higher intakes of folate, methionine, vitamin B6, or vitamin B12 were not associated with either ESCC risk or EAC risk.",
-        "stratum": "Age-adjusted and multivariate RRs and 95% CIs of risk of esophageal squamous cell carcinoma and esophageal adenocarcinoma for quintiles of dietary folate, methionine, and vitamin B6 intake in the NIH-AARP study",
-        "exposure_measurement_type": "Higher intakes of folate, methionine, vitamin B6, or vitamin B12 were not associated with either ESCC risk or EAC risk.",
-        "sample_size": "The analytical cohort consisted of 492 292 men and women."
-      },
+      "extraction_evidence": {},
+      "extraction_supporting_text": {},
       "exposure_measurement_supporting_text": null,
       "policy_poolable": false,
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "astra_fulltext",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
-        "total_n": 492292.0,
-        "cases": null,
         "effect_size": null,
+        "effect_type": null,
         "ci_lower": null,
         "ci_upper": null,
-        "ci_level": null,
         "p_value": null,
-        "effect_type": null,
-        "reported_effect_type": null,
+        "total_n": 492292.0,
+        "cases": 759.0,
         "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-        "comparison_group": "Higher/greater exposure",
-        "reference_group": "Lower/smaller exposure",
-        "population": "NIH-AARP analytical cohort of men and women",
-        "stratum": "Esophageal cancer, combined histologies requested",
-        "subgroup": null,
-        "gender": "Both",
-        "adjusted_model": null,
-        "design": "Prospective cohort",
-        "exposure_measurement_type": "dietary_intake",
-        "unit": null,
-        "scale": null,
-        "country": "United States",
-        "follow_up": "1995–1996 baseline through December 31, 2006",
-        "total_n_basis": "Explicit analytical cohort in Materials and methods",
-        "ci_scale": null,
-        "p_value_relation": null,
-        "comparison_direction": "higher_vs_lower",
-        "effect_is_adjusted": null,
-        "p_value_targets_selected_estimate": null,
-        "ci_targets_selected_estimate": null,
-        "wald_inputs_same_estimate": null,
-        "direction_imputed": true,
-        "ci_level_assumed": false,
-        "derivations": [],
+        "design": "prospective cohort",
+        "timing": "Vitamin B12 intake assessed at baseline in 1995–1996; cancer incidence followed through 31 December 2006",
+        "continent": "North America",
+        "exposure_measurement_type": "self-administered food-frequency questionnaire measuring dietary intake, energy-adjusted using the residual method",
+        "needs_inversion": false,
+        "supporting_text": "The study identified 185 esophageal squamous cell carcinoma and 574 esophageal adenocarcinoma cases, but reported vitamin B12 estimates separately by histologic subtype rather than for aggregate esophageal cancer.",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
-        "astra_fulltext_quantitative_complete": false,
-        "evidence": {
-          "total_n": {
-            "source": "pmc_full_text",
-            "excerpt": "The analytical cohort consisted of 492 292 men and women.",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Materials and methods",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          },
-          "population": {
-            "source": "pmc_full_text",
-            "excerpt": "The analytical cohort consisted of 492 292 men and women.",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Materials and methods",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          },
-          "total_n_basis": {
-            "source": "pmc_full_text",
-            "excerpt": "The analytical cohort consisted of 492 292 men and women.",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Materials and methods",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          },
-          "eligibility": {
-            "source": "pmc_full_text",
-            "excerpt": "Higher intakes of folate, methionine, vitamin B6, or vitamin B12 were not associated with either ESCC risk or EAC risk.",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Results",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          },
-          "stratum": {
-            "source": "pmc_full_text",
-            "excerpt": "Age-adjusted and multivariate RRs and 95% CIs of risk of esophageal squamous cell carcinoma and esophageal adenocarcinoma for quintiles of dietary folate, methionine, and vitamin B6 intake in the NIH-AARP study",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Table 1 title",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          },
-          "exposure_measurement_type": {
-            "source": "pmc_full_text",
-            "excerpt": "Higher intakes of folate, methionine, vitamin B6, or vitamin B12 were not associated with either ESCC risk or EAC risk.",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Results",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          },
-          "sample_size": {
-            "source": "pmc_full_text",
-            "excerpt": "The analytical cohort consisted of 492 292 men and women.",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Materials and methods",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          }
-        },
-        "astra_fulltext_provenance": {
-          "id": "metaGut-1004",
-          "model": "gpt-6-astra",
-          "source_scope": "PMC_FULL_TEXT_TEXT_ONLY",
-          "source": {
-            "pmid": "24481406",
-            "pmcid": "PMC3950867",
-            "text_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde",
-            "text_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/screening_status_reports/astra_fulltext_adjudication_2026-09-07/sources/articles/PMC3950867/article.txt",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "source_format": "jats_xml",
-            "raw_sha256": "3425d25baf688665f5d5752ac6b27366f4eee8cd2ca782e6a8a4256ba927e058"
-          },
-          "source_fingerprint": "4b3331810f2f6672da96ce18dfdd0897d2a0a19fc7fd10f8a6734ab266723399",
-          "reason": "B's analytical N is explicitly supported. This is a partial source decision: vitamin B12 and esophageal cancer incidence are eligible, but the article reports ESCC and EAC separately. No combined esophageal-cancer estimate is available; another ID's histology-specific estimate is not substituted.",
-          "reported_extraction": {
-            "total_n": 492292,
-            "cases": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "ci_level": null,
-            "p_value": null,
-            "effect_type": null,
-            "reported_effect_type": null,
-            "comparison_type": null,
-            "comparison_group": null,
-            "reference_group": null,
-            "population": "NIH-AARP analytical cohort of men and women",
-            "stratum": "Esophageal cancer, combined histologies requested",
-            "subgroup": null,
-            "gender": "Both",
-            "adjusted_model": null,
-            "design": "Prospective cohort",
-            "exposure_measurement_type": "dietary_intake",
-            "unit": null,
-            "scale": null,
-            "country": "United States",
-            "follow_up": "1995–1996 baseline through December 31, 2006",
-            "total_n_basis": "Explicit analytical cohort in Materials and methods",
-            "ci_scale": null,
-            "p_value_relation": null,
-            "comparison_direction": "higher_vs_lower",
-            "effect_is_adjusted": null,
-            "p_value_targets_selected_estimate": null,
-            "ci_targets_selected_estimate": null,
-            "wald_inputs_same_estimate": null,
-            "direction_imputed": true,
-            "ci_level_assumed": false,
-            "derivations": []
-          }
-        },
-        "astra_fulltext_numeric_matches_sources": {
-          "chatgpt": true,
-          "claude_gemini": false
-        },
         "exposure_unit": null,
         "exposure_scale": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
-        "needs_inversion": false,
+        "subgroup": null,
+        "stratum": null,
+        "comparison_direction_imputed": true,
+        "policy_derivations": [
+          {
+            "field": "comparison_direction",
+            "method": "default_higher_or_yes_versus_lower_or_no",
+            "policy_version": "manual-poolability-2026-09-05-v1"
+          }
+        ],
+        "comparison_direction": "higher_vs_lower",
         "comparison_type_imputed": true,
+        "comparison_group": "Higher/greater exposure",
         "comparison_group_imputed": true,
+        "reference_group": "Lower/smaller exposure",
         "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "f6b57b9b3b398fe66f7ae41ccad23bc8de69085b6ad527a26f5c7606fa9399ae",
+        "estimate_bundle_digest": "279f661b89eb4754dc05c1441fbd6fae234e7e9ac796ecc48edf59c664391231"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "direction_imputed": true,
-      "ci_level_assumed": false,
-      "effect_is_adjusted": null,
       "comparison_direction": "higher_vs_lower",
       "comparison_group": "Higher/greater exposure",
       "reference_group": "Lower/smaller exposure",
@@ -549,15 +350,72 @@
       "scale": null,
       "adjusted_model": null,
       "subgroup": null,
-      "stratum": "Esophageal cancer, combined histologies requested",
+      "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
+      "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": 2461,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Vitamin B12",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "2e3c78c0c7339174a08f35e988693523ae64363b0284abefbeec51deebd40aa6",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "25c93cba253f34feaf5a5501371288e0fc34944fb5cab9e5c0f7d42dd52db48c"
     },
     {
       "Record ID": "combined:1ec55b0ed3fc80a599d1",
@@ -1035,7 +893,7 @@
       "context_id": "28568053|Vitamin B12|Esophagus cancer",
       "PMID": "28568053",
       "PMCID": "PMC5550828",
-      "Study": "Miranti EH et al. (2017) [PMID: 28568053] — estimate 1 · ChatGPT review candidate",
+      "Study": "Miranti EH et al. (2017) [PMID: 28568053] — estimate 1",
       "Reference": "Low vitamin B<sub>12</sub> increases risk of gastric cancer: A prospective study of one-carbon metabolism nutrients and risk of upper gastrointestinal tract cancer.",
       "Title": "Low vitamin B<sub>12</sub> increases risk of gastric cancer: A prospective study of one-carbon metabolism nutrients and risk of upper gastrointestinal tract cancer.",
       "Authors": "Miranti EH, Stolzenberg-Solomon R, Weinstein SJ, Selhub J, Männistö S, Taylor PR, Freedman ND, Albanes D, Abnet CC, Murphy G",
@@ -1060,7 +918,7 @@
       },
       "P Value": 0.35,
       "Sample Size": 386,
-      "Cases": 60,
+      "Cases": 60.0,
       "SE": 0.6888718813988788,
       "Quality Score": "Good",
       "Quality %": 90.0,
@@ -1095,12 +953,8 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
-      "key_differences": [
-        "total_n",
-        "effect_size",
-        "ci"
-      ],
+      "requires_key_review": false,
+      "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
@@ -1120,155 +974,70 @@
         "supporting_text": "For ESCC, the additionally adjusted OR for Q1 versus Q4 serum vitamin B12 was 1.01 (95% CI 0.26–3.87), with P trend=0.35; 60 cases and 326 controls were analyzed."
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "inherited_exposure_memberships": [],
-      "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
-      "Estimated Cases": null,
-      "subexposure_source": "Vitamin B12",
-      "subexposure_inherited": false,
-      "include_subexposures": "yes",
-      "subexposure_projection_id": "e6220e59b247716de7fba6f0dad278b172738c7e777a2e86db33223e8046d99c",
-      "subexposure_pooling_selected": false
-    },
-    {
-      "Record ID": "combined:0beab6f0a923c3421255",
-      "Effect ID": "combined:0beab6f0a923c3421255",
-      "context_id": "28568053|Vitamin B12|Esophagus cancer",
-      "PMID": "28568053",
-      "PMCID": "PMC5550828",
-      "Study": "Miranti EH et al. (2017) [PMID: 28568053] — estimate 1 · Claude+Gemini review candidate",
-      "Reference": "Low vitamin B<sub>12</sub> increases risk of gastric cancer: A prospective study of one-carbon metabolism nutrients and risk of upper gastrointestinal tract cancer.",
-      "Title": "Low vitamin B<sub>12</sub> increases risk of gastric cancer: A prospective study of one-carbon metabolism nutrients and risk of upper gastrointestinal tract cancer.",
-      "Authors": "Miranti EH, Stolzenberg-Solomon R, Weinstein SJ, Selhub J, Männistö S, Taylor PR, Freedman ND, Albanes D, Abnet CC, Murphy G",
-      "Journal": "International journal of cancer",
-      "Year": "2017",
-      "Link": "https://pubmed.ncbi.nlm.nih.gov/28568053/",
-      "Direct Exposure": "Vitamin B12",
-      "direct_exposure": "Vitamin B12",
-      "Displayed Exposure": "Vitamin B12",
-      "Effect Type": null,
-      "Effect Size": null,
-      "Lower CI": null,
-      "Upper CI": null,
-      "Original Effect Size": null,
-      "Original Lower CI": null,
-      "Original Upper CI": null,
-      "Original Effect Type": null,
-      "effect_inverted": false,
-      "combined_direction_harmonization": null,
-      "P Value": null,
-      "Sample Size": null,
-      "Cases": null,
-      "SE": null,
-      "Quality Score": "Good",
-      "Quality %": 100.0,
-      "JBI": {
-        "q1": "Yes",
-        "q2": "Yes",
-        "q3": "Yes",
-        "q4": "Yes",
-        "q5": "Yes",
-        "q6": "Yes",
-        "q7": "Yes",
-        "q8": "Yes",
-        "q9": "Yes",
-        "q10": "Yes"
-      },
-      "Design": "nested case-control",
-      "Timing": "prediagnostic serum up to 17 years before diagnosis",
-      "Continent": "Europe",
-      "Population": null,
-      "Gender": null,
-      "Ethnicity": null,
-      "Smoking Status": null,
-      "Stage": null,
-      "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-      "exposure_measurement_type": "human_biospecimen",
-      "exposure_subtype": null,
-      "extraction_evidence": {},
-      "extraction_supporting_text": {},
-      "exposure_measurement_supporting_text": null,
-      "policy_poolable": false,
-      "Primary Estimate": false,
-      "combined_source_estimate_index": 0,
-      "canonical_track": "combined",
-      "combined_source": "claude_gemini",
-      "requires_key_review": true,
-      "key_differences": [
-        "total_n",
-        "effect_size",
-        "ci"
-      ],
-      "combined_nonkey_fills": [],
-      "combined_p_value_resolution": null,
-      "combined_source_extraction": {
-        "effect_size": null,
-        "effect_type": null,
-        "ci_lower": null,
-        "ci_upper": null,
-        "p_value": null,
-        "p_value_provenance": null,
-        "ci_provenance": null,
-        "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "Higher/greater exposure",
-        "reference_group": "Lower/smaller exposure",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup": null,
-        "stratum": null,
-        "total_n": null,
-        "cases": null,
-        "design": "nested case-control",
-        "timing": "prediagnostic serum up to 17 years before diagnosis",
-        "continent": "Europe",
-        "exposure_measurement_type": "human_biospecimen",
-        "needs_inversion": false,
-        "supporting_text": "We analyzed prediagnostic serum concentrations of ... vitamin B12 ... including 41 esophagogastric junctional adenocarcinoma and 60 esophageal squamous cell carcinoma incident cases.",
-        "standard_error": null,
-        "inversion_applied": false,
-        "estimate_identity_digest": "29442b35bf49163a6d15aeb3bb6254420fbb450a4167e44fa04922ed66f5a296",
-        "estimate_bundle_digest": "cea09a618103ff37746c432340365ac208e1a06ef1459e51f71a27646c0152ab",
-        "poolability_policy_version": "manual-poolability-2026-09-05-v1",
-        "exposure_unit": null,
-        "exposure_scale": null,
-        "subgroup_or_stratum": null,
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_measurement_type",
+                "p_value",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 11,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
           }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
+        },
+        "equal_information": false
       },
-      "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "comparison_direction": "higher_vs_lower",
-      "comparison_group": "Higher/greater exposure",
-      "reference_group": "Lower/smaller exposure",
-      "unit": null,
-      "scale": null,
-      "adjusted_model": null,
-      "subgroup": null,
-      "stratum": null,
       "inherited_exposure_memberships": [],
-      "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Vitamin B12",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "35c2254ea948aa90f71c00d5f24462b75193e56edd338835261ab90596df0430",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "aa6cd703f459e92525d3bdcbca68c23e1d46ef521d6829d5d73acf186a835aac"
     },
     {
       "Record ID": "combined:00e267cec0c662718aaa",
@@ -1477,8 +1246,8 @@
       "subexposure_pooling_selected": true
     },
     {
-      "Record ID": "combined:156a6acb4aab8e34967d",
-      "Effect ID": "combined:156a6acb4aab8e34967d",
+      "Record ID": "combined:16a747b37feb66e5e032",
+      "Effect ID": "combined:16a747b37feb66e5e032",
       "context_id": "36327927|Vitamin B12|Esophagus cancer",
       "PMID": "36327927",
       "PMCID": "",
@@ -1504,23 +1273,23 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 398,
-      "Cases": 198,
+      "Cases": 198.0,
       "SE": null,
-      "Quality Score": "Moderate",
-      "Quality %": 60.0,
+      "Quality Score": "Fair",
+      "Quality %": 40.0,
       "JBI": {
         "q1": "Yes",
         "q2": "Yes",
         "q3": "Unclear",
-        "q4": "Yes",
+        "q4": "Unclear",
         "q5": "Yes",
-        "q6": "Yes",
+        "q6": "Unclear",
         "q7": "Unclear",
         "q8": "Yes",
         "q9": "Unclear",
         "q10": "Unclear"
       },
-      "Design": "case-control",
+      "Design": "Group-matched case-control",
       "Timing": "Dietary intake and serum were assessed in recruited cases and controls, but the relevant exposure period was not reported",
       "Continent": "Asia",
       "Population": null,
@@ -1529,7 +1298,7 @@
       "Smoking Status": null,
       "Stage": null,
       "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_type": null,
       "exposure_subtype": null,
       "extraction_evidence": {},
       "extraction_supporting_text": {},
@@ -1538,34 +1307,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "timing",
-          "value": "Dietary intake and serum were assessed in recruited cases and controls, but the relevant exposure period was not reported"
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -1574,28 +1320,22 @@
         "p_value": null,
         "total_n": 398.0,
         "cases": 198.0,
-        "p_value_provenance": null,
-        "ci_provenance": null,
         "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "lower serum vitamin B12",
-        "reference_group": "higher serum vitamin B12",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup": null,
-        "stratum": null,
-        "design": "case-control",
+        "design": "Group-matched case-control",
         "timing": "Dietary intake and serum were assessed in recruited cases and controls, but the relevant exposure period was not reported",
         "continent": "Asia",
-        "exposure_measurement_type": "human_biospecimen",
+        "exposure_measurement_type": null,
         "needs_inversion": false,
-        "supporting_text": "Folic acid, vitamin B12, and DNA-methyltransferase 1(DNMT1) levels were measured in serum samples obtained from cases and controls.",
-        "standard_error": null,
+        "supporting_text": "The food frequency questionnaire was used to investigate dietary nutrient intake, and vitamin B12 levels were measured in serum samples obtained from 198 ESCC cases and 200 controls.",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
+        "subgroup": null,
+        "stratum": null,
         "comparison_direction_imputed": true,
         "policy_derivations": [
           {
@@ -1604,61 +1344,92 @@
             "policy_version": "manual-poolability-2026-09-05-v1"
           }
         ],
+        "comparison_direction": "higher_vs_lower",
         "comparison_type_imputed": true,
+        "comparison_group": "Higher/greater exposure",
+        "comparison_group_imputed": true,
+        "reference_group": "Lower/smaller exposure",
+        "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "c53bc3cdceeef1ccd4379f0a7b879ed6990f712e7f0cef4e503f548e61d39e65",
-          "estimate_bundle_digest": "ef033e0ae6b862019f2647dc82e358618ad1ad77c2911550d1bbbf8f926235cc",
-          "numeric_fields": {
-            "total_n": 398.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "5a0a2805d652696aca6b95efcce4a6632af29dc75863a0e123dc1eff7785a2d7",
+        "estimate_bundle_digest": "467bca43017bcd20d32cf4ad95d1d9ea7b2556dad81798c3f5d086f66c62634a"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "lower serum vitamin B12",
-      "reference_group": "higher serum vitamin B12",
+      "comparison_group": "Higher/greater exposure",
+      "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Vitamin B12",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "d2b8812ef4bb301bd9cb7f918eecd71af0ec63ef6ad27910dfb6a421df24e0b5",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "5762b53ccc2133ccc2e2c00c0c285d84da30f9dd9a5600506b6ffb81c0e7b875"
     },
     {
       "Record ID": "combined:dbda8c9d28cceaff3c39",
@@ -1995,7 +1766,8 @@
   "astra_adjudication_version": "astra-pmc-fulltext-2026-09-07-v1",
   "subexposure_projection": {
     "mode": "yes",
-    "table_rows": 10,
+    "table_rows": 9,
     "pooling_rows": 3
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

@@ -67,7 +67,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [
         "total_n",
         "effect_size",
@@ -160,7 +160,7 @@
       "stratum": "patients with celiac disease",
       "inherited_exposure_memberships": [],
       "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "Estimated Cases": null,
       "subexposure_source": "Gluten-free diet",
       "subexposure_inherited": false,
@@ -168,7 +168,24 @@
       "subexposure_projection_id": "e27d9e59e6f90967c57e0ecec033a21c270c4f27691a3c4bcc8302321f5eb7cd",
       "subexposure_pooling_selected": false,
       "direction_imputed": true,
-      "comparison_direction_imputed": true
+      "comparison_direction_imputed": true,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": null
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     }
   ],
   "exposure": "Gluten-free diet",
@@ -184,5 +201,6 @@
   "combined_reconciliation": {
     "source": "outputs/track_comparison_2026-09-07/discrepancies.json",
     "original_screening_tracks_unchanged": true
-  }
+  },
+  "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1"
 }

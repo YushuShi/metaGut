@@ -1241,31 +1241,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": 0.0024722589330683086,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": 0.0024722589330683086,
-        "combined_p_value_relation": "derived_exact",
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 0.84,
         "effect_type": "HR",
@@ -1301,6 +1278,9 @@
         "needs_inversion": false,
         "supporting_text": "Stratified by fatty fish consumption level, we found the association between fish oil supplementation and lower cancer risk in participants who consumed fatty fish less than two times per week... (colon cancer: HR = 0.84, 95% CI = 0.75-0.94)",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "92740b28138bda6f5d9bce50bae0f073fa666e7eff8f534cfd18025130327359",
+        "estimate_bundle_digest": "81e50428486088ad9fde2bd42a9ddd698b0119aaefd1923bf797f260058d70c3",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -1326,40 +1306,7 @@
         "estimated_cases": 18597,
         "estimated_cases_method": "Total N × configured disease-specific lifetime risk; display estimate, not observed study cases",
         "estimated_cases_lifetime_risk": 0.0395,
-        "estimated_cases_risk_source": "digestive_cancer_types.csv: 50:50 lifetime risk (%)",
-        "comparison_direction_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": 0.0024722589330683086,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": 0.0024722589330683086,
-          "combined_p_value_relation": "derived_exact",
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "92740b28138bda6f5d9bce50bae0f073fa666e7eff8f534cfd18025130327359",
-          "estimate_bundle_digest": "81e50428486088ad9fde2bd42a9ddd698b0119aaefd1923bf797f260058d70c3",
-          "numeric_fields": {
-            "total_n": 470804.0,
-            "effect_type": "HR",
-            "effect_size": 0.84,
-            "ci_lower": 0.75,
-            "ci_upper": 0.94,
-            "p_value": 0.0024722589330683086,
-            "gender": null,
-            "stratum": "participants consuming fatty fish less than two times per week",
-            "subgroup": "colon cancer",
-            "comparison_type": "supplement users vs non-users",
-            "adjusted_model": "multivariable-adjusted Cox model (covariates not specified in abstract)"
-          }
-        },
-        "combined_derived_estimate": true
+        "estimated_cases_risk_source": "digestive_cancer_types.csv: 50:50 lifetime risk (%)"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -1370,15 +1317,79 @@
       "adjusted_model": "multivariable-adjusted Cox model (covariates not specified in abstract)",
       "subgroup": "colon cancer",
       "stratum": "participants consuming fatty fish less than two times per week",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 17,
+            "extraction_fields": [
+              [
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 19,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": 18597,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Fish oil",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "4eca5d5f2d920b7ba3c1ee4f33b17abe7ca75a309c2b9f72dd0c91ad187a5b8f",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "4eca5d5f2d920b7ba3c1ee4f33b17abe7ca75a309c2b9f72dd0c91ad187a5b8f"
     }
   ],
   "canonical_track": "combined",
@@ -1392,5 +1403,6 @@
     "mode": "yes",
     "table_rows": 4,
     "pooling_rows": 3
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

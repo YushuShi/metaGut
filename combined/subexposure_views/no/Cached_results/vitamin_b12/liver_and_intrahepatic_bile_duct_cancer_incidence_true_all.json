@@ -320,41 +320,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -381,6 +348,9 @@
         "needs_inversion": false,
         "supporting_text": "The risks were particularly elevated for liver cancer, pancreas cancer, and myeloid malignancies among persons with elevated B12 levels.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "f92e58b863186b22b561695426c78c6ca227158d711d7138b7275cd2e9c1f5f1",
+        "estimate_bundle_digest": "89a16f36cbfcda8964b358c0dfa539412455939a15acdfdd64a1ac71d61504e7",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -391,47 +361,7 @@
         "estimated_cases": 8329,
         "estimated_cases_method": "Total N × configured disease-specific lifetime risk; display estimate, not observed study cases",
         "estimated_cases_lifetime_risk": 0.011000000000000001,
-        "estimated_cases_risk_source": "digestive_cancer_types.csv: 50:50 lifetime risk (%)",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "f92e58b863186b22b561695426c78c6ca227158d711d7138b7275cd2e9c1f5f1",
-          "estimate_bundle_digest": "89a16f36cbfcda8964b358c0dfa539412455939a15acdfdd64a1ac71d61504e7",
-          "numeric_fields": {
-            "total_n": 757185.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "liver cancer",
-            "comparison_type": "category",
-            "adjusted_model": "multivariable adjusted for lifestyle factors and social deprivation"
-          }
-        },
-        "combined_derived_estimate": true
+        "estimated_cases_risk_source": "digestive_cancer_types.csv: 50:50 lifetime risk (%)"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -442,15 +372,70 @@
       "adjusted_model": "multivariable adjusted for lifestyle factors and social deprivation",
       "subgroup": "liver cancer",
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_unit",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": 8329,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Vitamin B12",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "34551171ea24f953dcba0e8609e0021e701781e888be70a1da43e84784420dac",
-      "subexposure_pooling_selected": false,
-      "direction_imputed": true,
-      "comparison_direction_imputed": true
+      "subexposure_projection_id": "34551171ea24f953dcba0e8609e0021e701781e888be70a1da43e84784420dac"
     }
   ],
   "canonical_track": "combined",
@@ -464,5 +449,6 @@
     "mode": "no",
     "table_rows": 2,
     "pooling_rows": 1
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

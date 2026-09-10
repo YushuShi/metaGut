@@ -129,7 +129,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": null,
-      "Cases": 220,
+      "Cases": 220.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 80.0,
@@ -164,36 +164,9 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "claude_gemini",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
+      "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 3.2,
@@ -221,6 +194,9 @@
         "needs_inversion": false,
         "supporting_text": "There was approximately a threefold increased risk of gastric cancer for frequent consumption (highest quartile) of both fresh meat (odds ratio (OR) = 3.1) and processed meat (OR = 3.2).",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "ac9f601fcb8cd027336a72ee7c6582b593d8f77f8f554c143aeb217c1ee578a5",
+        "estimate_bundle_digest": "7a87dd30a7db16aa6d7b94420673dee2b8227ee8ef96ff19f5f51878fafb4b96",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -240,37 +216,7 @@
           "exposure": "Processed meat intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "ac9f601fcb8cd027336a72ee7c6582b593d8f77f8f554c143aeb217c1ee578a5",
-          "estimate_bundle_digest": "7a87dd30a7db16aa6d7b94420673dee2b8227ee8ef96ff19f5f51878fafb4b96",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": "OR",
-            "effect_size": 3.2,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "quartile",
-            "adjusted_model": "age, gender, calories, chili pepper intake, cigarette smoking, socioeconomic status, added salt, history of peptic ulcer disease"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -294,49 +240,69 @@
       "adjusted_model": "age, gender, calories, chili pepper intake, cigarette smoking, socioeconomic status, added salt, history of peptic ulcer disease",
       "subgroup": null,
       "stratum": null,
-      "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
-      "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": null,
-        "extraction": null,
-        "higher_jbi": {
-          "checklist_type": "case_control",
-          "answers": {
-            "q1": "Yes",
-            "q2": "Yes",
-            "q3": "Yes",
-            "q4": "Yes",
-            "q5": "Unclear",
-            "q6": "Yes",
-            "q7": "Yes",
-            "q8": "Yes",
-            "q9": "Unclear",
-            "q10": "Yes"
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 11,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
           },
-          "score_percent": 80.0,
-          "grade": "Moderate"
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
         },
-        "higher_jbi_grade": "Moderate",
-        "review_ids": [
-          "metaGut-0020"
-        ],
-        "source_fingerprint": "311526ea718f6bbb7ad7c05ee53bff15fa2d322ef51bc9ba820d6059d441c9ce",
-        "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": false,
-        "reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates."
+        "equal_information": false
       },
-      "manual_poolable": false,
-      "display_only_reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates.",
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "inherited_exposure_memberships": [],
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Processed meat intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "6ed139a54ae748e8f59c7ebad79cfcb553bf7d0393d6a97d4f0e0fd04370947e",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "556a95b1917e678d442217742e50bd94cbbb90492396002bddc5729b7d65376e"
     },
     {
       "Record ID": "combined:d305cfa2d2916007e521",
@@ -401,7 +367,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "claude_gemini",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -480,7 +446,7 @@
       "subgroup": "distal stomach adenocarcinoma",
       "stratum": null,
       "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -566,17 +532,33 @@
         "overrides_pending_astra_partial": false
       },
       "manual_poolable": false,
-      "display_only_reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "Estimated Cases": null,
       "subexposure_source": "Processed meat intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "0512a9fa460030c7604d586139c09bbf02869e7fa4ab8fedb96754085095584e",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
-      "Record ID": "combined:024cb3153907e1cf65e5",
-      "Effect ID": "combined:024cb3153907e1cf65e5",
+      "Record ID": "combined:f6fe6187f4f0fe2f184a",
+      "Effect ID": "combined:f6fe6187f4f0fe2f184a",
       "context_id": "11962244|Processed meat intake|Stomach cancer",
       "PMID": "11962244",
       "PMCID": "",
@@ -602,10 +584,10 @@
       "combined_direction_harmonization": null,
       "P Value": 0.029723395984201217,
       "Sample Size": 405,
-      "Cases": 123,
+      "Cases": 123.0,
       "SE": 0.29527399427256906,
       "Quality Score": "Fair",
-      "Quality %": 40.0,
+      "Quality %": 30.0,
       "JBI": {
         "q1": "Unclear",
         "q2": "Unclear",
@@ -614,19 +596,19 @@
         "q5": "Unclear",
         "q6": "Yes",
         "q7": "Yes",
-        "q8": "Yes",
+        "q8": "Unclear",
         "q9": "Unclear",
         "q10": "Yes"
       },
-      "Design": "case-control",
-      "Timing": "prediagnostic dietary recall (cases enrolled 1997-1999)",
+      "Design": "case-control study",
+      "Timing": "Prediagnostic dietary intake; participants enrolled September 1997 through August 1999",
       "Continent": "South America",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "categorical intake level",
+      "comparison_type": "high versus low intake",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -636,21 +618,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": 0.029723395984201217,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": 0.029723395984201217,
-        "combined_p_value_relation": "derived_exact",
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 1.9,
         "effect_type": "OR",
@@ -662,33 +634,33 @@
         "p_value_provenance": null,
         "ci_provenance": {
           "level": 95,
-          "two_sided": true,
+          "two_sided": null,
           "same_estimate": true,
           "same_model": true,
           "same_stratum": true,
-          "kind": "reported",
+          "kind": "confidence_interval",
           "supporting_text": "The energy-adjusted OR for high intake of processed meat was 1.9 (95% CI = 1.1-3.5).",
-          "method": "unclear"
+          "method": null
         },
-        "comparison_type": "categorical intake level",
+        "comparison_type": "high versus low intake",
         "comparison_direction": "higher_vs_lower",
-        "comparison_group": "high intake of processed meat",
-        "reference_group": "low intake of processed meat",
+        "comparison_group": "high processed-meat intake",
+        "reference_group": "low processed-meat intake",
         "unit": null,
-        "scale": "ratio",
-        "adjusted_model": "energy-adjusted (residuals method; total energy, protein and total fat considered)",
+        "scale": "intake category",
+        "adjusted_model": "Adjusted for total energy intake",
         "subgroup": null,
         "stratum": null,
-        "design": "case-control",
-        "timing": "prediagnostic dietary recall (cases enrolled 1997-1999)",
+        "design": "case-control study",
+        "timing": "Prediagnostic dietary intake; participants enrolled September 1997 through August 1999",
         "continent": "South America",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "we conducted a further case-control study including 123 cases and 282 controls... The energy-adjusted OR for high intake of processed meat was 1.9 (95% CI = 1.1-3.5).",
+        "supporting_text": "The study included 123 cases and 282 controls, and the energy-adjusted OR for high processed-meat intake was 1.9 (95% CI 1.1-3.5).",
         "standard_error": null,
         "inversion_applied": false,
-        "estimate_identity_digest": "e745f915150262be3c0a230310a60779d27a5f2908da9150850c87200ffcf5d6",
-        "estimate_bundle_digest": "059643690761897ecb05678f1a66ac046a83c5ae80d0ac09f44a913040184172",
+        "estimate_identity_digest": "5fe8f4dfe9f78ba3584114977aa729fdc78851f3fabc162ae5f98145f1fb510a",
+        "estimate_bundle_digest": "8738d7711d6c905d13ad381948891fd6318cbcf9824f5c28b4bd3ebe1d43a37f",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -723,17 +695,6 @@
           "exposure": "Processed meat intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": 0.029723395984201217,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": 0.029723395984201217,
-          "combined_p_value_relation": "derived_exact",
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
         }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
@@ -751,20 +712,88 @@
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "high intake of processed meat",
-      "reference_group": "low intake of processed meat",
+      "comparison_group": "high processed-meat intake",
+      "reference_group": "low processed-meat intake",
       "unit": null,
-      "scale": "ratio",
-      "adjusted_model": "energy-adjusted (residuals method; total energy, protein and total fat considered)",
+      "scale": "intake category",
+      "adjusted_model": "Adjusted for total energy intake",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 19,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 19,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Processed meat intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "49b20304cbbd874ad5ebc60c6effeba0cb16e87659ae66d9e93b130608298d1b",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "d45188024190bc143fc31e05c2a2b7c6bbb31edfad35976fd493ad45ea17e6a2"
     },
     {
       "Record ID": "combined:77194a2dac9633654e8f",
@@ -1061,8 +1090,8 @@
       "subexposure_pooling_selected": false
     },
     {
-      "Record ID": "combined:6da0fc5b1de7ebbe3dab",
-      "Effect ID": "combined:6da0fc5b1de7ebbe3dab",
+      "Record ID": "combined:93f4319af538775c9cff",
+      "Effect ID": "combined:93f4319af538775c9cff",
       "context_id": "12948286|Processed meat intake|Stomach cancer",
       "PMID": "12948286",
       "PMCID": "",
@@ -1088,7 +1117,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 746,
-      "Cases": 300,
+      "Cases": 300.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 60.0,
@@ -1125,49 +1154,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "stratum",
-          "value": "distal stomach adenocarcinoma"
-        },
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -1186,7 +1174,7 @@
         "scale": null,
         "adjusted_model": "logistic models; adjustment for vegetable intake attenuated association",
         "subgroup": "primarily men",
-        "stratum": "distal stomach adenocarcinoma",
+        "stratum": null,
         "design": "population-based case-control",
         "timing": "prediagnostic dietary recall via interview",
         "continent": "North America",
@@ -1194,6 +1182,9 @@
         "needs_inversion": false,
         "supporting_text": "The intake of processed meats and bacon was positively associated with gastric cancer risk, but primarily in men.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "eaa8acc9a0094de97bb40a8ad647fba1ac7a331c35d2f8504765a3efa73652b7",
+        "estimate_bundle_digest": "efa5c1ded13d7bfc8a14a2073fcbe10b2d8f708b360189f82c69412ed1c5c9de",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -1213,48 +1204,7 @@
           "exposure": "Processed meat intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "eaa8acc9a0094de97bb40a8ad647fba1ac7a331c35d2f8504765a3efa73652b7",
-          "estimate_bundle_digest": "efa5c1ded13d7bfc8a14a2073fcbe10b2d8f708b360189f82c69412ed1c5c9de",
-          "numeric_fields": {
-            "total_n": 746.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "primarily men",
-            "comparison_type": "dietary intake categories (unspecified)",
-            "adjusted_model": "logistic models; adjustment for vegetable intake attenuated association"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -1277,20 +1227,77 @@
       "scale": null,
       "adjusted_model": "logistic models; adjustment for vegetable intake attenuated association",
       "subgroup": "primarily men",
-      "stratum": "distal stomach adenocarcinoma",
+      "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Processed meat intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "6c4b2696a7d69ca4672ade6efcc0285f59e9fb5683e15022ef8d474e37c5a486",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "80c72cb1ec9470eee52b42789c96e5dcc982b49cbf8e67b8f6dad2627beb817a"
     },
     {
-      "Record ID": "combined:bfe29d58405600a62684",
-      "Effect ID": "combined:bfe29d58405600a62684",
+      "Record ID": "combined:45e8bbcbdd2641799138",
+      "Effect ID": "combined:45e8bbcbdd2641799138",
       "context_id": "15231449|Processed meat intake|Stomach cancer",
       "PMID": "15231449",
       "PMCID": "",
@@ -1304,43 +1311,43 @@
       "Direct Exposure": "Processed meat intake",
       "direct_exposure": "Processed meat intake",
       "Displayed Exposure": "Processed meat intake",
-      "Effect Type": "OR",
+      "Effect Type": null,
       "Effect Size": null,
       "Lower CI": null,
       "Upper CI": null,
       "Original Effect Size": null,
       "Original Lower CI": null,
       "Original Upper CI": null,
-      "Original Effect Type": "OR",
+      "Original Effect Type": null,
       "effect_inverted": false,
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 737,
-      "Cases": 274,
+      "Cases": 274.0,
       "SE": null,
       "Quality Score": "Moderate",
-      "Quality %": 80.0,
+      "Quality %": 70.0,
       "JBI": {
         "q1": "Yes",
         "q2": "Unclear",
         "q3": "Yes",
-        "q4": "Yes",
+        "q4": "Unclear",
         "q5": "Yes",
         "q6": "Yes",
         "q7": "Yes",
-        "q8": "Yes",
-        "q9": "Unclear",
+        "q8": "Unclear",
+        "q9": "Yes",
         "q10": "Yes"
       },
-      "Design": "population-based case-control",
-      "Timing": "usual prediagnostic diet ascertained by standardized interview",
+      "Design": "population-based case-control study",
+      "Timing": "usual dietary consumption recalled by newly diagnosed cases and population controls",
       "Continent": "Europe",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "high vs low intake categories",
+      "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -1350,55 +1357,14 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "stratum",
-          "value": "stomach cancer"
-        },
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
-        "effect_type": "OR",
+        "effect_type": null,
         "ci_lower": null,
         "ci_upper": null,
         "p_value": null,
@@ -1406,26 +1372,40 @@
         "cases": 274.0,
         "p_value_provenance": null,
         "ci_provenance": null,
-        "comparison_type": "high vs low intake categories",
+        "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
         "comparison_direction": "higher_vs_lower",
-        "comparison_group": "high intake of sausages/preserved foods",
-        "reference_group": "low intake of sausages/preserved foods",
+        "comparison_group": "Higher/greater exposure",
+        "reference_group": "Lower/smaller exposure",
         "unit": null,
         "scale": null,
         "adjusted_model": "adjusted for age, sex, education, smoking, and caloric intake",
         "subgroup": null,
         "stratum": "stomach cancer",
-        "design": "population-based case-control",
-        "timing": "usual prediagnostic diet ascertained by standardized interview",
+        "design": "population-based case-control study",
+        "timing": "usual dietary consumption recalled by newly diagnosed cases and population controls",
         "continent": "Europe",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "risk was not significantly increased among those with high intake of pickled/salted vegetables and sausages... do not indicate that high intake of sausage and other preserved foods typical in the Polish diet has contributed to the country's elevated stomach cancer incidence.",
+        "supporting_text": "Direct interviews included 274 newly diagnosed stomach cancer cases and 463 controls; stomach cancer risk was not significantly increased among those with high sausage intake.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "380d6e74962001182dbfed893683c1556f77d96bcc4120d69e48a85516f5dad2",
+        "estimate_bundle_digest": "25ee1cf6a3ad037e0a3531f335777ef44c7a8863adcefc64bd2330fa8089cd3c",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
+        "comparison_direction_imputed": true,
+        "policy_derivations": [
+          {
+            "field": "comparison_direction",
+            "method": "default_higher_or_yes_versus_lower_or_no",
+            "policy_version": "manual-poolability-2026-09-05-v1"
+          }
+        ],
+        "comparison_type_imputed": true,
+        "comparison_group_imputed": true,
+        "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
@@ -1441,48 +1421,7 @@
           "exposure": "Processed meat intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "0a10a755bd7ea6742b5389bd5fc629438f01bf37d4f828f3f9afbf4cc0d0a4cd",
-          "estimate_bundle_digest": "2e7b8445f7c47dbce1f66afeaa7514a9a6f5e95c51deede309afcf26652d098e",
-          "numeric_fields": {
-            "total_n": 737.0,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "high vs low intake categories",
-            "adjusted_model": "adjusted for age, sex, education, smoking, and caloric intake"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -1499,26 +1438,86 @@
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "high intake of sausages/preserved foods",
-      "reference_group": "low intake of sausages/preserved foods",
+      "comparison_group": "Higher/greater exposure",
+      "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
       "adjusted_model": "adjusted for age, sex, education, smoking, and caloric intake",
       "subgroup": null,
       "stratum": "stomach cancer",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Processed meat intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "e3842d944a88287ccc0409c6e61750c4e086580f5c3c04e4528dabfc8bb4f47b",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "6f9c234bc73b8a397d6289c69fe8b9981d61968469502e09d381e2b23d2fbfc2"
     },
     {
-      "Record ID": "combined:3da2233764fc05b7110a",
-      "Effect ID": "combined:3da2233764fc05b7110a",
+      "Record ID": "combined:1a6aed31541b085d7223",
+      "Effect ID": "combined:1a6aed31541b085d7223",
       "context_id": "15616769|Processed meat intake|Stomach cancer",
       "PMID": "15616769",
       "PMCID": "",
@@ -1544,31 +1543,31 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1200,
-      "Cases": 240,
+      "Cases": 240.0,
       "SE": null,
       "Quality Score": "Fair",
-      "Quality %": 40.0,
+      "Quality %": 10.0,
       "JBI": {
         "q1": "Unclear",
         "q2": "Unclear",
         "q3": "Unclear",
         "q4": "Unclear",
         "q5": "Unclear",
-        "q6": "Yes",
-        "q7": "Yes",
-        "q8": "Yes",
+        "q6": "Unclear",
+        "q7": "Unclear",
+        "q8": "Unclear",
         "q9": "Unclear",
         "q10": "Yes"
       },
-      "Design": "case_control",
-      "Timing": "pre-diagnostic dietary recall",
+      "Design": "population-based case-control study",
+      "Timing": "Prediagnostic dietary intake assessed in a case-control study",
       "Continent": "South America",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "tertiles of intake",
+      "comparison_type": "tertiles according to the control distribution",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -1578,34 +1577,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "scale",
-          "value": "tertiles"
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -1616,26 +1592,31 @@
         "cases": 240.0,
         "p_value_provenance": null,
         "ci_provenance": null,
-        "comparison_type": "tertiles of intake",
+        "comparison_type": "tertiles according to the control distribution",
         "comparison_direction": "higher_vs_lower",
-        "comparison_group": "highest tertile of salted/processed meat intake",
-        "reference_group": "lowest tertile of intake",
+        "comparison_group": "Higher/greater exposure",
+        "reference_group": "Lower/smaller exposure",
         "unit": null,
         "scale": "tertiles",
-        "adjusted_model": "multiple unconditional logistic regression",
+        "adjusted_model": "Multiple unconditional logistic regression with food groups as explanatory variables",
         "subgroup": null,
         "stratum": null,
-        "design": "case_control",
-        "timing": "pre-diagnostic dietary recall",
+        "design": "population-based case-control study",
+        "timing": "Prediagnostic dietary intake assessed in a case-control study",
         "continent": "South America",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "The individual analysis of food groups showed increased risks of gastric cancer for rice, salted meat, stewed meat, white bread, potatoes, and tubers... stewed and processed meat are rich in salt",
+        "supporting_text": "The study included 240 gastric cancer cases and 960 controls; food groups were categorized in tertiles, and individual analysis showed increased gastric cancer risks for salted meat and stewed meat, while the discussion refers to stewed and processed meat.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "5fe40a1612803f7e07bb8419188ef8946f9419d3f75552323c5bf9e4254dca53",
+        "estimate_bundle_digest": "7bb902483f1584522f7b8e7966768b948857b859fbd9c8b79716552fe19e4ea1",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
+        "comparison_group_imputed": true,
+        "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
@@ -1651,39 +1632,7 @@
           "exposure": "Processed meat intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "45f5517b86fe8ba92a6d6076414df990867de8d1ec62ae5826bc5e1eb7150c6c",
-          "estimate_bundle_digest": "45e20e0e7aa649c0c396f93d6e8ada8f2e0f2443d4c9962e5034a3b079014a70",
-          "numeric_fields": {
-            "total_n": 1200.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "tertiles of intake",
-            "adjusted_model": "multiple unconditional logistic regression"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -1700,20 +1649,78 @@
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "highest tertile of salted/processed meat intake",
-      "reference_group": "lowest tertile of intake",
+      "comparison_group": "Higher/greater exposure",
+      "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": "tertiles",
-      "adjusted_model": "multiple unconditional logistic regression",
+      "adjusted_model": "Multiple unconditional logistic regression with food groups as explanatory variables",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Processed meat intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "b8952424629677b09626f5d9fa3f0a1f6eca0d53dbafab7f9e2492bd6fba6688",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "fe0a0a0dfd956dfd7263b3bd059d91da88a7c0c2af38d35da47daf9b9a927c81"
     },
     {
       "Record ID": "combined:54b5b3f2cf93e62aa3ac",
@@ -2359,7 +2366,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 722,
-      "Cases": 143,
+      "Cases": 143.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 60.0,
@@ -2397,17 +2404,7 @@
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -2456,17 +2453,6 @@
           "exposure": "Processed meat intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
         }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
@@ -2491,13 +2477,70 @@
       "adjusted_model": "multivariate analysis (details not specified in abstract)",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Processed meat intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "fdb682eb7b275933762e42c8bf3b948cf4e25454e0d18623d83ae79442d4ba64",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "e25251fe477efeea84e2b7a823a45468810f58249b46ca6b50857adfa441bd2d"
     },
     {
       "Record ID": "combined:4a8ace5d8fcf812b8aad",
@@ -2719,7 +2762,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 120852,
-      "Cases": 652,
+      "Cases": 652.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 72.7,
@@ -2757,45 +2800,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "HR",
@@ -2822,6 +2828,9 @@
         "needs_inversion": false,
         "supporting_text": "163 gastric cardia adenocarcinomas, 489 gastric non-cardia adenocarcinomas ... No association was seen for adenocarcinomas or gastric cancer subtypes.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "196dab263b3c9db83b7fcc4508a9f3c96e576872177335692dc73b603dd1cde3",
+        "estimate_bundle_digest": "fc500e7c2ea46fa46a41e430c4ceacf203333f032ce011fb9114930087a9ad83",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -2841,48 +2850,7 @@
           "exposure": "Processed meat intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "196dab263b3c9db83b7fcc4508a9f3c96e576872177335692dc73b603dd1cde3",
-          "estimate_bundle_digest": "fc500e7c2ea46fa46a41e430c4ceacf203333f032ce011fb9114930087a9ad83",
-          "numeric_fields": {
-            "total_n": 120852.0,
-            "effect_type": "HR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": "gastric cardia and non-cardia adenocarcinoma",
-            "subgroup": null,
-            "comparison_type": "quintiles of intake",
-            "adjusted_model": "multivariable Cox model (case-cohort)"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -2906,19 +2874,77 @@
       "adjusted_model": "multivariable Cox model (case-cohort)",
       "subgroup": null,
       "stratum": "gastric cardia and non-cardia adenocarcinoma",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Processed meat intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "a86903a4c09bf579490fe4dc4226a75a8b53467071ad7343afca72f21bd095d1",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "3f780a60679a42f9e36789f3cccd69e04281f5f247710e7cb6069d7663108fcb"
     },
     {
-      "Record ID": "combined:1c1eb7bee8819884309f",
-      "Effect ID": "combined:1c1eb7bee8819884309f",
+      "Record ID": "combined:1c7747e5c6dba74c7a0c",
+      "Effect ID": "combined:1c7747e5c6dba74c7a0c",
       "context_id": "2297702|Processed meat intake|Stomach cancer",
       "PMID": "2297702",
       "PMCID": "",
@@ -2944,32 +2970,32 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 7990,
-      "Cases": 150,
+      "Cases": 150.0,
       "SE": null,
-      "Quality Score": "Moderate",
-      "Quality %": 63.6,
+      "Quality Score": "Fair",
+      "Quality %": 36.4,
       "JBI": {
         "q1": "Yes",
         "q2": "Yes",
         "q3": "Unclear",
-        "q4": "Yes",
+        "q4": "Unclear",
         "q5": "Unclear",
         "q6": "Yes",
-        "q7": "Yes",
+        "q7": "Unclear",
         "q8": "Yes",
         "q9": "Unclear",
         "q10": "Unclear",
-        "q11": "Yes"
+        "q11": "Unclear"
       },
-      "Design": "prospective cohort",
-      "Timing": "prediagnostic baseline food frequency questionnaire",
+      "Design": "prospective cohort study",
+      "Timing": "Diet assessed at baseline in 1965-1968 before subsequent incident stomach cancer ascertainment",
       "Continent": "North America",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "frequency of ham/bacon/sausage consumption, cases vs noncases",
+      "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -2979,52 +3005,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "subgroup",
-          "value": "American men of Japanese ancestry"
-        },
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -3035,26 +3020,40 @@
         "cases": 150.0,
         "p_value_provenance": null,
         "ci_provenance": null,
-        "comparison_type": "frequency of ham/bacon/sausage consumption, cases vs noncases",
+        "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
         "comparison_direction": "higher_vs_lower",
-        "comparison_group": "more frequent processed meat consumption",
-        "reference_group": "less frequent consumption",
+        "comparison_group": "Higher/greater exposure",
+        "reference_group": "Lower/smaller exposure",
         "unit": null,
         "scale": null,
         "adjusted_model": null,
         "subgroup": "American men of Japanese ancestry",
-        "stratum": "Japanese-American men in Hawaii",
-        "design": "prospective cohort",
-        "timing": "prediagnostic baseline food frequency questionnaire",
+        "stratum": null,
+        "design": "prospective cohort study",
+        "timing": "Diet assessed at baseline in 1965-1968 before subsequent incident stomach cancer ascertainment",
         "continent": "North America",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "Although men with stomach cancer (cases) consumed pickles and ham/bacon/sausages more often ... none of the differences was statistically significant.",
+        "supporting_text": "From 1965 to 1968 in Hawaii, 7990 American men of Japanese ancestry were interviewed and examined in a cohort study; 150 incident cases of stomach cancer were identified, and cases consumed ham/bacon/sausages more often than noncases, although none of the differences was statistically significant.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "2efaacaa2d9b9b0db2659d05e13d27f27362a60ce2f64ad02ea73a545d6410c7",
+        "estimate_bundle_digest": "ee6d9df6ab5cdaafbba5bdb5d4b1be2c95bfbd4ed61e04f49944b63bce963943",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
+        "comparison_direction_imputed": true,
+        "policy_derivations": [
+          {
+            "field": "comparison_direction",
+            "method": "default_higher_or_yes_versus_lower_or_no",
+            "policy_version": "manual-poolability-2026-09-05-v1"
+          }
+        ],
+        "comparison_type_imputed": true,
+        "comparison_group_imputed": true,
+        "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
@@ -3070,48 +3069,7 @@
           "exposure": "Processed meat intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "0cc6f554ecd24b7c5928512a5764648f227eaaf4b4e3d081fb517183dfc19856",
-          "estimate_bundle_digest": "309a617cb4c836d6e1d058fe46329e213e32a558aad88cfbb07fe665ac9dd282",
-          "numeric_fields": {
-            "total_n": 7990.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": "Japanese-American men in Hawaii",
-            "subgroup": null,
-            "comparison_type": "frequency of ham/bacon/sausage consumption, cases vs noncases",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -3128,26 +3086,84 @@
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "more frequent processed meat consumption",
-      "reference_group": "less frequent consumption",
+      "comparison_group": "Higher/greater exposure",
+      "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
       "adjusted_model": null,
       "subgroup": "American men of Japanese ancestry",
-      "stratum": "Japanese-American men in Hawaii",
+      "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Processed meat intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "7f6b1388a1ac71398512a4a62adf736dee4ece5e8605188169bb6d8d5c056497",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "b842511d014f3f1496730230a9d57093c774d3c02f884de23a284c8703c997be"
     },
     {
-      "Record ID": "combined:5ff0ec220755d2e8ad1a",
-      "Effect ID": "combined:5ff0ec220755d2e8ad1a",
+      "Record ID": "combined:0dbc493c4a664334b342",
+      "Effect ID": "combined:0dbc493c4a664334b342",
       "context_id": "23725064|Processed meat intake|Stomach cancer",
       "PMID": "23725064",
       "PMCID": "",
@@ -3173,15 +3189,15 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 837,
-      "Cases": 190,
+      "Cases": 190.0,
       "SE": null,
       "Quality Score": "Moderate",
-      "Quality %": 80.0,
+      "Quality %": 60.0,
       "JBI": {
         "q1": "Yes",
         "q2": "Unclear",
-        "q3": "Yes",
-        "q4": "Yes",
+        "q3": "Unclear",
+        "q4": "Unclear",
         "q5": "Yes",
         "q6": "Yes",
         "q7": "Yes",
@@ -3189,15 +3205,15 @@
         "q9": "Unclear",
         "q10": "Yes"
       },
-      "Design": "population-based case-control",
-      "Timing": "prediagnostic dietary recall",
+      "Design": "Population-based case-control study",
+      "Timing": "Prediagnostic meat consumption assessed retrospectively by food-frequency questionnaire",
       "Continent": "Asia",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "quartiles of intake",
+      "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -3207,40 +3223,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -3251,26 +3238,38 @@
         "cases": 190.0,
         "p_value_provenance": null,
         "ci_provenance": null,
-        "comparison_type": "quartiles of intake",
+        "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
         "comparison_direction": "higher_vs_lower",
         "comparison_group": "Higher/greater exposure",
         "reference_group": "Lower/smaller exposure",
         "unit": null,
         "scale": null,
-        "adjusted_model": "adjusted for potential confounders",
+        "adjusted_model": "Adjusted logistic regression controlling for potential confounders",
         "subgroup": null,
         "stratum": null,
-        "design": "population-based case-control",
-        "timing": "prediagnostic dietary recall",
+        "design": "Population-based case-control study",
+        "timing": "Prediagnostic meat consumption assessed retrospectively by food-frequency questionnaire",
         "continent": "Asia",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "Meat, red and processed meat in particular, may induce gastric carcinogenesis... 190 histologically confirmed cases of gastric cancer and 647 controls. Meat consumption was evaluated using a 116-item semi-quantitative food frequency questionnaire.",
+        "supporting_text": "The study included 190 histologically confirmed gastric cancer cases and 647 controls in Iran; processed meat is identified as a relevant exposure, but only red- and white-meat associations are quantified in the abstract.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "b007be76b13f6e106eb6684614c3a24875697e772603d00ebf94d35cabe72e9c",
+        "estimate_bundle_digest": "bd9c66c9b4f3cd42e442b532fe63cb909b889eb4983be9df74ac661a0e17f508",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
+        "comparison_direction_imputed": true,
+        "policy_derivations": [
+          {
+            "field": "comparison_direction",
+            "method": "default_higher_or_yes_versus_lower_or_no",
+            "policy_version": "manual-poolability-2026-09-05-v1"
+          }
+        ],
+        "comparison_type_imputed": true,
         "comparison_group_imputed": true,
         "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
@@ -3288,46 +3287,7 @@
           "exposure": "Processed meat intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "b6344283902b756fb8480dea9b61ccb8a256ea275bab3997979cb39c17acad4b",
-          "estimate_bundle_digest": "fab0d3ce3a3a87af99a321ff9a03cb095bcac8136030f30be5e960d3fd7f2209",
-          "numeric_fields": {
-            "total_n": 837.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "quartiles of intake",
-            "adjusted_model": "adjusted for potential confounders"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -3348,22 +3308,80 @@
       "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
-      "adjusted_model": "adjusted for potential confounders",
+      "adjusted_model": "Adjusted logistic regression controlling for potential confounders",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Processed meat intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "878ef644bb5fe26a36e6ec17db587fc0026f4cd813733842679d8899282a2dcf",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "d93252c48ffd4c024a3c37ed51382c04c895288266140beb25cbb2093ffaff5f"
     },
     {
-      "Record ID": "combined:86bc3e5803f33f67f7c3",
-      "Effect ID": "combined:86bc3e5803f33f67f7c3",
+      "Record ID": "combined:20b6ecf5fdfd11205ed6",
+      "Effect ID": "combined:20b6ecf5fdfd11205ed6",
       "context_id": "2382983|Processed meat intake|Stomach cancer",
       "PMID": "2382983",
       "PMCID": "",
@@ -3392,20 +3410,20 @@
       "Cases": null,
       "SE": null,
       "Quality Score": "Fair",
-      "Quality %": 50.0,
+      "Quality %": 0.0,
       "JBI": {
         "q1": "Unclear",
-        "q2": "Yes",
+        "q2": "Unclear",
         "q3": "Unclear",
         "q4": "Unclear",
         "q5": "Unclear",
-        "q6": "Yes",
-        "q7": "Yes",
-        "q8": "Yes",
+        "q6": "Unclear",
+        "q7": "Unclear",
+        "q8": "Unclear",
         "q9": "Unclear",
-        "q10": "Yes"
+        "q10": "Unclear"
       },
-      "Design": "case_control",
+      "Design": "hospital-based matched case-control study",
       "Timing": null,
       "Continent": "Asia",
       "Population": null,
@@ -3423,40 +3441,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -3469,25 +3458,37 @@
         "ci_provenance": null,
         "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
         "comparison_direction": "higher_vs_lower",
-        "comparison_group": "consumers of salted meat, cured meat, smoked food",
+        "comparison_group": "Higher/greater exposure",
         "reference_group": "Lower/smaller exposure",
         "unit": null,
         "scale": null,
         "adjusted_model": null,
         "subgroup": null,
         "stratum": null,
-        "design": "case_control",
+        "design": "hospital-based matched case-control study",
         "timing": null,
         "continent": "Asia",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "A hospital-based matched case-control study carried out in Taipei metropolitan areas showed a positive association of stomach cancer with ... consumption of salted meat, cured meat, smoked food, fried food and fermented beans.",
+        "supporting_text": "A hospital-based matched case-control study in Taipei showed a positive association of stomach cancer with consumption of salted meat and cured meat.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "29442b35bf49163a6d15aeb3bb6254420fbb450a4167e44fa04922ed66f5a296",
+        "estimate_bundle_digest": "cea09a618103ff37746c432340365ac208e1a06ef1459e51f71a27646c0152ab",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
+        "comparison_direction_imputed": true,
+        "policy_derivations": [
+          {
+            "field": "comparison_direction",
+            "method": "default_higher_or_yes_versus_lower_or_no",
+            "policy_version": "manual-poolability-2026-09-05-v1"
+          }
+        ],
         "comparison_type_imputed": true,
+        "comparison_group_imputed": true,
         "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
@@ -3504,46 +3505,7 @@
           "exposure": "Processed meat intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "cb25c3800a0f39bd3b40635271b006508ece18be6f343f08bd85c0fa16eafdf0",
-          "estimate_bundle_digest": "148dd8038a27bec56a53bb3d208314809035a41e4321f1b44fb47a436521b6fb",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -3560,22 +3522,72 @@
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "consumers of salted meat, cured meat, smoked food",
+      "comparison_group": "Higher/greater exposure",
       "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 10,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 10,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Processed meat intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "8ab50c2c25c630a6e010963ee2f76daa94c7d8ef1087aed6859485f47645e1bf",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "0bb65924354ebbd77d69e1cd765f1bc4f7a63b21d5194c88c3325f7241c712a5"
     },
     {
       "Record ID": "combined:1f5fd263a5233ad44940",
@@ -3640,7 +3652,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "claude_gemini",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -3724,7 +3736,7 @@
       "subgroup": "ham",
       "stratum": null,
       "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -3813,13 +3825,29 @@
         "overrides_pending_astra_partial": false
       },
       "manual_poolable": false,
-      "display_only_reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "Estimated Cases": null,
       "subexposure_source": "Processed meat intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "28490663d123895490c3d096579e12aa15e69c53e51b98795a067de9a20a9787",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
       "Record ID": "combined:63e62891921cd98fd5d2",
@@ -4293,7 +4321,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 90504,
-      "Cases": 2701,
+      "Cases": 2701.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 81.8,
@@ -4331,45 +4359,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "HR",
@@ -4396,6 +4387,9 @@
         "needs_inversion": false,
         "supporting_text": "Intake of total and subtypes of meat was not associated with total gastric cancer... 1868 male and 833 female incident gastric cancer cases were identified.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "63c2614bcb47332259c44b1a8e2a19402e1fedb7766c34a110c1bdbb9ca77255",
+        "estimate_bundle_digest": "20bca95c116e9aef6e9e6ef34c034bcbb67b1ee785e5fcccbadc8a60808a5ae5",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -4415,48 +4409,7 @@
           "exposure": "Processed meat intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "63c2614bcb47332259c44b1a8e2a19402e1fedb7766c34a110c1bdbb9ca77255",
-          "estimate_bundle_digest": "20bca95c116e9aef6e9e6ef34c034bcbb67b1ee785e5fcccbadc8a60808a5ae5",
-          "numeric_fields": {
-            "total_n": 90504.0,
-            "effect_type": "HR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "total gastric cancer",
-            "comparison_type": "quintile 5 vs quintile 1 of intake (subtype estimates not reported in abstract)",
-            "adjusted_model": "Cox proportional hazards regression (covariates not specified in abstract)"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -4480,15 +4433,72 @@
       "adjusted_model": "Cox proportional hazards regression (covariates not specified in abstract)",
       "subgroup": "total gastric cancer",
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Processed meat intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "a90b7abd2ddcf14259d4f4d8ff42fb7d9ef2eabd41a61c57237c0b3ffaa4911e",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "c3fa3ec2420a032bb50d04e53a52068bfe5b9b2f1cc995bccadf7bef96f9b6d8"
     },
     {
       "Record ID": "combined:554e6e4ed7f70c8ff4ca",
@@ -5769,7 +5779,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "claude_gemini",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -5848,7 +5858,7 @@
       "subgroup": null,
       "stratum": null,
       "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -5934,13 +5944,29 @@
         "overrides_pending_astra_partial": false
       },
       "manual_poolable": false,
-      "display_only_reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "Estimated Cases": null,
       "subexposure_source": "Processed meat intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "3f1be62eefd4ecd986457d46eb0d078e3aaf86b518412771dba67c093520c3a7",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
       "Record ID": "combined:565c7a446ac196dd9a60",
@@ -5970,7 +5996,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 11907,
-      "Cases": 108,
+      "Cases": 108.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 72.7,
@@ -6008,49 +6034,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "scale",
-          "value": "weekly frequency of intake"
-        },
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -6066,7 +6051,7 @@
         "comparison_group": "higher processed meat intake",
         "reference_group": "lower processed meat intake",
         "unit": null,
-        "scale": "weekly frequency of intake",
+        "scale": null,
         "adjusted_model": "proportional hazards, gender-combined",
         "subgroup": null,
         "stratum": null,
@@ -6077,6 +6062,9 @@
         "needs_inversion": false,
         "supporting_text": "No significant relationships were found between gastric cancer incidence and the intake of pickled vegetables, miso soup, dried or salted fish, or processed meats among either gender.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "470d6b3f679ba7f01565b1b556158674e897cc36fdc7e4764c71077e28fed570",
+        "estimate_bundle_digest": "38584c68e23e146f6cbb134a539348e61b218262b8f6638b1d0bdcb3039d5331",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -6096,48 +6084,7 @@
           "exposure": "Processed meat intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "470d6b3f679ba7f01565b1b556158674e897cc36fdc7e4764c71077e28fed570",
-          "estimate_bundle_digest": "38584c68e23e146f6cbb134a539348e61b218262b8f6638b1d0bdcb3039d5331",
-          "numeric_fields": {
-            "total_n": 11907.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "frequency of weekly intake",
-            "adjusted_model": "proportional hazards, gender-combined"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -6157,19 +6104,74 @@
       "comparison_group": "higher processed meat intake",
       "reference_group": "lower processed meat intake",
       "unit": null,
-      "scale": "weekly frequency of intake",
+      "scale": null,
       "adjusted_model": "proportional hazards, gender-combined",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Processed meat intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "da2f2ced27b9c55372a19b153b26ac26ca7202256af07742efdc94da976faea6",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "0b044e3a735ea95bfcbe7272358d64fb88e340b7c5cdfb0421273e497d3ec1f8"
     }
   ],
   "exposure": "Processed meat intake",
@@ -6181,9 +6183,11 @@
   "plot_url": null,
   "funnel_plot_url": null,
   "baujat_plot_url": null,
-  "requires_key_review": true,
+  "requires_key_review": false,
   "combined_reconciliation": {
     "source": "outputs/track_comparison_2026-09-07/discrepancies.json",
     "original_screening_tracks_unchanged": true
-  }
+  },
+  "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

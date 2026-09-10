@@ -437,7 +437,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 96162,
-      "Cases": 1163,
+      "Cases": 1163.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 63.6,
@@ -475,45 +475,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "RR",
@@ -540,6 +503,9 @@
         "needs_inversion": false,
         "supporting_text": "Further, additional analyses on the association of green tea consumption with colorectal cancer risk found no significant association in men or women.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "c103425a9c6e4fd5413c01fb514ae8ddc958ac0b13ae62557803aadd0d37cd8f",
+        "estimate_bundle_digest": "bdeeb6d5bf5ec3cb56c9b9e1855769d0eab8d6747617984ebad5546362020f86",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -559,48 +525,7 @@
           "exposure": "Green tea",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "c103425a9c6e4fd5413c01fb514ae8ddc958ac0b13ae62557803aadd0d37cd8f",
-          "estimate_bundle_digest": "bdeeb6d5bf5ec3cb56c9b9e1855769d0eab8d6747617984ebad5546362020f86",
-          "numeric_fields": {
-            "total_n": 96162.0,
-            "effect_type": "RR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "men and women",
-            "comparison_type": "higher versus lower green tea consumption",
-            "adjusted_model": "adjusted for potential confounding factors"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -624,15 +549,72 @@
       "adjusted_model": "adjusted for potential confounding factors",
       "subgroup": "men and women",
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Green tea",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "aa541289e36f609160dd76fdf3e2da97ae05daeb54f0fe87e399baf30d9c6a43",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "37c7feee8fb4bc3dbd4ec47c3c0e9befc5ffa44faef018014a91d02d91d2b3da"
     },
     {
       "Record ID": "combined:2a3197c7c5b801df7920",
@@ -2935,7 +2917,7 @@
       "context_id": "9033623|Green tea|Colorectal cancer",
       "PMID": "9033623",
       "PMCID": "",
-      "Study": "Ji BT et al. (1997) [PMID: 9033623] — estimate 1 · ChatGPT review candidate",
+      "Study": "Ji BT et al. (1997) [PMID: 9033623] — estimate 1",
       "Reference": "Green tea consumption and the risk of pancreatic and colorectal cancers.",
       "Title": "Green tea consumption and the risk of pancreatic and colorectal cancers.",
       "Authors": "Ji BT, Chow WH, Hsing AW, McLaughlin JK, Dai Q, Gao YT, Blot WJ, Fraumeni JF",
@@ -2957,7 +2939,7 @@
       "combined_direction_harmonization": null,
       "P Value": 0.38,
       "Sample Size": 3367,
-      "Cases": 1815,
+      "Cases": 1815.0,
       "SE": 0.2260528263332719,
       "Quality Score": "Fair",
       "Quality %": 50.0,
@@ -2992,11 +2974,8 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
-      "key_differences": [
-        "total_n",
-        "ci"
-      ],
+      "requires_key_review": false,
+      "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
@@ -3088,178 +3067,81 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 18,
+            "extraction_fields": [
+              [
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 18,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_unit",
+                "p_value",
+                "reference_category",
+                "stratum",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
-      "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Green tea",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "26ba383a298d894e66009837aaec55d31839c391543f3e7a014ded04b742de61",
-      "subexposure_pooling_selected": false
-    },
-    {
-      "Record ID": "combined:d123dc0da9025eae190b",
-      "Effect ID": "combined:d123dc0da9025eae190b",
-      "context_id": "9033623|Green tea|Colorectal cancer",
-      "PMID": "9033623",
-      "PMCID": "",
-      "Study": "Ji BT et al. (1997) [PMID: 9033623] — estimate 1 · Claude+Gemini review candidate",
-      "Reference": "Green tea consumption and the risk of pancreatic and colorectal cancers.",
-      "Title": "Green tea consumption and the risk of pancreatic and colorectal cancers.",
-      "Authors": "Ji BT, Chow WH, Hsing AW, McLaughlin JK, Dai Q, Gao YT, Blot WJ, Fraumeni JF",
-      "Journal": "International journal of cancer",
-      "Year": "1997",
-      "Link": "https://pubmed.ncbi.nlm.nih.gov/9033623/",
-      "Direct Exposure": "Green tea",
-      "direct_exposure": "Green tea",
-      "Displayed Exposure": "Green tea",
-      "Effect Type": "OR",
-      "Effect Size": 0.82,
-      "Lower CI": null,
-      "Upper CI": null,
-      "Original Effect Size": 0.82,
-      "Original Lower CI": null,
-      "Original Upper CI": null,
-      "Original Effect Type": "OR",
-      "effect_inverted": false,
-      "combined_direction_harmonization": null,
-      "P Value": 0.38,
-      "Sample Size": null,
-      "Cases": 931,
-      "SE": null,
-      "Quality Score": "Moderate",
-      "Quality %": 70.0,
-      "JBI": {
-        "q1": "Yes",
-        "q2": "Yes",
-        "q3": "Yes",
-        "q4": "Unclear",
-        "q5": "Unclear",
-        "q6": "Yes",
-        "q7": "Yes",
-        "q8": "Yes",
-        "q9": "Unclear",
-        "q10": "Yes"
-      },
-      "Design": "case-control",
-      "Timing": "prediagnostic exposure recall",
-      "Continent": "Asia",
-      "Population": null,
-      "Gender": null,
-      "Ethnicity": null,
-      "Smoking Status": null,
-      "Stage": null,
-      "comparison_type": "highest consumption category vs non-regular tea drinkers",
-      "exposure_measurement_type": "dietary_intake",
-      "exposure_subtype": null,
-      "extraction_evidence": {},
-      "extraction_supporting_text": {},
-      "exposure_measurement_supporting_text": null,
-      "policy_poolable": false,
-      "Primary Estimate": false,
-      "combined_source_estimate_index": 0,
-      "canonical_track": "combined",
-      "combined_source": "claude_gemini",
-      "requires_key_review": true,
-      "key_differences": [
-        "total_n",
-        "ci"
-      ],
-      "combined_nonkey_fills": [],
-      "combined_p_value_resolution": null,
-      "combined_source_extraction": {
-        "effect_size": 0.82,
-        "effect_type": "OR",
-        "ci_lower": null,
-        "ci_upper": null,
-        "p_value": 0.38,
-        "total_n": null,
-        "cases": 931.0,
-        "p_value_provenance": {
-          "exact": false,
-          "two_sided": null,
-          "same_estimate": false,
-          "same_model": true,
-          "same_stratum": true,
-          "kind": "trend",
-          "supporting_text": "ORs among those in the highest tea consumption category (> or = 300 g/month) were 0.82 for colon cancer ... with p values for trend being 0.38",
-          "test": null
-        },
-        "ci_provenance": null,
-        "comparison_type": "highest consumption category vs non-regular tea drinkers",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": ">=300 g/month green tea (men)",
-        "reference_group": "non-regular tea drinkers",
-        "unit": "g/month",
-        "scale": "categorical",
-        "adjusted_model": "adjusted for age, income, education, cigarette smoking",
-        "subgroup": "men, colon cancer",
-        "stratum": "men",
-        "design": "case-control",
-        "timing": "prediagnostic exposure recall",
-        "continent": "Asia",
-        "exposure_measurement_type": "dietary_intake",
-        "needs_inversion": false,
-        "supporting_text": "For men, compared with non-regular tea drinkers, ORs among those in the highest tea consumption category (> or = 300 g/month) were 0.82 for colon cancer, 0.72 for rectal cancer ...; For women, the respective ORs ... were 0.67, 0.57",
-        "standard_error": null,
-        "inversion_applied": false,
-        "estimate_identity_digest": "35ee1e4fc1bef569b8748c97a3f3ddc4bbced0204ba72f09870c2fc7be0c52b3",
-        "estimate_bundle_digest": "81cc99e919548d6b31fc7374bff06eac18da24daf7046d9a68cf60002642b8a6",
-        "poolability_policy_version": "manual-poolability-2026-09-05-v1",
-        "exposure_unit": null,
-        "exposure_scale": null,
-        "subgroup_or_stratum": null,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "exposure_measurement_original_fields": {
-          "exposure_measurement_type": "dietary_intake"
-        },
-        "exposure_measurement_type_original": "dietary_intake",
-        "exposure_measurement_overridden": true,
-        "exposure_measurement_policy": {
-          "id": "dietary-only-exposures-2026-09-05",
-          "version": 1,
-          "source": "user_confirmed_project_classification",
-          "exposure": "Green tea",
-          "label": "Dietary intake only",
-          "reason": "User-approved classification for this exposure; original source classification is retained."
-        }
-      },
-      "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "exposure_measurement_type_original": "dietary_intake",
-      "exposure_measurement_original_fields": {
-        "exposure_measurement_type": "dietary_intake"
-      },
-      "exposure_measurement_overridden": true,
-      "exposure_measurement_policy": {
-        "id": "dietary-only-exposures-2026-09-05",
-        "version": 1,
-        "source": "user_confirmed_project_classification",
-        "exposure": "Green tea",
-        "label": "Dietary intake only",
-        "reason": "User-approved classification for this exposure; original source classification is retained."
-      },
-      "comparison_direction": "higher_vs_lower",
-      "comparison_group": ">=300 g/month green tea (men)",
-      "reference_group": "non-regular tea drinkers",
-      "unit": "g/month",
-      "scale": "categorical",
-      "adjusted_model": "adjusted for age, income, education, cigarette smoking",
-      "subgroup": "men, colon cancer",
-      "stratum": "men",
-      "inherited_exposure_memberships": [],
-      "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
-      "Estimated Cases": null,
-      "subexposure_source": "Green tea",
-      "subexposure_inherited": false,
-      "include_subexposures": "yes",
-      "subexposure_projection_id": "f59d56a61988879579156e7a78ac1a46ebe62896891de20af6f2bcf2a2ea8338",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "b7c6548d6011a7d37f257e2b193d415408fe6aec648274dfededbdc36f7c9bfe"
     },
     {
       "Record ID": "combined:e06220c05b7e21bed5d6",
@@ -3406,7 +3288,25 @@
       "subexposure_inherited": false,
       "include_subexposures": "yes",
       "subexposure_projection_id": "39163b7107ae22a593707d3fba29121eea64b63c21389db4cade60c5cf0d7423",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": false,
+        "manual_review_pending": null
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      },
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required."
     }
   ],
   "canonical_track": "combined",
@@ -3418,7 +3318,9 @@
   "astra_adjudication_version": "astra-pmc-fulltext-2026-09-07-v1",
   "subexposure_projection": {
     "mode": "yes",
-    "table_rows": 16,
+    "table_rows": 15,
     "pooling_rows": 5
-  }
+  },
+  "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

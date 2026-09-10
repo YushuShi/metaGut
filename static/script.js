@@ -1036,10 +1036,31 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
+    // Quality chooses inclusion; all grades remain visible for review.
+    function selectedQualityFilter() {
+        return elements.filterQuality ? elements.filterQuality.value : 'Moderate+';
+    }
+
+    function fairQualityRequested() {
+        return selectedQualityFilter() === 'All';
+    }
+
+    function qualitySelectionRow(study) {
+        if (!fairQualityRequested() || study.fair_quality_opt_in_available !== true) return study;
+        // The server supplies only the fields its quality-only review permits.
+        return { ...study, ...(study.fair_quality_selection_overrides || {}) };
+    }
+
+    function matchesQualitySelection(study) {
+        const grade = String(study['Quality Score'] || '').trim().toLowerCase();
+        if (grade === 'fair') return fairQualityRequested() && study.fair_quality_opt_in_available === true;
+        if (selectedQualityFilter() === 'Good') return grade === 'good';
+        return grade === 'good' || grade === 'moderate';
+    }
+
     function applyFilters() {
         const timing = elements.filterTiming ? elements.filterTiming.value : 'All';
         const stage = elements.filterStage ? elements.filterStage.value : 'All';
-        const quality = elements.filterQuality ? elements.filterQuality.value : 'All';
         const measure = elements.filterMeasure ? elements.filterMeasure.value : 'All';
         const exposureType = elements.filterExposureType ? elements.filterExposureType.value : 'Anything';
 
@@ -1052,10 +1073,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 }
             }
             if (stage !== 'All' && study.Stage !== stage) return false;
-            if (quality === 'Moderate+') {
-                const score = (study['Quality Score'] || 'Fair');
-                if (score !== 'Good' && score !== 'Moderate') return false;
-            } else if (quality !== 'All' && quality !== 'Fair+' && (study['Quality Score'] || 'Fair') !== quality) return false;
+            // Quality affects selection, not whether an extracted row is visible.
             if (measure !== 'All' && (study['Effect Type'] || '').toUpperCase() !== measure) return false;
             
             const studyExpType = study.exposure_measurement_type || 'unclear';
@@ -1292,6 +1310,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
+                quality_filter: selectedQualityFilter(), allow_fair_quality: fairQualityRequested(),
                 analysis_settings: window.AnalysisSettings.get(), include_subexposures: requestMode,
                     disease,
                     exposure,
@@ -1384,6 +1403,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
+                quality_filter: selectedQualityFilter(), allow_fair_quality: fairQualityRequested(),
                 analysis_settings: window.AnalysisSettings.get(), include_subexposures: requestMode,
                         studies: selectedStudies,
                         disease: selectedDiseaseValue(),
@@ -1436,6 +1456,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         elements.studiesTbody.innerHTML = '';
 
         currentStudies.forEach((study, index) => {
+            const sourceStudy = study;
+            study = qualitySelectionRow(study);
             const tr = document.createElement('tr');
             const outcomeTerm = uiText(elements.outcome && elements.outcome.value === 'Survival' ? 'Events' : 'Cases');
 
@@ -1460,13 +1482,13 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
             if (!Number.isFinite(estCasesVal)) delete study['Estimated Cases'];
             const finalCasesVal = !isNaN(casesVal) ? casesVal : (!isNaN(estCasesVal) ? estCasesVal : NaN);
-            const displayOnly = study.subexposure_pooling_selected === false || study.ui_display_only === true || String(study['Quality Score'] || '').toLowerCase() === 'fair';
-            const eligibleQuality = ['good', 'moderate'].includes(String(study['Quality Score'] || '').toLowerCase());
+            const displayOnly = study.subexposure_pooling_selected === false || study.ui_display_only === true || (String(study['Quality Score'] || '').toLowerCase() === 'fair' && !study.fair_quality_opted_in);
+            const eligibleQuality = matchesQualitySelection(study);
             const isARR = false;
             const minCases = elements.filterMinCases ? (parseInt(elements.filterMinCases.value) || 0) : 50;
             const eligibleByDefault = !displayOnly && eligibleQuality && !isNaN(finalCasesVal) && finalCasesVal > minCases;
             const isChecked = selectedStudySnapshot instanceof Set
-                ? (!displayOnly && selectedStudySnapshot.has(study) ? 'checked' : '')
+                ? (!displayOnly && eligibleQuality && selectedStudySnapshot.has(sourceStudy) ? 'checked' : '')
                 : (eligibleByDefault ? 'checked' : '');
 
             // Build Exclusion Reason Title

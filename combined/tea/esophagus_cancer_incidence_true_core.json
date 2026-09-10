@@ -576,7 +576,25 @@
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "17875e5dd7914bf8b69207bbc6fbbc16770de828f44939e87ead5172bb5e99ba",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": false,
+        "manual_review_pending": null
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      },
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required."
     },
     {
       "Record ID": "combined:245a2073b32688796a30",
@@ -606,7 +624,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 2609,
-      "Cases": 830,
+      "Cases": 830.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 60.0,
@@ -643,45 +661,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "OR",
@@ -708,6 +689,9 @@
         "needs_inversion": false,
         "supporting_text": "Consumption of other very hot beverages, such as tea and coffee with milk but not coffee alone, was also significantly associated with an increased risk, in the 2- to 4-fold range. Statistically significant protective associations were identified for high consumption of vegetables, fruits, cereals and tea.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "2c1743b066460a1fb600c96cdfb9ca96841e225d6944c55d3ea70d45d081d1e1",
+        "estimate_bundle_digest": "4b45f849c04e3869a713afd0d24293e6d32190880184ee9137da9f5d65221ac9",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -727,48 +711,7 @@
           "exposure": "Tea",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "2c1743b066460a1fb600c96cdfb9ca96841e225d6944c55d3ea70d45d081d1e1",
-          "estimate_bundle_digest": "4b45f849c04e3869a713afd0d24293e6d32190880184ee9137da9f5d65221ac9",
-          "numeric_fields": {
-            "total_n": 2609.0,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "squamous-cell carcinoma of the esophagus",
-            "comparison_type": "high versus low consumption; also very hot versus cooler beverage temperature",
-            "adjusted_model": "adjusted for tobacco and alcohol consumption"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -792,15 +735,72 @@
       "adjusted_model": "adjusted for tobacco and alcohol consumption",
       "subgroup": "squamous-cell carcinoma of the esophagus",
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "e38f71d621f4a5b92841c68483103df5e6aee8223a239145dd76db1de52dc8d6",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "5e98ecbe5e79a4eddc5ee0b3dffc3392db8d435e9d1aa276c492c97fa447d635"
     },
     {
       "Record ID": "combined:cbc78bde609ce083d4c7",
@@ -1171,7 +1171,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 428,
-      "Cases": 214,
+      "Cases": 214.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 70.0,
@@ -1208,45 +1208,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "OR",
@@ -1273,6 +1236,9 @@
         "needs_inversion": false,
         "supporting_text": "The important risk factors were over-hot tea drinking habit (OR:1.39-3.74) ... Two hundred and fourteen cases with pathological diagnosis of esophageal cancer ... Two hundred and fourteen controls.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "307e0e0b9cff9ce328737473baf0c7b0cad09d2c8ccfccfb930c05929274362c",
+        "estimate_bundle_digest": "03bed4d49432a66f2af6dfab013e4aab4e40d5cfd259afefae9f6f8cf5bf6a86",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -1292,48 +1258,7 @@
           "exposure": "Tea",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "307e0e0b9cff9ce328737473baf0c7b0cad09d2c8ccfccfb930c05929274362c",
-          "estimate_bundle_digest": "03bed4d49432a66f2af6dfab013e4aab4e40d5cfd259afefae9f6f8cf5bf6a86",
-          "numeric_fields": {
-            "total_n": 428.0,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "categorical",
-            "adjusted_model": "Non-conditional multivariate logistic regression"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -1357,19 +1282,76 @@
       "adjusted_model": "Non-conditional multivariate logistic regression",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "de2d556328b37914a473f9f9c8df6ab7723052f3cd2e449b7610e95b79354c10",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "7ada2fdc40c96e68b517a4094f4df2c46d3895f65362bd294f3de8930a077ec2"
     },
     {
-      "Record ID": "combined:280dc09f06b4cfb13002",
-      "Effect ID": "combined:280dc09f06b4cfb13002",
+      "Record ID": "combined:793cc9464fed5477d7db",
+      "Effect ID": "combined:793cc9464fed5477d7db",
       "context_id": "11875696|Tea|Esophagus cancer",
       "PMID": "11875696",
       "PMCID": "PMC2375216",
@@ -1395,15 +1377,15 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 2496,
-      "Cases": 1248,
+      "Cases": 1248.0,
       "SE": null,
       "Quality Score": "Good",
-      "Quality %": 100.0,
+      "Quality %": 90.0,
       "JBI": {
         "q1": "Yes",
         "q2": "Yes",
         "q3": "Yes",
-        "q4": "Yes",
+        "q4": "Unclear",
         "q5": "Yes",
         "q6": "Yes",
         "q7": "Yes",
@@ -1411,15 +1393,15 @@
         "q9": "Yes",
         "q10": "Yes"
       },
-      "Design": "hospital-based case-control",
-      "Timing": "prediagnostic exposure recall",
+      "Design": "Hospital-based case-control",
+      "Timing": "Lifetime tea habits, with smoking and dietary habits assessed for the period before 10 years prior to admission",
       "Continent": "Asia",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
+      "comparison_type": "Higher versus lower Congou tea drinking",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -1429,30 +1411,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -1461,28 +1424,22 @@
         "p_value": null,
         "total_n": 2496.0,
         "cases": 1248.0,
-        "p_value_provenance": null,
-        "ci_provenance": null,
-        "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "Congou (black) tea drinkers",
-        "reference_group": "non-drinkers of Congou tea",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup": null,
-        "stratum": null,
-        "design": "hospital-based case-control",
-        "timing": "prediagnostic exposure recall",
+        "comparison_type": "Higher versus lower Congou tea drinking",
+        "design": "Hospital-based case-control",
+        "timing": "Lifetime tea habits, with smoking and dietary habits assessed for the period before 10 years prior to admission",
         "continent": "Asia",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "large hospital-based case-control for 1248 cases with oesophageal cancer and the same number of controls in South China showed that Congou, a grade of Chinese black tea, may protect against cancers of the oesophagus",
-        "standard_error": null,
+        "supporting_text": "The study included 1,248 histologically diagnosed esophageal squamous cell carcinoma cases and 1,248 matched controls; adjusted analyses reported a protective effect and dose-response relationship for Congou and hot Congou drinking, but the numerical Table 1 estimates are not present in the supplied text.",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
+        "subgroup": null,
+        "stratum": null,
         "comparison_direction_imputed": true,
         "policy_derivations": [
           {
@@ -1491,14 +1448,22 @@
             "policy_version": "manual-poolability-2026-09-05-v1"
           }
         ],
-        "comparison_type_imputed": true,
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "Higher/greater exposure",
+        "comparison_group_imputed": true,
+        "reference_group": "Lower/smaller exposure",
+        "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "98bcb0b5a0094e3a4f26abeb9825a54e728f0425d710947f935290c3c6398014",
+        "estimate_bundle_digest": "9a4a23db3cc67f8f68ac6b25e455d0795c14871f911ca7414d75230d09bede4a",
         "exposure_measurement_original_fields": {
-          "exposure_measurement_type": "dietary_intake"
+          "exposure_measurement_type": "Questionnaire-based self-reported lifetime Congou tea consumption, including quantity, duration, and temperature"
         },
-        "exposure_measurement_type_original": "dietary_intake",
+        "exposure_measurement_type_original": "Questionnaire-based self-reported lifetime Congou tea consumption, including quantity, duration, and temperature",
         "exposure_measurement_overridden": true,
         "exposure_measurement_policy": {
           "id": "dietary-only-exposures-2026-09-05",
@@ -1507,44 +1472,12 @@
           "exposure": "Tea",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "a10b918c8e40857ceee2a8db308b1f367232a132f3f10ecd42dc156d045b6c37",
-          "estimate_bundle_digest": "3b9f4920f915b4e51b0050c5bb5d4cd0e93c004dd2b77508e8a42606e9091971",
-          "numeric_fields": {
-            "total_n": 2496.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_type_original": "Questionnaire-based self-reported lifetime Congou tea consumption, including quantity, duration, and temperature",
       "exposure_measurement_original_fields": {
-        "exposure_measurement_type": "dietary_intake"
+        "exposure_measurement_type": "Questionnaire-based self-reported lifetime Congou tea consumption, including quantity, duration, and temperature"
       },
       "exposure_measurement_overridden": true,
       "exposure_measurement_policy": {
@@ -1556,22 +1489,78 @@
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "Congou (black) tea drinkers",
-      "reference_group": "non-drinkers of Congou tea",
+      "comparison_group": "Higher/greater exposure",
+      "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "15055a8c6817835339cd954416503936ac74fa94d9fa89b496da7440e18df0dc",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "bfbf1cc8fd3ff7d2fb0b4e68f0eaed9a93bf5b714af60c31cee7a1e3a2b1247b"
     },
     {
       "Record ID": "combined:cdf1a9ecebb6ebc44086",
@@ -1719,7 +1708,25 @@
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "b09f9b6be5e8446b74aa2d6576418a802b346cc10b1dc578288d0ce48cc4a4ed",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": false,
+        "manual_review_pending": null
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      },
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required."
     },
     {
       "Record ID": "combined:1675c74c580e65a9edad",
@@ -1749,7 +1756,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 144,
-      "Cases": 44,
+      "Cases": 44.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 40.0,
@@ -1786,45 +1793,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -1851,6 +1821,9 @@
         "needs_inversion": false,
         "supporting_text": "Salt and polyunsaturated fat consumption as well as drinking habit of hot tea regionally known as kitlama were positively associated with esophageal cancer... 44 patients with esophageal cancer and 100 healthy controls were interviewed.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "e55b64c48f6c4bd48ba41e6aa26dc10818f0507fae4dfc7471ea344858339dc4",
+        "estimate_bundle_digest": "ee480ccc05a71835b4e1679232820886697994bf7fca1a3a442c9ca6b0311f2e",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -1870,48 +1843,7 @@
           "exposure": "Tea",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "e55b64c48f6c4bd48ba41e6aa26dc10818f0507fae4dfc7471ea344858339dc4",
-          "estimate_bundle_digest": "ee480ccc05a71835b4e1679232820886697994bf7fca1a3a442c9ca6b0311f2e",
-          "numeric_fields": {
-            "total_n": 144.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "drinking habit of very hot tea versus not",
-            "adjusted_model": "multiple logistic regression (covariates not specified)"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -1935,15 +1867,70 @@
       "adjusted_model": "multiple logistic regression (covariates not specified)",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "b0cc87c86d1221fcf4e93d2c57ad6b6cd7677b048fc93c1f0dd45d063eb4e108",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "53bd491e6a435f5af887adc82fff23499c5ce02c231c06f9720c6f3dbb35b825"
     },
     {
       "Record ID": "combined:72617b138dd85358ca87",
@@ -2100,7 +2087,25 @@
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "fc9cf67d9ffe504945a188056d7528c34a3c287d5ba3ef59f379e682064eabf1",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": false,
+        "manual_review_pending": null
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      },
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required."
     },
     {
       "Record ID": "combined:a235c4924e4295988a60",
@@ -2130,7 +2135,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1461,
-      "Cases": 395,
+      "Cases": 395.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 60.0,
@@ -2167,45 +2172,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 0.9,
         "effect_type": "OR",
@@ -2232,6 +2200,9 @@
         "needs_inversion": false,
         "supporting_text": "No association emerged with decaffeinated coffee (OR 1.1 for oral/pharyngeal and 0.6 for esophageal cancer) or tea (OR 0.9 for both cancers) ... study of esophageal cancer 395 cases and 1066 controls.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "a5997fb9be1a9de7bb1e03f91206585b272a64ae4332cf3d1ff24e4848c47ab9",
+        "estimate_bundle_digest": "67a083e822980da2d75a67ccb74945c33b6a920f5f3a21e1591ebe115afec53c",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -2251,48 +2222,7 @@
           "exposure": "Tea",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "a5997fb9be1a9de7bb1e03f91206585b272a64ae4332cf3d1ff24e4848c47ab9",
-          "estimate_bundle_digest": "67a083e822980da2d75a67ccb74945c33b6a920f5f3a21e1591ebe115afec53c",
-          "numeric_fields": {
-            "total_n": 1461.0,
-            "effect_type": "OR",
-            "effect_size": 0.9,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "categorical tea consumption (levels not specified in abstract)",
-            "adjusted_model": "multivariate model (age, sex, education, alcohol considered)"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -2316,15 +2246,74 @@
       "adjusted_model": "multivariate model (age, sex, education, alcohol considered)",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "9f24b7859e9bfb480bf0146155e82a9c730898c8caf0384e772de313a9e8f98e",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "203b5d02550523c030b921d6b775990c8ac59f8ef0b006b676f58bf0eb23f245"
     },
     {
       "Record ID": "combined:23ad0fc860b499bdd4a4",
@@ -2354,7 +2343,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 764,
-      "Cases": 284,
+      "Cases": 284.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 30.0,
@@ -2391,41 +2380,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -2452,6 +2408,9 @@
         "needs_inversion": false,
         "supporting_text": "intake of fresh fruits, vegetables, and tea was inversely associated with this risk",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "02da479b456d3c8a2fc522c85b5caf64fb88900d425f9dbaeca39ad130f59de2",
+        "estimate_bundle_digest": "8d50ca194844a68c0a85198c7dfb91b08d5d4c20b0e2232e15c9a80f463abc89",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -2472,47 +2431,7 @@
           "exposure": "Tea",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "02da479b456d3c8a2fc522c85b5caf64fb88900d425f9dbaeca39ad130f59de2",
-          "estimate_bundle_digest": "8d50ca194844a68c0a85198c7dfb91b08d5d4c20b0e2232e15c9a80f463abc89",
-          "numeric_fields": {
-            "total_n": 764.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": "men",
-            "subgroup": null,
-            "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -2536,15 +2455,69 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": "men",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "b367c64e397f69cd3ffdff41afd5ef10a29f930857af34e7ee95b0ee6aad0519",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "fc920481e5542fd97fc3f015aa70f4d4150e00c4c2b1b6b2fc5d2717734b864c"
     },
     {
       "Record ID": "combined:5d212631541f0b3e87ab",
@@ -2609,7 +2582,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [
         "total_n",
         "effect_size",
@@ -2700,7 +2673,7 @@
       "stratum": null,
       "inherited_exposure_memberships": [],
       "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "direction_imputed": true,
       "comparison_direction_imputed": true,
       "Estimated Cases": null,
@@ -2708,7 +2681,24 @@
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "206e2a6b9a121335a08b9a86271a9aa964ce5844d35a3b52dc45cb76b4a378bc",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": null
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
       "Record ID": "combined:eb2820494ba86c3032cc",
@@ -3495,174 +3485,12 @@
       "subexposure_pooling_selected": false
     },
     {
-      "Record ID": "combined:a75c7a113f40dd598478",
-      "Effect ID": "combined:a75c7a113f40dd598478",
-      "context_id": "19230023|Tea|Esophagus cancer",
-      "PMID": "19230023",
-      "PMCID": "",
-      "Study": "Lagiou P et al. (2009) [PMID: 19230023] — estimate 1 · ChatGPT review candidate",
-      "Reference": "Diet and upper-aerodigestive tract cancer in Europe: the ARCAGE study.",
-      "Title": "Diet and upper-aerodigestive tract cancer in Europe: the ARCAGE study.",
-      "Authors": "Lagiou P, Talamini R, Samoli E, Lagiou A, Ahrens W, Pohlabeln H, Benhamou S, Bouchardy C, Slamova A, Schejbalova M, Merletti F, Richiardi L, Kjaerheim K, Agudo A, Castellsague X, Macfarlane TV, Macfarlane GJ, Biggs AM, Barzan L, Canova C, Simonato L, Lowry RJ, Conway DI, McKinney PA, Znaor A, McCartan BE, Healy CM, Marron M, Hashibe M, Brennan P",
-      "Journal": "International journal of cancer",
-      "Year": "2009",
-      "Link": "https://pubmed.ncbi.nlm.nih.gov/19230023/",
-      "Direct Exposure": "Tea",
-      "direct_exposure": "Tea",
-      "Displayed Exposure": "Tea",
-      "Effect Type": null,
-      "Effect Size": null,
-      "Lower CI": null,
-      "Upper CI": null,
-      "Original Effect Size": null,
-      "Original Lower CI": null,
-      "Original Upper CI": null,
-      "Original Effect Type": null,
-      "effect_inverted": false,
-      "combined_direction_harmonization": null,
-      "P Value": null,
-      "Sample Size": null,
-      "Cases": null,
-      "SE": null,
-      "Quality Score": "Fair",
-      "Quality %": 30.0,
-      "JBI": {
-        "q1": "Unclear",
-        "q2": "Unclear",
-        "q3": "Unclear",
-        "q4": "Unclear",
-        "q5": "Unclear",
-        "q6": "Yes",
-        "q7": "Yes",
-        "q8": "Unclear",
-        "q9": "Unclear",
-        "q10": "Yes"
-      },
-      "Design": "multicenter case-control study",
-      "Timing": null,
-      "Continent": "Europe",
-      "Population": null,
-      "Gender": null,
-      "Ethnicity": null,
-      "Smoking Status": null,
-      "Stage": null,
-      "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-      "exposure_measurement_type": "dietary_intake",
-      "exposure_subtype": null,
-      "extraction_evidence": {},
-      "extraction_supporting_text": {},
-      "exposure_measurement_supporting_text": null,
-      "policy_poolable": false,
-      "Primary Estimate": false,
-      "combined_source_estimate_index": 0,
-      "canonical_track": "combined",
-      "combined_source": "chatgpt",
-      "requires_key_review": true,
-      "key_differences": [
-        "total_n"
-      ],
-      "combined_nonkey_fills": [],
-      "combined_p_value_resolution": null,
-      "combined_source_extraction": {
-        "effect_size": null,
-        "effect_type": null,
-        "ci_lower": null,
-        "ci_upper": null,
-        "p_value": null,
-        "total_n": null,
-        "cases": null,
-        "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-        "design": "multicenter case-control study",
-        "timing": null,
-        "continent": "Europe",
-        "exposure_measurement_type": "dietary_intake",
-        "needs_inversion": false,
-        "supporting_text": "Dietary data were collected using a semi-quantitative food frequency questionnaire that assessed tea and preferred hot-beverage temperature; no increased esophageal cancer risk with higher tea or coffee temperature was observed.",
-        "poolability_policy_version": "manual-poolability-2026-09-05-v1",
-        "exposure_unit": null,
-        "exposure_scale": null,
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup_or_stratum": null,
-        "subgroup": null,
-        "stratum": null,
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_direction": "higher_vs_lower",
-        "comparison_type_imputed": true,
-        "comparison_group": "Higher/greater exposure",
-        "comparison_group_imputed": true,
-        "reference_group": "Lower/smaller exposure",
-        "reference_group_imputed": true,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "standard_error": null,
-        "inversion_applied": false,
-        "estimate_identity_digest": "29442b35bf49163a6d15aeb3bb6254420fbb450a4167e44fa04922ed66f5a296",
-        "estimate_bundle_digest": "cea09a618103ff37746c432340365ac208e1a06ef1459e51f71a27646c0152ab",
-        "exposure_measurement_original_fields": {
-          "exposure_measurement_type": "dietary_intake"
-        },
-        "exposure_measurement_type_original": "dietary_intake",
-        "exposure_measurement_overridden": true,
-        "exposure_measurement_policy": {
-          "id": "dietary-only-exposures-2026-09-05",
-          "version": 1,
-          "source": "user_confirmed_project_classification",
-          "exposure": "Tea",
-          "label": "Dietary intake only",
-          "reason": "User-approved classification for this exposure; original source classification is retained."
-        }
-      },
-      "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "exposure_measurement_type_original": "dietary_intake",
-      "exposure_measurement_original_fields": {
-        "exposure_measurement_type": "dietary_intake"
-      },
-      "exposure_measurement_overridden": true,
-      "exposure_measurement_policy": {
-        "id": "dietary-only-exposures-2026-09-05",
-        "version": 1,
-        "source": "user_confirmed_project_classification",
-        "exposure": "Tea",
-        "label": "Dietary intake only",
-        "reason": "User-approved classification for this exposure; original source classification is retained."
-      },
-      "comparison_direction": "higher_vs_lower",
-      "comparison_group": "Higher/greater exposure",
-      "reference_group": "Lower/smaller exposure",
-      "unit": null,
-      "scale": null,
-      "adjusted_model": null,
-      "subgroup": null,
-      "stratum": null,
-      "inherited_exposure_memberships": [],
-      "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
-      "subexposure_source": "Tea",
-      "subexposure_inherited": false,
-      "include_subexposures": "no",
-      "subexposure_projection_id": "65774e07e6dae8c51bba5e68de1b87ff9c8f9c415c105b47c5a844184eb9c03d",
-      "subexposure_pooling_selected": false
-    },
-    {
       "Record ID": "combined:fbc079f376569cab4483",
       "Effect ID": "combined:fbc079f376569cab4483",
       "context_id": "19230023|Tea|Esophagus cancer",
       "PMID": "19230023",
       "PMCID": "",
-      "Study": "Lagiou P et al. (2009) [PMID: 19230023] — estimate 1 · Claude+Gemini review candidate",
+      "Study": "Lagiou P et al. (2009) [PMID: 19230023] — estimate 1",
       "Reference": "Diet and upper-aerodigestive tract cancer in Europe: the ARCAGE study.",
       "Title": "Diet and upper-aerodigestive tract cancer in Europe: the ARCAGE study.",
       "Authors": "Lagiou P, Talamini R, Samoli E, Lagiou A, Ahrens W, Pohlabeln H, Benhamou S, Bouchardy C, Slamova A, Schejbalova M, Merletti F, Richiardi L, Kjaerheim K, Agudo A, Castellsague X, Macfarlane TV, Macfarlane GJ, Biggs AM, Barzan L, Canova C, Simonato L, Lowry RJ, Conway DI, McKinney PA, Znaor A, McCartan BE, Healy CM, Marron M, Hashibe M, Brennan P",
@@ -3719,10 +3547,8 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "claude_gemini",
-      "requires_key_review": true,
-      "key_differences": [
-        "total_n"
-      ],
+      "requires_key_review": false,
+      "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
@@ -3801,15 +3627,68 @@
       "adjusted_model": "multiple logistic regression adjusted for alcohol intake, smoking and other potential confounders",
       "subgroup": "esophageal cancer",
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 10,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
-      "Estimated Cases": 23,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "4fd12a5440b7bb45ab236d2331bcf107d473e404fb683c4def957c6beb1d82c8",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "4fd12a5440b7bb45ab236d2331bcf107d473e404fb683c4def957c6beb1d82c8"
     },
     {
       "Record ID": "combined:9145fbfe8b9cec224cca",
@@ -4066,7 +3945,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 224,
-      "Cases": 112,
+      "Cases": 112.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 70.0,
@@ -4103,45 +3982,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 5.65,
         "effect_type": "OR",
@@ -4168,6 +4010,9 @@
         "needs_inversion": false,
         "supporting_text": "tea drinking habit (OR, 5.65) ... were significant risk factors for esophageal cancer",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "240c9ae1ba31d3b80712ee00c3b58e4bbb2a6e58b46252edf9a6b8f2ccce765a",
+        "estimate_bundle_digest": "9143ae7a8941e4cb2e3af1f5a8ea879260fad1bbbed23118f410f92f072cc818",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -4187,48 +4032,7 @@
           "exposure": "Tea",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "240c9ae1ba31d3b80712ee00c3b58e4bbb2a6e58b46252edf9a6b8f2ccce765a",
-          "estimate_bundle_digest": "9143ae7a8941e4cb2e3af1f5a8ea879260fad1bbbed23118f410f92f072cc818",
-          "numeric_fields": {
-            "total_n": 224.0,
-            "effect_type": "OR",
-            "effect_size": 5.65,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "tea drinking habit vs none",
-            "adjusted_model": "multivariate conditional logistic regression (matched on sex, age, occupation, residence)"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -4252,19 +4056,76 @@
       "adjusted_model": "multivariate conditional logistic regression (matched on sex, age, occupation, residence)",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "ed1655ccc5ffc6b7608a509124cce1e7a0383876469611056d5c252ce8c6f7a3",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "34d53455e90bfd1c3b9abb1b3dfe236a1ff5307a2b22ca5b9e7bf91058542612"
     },
     {
-      "Record ID": "combined:bf9ab9943af389863223",
-      "Effect ID": "combined:bf9ab9943af389863223",
+      "Record ID": "combined:8758d5e87027cf5f1a20",
+      "Effect ID": "combined:8758d5e87027cf5f1a20",
       "context_id": "19394796|Tea|Esophagus cancer",
       "PMID": "19394796",
       "PMCID": "",
@@ -4279,34 +4140,34 @@
       "direct_exposure": "Tea",
       "Displayed Exposure": "Tea",
       "Effect Type": null,
-      "Effect Size": 0.5,
+      "Effect Size": null,
       "Lower CI": null,
       "Upper CI": null,
-      "Original Effect Size": 0.5,
+      "Original Effect Size": null,
       "Original Lower CI": null,
       "Original Upper CI": null,
       "Original Effect Type": null,
       "effect_inverted": false,
       "combined_direction_harmonization": null,
-      "P Value": 0.005,
+      "P Value": null,
       "Sample Size": 1098,
-      "Cases": 343,
+      "Cases": 343.0,
       "SE": null,
       "Quality Score": "Fair",
-      "Quality %": 20.0,
+      "Quality %": 50.0,
       "JBI": {
-        "q1": "Yes",
+        "q1": "Unclear",
         "q2": "Unclear",
-        "q3": "Unclear",
+        "q3": "Yes",
         "q4": "Unclear",
         "q5": "Unclear",
-        "q6": "Unclear",
-        "q7": "Unclear",
-        "q8": "Unclear",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
         "q9": "Unclear",
         "q10": "Yes"
       },
-      "Design": "case-control study",
+      "Design": "case-control",
       "Timing": "prediagnostic dietary recall",
       "Continent": "Asia",
       "Population": null,
@@ -4324,88 +4185,56 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "chatgpt",
+      "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "p_value_provenance",
-          "value": {
-            "exact": false,
-            "two_sided": null,
-            "same_estimate": false,
-            "same_model": false,
-            "same_stratum": true,
-            "kind": "trend",
-            "supporting_text": "significant inverse relation between the frequency of tea consumption and esophageal SCC risk (P for trend = 0.005)",
-            "test": null
-          }
-        },
-        {
-          "field": "comparison_type",
-          "value": "frequency of consumption categories"
-        },
-        {
-          "field": "comparison_direction",
-          "value": "higher_vs_lower"
-        },
-        {
-          "field": "comparison_group",
-          "value": "more frequent tea consumption"
-        },
-        {
-          "field": "reference_group",
-          "value": "less frequent/no tea consumption"
-        },
-        {
-          "field": "adjusted_model",
-          "value": "adjusted (unspecified covariates)"
-        },
-        {
-          "field": "timing",
-          "value": "prediagnostic dietary recall"
-        },
-        {
-          "field": "estimate_identity_digest",
-          "value": "b59ee536a6c2367505b938058efe51911504a7cfb347180bca1bd990f8f098a7"
-        },
-        {
-          "field": "estimate_bundle_digest",
-          "value": "308cdb70873336e5727dd8d4040e9f83be9715eef4a6a47b2d57f65f25ef9de7"
-        },
-        {
-          "field": "poolability_policy_version",
-          "value": "manual-poolability-2026-09-05-v1"
-        },
-        {
-          "field": "reference_category",
-          "value": "Lower/smaller exposure"
-        },
-        {
-          "field": "reference_category_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_imputation_method",
-          "value": "default_higher_or_yes_versus_lower_or_no"
-        }
-      ],
+      "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
-        "effect_size": 0.5,
+        "effect_size": null,
         "effect_type": null,
         "ci_lower": null,
         "ci_upper": null,
-        "p_value": 0.005,
+        "p_value": null,
         "total_n": 1098.0,
         "cases": 343.0,
+        "p_value_provenance": {
+          "exact": false,
+          "two_sided": null,
+          "same_estimate": false,
+          "same_model": false,
+          "same_stratum": true,
+          "kind": "trend",
+          "supporting_text": "significant inverse relation between the frequency of tea consumption and esophageal SCC risk (P for trend = 0.005)",
+          "test": null
+        },
+        "ci_provenance": null,
         "comparison_type": "frequency of consumption categories",
-        "design": "case-control study",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "more frequent tea consumption",
+        "reference_group": "less frequent/no tea consumption",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "adjusted (unspecified covariates)",
+        "subgroup": null,
+        "stratum": null,
+        "design": "case-control",
         "timing": "prediagnostic dietary recall",
         "continent": "Asia",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "Among 343 esophageal SCC cases and 755 cancer-free controls, tea frequency was inversely associated with risk (P for trend=0.005), with a reported 0.5-fold lower risk for unfermented tea intake.",
+        "supporting_text": "There was a significant inverse relation between the frequency of tea consumption and esophageal SCC risk (P for trend = 0.005)",
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "b59ee536a6c2367505b938058efe51911504a7cfb347180bca1bd990f8f098a7",
+        "estimate_bundle_digest": "308cdb70873336e5727dd8d4040e9f83be9715eef4a6a47b2d57f65f25ef9de7",
+        "poolability_policy_version": "manual-poolability-2026-09-05-v1",
+        "exposure_unit": null,
+        "exposure_scale": null,
+        "subgroup_or_stratum": null,
+        "reference_category": "Lower/smaller exposure",
+        "reference_category_imputed": true,
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -4418,50 +4247,7 @@
           "exposure": "Tea",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "p_value_provenance": {
-          "exact": false,
-          "two_sided": null,
-          "same_estimate": false,
-          "same_model": false,
-          "same_stratum": true,
-          "kind": "trend",
-          "supporting_text": "significant inverse relation between the frequency of tea consumption and esophageal SCC risk (P for trend = 0.005)",
-          "test": null
-        },
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "more frequent tea consumption",
-        "reference_group": "less frequent/no tea consumption",
-        "adjusted_model": "adjusted (unspecified covariates)",
-        "poolability_policy_version": "manual-poolability-2026-09-05-v1",
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "combined_source_estimate_provenance": {
-          "estimate_identity_digest": null,
-          "estimate_bundle_digest": null,
-          "numeric_fields": {
-            "total_n": 1098,
-            "effect_type": null,
-            "effect_size": 0.5,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": 0.005,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": null,
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true,
-        "exposure_unit": null,
-        "exposure_scale": null,
-        "unit": null,
-        "scale": null,
-        "subgroup_or_stratum": null,
-        "subgroup": null,
-        "stratum": null
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -4485,13 +4271,68 @@
       "adjusted_model": "adjusted (unspecified covariates)",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 11,
+            "extraction_fields": [
+              [
+                "cases",
+                "continent",
+                "design",
+                "effect_size",
+                "exposure_measurement_type",
+                "p_value",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "f40e58d778e37ea0bf47eca2aca9e7427eef7d9092f04cfeda8b75a50cd0d5ed",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "8d9fa8677c678f64489caf3c8585638572afa306acdcb7caf447c57cbdbd5313"
     },
     {
       "Record ID": "combined:074516370f10b4d711ad",
@@ -4521,7 +4362,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 2070,
-      "Cases": 442,
+      "Cases": 442.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 40.0,
@@ -4559,17 +4400,7 @@
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 4.0,
         "effect_type": "OR",
@@ -4618,17 +4449,6 @@
           "exposure": "Tea",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
         }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
@@ -4653,13 +4473,68 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 10,
+            "extraction_fields": [
+              [
+                "cases",
+                "continent",
+                "design",
+                "effect_size",
+                "exposure_measurement_type",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "2a95e93e13b88ac2db5bdf01436c5af85649614d1b75fb9e4a67b17e9987a68a",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "b4338a6355885446cd29c15583cf7827b96e88a6e6d222598d7e9e4e457a13bb"
     },
     {
       "Record ID": "combined:03f8361c005cc98d55e1",
@@ -4854,7 +4729,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 200,
-      "Cases": 100,
+      "Cases": 100.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 20.0,
@@ -4891,41 +4766,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -4952,6 +4794,9 @@
         "needs_inversion": false,
         "supporting_text": "A total of 100 confirmed squamous cell carcinoma of esophagus patients were enrolled for the study (Group A). 100 healthy subjects were included as controls (Group B)... More than 90% took salt-tea at breakfast.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "d14c571ead1ff9a8e4e5f6fd3cf3dc41e6800d162897ad68c660d103214606f1",
+        "estimate_bundle_digest": "b58bb9c322fdb46f1b1341810439a1f2b140723d0ecbc03692ac4956888d6060",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -4971,47 +4816,7 @@
           "exposure": "Tea",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "d14c571ead1ff9a8e4e5f6fd3cf3dc41e6800d162897ad68c660d103214606f1",
-          "estimate_bundle_digest": "b58bb9c322fdb46f1b1341810439a1f2b140723d0ecbc03692ac4956888d6060",
-          "numeric_fields": {
-            "total_n": 200.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "frequency of salt-tea consumption",
-            "adjusted_model": "none reported"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -5035,15 +4840,69 @@
       "adjusted_model": "none reported",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "8e7ad431fb61fa4903c36cd21796c6fcd368bdba36cc8f8b10c188e056636609",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "0774c6136b99b0f46acdca7996338464d290844db6c2e26f2fea4282f9744a66"
     },
     {
       "Record ID": "combined:68e0503ef2a21f95fa04",
@@ -5725,7 +5584,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [
         "total_n",
         "effect_size",
@@ -5820,7 +5679,7 @@
       "stratum": null,
       "inherited_exposure_memberships": [],
       "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "direction_imputed": true,
       "comparison_direction_imputed": true,
       "Estimated Cases": 19,
@@ -5828,7 +5687,24 @@
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "00f6b21fa269a8730068f12445b68c79966b9e7a70265f7412b2de1c7170f484",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": null
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
       "Record ID": "combined:0843c759825b68b3612a",
@@ -5975,7 +5851,25 @@
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "c6e210aed91b5b90027b3f0b5f4fe5e6a56ba385227b060d4e38563fcc81dcac",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": false,
+        "manual_review_pending": null
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      },
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required."
     },
     {
       "Record ID": "combined:e890b3d46316406f36d5",
@@ -6005,7 +5899,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 442143,
-      "Cases": 339,
+      "Cases": 339.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 81.8,
@@ -6044,17 +5938,7 @@
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -6114,17 +5998,6 @@
           "exposure": "Tea",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
         }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
@@ -6149,15 +6022,72 @@
       "adjusted_model": "multivariable Cox regression",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "98efbcdbf5201173787c184db27b4d359172ef7bb3e67caf682e1ba724b73147",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "474052dbf1eb131b9c93c897b5200219b64f1ae8fb0d6efc8d73ef3966d90272"
     },
     {
       "Record ID": "combined:2cc13a26707b9f7df156",
@@ -6187,7 +6117,7 @@
       "combined_direction_harmonization": null,
       "P Value": 3.510660627872204e-06,
       "Sample Size": 1170,
-      "Cases": 234,
+      "Cases": 234.0,
       "SE": 0.49641477200714,
       "Quality Score": "Fair",
       "Quality %": 20.0,
@@ -6204,7 +6134,7 @@
         "q10": "Yes"
       },
       "Design": "case-control",
-      "Timing": "prediagnostic dietary recall",
+      "Timing": null,
       "Continent": "South America",
       "Population": null,
       "Gender": null,
@@ -6224,12 +6154,7 @@
       "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "timing",
-          "value": "prediagnostic dietary recall"
-        }
-      ],
+      "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 0.1,
@@ -6241,7 +6166,7 @@
         "cases": 234.0,
         "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
         "design": "case-control",
-        "timing": "prediagnostic dietary recall",
+        "timing": null,
         "continent": "South America",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
@@ -6279,8 +6204,11 @@
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
         "ci_level_imputed": true,
-        "ci_level": 95.0,
+        "ci_level": 95,
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "2dbe54d92ff3a7dc681d9e5cd6cac9c5e4751df9514a64f74c89818f7d733985",
+        "estimate_bundle_digest": "aa1e525f19b008c9c81438a9bb02db15d4ef83e8f44563eb94ecb28c4715b925",
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -6293,26 +6221,7 @@
           "exposure": "Tea",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "2dbe54d92ff3a7dc681d9e5cd6cac9c5e4751df9514a64f74c89818f7d733985",
-          "estimate_bundle_digest": "aa1e525f19b008c9c81438a9bb02db15d4ef83e8f44563eb94ecb28c4715b925",
-          "numeric_fields": {
-            "total_n": 1170.0,
-            "effect_type": "OR",
-            "effect_size": 0.1,
-            "ci_lower": 0.04,
-            "ci_upper": 0.28,
-            "p_value": 3.510660627872204e-06,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -6336,15 +6245,73 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 17,
+            "extraction_fields": [
+              [
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 11,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "68a3907f59b0f4cd3029fef9088192434817a78d00b958fc76d6b88b4cf88764",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "e4b7798102bb1fe4c469f3e44e666c3f0e33cf0e71aee608bd0a5e8c4ebc7f2e"
     },
     {
       "Record ID": "combined:42b02e567fc5c0c50813",
@@ -6573,8 +6540,8 @@
       "subexposure_pooling_selected": false
     },
     {
-      "Record ID": "combined:92a720a80525dd6fdf55",
-      "Effect ID": "combined:92a720a80525dd6fdf55",
+      "Record ID": "combined:0c97e7d3656b07c94178",
+      "Effect ID": "combined:0c97e7d3656b07c94178",
       "context_id": "25773844|Tea|Esophagus cancer",
       "PMID": "25773844",
       "PMCID": "",
@@ -6600,31 +6567,31 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 408,
-      "Cases": 208,
+      "Cases": 208.0,
       "SE": null,
       "Quality Score": "Fair",
-      "Quality %": 40.0,
+      "Quality %": 10.0,
       "JBI": {
         "q1": "Unclear",
         "q2": "Unclear",
         "q3": "Unclear",
         "q4": "Unclear",
-        "q5": "Yes",
+        "q5": "Unclear",
         "q6": "Yes",
         "q7": "Unclear",
-        "q8": "Yes",
+        "q8": "Unclear",
         "q9": "Unclear",
-        "q10": "Yes"
+        "q10": "Unclear"
       },
       "Design": "case-control",
-      "Timing": "pre-diagnostic habitual intake reported at interview",
+      "Timing": "prediagnostic exposure assessed retrospectively",
       "Continent": "Asia",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "hot black tea consumption, cases vs controls",
+      "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -6634,48 +6601,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -6684,31 +6614,43 @@
         "p_value": null,
         "total_n": 408.0,
         "cases": 208.0,
-        "p_value_provenance": null,
-        "ci_provenance": null,
-        "comparison_type": "hot black tea consumption, cases vs controls",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "higher hot black tea consumption",
-        "reference_group": "lower hot black tea consumption",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup": null,
-        "stratum": null,
+        "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
         "design": "case-control",
-        "timing": "pre-diagnostic habitual intake reported at interview",
+        "timing": "prediagnostic exposure assessed retrospectively",
         "continent": "Asia",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "ESCC patients consumed ... more hot black tea ... than did control individuals.",
-        "standard_error": null,
+        "supporting_text": "The parameters compared in 208 ESCC patients and 200 controls included nutritional habits; ESCC patients consumed significantly more hot black tea than controls.",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
+        "subgroup": null,
+        "stratum": null,
+        "comparison_direction_imputed": true,
+        "policy_derivations": [
+          {
+            "field": "comparison_direction",
+            "method": "default_higher_or_yes_versus_lower_or_no",
+            "policy_version": "manual-poolability-2026-09-05-v1"
+          }
+        ],
+        "comparison_direction": "higher_vs_lower",
+        "comparison_type_imputed": true,
+        "comparison_group": "Higher/greater exposure",
+        "comparison_group_imputed": true,
+        "reference_group": "Lower/smaller exposure",
+        "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "46c7f5ee27255ecff5040a801dfe79a1cb85fde9cce998a5a52ff814b2446382",
+        "estimate_bundle_digest": "746c54dc3ed502852111a3fc85d3f5cd04f2d7ad94847887b065198250c50b14",
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -6721,48 +6663,7 @@
           "exposure": "Tea",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "73a28b13667433162c7ce4625bb4c516da888bc154fb10b6f61172c7b467e3be",
-          "estimate_bundle_digest": "7ffc8964f5568d3d6eaf59481e67ae55234d3bf6cf58f12edd0386f47d7363ea",
-          "numeric_fields": {
-            "total_n": 408.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "hot black tea consumption, cases vs controls",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -6779,22 +6680,78 @@
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "higher hot black tea consumption",
-      "reference_group": "lower hot black tea consumption",
+      "comparison_group": "Higher/greater exposure",
+      "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "18afb6e11427726c8a97360b1bdb52a54999694cbeb3c4d40b14ad1c30123a0d",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "b7adf2b1bb4841b15e4ad654f99e3305b88b8c752c2325a32f86239675d0e090"
     },
     {
       "Record ID": "combined:c23aeffd066583bb0ae7",
@@ -6861,41 +6818,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -6922,6 +6846,9 @@
         "needs_inversion": false,
         "supporting_text": "Risk factors found included: consumption of large amounts of hot tea, or salted hot tea with roast flour and cereals ... (oesophageal cancer)",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "752d299ec33f7a5d47d4bd218dc864740509aaaa4da8c19c8d576eca0d66326c",
+        "estimate_bundle_digest": "7606c4d35ef9eef0592c5c78aa9d8f0ffc30b127362e682c6b9bda39ce5cf268",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -6946,47 +6873,7 @@
           "exposure": "Tea",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "752d299ec33f7a5d47d4bd218dc864740509aaaa4da8c19c8d576eca0d66326c",
-          "estimate_bundle_digest": "7606c4d35ef9eef0592c5c78aa9d8f0ffc30b127362e682c6b9bda39ce5cf268",
-          "numeric_fields": {
-            "total_n": 3789.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -7010,15 +6897,66 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 11,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": 19,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "193916a517f46f575cb6980b4a8689b936a4dc97dd9dcd2f2cf32ba2131068a2",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "193916a517f46f575cb6980b4a8689b936a4dc97dd9dcd2f2cf32ba2131068a2"
     },
     {
       "Record ID": "combined:eeec7901c368d2b59644",
@@ -7991,7 +7929,25 @@
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "586cbcca7b10a03eaf642041f7b214ac0ec13090ffd06620c792ea81b2f6dc8e",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": false,
+        "manual_review_pending": null
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      },
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required."
     },
     {
       "Record ID": "combined:a4e2ccc97dac4a5d8e69",
@@ -8636,8 +8592,8 @@
       "subexposure_pooling_selected": true
     },
     {
-      "Record ID": "combined:0552cc7a59218625f92c",
-      "Effect ID": "combined:0552cc7a59218625f92c",
+      "Record ID": "combined:fedb6647c4f007a964fe",
+      "Effect ID": "combined:fedb6647c4f007a964fe",
       "context_id": "3112746|Tea|Esophagus cancer",
       "PMID": "3112746",
       "PMCID": "",
@@ -8662,32 +8618,32 @@
       "effect_inverted": false,
       "combined_direction_harmonization": null,
       "P Value": null,
-      "Sample Size": 628,
-      "Cases": 236,
+      "Sample Size": 1211,
+      "Cases": 236.0,
       "SE": null,
-      "Quality Score": "Fair",
-      "Quality %": 30.0,
+      "Quality Score": "Moderate",
+      "Quality %": 60.0,
       "JBI": {
         "q1": "Unclear",
-        "q2": "No",
-        "q3": "Unclear",
+        "q2": "Unclear",
+        "q3": "Yes",
         "q4": "Unclear",
         "q5": "Yes",
         "q6": "Yes",
         "q7": "Yes",
-        "q8": "Unclear",
+        "q8": "Yes",
         "q9": "Unclear",
-        "q10": "Unclear"
+        "q10": "Yes"
       },
-      "Design": "hospital-based case-control interview study",
-      "Timing": "prediagnostic tea-drinking history recalled after case diagnosis",
+      "Design": "case_control",
+      "Timing": "retrospective dietary interview (prediagnostic recall)",
       "Continent": "Asia",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
+      "comparison_type": "tea drinking versus non-drinking (categories unspecified)",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -8697,23 +8653,10 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "chatgpt",
+      "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "adjusted_model",
-          "value": "adjusted for age and tobacco chewing and/or smoking"
-        },
-        {
-          "field": "subgroup",
-          "value": "esophageal cancer"
-        },
-        {
-          "field": "continent",
-          "value": "Asia"
-        }
-      ],
+      "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
@@ -8721,42 +8664,36 @@
         "ci_lower": null,
         "ci_upper": null,
         "p_value": null,
-        "total_n": 628.0,
+        "total_n": 1211.0,
         "cases": 236.0,
-        "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-        "design": "hospital-based case-control interview study",
-        "timing": "prediagnostic tea-drinking history recalled after case diagnosis",
-        "continent": "Asia",
-        "exposure_measurement_type": "dietary_intake",
-        "needs_inversion": false,
-        "supporting_text": "Tea drinking was observed to be a risk factor for esophageal cancers; the target analysis included 236 esophageal cancer cases and two control groups totaling 392 participants.",
-        "poolability_policy_version": "manual-poolability-2026-09-05-v1",
-        "exposure_unit": null,
-        "exposure_scale": null,
+        "p_value_provenance": null,
+        "ci_provenance": null,
+        "comparison_type": "tea drinking versus non-drinking (categories unspecified)",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "tea drinkers",
+        "reference_group": "non-drinkers",
         "unit": null,
         "scale": null,
         "adjusted_model": "adjusted for age and tobacco chewing and/or smoking",
-        "subgroup_or_stratum": null,
         "subgroup": "esophageal cancer",
         "stratum": null,
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_direction": "higher_vs_lower",
-        "comparison_type_imputed": true,
-        "comparison_group": "Higher/greater exposure",
-        "comparison_group_imputed": true,
-        "reference_group": "Lower/smaller exposure",
-        "reference_group_imputed": true,
+        "design": "case_control",
+        "timing": "retrospective dietary interview (prediagnostic recall)",
+        "continent": "Asia",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "supporting_text": "Tea drinking was also observed to be a risk factor for esophageal cancers, and to a lesser extent, for pharyngeal cancers.",
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "e69a4045cd2e54a7ee65fc5b65722deb14b35d58fe7c99fe30beffa4897c71a3",
+        "estimate_bundle_digest": "3636b15238852a61adf2d727d547cb2d4313e91306dcd7fb256863c84b05bbc8",
+        "poolability_policy_version": "manual-poolability-2026-09-05-v1",
+        "exposure_unit": null,
+        "exposure_scale": null,
+        "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "standard_error": null,
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -8769,26 +8706,7 @@
           "exposure": "Tea",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "f0d861aff0e1eff7a97d3cb568977d9c44e04aebc48dd93e74e9c4a81603b268",
-          "estimate_bundle_digest": "6d7944579efbdad0e66e2861f529f4061c53259a692d285dae7c96b2115b88e4",
-          "numeric_fields": {
-            "total_n": 628.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -8805,22 +8723,77 @@
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "Higher/greater exposure",
-      "reference_group": "Lower/smaller exposure",
+      "comparison_group": "tea drinkers",
+      "reference_group": "non-drinkers",
       "unit": null,
       "scale": null,
       "adjusted_model": "adjusted for age and tobacco chewing and/or smoking",
       "subgroup": "esophageal cancer",
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "2e4116f2934a12b2939ba33985f7d95eb5957e725c47cb4848491df6926dcce7",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "c20e365d6a642dcac63d95885187e00d1a86d6b5fcbded980c4d605d90219d1f"
     },
     {
       "Record ID": "combined:e25016659b3fa77620c1",
@@ -9859,7 +9832,25 @@
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "d7a58ed2c319d301f2910486d8e3f3b601c4bc929d448307816210f2bc2a7545",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": false,
+        "manual_review_pending": null
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      },
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required."
     },
     {
       "Record ID": "combined:0319147e39fb392076f1",
@@ -10869,41 +10860,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -10930,6 +10888,9 @@
         "needs_inversion": false,
         "supporting_text": "A geographic correlation exists between the frequency of consumption of hot tea and the incidence of esophageal cancer. Seventy-two percent of the people in the low-risk region of esophageal cancer drank their tea at the relatively moderate temperature of below 55 degrees C, compared with only 3% in the high risk region... 62% of the adult population in the high-risk region, as opposed to 19% in the low-risk region, drank their tea at a temperature of over 65 degrees C.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "7f958b8ecc7c2ebbb33252aa96eb68fa72bb7093435d58068a4d342a91cc58c5",
+        "estimate_bundle_digest": "906197be53d1791d7f910d022c6af9e43e1b9811bfe8d2ca7aa1071f901994f0",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -10949,47 +10910,7 @@
           "exposure": "Tea",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "7f958b8ecc7c2ebbb33252aa96eb68fa72bb7093435d58068a4d342a91cc58c5",
-          "estimate_bundle_digest": "906197be53d1791d7f910d022c6af9e43e1b9811bfe8d2ca7aa1071f901994f0",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "regional comparison of hot tea drinking prevalence and tea quantity between high- and low-incidence areas",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -11013,15 +10934,66 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 11,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_unit",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "fe867aee5cb9dfc9b32ec9f132bb3f3da540843368274984f52a544a355cea67",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "fe867aee5cb9dfc9b32ec9f132bb3f3da540843368274984f52a544a355cea67"
     },
     {
       "Record ID": "combined:aad90a350e80473d8631",
@@ -11789,7 +11761,7 @@
       "combined_direction_harmonization": null,
       "P Value": 0.028490496245033456,
       "Sample Size": 502412,
-      "Cases": 539,
+      "Cases": 539.0,
       "SE": 0.03088779500753156,
       "Quality Score": "Fair",
       "Quality %": 27.3,
@@ -11877,7 +11849,7 @@
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
         "ci_level_imputed": true,
-        "ci_level": 95.0,
+        "ci_level": 95,
         "standard_error": null,
         "inversion_applied": false,
         "estimate_identity_digest": "e6a25e467701e46e8a2f3108d2c33574f1689746340a22009c373e73b128759b",
@@ -11918,15 +11890,74 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 18,
+            "extraction_fields": [
+              [
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 11,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "43aedbbd3fdd87b231e2821071610b3209a1ba6400853a30058ff0be5b12b0af",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "1d5181affe0751e26dcc0b33e1dd277e2849e16752a40c23e93f2bdea63e6adb"
     },
     {
       "Record ID": "combined:89ba145407d7f0c9a6c4",
@@ -12205,7 +12236,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 924,
-      "Cases": 174,
+      "Cases": 174.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 60.0,
@@ -12242,45 +12273,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -12307,6 +12301,9 @@
         "needs_inversion": false,
         "supporting_text": "No significant associations were seen with total calories from food, number of meals eaten per day, level of fat intake, or consumption of coffee and tea.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "c8eabdd01882ba449372602dc96d8c9e9acea9acd2223fe005b25abc9948ead8",
+        "estimate_bundle_digest": "60fb1d066e3bfe6874078416528346b5c570a76e5e3d760cacb07368eb9116e4",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -12326,48 +12323,7 @@
           "exposure": "Tea",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "c8eabdd01882ba449372602dc96d8c9e9acea9acd2223fe005b25abc9948ead8",
-          "estimate_bundle_digest": "60fb1d066e3bfe6874078416528346b5c570a76e5e3d760cacb07368eb9116e4",
-          "numeric_fields": {
-            "total_n": 924.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "white men with esophageal adenocarcinoma",
-            "comparison_type": "consumption categories (unspecified)",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -12391,19 +12347,74 @@
       "adjusted_model": null,
       "subgroup": "white men with esophageal adenocarcinoma",
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "9f93a3074b8c3a77eb6a3875db5373d8aeecabaff78996c5d6334e0e34d498de",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "68863214bfd1a30341aafe9e4fa33c769ae6ba4171b40ce69ec60a7c7b62a67b"
     },
     {
-      "Record ID": "combined:ff26390b1df74103a96c",
-      "Effect ID": "combined:ff26390b1df74103a96c",
+      "Record ID": "combined:8389ff8cf48ebb5222a6",
+      "Effect ID": "combined:8389ff8cf48ebb5222a6",
       "context_id": "8150539|Tea|Esophagus cancer",
       "PMID": "8150539",
       "PMCID": "",
@@ -12429,14 +12440,14 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 588,
-      "Cases": 196,
+      "Cases": 196.0,
       "SE": null,
       "Quality Score": "Moderate",
-      "Quality %": 70.0,
+      "Quality %": 60.0,
       "JBI": {
         "q1": "Unclear",
         "q2": "Unclear",
-        "q3": "Yes",
+        "q3": "Unclear",
         "q4": "Unclear",
         "q5": "Yes",
         "q6": "Yes",
@@ -12445,15 +12456,15 @@
         "q9": "Yes",
         "q10": "Yes"
       },
-      "Design": "case_control",
-      "Timing": "usual consumption in the early 1980s, prior to diagnosis",
+      "Design": "hospital-based case-control study",
+      "Timing": "Usual consumption in the early 1980s recalled during interviews conducted from 1985 to 1989",
       "Continent": "Asia",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "higher vs lower tea consumption/strength",
+      "comparison_type": "Categories of overall tea consumption and tea strength; exact contrast not reported",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -12463,48 +12474,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "effect_type",
-          "value": "OR"
-        },
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "OR",
@@ -12513,31 +12487,42 @@
         "p_value": null,
         "total_n": 588.0,
         "cases": 196.0,
-        "p_value_provenance": null,
-        "ci_provenance": null,
-        "comparison_type": "higher vs lower tea consumption/strength",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "higher tea consumption or stronger tea",
-        "reference_group": "lower tea consumption or weaker tea",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": "logistic regression with multivariate control of confounding",
-        "subgroup": null,
-        "stratum": null,
-        "design": "case_control",
-        "timing": "usual consumption in the early 1980s, prior to diagnosis",
+        "comparison_type": "Categories of overall tea consumption and tea strength; exact contrast not reported",
+        "design": "hospital-based case-control study",
+        "timing": "Usual consumption in the early 1980s recalled during interviews conducted from 1985 to 1989",
         "continent": "Asia",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "The strength of tea and overall tea consumption were independent determinants of the risk.",
-        "standard_error": null,
+        "supporting_text": "The study included 196 histologically confirmed esophageal cancer cases and 392 controls; odds ratios were estimated using logistic regression, and tea strength and overall tea consumption were independent determinants of risk.",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
+        "subgroup": null,
+        "stratum": null,
+        "comparison_direction_imputed": true,
+        "policy_derivations": [
+          {
+            "field": "comparison_direction",
+            "method": "default_higher_or_yes_versus_lower_or_no",
+            "policy_version": "manual-poolability-2026-09-05-v1"
+          }
+        ],
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "Higher/greater exposure",
+        "comparison_group_imputed": true,
+        "reference_group": "Lower/smaller exposure",
+        "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "9b4a698f75c18d22dc9b63a9cf653383d8e8e9ec06a13b50855649ad647bb744",
+        "estimate_bundle_digest": "e6558d341c0d493a0578e85a4ebfda323f40f035ab14530d0a9de7f8d7438aef",
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -12550,47 +12535,7 @@
           "exposure": "Tea",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "f06b55ccd1c8106b20b2d54dffff080b7a2880d9d231965452a8b3edfcb2bbb1",
-          "estimate_bundle_digest": "e6bd02fdf563eedb3fd84547dd60d64e36a4a15b871130cb0d7597b67f3e69e3",
-          "numeric_fields": {
-            "total_n": 588.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "higher vs lower tea consumption/strength",
-            "adjusted_model": "logistic regression with multivariate control of confounding"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -12607,22 +12552,80 @@
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "higher tea consumption or stronger tea",
-      "reference_group": "lower tea consumption or weaker tea",
+      "comparison_group": "Higher/greater exposure",
+      "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
-      "adjusted_model": "logistic regression with multivariate control of confounding",
+      "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "f023901083a549cf919431aae9d66dc6833e4454095d67d60706e8b80317bb12",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "03b7ca37dcabad9ca22fd7c9443b6e591d3899320826d05dd8e82b2ded004a86"
     },
     {
       "Record ID": "combined:7642f0c736c68b4ebd91",
@@ -12809,5 +12812,7 @@
   "combined_reconciliation": {
     "source": "outputs/track_comparison_2026-09-07/discrepancies.json",
     "original_screening_tracks_unchanged": true
-  }
+  },
+  "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

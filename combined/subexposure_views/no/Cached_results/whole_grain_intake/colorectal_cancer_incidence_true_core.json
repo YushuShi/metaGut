@@ -483,7 +483,25 @@
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "d034f901448c876b6bbebac1c5f0c1082df72b6acdd0444685cd0dcde932b89a",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": false,
+        "manual_review_pending": null
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      },
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required."
     },
     {
       "Record ID": "combined:5775f12174e7b9ae62bf",
@@ -683,7 +701,7 @@
       "context_id": "14750535|Whole-grain intake|Colorectal cancer",
       "PMID": "14750535",
       "PMCID": "",
-      "Study": "McCullough ML et al. (2003) [PMID: 14750535] — estimate 1 · ChatGPT review candidate",
+      "Study": "McCullough ML et al. (2003) [PMID: 14750535] — estimate 1",
       "Reference": "A prospective study of whole grains, fruits, vegetables and colon cancer risk.",
       "Title": "A prospective study of whole grains, fruits, vegetables and colon cancer risk.",
       "Authors": "McCullough ML, Robertson AS, Chao A, Jacobs EJ, Stampfer MJ, Jacobs DR, Diver WR, Calle EE, Thun MJ",
@@ -705,7 +723,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": null,
-      "Cases": 508,
+      "Cases": 508.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 72.7,
@@ -741,10 +759,8 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
-      "key_differences": [
-        "total_n"
-      ],
+      "requires_key_review": false,
+      "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
@@ -830,169 +846,74 @@
       "adjusted_model": "Multivariate model; covariates not reported in the abstract",
       "subgroup": null,
       "stratum": "colon cancer",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Whole-grain intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "3cc5e2df97f78b7242a7a0fdb5d55886f7a1f27864f28eaf37653507a00b5fed",
-      "subexposure_pooling_selected": false
-    },
-    {
-      "Record ID": "combined:9716d41b0a58213e1a38",
-      "Effect ID": "combined:9716d41b0a58213e1a38",
-      "context_id": "14750535|Whole-grain intake|Colorectal cancer",
-      "PMID": "14750535",
-      "PMCID": "",
-      "Study": "McCullough ML et al. (2003) [PMID: 14750535] — estimate 1 · Claude+Gemini review candidate",
-      "Reference": "A prospective study of whole grains, fruits, vegetables and colon cancer risk.",
-      "Title": "A prospective study of whole grains, fruits, vegetables and colon cancer risk.",
-      "Authors": "McCullough ML, Robertson AS, Chao A, Jacobs EJ, Stampfer MJ, Jacobs DR, Diver WR, Calle EE, Thun MJ",
-      "Journal": "Cancer causes & control : CCC",
-      "Year": "2003",
-      "Link": "https://pubmed.ncbi.nlm.nih.gov/14750535/",
-      "Direct Exposure": "Whole-grain intake",
-      "direct_exposure": "Whole-grain intake",
-      "Displayed Exposure": "Whole-grain intake",
-      "Effect Type": null,
-      "Effect Size": null,
-      "Lower CI": null,
-      "Upper CI": null,
-      "Original Effect Size": null,
-      "Original Lower CI": null,
-      "Original Upper CI": null,
-      "Original Effect Type": null,
-      "effect_inverted": false,
-      "combined_direction_harmonization": null,
-      "P Value": null,
-      "Sample Size": 133163,
-      "Cases": 508,
-      "SE": null,
-      "Quality Score": "Good",
-      "Quality %": 81.8,
-      "JBI": {
-        "q1": "Yes",
-        "q2": "Yes",
-        "q3": "Yes",
-        "q4": "Yes",
-        "q5": "Yes",
-        "q6": "Yes",
-        "q7": "Yes",
-        "q8": "Yes",
-        "q9": "Unclear",
-        "q10": "Unclear",
-        "q11": "Yes"
-      },
-      "Design": "prospective cohort",
-      "Timing": "prediagnostic dietary assessment 1992-1993 with follow-up to August 1997",
-      "Continent": "North America",
-      "Population": null,
-      "Gender": null,
-      "Ethnicity": null,
-      "Smoking Status": null,
-      "Stage": null,
-      "comparison_type": "quintiles of whole grain intake (values not reported)",
-      "exposure_measurement_type": "dietary_intake",
-      "exposure_subtype": null,
-      "extraction_evidence": {},
-      "extraction_supporting_text": {},
-      "exposure_measurement_supporting_text": null,
-      "policy_poolable": false,
-      "Primary Estimate": false,
-      "combined_source_estimate_index": 0,
-      "canonical_track": "combined",
-      "combined_source": "claude_gemini",
-      "requires_key_review": true,
-      "key_differences": [
-        "total_n"
-      ],
-      "combined_nonkey_fills": [],
-      "combined_p_value_resolution": null,
-      "combined_source_extraction": {
-        "effect_size": null,
-        "effect_type": null,
-        "ci_lower": null,
-        "ci_upper": null,
-        "p_value": null,
-        "total_n": 133163.0,
-        "cases": 508.0,
-        "p_value_provenance": null,
-        "ci_provenance": null,
-        "comparison_type": "quintiles of whole grain intake (values not reported)",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "highest whole grain intake",
-        "reference_group": "lowest whole grain intake",
-        "unit": null,
-        "scale": "categorical",
-        "adjusted_model": "multivariate (covariates not specified in abstract)",
-        "subgroup": null,
-        "stratum": null,
-        "design": "prospective cohort",
-        "timing": "prediagnostic dietary assessment 1992-1993 with follow-up to August 1997",
-        "continent": "North America",
-        "exposure_measurement_type": "dietary_intake",
-        "needs_inversion": false,
-        "supporting_text": "We examined the relation between whole grains, fruit, vegetables and dietary fiber and colon cancer risk... Multivariate rate ratios (RR) and 95% confidence intervals (CI) for all dietary factors were null.",
-        "standard_error": null,
-        "inversion_applied": false,
-        "estimate_identity_digest": "08bcd95e47ab098ae6226c2489bfe57f976041441298af8cc78e479c990a1130",
-        "estimate_bundle_digest": "07d3a3c79bff2c6277467ff4b4b2550b0d324bf660eb13727aa675f047a922d0",
-        "poolability_policy_version": "manual-poolability-2026-09-05-v1",
-        "exposure_unit": null,
-        "exposure_scale": null,
-        "subgroup_or_stratum": null,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "exposure_measurement_original_fields": {
-          "exposure_measurement_type": "dietary_intake"
-        },
-        "exposure_measurement_type_original": "dietary_intake",
-        "exposure_measurement_overridden": true,
-        "exposure_measurement_policy": {
-          "id": "dietary-only-exposures-2026-09-05",
-          "version": 1,
-          "source": "user_confirmed_project_classification",
-          "exposure": "Whole-grain intake",
-          "label": "Dietary intake only",
-          "reason": "User-approved classification for this exposure; original source classification is retained."
-        }
-      },
-      "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "exposure_measurement_type_original": "dietary_intake",
-      "exposure_measurement_original_fields": {
-        "exposure_measurement_type": "dietary_intake"
-      },
-      "exposure_measurement_overridden": true,
-      "exposure_measurement_policy": {
-        "id": "dietary-only-exposures-2026-09-05",
-        "version": 1,
-        "source": "user_confirmed_project_classification",
-        "exposure": "Whole-grain intake",
-        "label": "Dietary intake only",
-        "reason": "User-approved classification for this exposure; original source classification is retained."
-      },
-      "comparison_direction": "higher_vs_lower",
-      "comparison_group": "highest whole grain intake",
-      "reference_group": "lowest whole grain intake",
-      "unit": null,
-      "scale": "categorical",
-      "adjusted_model": "multivariate (covariates not specified in abstract)",
-      "subgroup": null,
-      "stratum": null,
-      "inherited_exposure_memberships": [],
-      "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
-      "Estimated Cases": null,
-      "subexposure_source": "Whole-grain intake",
-      "subexposure_inherited": false,
-      "include_subexposures": "no",
-      "subexposure_projection_id": "bd45cbdc729ce785b7ba6c93c8020bdf8899c5c883105b1525d23d8907ec8a0e",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "f5b406054e3e47456397240aa43d1bed85c1109d0806661cd581695d0260d054"
     },
     {
       "Record ID": "combined:b1b04fd5e9191d038c03",
@@ -1228,8 +1149,8 @@
       "subexposure_pooling_selected": true
     },
     {
-      "Record ID": "combined:ec2978906b840a5a4d3f",
-      "Effect ID": "combined:ec2978906b840a5a4d3f",
+      "Record ID": "combined:a1c5596fc071f1e059b9",
+      "Effect ID": "combined:a1c5596fc071f1e059b9",
       "context_id": "1730516|Whole-grain intake|Colorectal cancer",
       "PMID": "1730516",
       "PMCID": "",
@@ -1255,31 +1176,31 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 947,
-      "Cases": 248,
+      "Cases": 248.0,
       "SE": null,
-      "Quality Score": "Moderate",
-      "Quality %": 70.0,
+      "Quality Score": "Fair",
+      "Quality %": 20.0,
       "JBI": {
-        "q1": "Yes",
+        "q1": "Unclear",
         "q2": "Unclear",
-        "q3": "Yes",
+        "q3": "Unclear",
         "q4": "Unclear",
         "q5": "Yes",
-        "q6": "Yes",
-        "q7": "Yes",
-        "q8": "Yes",
+        "q6": "Unclear",
+        "q7": "Unclear",
+        "q8": "Unclear",
         "q9": "Unclear",
         "q10": "Yes"
       },
-      "Design": "case-control",
-      "Timing": "prediagnostic dietary recall",
+      "Design": "case-control study",
+      "Timing": "prediagnostic dietary exposure assessed in a case-control study",
       "Continent": "Europe",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "tertile (high vs low consumption)",
+      "comparison_type": "high consumption comparison",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -1289,34 +1210,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "effect_type",
-          "value": "OR"
-        },
-        {
-          "field": "stratum",
-          "value": "rectal cancer"
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "OR",
@@ -1327,26 +1225,30 @@
         "cases": 248.0,
         "p_value_provenance": null,
         "ci_provenance": null,
-        "comparison_type": "tertile (high vs low consumption)",
+        "comparison_type": "high consumption comparison",
         "comparison_direction": "higher_vs_lower",
         "comparison_group": "high consumption of whole-grain bread",
-        "reference_group": "low consumption of whole-grain bread",
+        "reference_group": "Lower/smaller exposure",
         "unit": null,
-        "scale": "ratio",
+        "scale": null,
         "adjusted_model": null,
-        "subgroup": "rectal cancer",
+        "subgroup": null,
         "stratum": "rectal cancer",
-        "design": "case-control",
-        "timing": "prediagnostic dietary recall",
+        "design": "case-control study",
+        "timing": "prediagnostic dietary exposure assessed in a case-control study",
         "continent": "Europe",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "High consumption of carrot spinach, whole-grain bread and pasta (favorably) and red meat (unfavorably) affected rectal cancer risk in particular.",
+        "supporting_text": "The study included 123 colon cancer cases, 125 rectal cancer cases, and 699 controls in north-eastern Italy; high consumption of whole-grain bread favorably affected rectal cancer risk.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "91ee1a6dfcf961393cf58f41e72eba067a4b9ef2ca76148f47149e8bfd4c4c6b",
+        "estimate_bundle_digest": "948f9fee606fca21ba162c5d721e5fb601dee8d8417c4ea8e5ebb0379114fedb",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
+        "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
@@ -1362,38 +1264,7 @@
           "exposure": "Whole-grain intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "d55fd9eb4184ecc72a86670f4fc047fe417ea94cd53ebed42916a7e0897eeb8c",
-          "estimate_bundle_digest": "47cdcfda783640171c20ec4baa3fe7f10ee6878c83392320781be9d94d956bbe",
-          "numeric_fields": {
-            "total_n": 947.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "rectal cancer",
-            "comparison_type": "tertile (high vs low consumption)",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -1411,19 +1282,78 @@
       },
       "comparison_direction": "higher_vs_lower",
       "comparison_group": "high consumption of whole-grain bread",
-      "reference_group": "low consumption of whole-grain bread",
+      "reference_group": "Lower/smaller exposure",
       "unit": null,
-      "scale": "ratio",
+      "scale": null,
       "adjusted_model": null,
-      "subgroup": "rectal cancer",
+      "subgroup": null,
       "stratum": "rectal cancer",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Whole-grain intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "68625eea044d31998c63c48fa1201febf2913df661b32024c451ecee1c229156",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "69bfcf570769312e37f257ccfc6d937ad45afa8e2dabbeaaa46543009c49bfc7"
     },
     {
       "Record ID": "combined:45cb36a331148bd68bae",
@@ -1453,7 +1383,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 4477,
-      "Cases": 1380,
+      "Cases": 1380.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 70.0,
@@ -1490,45 +1420,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "OR",
@@ -1555,6 +1448,9 @@
         "needs_inversion": false,
         "supporting_text": "Total of consumption of vegetables, fruit and whole-grain products did not reduce the risk of rectal cancer.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "37327af0c3d7965f502e0c6cad27b1f2936e3cd719b6531be4d0f3600de3d222",
+        "estimate_bundle_digest": "51270c5bca88b76d4cdfc581fd5b5901364b0da71dae19222be3c851da33bb26",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -1574,48 +1470,7 @@
           "exposure": "Whole-grain intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "37327af0c3d7965f502e0c6cad27b1f2936e3cd719b6531be4d0f3600de3d222",
-          "estimate_bundle_digest": "51270c5bca88b76d4cdfc581fd5b5901364b0da71dae19222be3c851da33bb26",
-          "numeric_fields": {
-            "total_n": 4477.0,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "higher versus lower whole-grain product intake",
-            "adjusted_model": "unconditional logistic regression with multivariate adjustment"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -1639,15 +1494,72 @@
       "adjusted_model": "unconditional logistic regression with multivariate adjustment",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Whole-grain intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "bf75a6a05cb80df7d0ea42feff5b055bcedac9a3f8cc2e13ad3304b94f384632",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "dc5b28e863d3769635587649b007fbcfde4053f9398b4cb85ba5273456457037"
     },
     {
       "Record ID": "combined:1db3499502c6f7748431",
@@ -1861,8 +1773,8 @@
       "subexposure_pooling_selected": true
     },
     {
-      "Record ID": "combined:766421146b3ee80cdc48",
-      "Effect ID": "combined:766421146b3ee80cdc48",
+      "Record ID": "combined:0442c46cecee1eb74d80",
+      "Effect ID": "combined:0442c46cecee1eb74d80",
       "context_id": "17554200|Whole-grain intake|Colorectal cancer",
       "PMID": "17554200",
       "PMCID": "",
@@ -1888,31 +1800,31 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 4820,
-      "Cases": 1723,
+      "Cases": 1723.0,
       "SE": null,
-      "Quality Score": "Moderate",
-      "Quality %": 70.0,
+      "Quality Score": "Fair",
+      "Quality %": 40.0,
       "JBI": {
-        "q1": "Yes",
+        "q1": "Unclear",
         "q2": "Unclear",
-        "q3": "Yes",
+        "q3": "Unclear",
         "q4": "Unclear",
         "q5": "Yes",
         "q6": "Yes",
-        "q7": "Yes",
+        "q7": "Unclear",
         "q8": "Yes",
         "q9": "Unclear",
         "q10": "Yes"
       },
-      "Design": "population-based case-control",
-      "Timing": "pre-diagnosis questionnaire, 1994-1997",
+      "Design": "population-based case-control study",
+      "Timing": "Cases and controls completed questionnaires between 1994 and 1997",
       "Continent": "North America",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "intake categories of whole-grain products",
+      "comparison_type": "increasing intake",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -1922,30 +1834,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "stratum",
-          "value": "proximal or distal colon cancer"
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "OR",
@@ -1956,26 +1849,30 @@
         "cases": 1723.0,
         "p_value_provenance": null,
         "ci_provenance": null,
-        "comparison_type": "intake categories of whole-grain products",
+        "comparison_type": "increasing intake",
         "comparison_direction": "higher_vs_lower",
-        "comparison_group": "higher whole-grain product consumption",
-        "reference_group": "lower whole-grain product consumption",
+        "comparison_group": "increased consumption of whole-grain products",
+        "reference_group": "Lower/smaller exposure",
         "unit": null,
         "scale": null,
         "adjusted_model": "unconditional logistic regression",
         "subgroup": null,
         "stratum": "proximal or distal colon cancer",
-        "design": "population-based case-control",
-        "timing": "pre-diagnosis questionnaire, 1994-1997",
+        "design": "population-based case-control study",
+        "timing": "Cases and controls completed questionnaires between 1994 and 1997",
         "continent": "North America",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "Increased consumption of vegetables, fruit and whole-grain products did not reduce the risk of colon cancer.",
+        "supporting_text": "Mailed questionnaires were completed by 1723 newly diagnosed, histologically confirmed colon cancer cases and 3097 population controls; odds ratios and 95% confidence intervals were derived through unconditional logistic regression, and increased consumption of whole-grain products did not reduce colon cancer risk.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "be29ebdcbd71fd34548c0801251b52c0311dc5d820678bd8f587d25178a80f9b",
+        "estimate_bundle_digest": "3d0e209459408cfae4107944b64bbee15e2f338d922359df4a0c943ca63144fb",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
+        "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
@@ -1991,38 +1888,7 @@
           "exposure": "Whole-grain intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "d9112848b48fffe57d4c20878eae07a75fe5ebe9e7ffa62b84bc29e6fa644d84",
-          "estimate_bundle_digest": "ad31ac6d5f4ff120e984465ded5359524b9c4a921846a3d69d10cfc3a5670fc7",
-          "numeric_fields": {
-            "total_n": 4820.0,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "intake categories of whole-grain products",
-            "adjusted_model": "unconditional logistic regression"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -2039,20 +1905,81 @@
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "higher whole-grain product consumption",
-      "reference_group": "lower whole-grain product consumption",
+      "comparison_group": "increased consumption of whole-grain products",
+      "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
       "adjusted_model": "unconditional logistic regression",
       "subgroup": null,
       "stratum": "proximal or distal colon cancer",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Whole-grain intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "645e2f5772d36efd36e455169c08e8d29670136e494c9cff0510680fc264760f",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "e663c1b940618b1f233eb03c5e78d175fee55ad1a1f5b749d598ce33deb7ba8e"
     },
     {
       "Record ID": "combined:5623efa2de4c5ae00317",
@@ -2082,7 +2009,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1904,
-      "Cases": 945,
+      "Cases": 945.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 100.0,
@@ -2119,45 +2046,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "OR",
@@ -2184,6 +2074,9 @@
         "needs_inversion": false,
         "supporting_text": "Among Whites, non-whole grains and white potatoes were associated with elevated risk for rectal cancer ... the fruit/whole grain/dairy patterns in Whites had significant inverse associations with risk.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "d665b78995a174e0c696fe68a064051926f7d78fe5e5570cf9d749fe35f28351",
+        "estimate_bundle_digest": "f42881f70d784b08b961da3d6f6d6bae4a90438adc0eb77d38a2a202510dd862",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -2203,48 +2096,7 @@
           "exposure": "Whole-grain intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "d665b78995a174e0c696fe68a064051926f7d78fe5e5570cf9d749fe35f28351",
-          "estimate_bundle_digest": "f42881f70d784b08b961da3d6f6d6bae4a90438adc0eb77d38a2a202510dd862",
-          "numeric_fields": {
-            "total_n": 1904.0,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": "rectal cancer",
-            "subgroup": "non-Hispanic Whites",
-            "comparison_type": "higher vs lower grain food group intake (categories not specified)",
-            "adjusted_model": "multivariate logistic regression (covariates not specified in abstract)"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -2268,15 +2120,73 @@
       "adjusted_model": "multivariate logistic regression (covariates not specified in abstract)",
       "subgroup": "non-Hispanic Whites",
       "stratum": "rectal cancer",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Whole-grain intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "a508ef3ffb06d5696c8499c8b9cef8ef3b7b2064fcee6b1ad83f750036740268",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "c9df9fe529eb5e84665f80abf7c662ad54f703e4d0e6318c4b4945a5890ca252"
     },
     {
       "Record ID": "combined:720a271f2ff57b8850fc",
@@ -3050,177 +2960,12 @@
       "subexposure_pooling_selected": false
     },
     {
-      "Record ID": "combined:b6e30ee796fd5995c69a",
-      "Effect ID": "combined:b6e30ee796fd5995c69a",
-      "context_id": "24699786|Whole-grain intake|Colorectal cancer",
-      "PMID": "24699786",
-      "PMCID": "",
-      "Study": "Knudsen MD et al. (2014) [PMID: 24699786] — estimate 1 · ChatGPT review candidate",
-      "Reference": "Self-reported whole-grain intake and plasma alkylresorcinol concentrations in combination in relation to the incidence of colorectal cancer.",
-      "Title": "Self-reported whole-grain intake and plasma alkylresorcinol concentrations in combination in relation to the incidence of colorectal cancer.",
-      "Authors": "Knudsen MD, Kyrø C, Olsen A, Dragsted LO, Skeie G, Lund E, Aman P, Nilsson LM, Bueno-de-Mesquita HB, Tjønneland A, Landberg R",
-      "Journal": "American journal of epidemiology",
-      "Year": "2014",
-      "Link": "https://pubmed.ncbi.nlm.nih.gov/24699786/",
-      "Direct Exposure": "Whole-grain intake",
-      "direct_exposure": "Whole-grain intake",
-      "Displayed Exposure": "Whole-grain intake",
-      "Effect Type": "IRR",
-      "Effect Size": null,
-      "Lower CI": null,
-      "Upper CI": null,
-      "Original Effect Size": null,
-      "Original Lower CI": null,
-      "Original Upper CI": null,
-      "Original Effect Type": "IRR",
-      "effect_inverted": false,
-      "combined_direction_harmonization": null,
-      "P Value": null,
-      "Sample Size": null,
-      "Cases": null,
-      "SE": null,
-      "Quality Score": "Fair",
-      "Quality %": 30.0,
-      "JBI": {
-        "q1": "Yes",
-        "q2": "Unclear",
-        "q3": "Unclear",
-        "q4": "Unclear",
-        "q5": "Yes",
-        "q6": "Unclear",
-        "q7": "Unclear",
-        "q8": "Unclear",
-        "q9": "Unclear",
-        "q10": "Yes"
-      },
-      "Design": "nested case-control study within the HELGA cohort",
-      "Timing": "whole-grain intake assessed in the 1992-1998 cohort enrollment period",
-      "Continent": "Europe",
-      "Population": null,
-      "Gender": null,
-      "Ethnicity": null,
-      "Smoking Status": null,
-      "Stage": null,
-      "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-      "exposure_measurement_type": "dietary_intake",
-      "exposure_subtype": null,
-      "extraction_evidence": {},
-      "extraction_supporting_text": {},
-      "exposure_measurement_supporting_text": null,
-      "policy_poolable": false,
-      "Primary Estimate": false,
-      "combined_source_estimate_index": 0,
-      "canonical_track": "combined",
-      "combined_source": "chatgpt",
-      "requires_key_review": true,
-      "key_differences": [
-        "effect_size",
-        "ci"
-      ],
-      "combined_nonkey_fills": [],
-      "combined_p_value_resolution": null,
-      "combined_source_extraction": {
-        "effect_size": null,
-        "effect_type": "IRR",
-        "ci_lower": null,
-        "ci_upper": null,
-        "p_value": null,
-        "total_n": null,
-        "cases": null,
-        "p_value_provenance": null,
-        "ci_provenance": null,
-        "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "Higher/greater exposure",
-        "reference_group": "Lower/smaller exposure",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": "Conditional logistic regression",
-        "subgroup": null,
-        "stratum": "overall colorectal cancer",
-        "design": "nested case-control study within the HELGA cohort",
-        "timing": "whole-grain intake assessed in the 1992-1998 cohort enrollment period",
-        "continent": "Europe",
-        "exposure_measurement_type": "dietary_intake",
-        "needs_inversion": false,
-        "supporting_text": "The abstract states that no association was observed between FFQ-measured whole-grain intake and any colorectal cancer, but it does not provide the corresponding IRR or confidence interval.",
-        "standard_error": null,
-        "inversion_applied": false,
-        "estimate_identity_digest": "e665895cf156966c77764b907e58fd3546fdb1b18e30ff80ed0f66aa4b49b399",
-        "estimate_bundle_digest": "293189c0e4e0209eca61fb6f03c65cf0db518ba5d3754a17d77ce90c34e4f40d",
-        "poolability_policy_version": "manual-poolability-2026-09-05-v1",
-        "exposure_unit": null,
-        "exposure_scale": null,
-        "subgroup_or_stratum": null,
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "exposure_measurement_original_fields": {
-          "exposure_measurement_type": "dietary_intake"
-        },
-        "exposure_measurement_type_original": "dietary_intake",
-        "exposure_measurement_overridden": true,
-        "exposure_measurement_policy": {
-          "id": "dietary-only-exposures-2026-09-05",
-          "version": 1,
-          "source": "user_confirmed_project_classification",
-          "exposure": "Whole-grain intake",
-          "label": "Dietary intake only",
-          "reason": "User-approved classification for this exposure; original source classification is retained."
-        }
-      },
-      "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "exposure_measurement_type_original": "dietary_intake",
-      "exposure_measurement_original_fields": {
-        "exposure_measurement_type": "dietary_intake"
-      },
-      "exposure_measurement_overridden": true,
-      "exposure_measurement_policy": {
-        "id": "dietary-only-exposures-2026-09-05",
-        "version": 1,
-        "source": "user_confirmed_project_classification",
-        "exposure": "Whole-grain intake",
-        "label": "Dietary intake only",
-        "reason": "User-approved classification for this exposure; original source classification is retained."
-      },
-      "comparison_direction": "higher_vs_lower",
-      "comparison_group": "Higher/greater exposure",
-      "reference_group": "Lower/smaller exposure",
-      "unit": null,
-      "scale": null,
-      "adjusted_model": "Conditional logistic regression",
-      "subgroup": null,
-      "stratum": "overall colorectal cancer",
-      "inherited_exposure_memberships": [],
-      "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
-      "subexposure_source": "Whole-grain intake",
-      "subexposure_inherited": false,
-      "include_subexposures": "no",
-      "subexposure_projection_id": "a8290117eab15cabb8c3a3eb5b47a3f72d218ce174f07c30a424baa64e020d2c",
-      "subexposure_pooling_selected": false
-    },
-    {
       "Record ID": "combined:67847ca3176241cf5aa1",
       "Effect ID": "combined:67847ca3176241cf5aa1",
       "context_id": "24699786|Whole-grain intake|Colorectal cancer",
       "PMID": "24699786",
       "PMCID": "",
-      "Study": "Knudsen MD et al. (2014) [PMID: 24699786] — estimate 1 · Claude+Gemini review candidate",
+      "Study": "Knudsen MD et al. (2014) [PMID: 24699786] — estimate 1",
       "Reference": "Self-reported whole-grain intake and plasma alkylresorcinol concentrations in combination in relation to the incidence of colorectal cancer.",
       "Title": "Self-reported whole-grain intake and plasma alkylresorcinol concentrations in combination in relation to the incidence of colorectal cancer.",
       "Authors": "Knudsen MD, Kyrø C, Olsen A, Dragsted LO, Skeie G, Lund E, Aman P, Nilsson LM, Bueno-de-Mesquita HB, Tjønneland A, Landberg R",
@@ -3277,11 +3022,8 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "claude_gemini",
-      "requires_key_review": true,
-      "key_differences": [
-        "effect_size",
-        "ci"
-      ],
+      "requires_key_review": false,
+      "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
@@ -3380,15 +3122,75 @@
       "adjusted_model": "conditional logistic regression, matched nested case-control",
       "subgroup": "distal colon cancer",
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 18,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "stratum",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Whole-grain intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "4761becbad677ed1f248adbf2bd43717fe95fa17043f26892789f40caea69717",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "4761becbad677ed1f248adbf2bd43717fe95fa17043f26892789f40caea69717"
     },
     {
       "Record ID": "combined:f16e54e1797cec8e8c29",
@@ -3999,8 +3801,8 @@
       "subexposure_pooling_selected": false
     },
     {
-      "Record ID": "combined:128d1172eed3b6a9b1d7",
-      "Effect ID": "combined:128d1172eed3b6a9b1d7",
+      "Record ID": "combined:0747b0207918b4b24bad",
+      "Effect ID": "combined:0747b0207918b4b24bad",
       "context_id": "2766308|Whole-grain intake|Colorectal cancer",
       "PMID": "2766308",
       "PMCID": "",
@@ -4026,7 +3828,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": null,
-      "Cases": 147,
+      "Cases": 147.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 30.0,
@@ -4063,37 +3865,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "stratum",
-          "value": "colon versus rectal cancer subsites"
-        },
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -4112,7 +3885,7 @@
         "scale": null,
         "adjusted_model": null,
         "subgroup": "colon cancer subsites",
-        "stratum": "colon versus rectal cancer subsites",
+        "stratum": null,
         "design": "case-control",
         "timing": "prediagnostic dietary questionnaire",
         "continent": "North America",
@@ -4120,6 +3893,9 @@
         "needs_inversion": false,
         "supporting_text": "Consumption of fruits and vegetables and a preference for whole grain breads were protective for colon but not rectal cancers.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "b5903ea5e05aa6fd3010d2131fb1ea11f6fc4f37e9e42d1fe3fbe48627ff41f8",
+        "estimate_bundle_digest": "4f1847eb8ae78594caa0d86ed66c23b8ba67d1f04b5172162a1adcf0a8ecf6d0",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -4141,45 +3917,7 @@
           "exposure": "Whole-grain intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "b5903ea5e05aa6fd3010d2131fb1ea11f6fc4f37e9e42d1fe3fbe48627ff41f8",
-          "estimate_bundle_digest": "4f1847eb8ae78594caa0d86ed66c23b8ba67d1f04b5172162a1adcf0a8ecf6d0",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "colon cancer subsites",
-            "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -4202,16 +3940,68 @@
       "scale": null,
       "adjusted_model": null,
       "subgroup": "colon cancer subsites",
-      "stratum": "colon versus rectal cancer subsites",
+      "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 11,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Whole-grain intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "959fd3c16ed7d5895da4521075208b946458f7c999c249a39f32a92f8094b8b1",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "93e7d93e971bbee010d4fe228d4f21765aafb86ec2e8c5c0ae4b5f69c60a7e04"
     },
     {
       "Record ID": "combined:78c5c8b60275c8fb2f7b",
@@ -4695,7 +4485,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 223367,
-      "Cases": 3058,
+      "Cases": 3058.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 81.8,
@@ -4734,17 +4524,7 @@
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "HR",
@@ -4804,17 +4584,6 @@
           "exposure": "Whole-grain intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
         }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
@@ -4839,15 +4608,74 @@
       "adjusted_model": null,
       "subgroup": "colorectal subsites (cecum to rectum)",
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Whole-grain intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "61205fba2a6570d6a1cf8d3c5ef145245e07bafef897cdce6be79eb6efd15d03",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "19741695a028b7ae256b9a37fefc45cb108d4bca39a960933f8fb71355d65f75"
     },
     {
       "Record ID": "combined:7a2029bf8f03540ebeed",
@@ -5274,7 +5102,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1353,
-      "Cases": 575,
+      "Cases": 575.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 60.0,
@@ -5312,17 +5140,7 @@
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -5382,17 +5200,6 @@
           "exposure": "Whole-grain intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
         }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
@@ -5417,15 +5224,74 @@
       "adjusted_model": "stated not explained by socio-economic status or other major potential distorting factors",
       "subgroup": null,
       "stratum": "colon and rectum",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Whole-grain intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "8c7ca7ffbe81f8b77feb74708108f63f1f48cfdd1a815a6733d11d96e828fb3e",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "68bf0feb6582e2701cefb08caaf99e041117460516f969bfa5d686b8f688b42f"
     },
     {
       "Record ID": "combined:ae5013d90d0a81541125",
@@ -6346,8 +6212,8 @@
       "subexposure_pooling_selected": false
     },
     {
-      "Record ID": "combined:9414406750d36cd1fd2c",
-      "Effect ID": "combined:9414406750d36cd1fd2c",
+      "Record ID": "combined:57cd5d4fa48e25409f56",
+      "Effect ID": "combined:57cd5d4fa48e25409f56",
       "context_id": "38716828|Whole-grain intake|Colorectal cancer",
       "PMID": "38716828",
       "PMCID": "PMC11296900",
@@ -6373,7 +6239,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 205489,
-      "Cases": 3201,
+      "Cases": 3201.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 100.0,
@@ -6411,23 +6277,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "stratum",
-          "value": "CRC causing death within 5 years of diagnosis"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -6446,7 +6297,7 @@
         "scale": null,
         "adjusted_model": "Cox models with data augmentation for endpoint heterogeneity (covariates not specified in abstract)",
         "subgroup": "aggressive colorectal cancer",
-        "stratum": "CRC causing death within 5 years of diagnosis",
+        "stratum": null,
         "design": "prospective cohort",
         "timing": "pre-diagnostic exposure assessment",
         "continent": "North America",
@@ -6454,6 +6305,9 @@
         "needs_inversion": false,
         "supporting_text": "Lower intake of whole grains or cereal fiber and greater dietary inflammatory potential were associated with a higher risk of aggressive but not non-aggressive CRC.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "ca347e52584774abcd23b1fdf59f76be6b5556d8d2434cb5e4bcfe1456c626f7",
+        "estimate_bundle_digest": "95d94257bcbd1b09f1921bf4bea473df2cad39e6afeed61e843ae084b9c81cba",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -6470,37 +6324,7 @@
           "exposure": "Whole-grain intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "ca347e52584774abcd23b1fdf59f76be6b5556d8d2434cb5e4bcfe1456c626f7",
-          "estimate_bundle_digest": "95d94257bcbd1b09f1921bf4bea473df2cad39e6afeed61e843ae084b9c81cba",
-          "numeric_fields": {
-            "total_n": 205489.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "aggressive colorectal cancer",
-            "comparison_type": "lower versus higher intake categories (unspecified)",
-            "adjusted_model": "Cox models with data augmentation for endpoint heterogeneity (covariates not specified in abstract)"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -6523,14 +6347,73 @@
       "scale": null,
       "adjusted_model": "Cox models with data augmentation for endpoint heterogeneity (covariates not specified in abstract)",
       "subgroup": "aggressive colorectal cancer",
-      "stratum": "CRC causing death within 5 years of diagnosis",
+      "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Whole-grain intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "bdb8071fd4563e0ef7fe2db1448d4df795bdae5eef8c097b7155dc2c28cd1ed1",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "aa2c6389329f03e6a3b1fcdf7fd29c79952c289892cbcb6e1ef6965fc135d2cc"
     },
     {
       "Record ID": "combined:a8e6b00f0a0f617a2b36",
@@ -6947,7 +6830,9 @@
   "astra_adjudication_version": "astra-pmc-fulltext-2026-09-07-v1",
   "subexposure_projection": {
     "mode": "no",
-    "table_rows": 33,
+    "table_rows": 31,
     "pooling_rows": 12
-  }
+  },
+  "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

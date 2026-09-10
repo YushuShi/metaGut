@@ -48,7 +48,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 124,
-      "Cases": 32,
+      "Cases": 32.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 30.0,
@@ -85,49 +85,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_category",
-          "value": "Lower/smaller exposure"
-        },
-        {
-          "field": "reference_category_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_imputation_method",
-          "value": "default_higher_or_yes_versus_lower_or_no"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -154,52 +113,13 @@
         "needs_inversion": false,
         "supporting_text": "So far 92 cirrhotic patients and 32 HCCs have been interviewed... A significant lower intake of genistein was evidenced in patients at first diagnosis of HCC in comparison with cirrhotics.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "850517545d7e636bceafe937617a0bb8db10de443cd697e8d3eb45536d29846b",
+        "estimate_bundle_digest": "98d03cc623cc32e5d15fc4131cb90ec97fbeccbb9373be05c468fd3f6a5f262e",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
-        "subgroup_or_stratum": null,
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "850517545d7e636bceafe937617a0bb8db10de443cd697e8d3eb45536d29846b",
-          "estimate_bundle_digest": "98d03cc623cc32e5d15fc4131cb90ec97fbeccbb9373be05c468fd3f6a5f262e",
-          "numeric_fields": {
-            "total_n": 124.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": "cirrhotic population",
-            "subgroup": "hepatocellular carcinoma",
-            "comparison_type": "mean dietary genistein intake in HCC cases versus cirrhotic comparison patients",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        "subgroup_or_stratum": null
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "lower_vs_higher",
@@ -210,15 +130,70 @@
       "adjusted_model": null,
       "subgroup": "hepatocellular carcinoma",
       "stratum": "cirrhotic population",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Genistein",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "d5f7904c2af3c5d5665eb281f7628db2f8cb666a68250ba2839dcfac2514a9d4",
-      "subexposure_pooling_selected": false,
-      "direction_imputed": true,
-      "comparison_direction_imputed": true
+      "subexposure_projection_id": "f848831cd92076b43c463286b2b6bd2a9dc5953b71bcc4d02f4eb9ff37ed7ad9"
     },
     {
       "Record ID": "combined:e8de92ba49272eaf884a",
@@ -438,5 +413,6 @@
     "mode": "no",
     "table_rows": 2,
     "pooling_rows": 1
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

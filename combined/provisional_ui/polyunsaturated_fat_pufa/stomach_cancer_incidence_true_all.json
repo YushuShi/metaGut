@@ -51,7 +51,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 972,
-      "Cases": 220,
+      "Cases": 220.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 50.0,
@@ -88,45 +88,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "OR",
@@ -153,54 +116,16 @@
         "needs_inversion": false,
         "supporting_text": "Our results showed 70 to 80% reduction in the risk of developing this tumor, associated with the intake of polyunsaturated fat, fiber and vitamin E; and this effect was independent of the histological type of the tumor. The study population comprised 220 cases of gastric cancer and 752 population-based controls.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "119d4efb17a6bd2ad4c87d5a7a354d9b0b0b9c96c13592e31d998b35138de2e3",
+        "estimate_bundle_digest": "28fe40b3be9893a1a1c461d144f0fd104d301fba4a229452b7de4e95541b50d9",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "119d4efb17a6bd2ad4c87d5a7a354d9b0b0b9c96c13592e31d998b35138de2e3",
-          "estimate_bundle_digest": "28fe40b3be9893a1a1c461d144f0fd104d301fba4a229452b7de4e95541b50d9",
-          "numeric_fields": {
-            "total_n": 972.0,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "quartile (Q4 vs Q1, implied by other reported nutrients)",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -211,15 +136,69 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Polyunsaturated fat (PUFA)",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "639d92d1a09e758fa75fdb36ac0ef0493a62f913ac7246edf758b55e88304d7c",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "f40d73479bccdb1f7ba7d8c22bc53a68e66e8e980ec987d4666374dfb7c6d40d"
     },
     {
       "Record ID": "combined:bad9cae42e54754f4fcb",
@@ -670,7 +649,7 @@
       "combined_direction_harmonization": null,
       "P Value": 4.800166882795596e-13,
       "Sample Size": 4147,
-      "Cases": 1182,
+      "Cases": 1182.0,
       "SE": 0.13750163395455797,
       "Quality Score": "Fair",
       "Quality %": 40.0,
@@ -707,24 +686,7 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
+      "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 0.37,
@@ -761,6 +723,9 @@
         "needs_inversion": false,
         "supporting_text": "1182 incident cases of gastric cancer and 2965 controls in Vietnam; OR per-SD increment = 0.72 (0.65-0.79), Ptrend < 0.001; quintile 5 vs 1 OR 0.37 (0.28-0.48).",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "2a0c08492dae5922a735c604b0ee6dde63aac80b5c4e28963e68ae147b6482cb",
+        "estimate_bundle_digest": "23bccbe9a2bda8629153f3d75633c89a2ec792a146f5ec0e07ef0f1e3cf2390f",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -782,30 +747,7 @@
               "upper": 0.48
             }
           }
-        ],
-        "comparison_direction_imputed": true,
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "2a0c08492dae5922a735c604b0ee6dde63aac80b5c4e28963e68ae147b6482cb",
-          "estimate_bundle_digest": "23bccbe9a2bda8629153f3d75633c89a2ec792a146f5ec0e07ef0f1e3cf2390f",
-          "numeric_fields": {
-            "total_n": 4147.0,
-            "effect_type": "OR",
-            "effect_size": 0.37,
-            "ci_lower": 0.28,
-            "ci_upper": 0.48,
-            "p_value": 4.800166882795596e-13,
-            "gender": null,
-            "stratum": "overall",
-            "subgroup": null,
-            "comparison_type": "quintile extremes",
-            "adjusted_model": "unconditional logistic regression (covariates not specified in abstract)"
-          }
-        },
-        "combined_derived_estimate": true
+        ]
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -816,15 +758,74 @@
       "adjusted_model": "unconditional logistic regression (covariates not specified in abstract)",
       "subgroup": null,
       "stratum": "overall",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 11,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 20,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Polyunsaturated fat (PUFA)",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "0f87408b74f49d8d43379afb8d153e4cf75f6fd47aea75d5949b386ae61b500a",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "89d21f3cdf6c21c35b5614ece1073cc1778c3ddfd8cf75f5d96ea02f5bb4aa5b"
     }
   ],
   "exposure": "Polyunsaturated fat (PUFA)",
@@ -840,5 +841,6 @@
   "combined_reconciliation": {
     "source": "outputs/track_comparison_2026-09-07/discrepancies.json",
     "original_screening_tracks_unchanged": true
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

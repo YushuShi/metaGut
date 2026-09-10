@@ -92,7 +92,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 708,
-      "Cases": 354,
+      "Cases": 354.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 80.0,
@@ -129,45 +129,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -194,54 +157,16 @@
         "needs_inversion": false,
         "supporting_text": "In a multivariate model adjusted for several dietary factors, no association was found between intake of any of the studied carotenoids and the risk of gastric cancer.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "1632aef2ffd3bad0bdd6786a309d01dfb2c1040ce3e4f9be010e66312b93d50a",
+        "estimate_bundle_digest": "2e4f9ed0d8f6cf3b3ee6354e76892a2d4c0b9cf6d41ce5a85e5dc5d75686eb25",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "1632aef2ffd3bad0bdd6786a309d01dfb2c1040ce3e4f9be010e66312b93d50a",
-          "estimate_bundle_digest": "2e4f9ed0d8f6cf3b3ee6354e76892a2d4c0b9cf6d41ce5a85e5dc5d75686eb25",
-          "numeric_fields": {
-            "total_n": 708.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "quartiles of intake",
-            "adjusted_model": "multivariate model adjusted for several dietary factors; matched on age, gender, area of residence and hospital"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -252,15 +177,70 @@
       "adjusted_model": "multivariate model adjusted for several dietary factors; matched on age, gender, area of residence and hospital",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Lycopene",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "288bf2d71ca404d97c6dfa20f3e023c033bc5a5e3d0c0ec39aedfa9b8966bb8d",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "260e909bbbd0fc3a2fee7faca6f49e03ecc3036a6af7e9844d35abd2151b7cc1"
     },
     {
       "Record ID": "combined:2b9b4033cb3c5c5595df",
@@ -290,7 +270,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 120852,
-      "Cases": 282,
+      "Cases": 282.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 81.8,
@@ -328,45 +308,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -393,54 +336,16 @@
         "needs_inversion": false,
         "supporting_text": "Intake of folate, vitamin E, alpha-carotene, lutein plus zeaxanthin, beta-cryptoxanthin, lycopene, and dietary fiber was not associated with gastric carcinoma.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "d2810db28f7778398de287d5ea25627414a7f130181f58f22b6d53f0031c8f05",
+        "estimate_bundle_digest": "584830fdb945fb781906ade4c5a38ca23d9a39f7b0e9a55eec404d8e336ffdf3",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "d2810db28f7778398de287d5ea25627414a7f130181f58f22b6d53f0031c8f05",
-          "estimate_bundle_digest": "584830fdb945fb781906ade4c5a38ca23d9a39f7b0e9a55eec404d8e336ffdf3",
-          "numeric_fields": {
-            "total_n": 120852.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "quintile (unspecified in abstract)",
-            "adjusted_model": "age, gender, smoking history, education, stomach disorders, family history of gastric carcinoma"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -451,15 +356,70 @@
       "adjusted_model": "age, gender, smoking history, education, stomach disorders, family history of gastric carcinoma",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Lycopene",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "c76a1aade685808ced495fda3e1839f804b9770fe51302ccaeb8964098ed3d98",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "9741989bd58aa676c3e174f3e915822ac5422ca66c2a83e9f3fd40945dee6285"
     },
     {
       "Record ID": "combined:66a18f890e8a60588c11",
@@ -489,7 +449,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 480,
-      "Cases": 120,
+      "Cases": 120.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 80.0,
@@ -526,45 +486,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -591,54 +514,16 @@
         "needs_inversion": false,
         "supporting_text": "vitamin A, alpha-carotene and lycopene were associated with strong inverse relationships with stomach cancer... high lycopene intake explained most of the reduction in risk of gastric cancer associated with vegetable intake",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "11c4e453e31ba6dba5f844f74ce89593abaf8c52916bbe142e2dcd7aa4536956",
+        "estimate_bundle_digest": "64cf4e9240328564cb37cf0c26a4dc96020ac578eed47e864dc865bc5efddb6d",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "11c4e453e31ba6dba5f844f74ce89593abaf8c52916bbe142e2dcd7aa4536956",
-          "estimate_bundle_digest": "64cf4e9240328564cb37cf0c26a4dc96020ac578eed47e864dc865bc5efddb6d",
-          "numeric_fields": {
-            "total_n": 480.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "high vs low dietary lycopene intake",
-            "adjusted_model": "adjusted for major confounders"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -649,15 +534,70 @@
       "adjusted_model": "adjusted for major confounders",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Lycopene",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "3cec5da5c4aaa47f18b7289b8a5ce87b1a1dbbc52eb1470a99a781fdcd4034d2",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "e28ca81eef70a05db61935ad3e1c54ce32652e22677768b13615802ff3d4c83d"
     },
     {
       "Record ID": "combined:3d32b595a7b00b1b0953",
@@ -1088,7 +1028,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 82002,
-      "Cases": 139,
+      "Cases": 139.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 81.8,
@@ -1126,45 +1066,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -1191,54 +1094,16 @@
         "needs_inversion": false,
         "supporting_text": "No significant associations were found for beta-cryptoxanthin, lutein and zeaxanthin, or lycopene intake.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "cfcee5e73e009148262aa6b13549743f82fcaa3d853da4939cd6c1b9a65acf37",
+        "estimate_bundle_digest": "67dae6720e61fa526c7697cb1bdfe84cf5bcd02aff3406526a8ba0e35d00d903",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "cfcee5e73e009148262aa6b13549743f82fcaa3d853da4939cd6c1b9a65acf37",
-          "estimate_bundle_digest": "67dae6720e61fa526c7697cb1bdfe84cf5bcd02aff3406526a8ba0e35d00d903",
-          "numeric_fields": {
-            "total_n": 82002.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "quartile",
-            "adjusted_model": "multivariate model"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -1249,19 +1114,74 @@
       "adjusted_model": "multivariate model",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Lycopene",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "15e0fa41d9054c7348e3b8ac9544e9e1ee8dc911a7c2e0c7906bbadc95102998",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "00e0b4562f1b90bfc288c7d9f3608a3b3529872ed6fd50c3d454d5fad8e206b0"
     },
     {
-      "Record ID": "combined:625ed5d1bb847a1057ba",
-      "Effect ID": "combined:625ed5d1bb847a1057ba",
+      "Record ID": "combined:8d63e11d274c6318cfae",
+      "Effect ID": "combined:8d63e11d274c6318cfae",
       "context_id": "18339681|Lycopene|Stomach cancer",
       "PMID": "18339681",
       "PMCID": "",
@@ -1286,8 +1206,8 @@
       "effect_inverted": false,
       "combined_direction_harmonization": null,
       "P Value": null,
-      "Sample Size": 1022,
-      "Cases": 511,
+      "Sample Size": 36745,
+      "Cases": 511.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 90.0,
@@ -1303,15 +1223,15 @@
         "q9": "Yes",
         "q10": "Yes"
       },
-      "Design": "Nested case-control study within a prospective cohort",
-      "Timing": "Plasma collected at baseline in 1990-1995 before follow-up for gastric cancer through 2004",
+      "Design": "nested case-control within prospective cohort (JPHC)",
+      "Timing": "prediagnostic blood 1990-1995, follow-up to 2004",
       "Continent": "Asia",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
+      "comparison_type": "quartiles of plasma level",
       "exposure_measurement_type": "human_biospecimen",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -1321,15 +1241,10 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "chatgpt",
-      "requires_key_review": true,
+      "combined_source": "claude_gemini",
+      "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "adjusted_model",
-          "value": "conditional logistic regression on matched sets"
-        }
-      ],
+      "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
@@ -1337,114 +1252,112 @@
         "ci_lower": null,
         "ci_upper": null,
         "p_value": null,
-        "total_n": 1022.0,
+        "total_n": 36745.0,
         "cases": 511.0,
-        "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-        "design": "Nested case-control study within a prospective cohort",
-        "timing": "Plasma collected at baseline in 1990-1995 before follow-up for gastric cancer through 2004",
-        "continent": "Asia",
-        "exposure_measurement_type": "human_biospecimen",
-        "needs_inversion": false,
-        "supporting_text": "Plasma carotenoids were measured in 511 gastric cancer cases and 511 matched controls; no statistically significant association was found between plasma lycopene and gastric cancer risk.",
-        "poolability_policy_version": "manual-poolability-2026-09-05-v1",
-        "exposure_unit": null,
-        "exposure_scale": null,
+        "p_value_provenance": null,
+        "ci_provenance": null,
+        "comparison_type": "quartiles of plasma level",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "higher plasma lycopene quartiles",
+        "reference_group": "lowest quartile",
         "unit": null,
         "scale": null,
         "adjusted_model": "conditional logistic regression on matched sets",
-        "subgroup_or_stratum": null,
         "subgroup": null,
         "stratum": null,
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_direction": "higher_vs_lower",
-        "comparison_type_imputed": true,
-        "comparison_group": "Higher/greater exposure",
-        "comparison_group_imputed": true,
-        "reference_group": "Lower/smaller exposure",
-        "reference_group_imputed": true,
+        "design": "nested case-control within prospective cohort (JPHC)",
+        "timing": "prediagnostic blood 1990-1995, follow-up to 2004",
+        "continent": "Asia",
+        "exposure_measurement_type": "human_biospecimen",
+        "needs_inversion": false,
+        "supporting_text": "We found no statistically significant association between plasma levels of lutein/zeaxanthin, lycopene, retinol, alpha- or gamma-tocopherol and gastric cancer risk.",
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "dee2950db2d58999fa8df8eb8962ce3afdb2f67239aea31888bcabeeff8f0ac3",
+        "estimate_bundle_digest": "8374ac80a80ced5bcd22221f39320e77844745ea81c91fa333cb983117268df6",
+        "poolability_policy_version": "manual-poolability-2026-09-05-v1",
+        "exposure_unit": null,
+        "exposure_scale": null,
+        "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "standard_error": null,
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "dd06b35a2527275aa789d5ed4716ea207f6d7b65b14602ef8d1569d10e851a6d",
-          "estimate_bundle_digest": "d42dc02621f93e86a1324900e45813b0f67ec6eff505d3d6fa7a7970c0b85623",
-          "numeric_fields": {
-            "total_n": 1022.0,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "Higher/greater exposure",
-      "reference_group": "Lower/smaller exposure",
+      "comparison_group": "higher plasma lycopene quartiles",
+      "reference_group": "lowest quartile",
       "unit": null,
       "scale": null,
       "adjusted_model": "conditional logistic regression on matched sets",
       "subgroup": null,
       "stratum": null,
-      "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
-      "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": null,
-        "extraction": null,
-        "higher_jbi": {
-          "checklist_type": "case_control",
-          "answers": {
-            "q1": "Yes",
-            "q2": "Yes",
-            "q3": "Yes",
-            "q4": "Yes",
-            "q5": "Yes",
-            "q6": "Yes",
-            "q7": "Yes",
-            "q8": "Unclear",
-            "q9": "Yes",
-            "q10": "Yes"
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
           },
-          "score_percent": 90.0,
-          "grade": "Good"
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
         },
-        "higher_jbi_grade": "Good",
-        "review_ids": [
-          "metaGut-0515"
-        ],
-        "source_fingerprint": "d92e2e72307f68b7d23b0c626e09c8d8a06f89f9ab0bf53219194f1f95a2db57",
-        "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": false,
-        "reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates."
+        "equal_information": false
       },
-      "manual_poolable": false,
-      "display_only_reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates.",
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "inherited_exposure_memberships": [],
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Lycopene",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "bf53140dedbdabe4839c6be273da67636041fd8de643684269df389fa9247f48",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "a15cf1a43410b83ac898543092082200606173f4f9bc77b30f1c70fd1b46530e"
     },
     {
       "Record ID": "combined:4db2b4600a8afcd12faf",
@@ -1474,7 +1387,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 777,
-      "Cases": 230,
+      "Cases": 230.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 90.0,
@@ -1511,45 +1424,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "OR",
@@ -1576,54 +1452,16 @@
         "needs_inversion": false,
         "supporting_text": "No significant relation emerged with ... lycopene and lutein plus zeaxanthin.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "b29ee8d27f11dddda146b53f2f78893c92fd87cf7bceb9418a3986f19ad0360b",
+        "estimate_bundle_digest": "da6f866ffceda7c92b06c8e32f26de1b153425af225b0a0062a1045d00722f66",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "b29ee8d27f11dddda146b53f2f78893c92fd87cf7bceb9418a3986f19ad0360b",
-          "estimate_bundle_digest": "da6f866ffceda7c92b06c8e32f26de1b153425af225b0a0062a1045d00722f66",
-          "numeric_fields": {
-            "total_n": 777.0,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "quartile",
-            "adjusted_model": "conditional logistic regression adjusted for energy intake and selected covariates"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -1634,15 +1472,72 @@
       "adjusted_model": "conditional logistic regression adjusted for energy intake and selected covariates",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Lycopene",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "58476fdb4091ede7c0da76268c401f65b8fbd0a16b7596dfe5f6e36bc69d0fbb",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "8e4a51e27cb458a1778c5ff3a1a27787fef0611dd45047a9826eeafd21e45325"
     },
     {
       "Record ID": "combined:9fd9aeb5501d103da928",
@@ -2261,11 +2156,12 @@
   "plot_url": null,
   "funnel_plot_url": null,
   "baujat_plot_url": null,
-  "requires_key_review": true,
+  "requires_key_review": false,
   "astra_adjudication_version": "provisional-human-review-2026-09-07-v2",
   "subexposure_projection": {
     "mode": "yes",
     "table_rows": 11,
     "pooling_rows": 5
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

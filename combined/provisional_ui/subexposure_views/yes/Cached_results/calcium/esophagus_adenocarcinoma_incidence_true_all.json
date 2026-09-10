@@ -36,21 +36,21 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 470,
-      "Cases": 218,
+      "Cases": 218.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 60.0,
       "JBI": {
         "q1": "Yes",
         "q2": "Unclear",
-        "q3": "Yes",
+        "q3": "Unclear",
         "q4": "Unclear",
         "q5": "Yes",
         "q6": "Yes",
         "q7": "Yes",
-        "q8": "Unclear",
-        "q9": "Yes",
-        "q10": "Unclear"
+        "q8": "Yes",
+        "q9": "Unclear",
+        "q10": "Yes"
       },
       "Design": "case-control",
       "Timing": "dietary assessment via 101-item FFQ, case-control (2002-2005)",
@@ -71,36 +71,9 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "claude_gemini",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
+      "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
@@ -128,43 +101,16 @@
         "needs_inversion": false,
         "supporting_text": "No significant associations were observed for Ca or dairy intake and oesophageal adenocarcinoma, Barrett's oesophagus or reflux oesophagitis development.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "f0d1c42d3b1d5a998dce37139b586f798a3ad542220b85d2050ee918d356bdf4",
+        "estimate_bundle_digest": "5ddaaa486c942f5792b288a40086bc065db4f6bc894ec5834ad5f0f03ceff717",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "f0d1c42d3b1d5a998dce37139b586f798a3ad542220b85d2050ee918d356bdf4",
-          "estimate_bundle_digest": "5ddaaa486c942f5792b288a40086bc065db4f6bc894ec5834ad5f0f03ceff717",
-          "numeric_fields": {
-            "total_n": 470.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "oesophageal adenocarcinoma",
-            "comparison_type": "tertiles of intake (as used for other nutrients)",
-            "adjusted_model": "multiple logistic regression"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -175,49 +121,71 @@
       "adjusted_model": "multiple logistic regression",
       "subgroup": "oesophageal adenocarcinoma",
       "stratum": null,
-      "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
-      "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": null,
-        "extraction": null,
-        "higher_jbi": {
-          "checklist_type": "case_control",
-          "answers": {
-            "q1": "Yes",
-            "q2": "Unclear",
-            "q3": "Yes",
-            "q4": "Unclear",
-            "q5": "Yes",
-            "q6": "Yes",
-            "q7": "Yes",
-            "q8": "Unclear",
-            "q9": "Yes",
-            "q10": "Unclear"
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
           },
-          "score_percent": 60.0,
-          "grade": "Moderate"
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
         },
-        "higher_jbi_grade": "Moderate",
-        "review_ids": [
-          "metaGut-0780"
-        ],
-        "source_fingerprint": "5b809172848ea127be83fd3a5d24191c2fa5818719f62912eb7ed10124ccf90b",
-        "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": false,
-        "reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates."
+        "equal_information": false
       },
-      "manual_poolable": false,
-      "display_only_reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates.",
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "inherited_exposure_memberships": [],
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Calcium",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "e5a6d5aad3be783681246347d532756a8076261c51ef0c1b5694653ab9071424",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "8bce903fc93af71a4119596d3ebab6f23a31565ee7d0fe25f5f525b42ceb6006"
     },
     {
       "Record ID": "combined:8d807b1fc7cf9c6fd84a",
@@ -422,8 +390,8 @@
       "subexposure_pooling_selected": false
     },
     {
-      "Record ID": "combined:5cbf171b64f8a1a81765",
-      "Effect ID": "combined:5cbf171b64f8a1a81765",
+      "Record ID": "combined:6dd95fd05851d496bcd8",
+      "Effect ID": "combined:6dd95fd05851d496bcd8",
       "context_id": "26563986|Calcium|Esophagus adenocarcinoma",
       "PMID": "26563986",
       "PMCID": "",
@@ -437,19 +405,19 @@
       "Direct Exposure": "Calcium",
       "direct_exposure": "Calcium",
       "Displayed Exposure": "Calcium",
-      "Effect Type": "OR",
+      "Effect Type": null,
       "Effect Size": null,
       "Lower CI": null,
       "Upper CI": null,
       "Original Effect Size": null,
       "Original Lower CI": null,
       "Original Upper CI": null,
-      "Original Effect Type": "OR",
+      "Original Effect Type": null,
       "effect_inverted": false,
       "combined_direction_harmonization": null,
       "P Value": null,
-      "Sample Size": 470,
-      "Cases": 218,
+      "Sample Size": 890,
+      "Cases": 218.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 80.0,
@@ -473,7 +441,7 @@
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
+      "comparison_type": "tertiles of dietary intake (unconditional logistic regression)",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -483,86 +451,49 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "chatgpt",
-      "requires_key_review": true,
+      "combined_source": "claude_gemini",
+      "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "scale",
-          "value": "ratio"
-        },
-        {
-          "field": "adjusted_model",
-          "value": "adjusted for potential confounders (not specified in abstract)"
-        },
-        {
-          "field": "timing",
-          "value": "pre-diagnostic dietary recall via 101-item FFQ, recruitment 2002-2005"
-        }
-      ],
+      "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
-        "effect_type": "OR",
+        "effect_type": null,
         "ci_lower": null,
         "ci_upper": null,
         "p_value": null,
-        "total_n": 470.0,
+        "total_n": 890.0,
         "cases": 218.0,
-        "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
+        "p_value_provenance": null,
+        "ci_provenance": null,
+        "comparison_type": "tertiles of dietary intake (unconditional logistic regression)",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "Higher/greater exposure",
+        "reference_group": "Lower/smaller exposure",
+        "unit": null,
+        "scale": "ratio",
+        "adjusted_model": "adjusted for potential confounders (not specified in abstract)",
+        "subgroup": null,
+        "stratum": null,
         "design": "population-based case-control",
         "timing": "pre-diagnostic dietary recall via 101-item FFQ, recruitment 2002-2005",
         "continent": "Europe",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "Cases of oesophageal adenocarcinoma (n=218) and population-based controls (n=252) completed a 101-item FFQ, and logistic regression evaluated disease odds according to dietary Mg, Ca, and Ca:Mg ratio.",
+        "supporting_text": "Unconditional logistic regression analysis was applied to determine odds of disease according to dietary intakes of Mg, Ca and Ca:Mg ratio... No significant associations were observed for Mg intake and oesophageal adenocarcinoma risk (OR 0·77; 95 % CI 0·30, 1·99 comparing the highest and the lowest tertiles of consumption).",
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "058f790f0d8bf088b31c570ec43b06f40606c67cbc825e56ccaa695029ea4802",
+        "estimate_bundle_digest": "d6465de633a68b8f7361f21f95a808c8bddeb7ed9e5a2af33662cd57ca9d35a7",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
-        "unit": null,
-        "scale": "ratio",
-        "adjusted_model": "adjusted for potential confounders (not specified in abstract)",
         "subgroup_or_stratum": null,
-        "subgroup": null,
-        "stratum": null,
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_direction": "higher_vs_lower",
-        "comparison_type_imputed": true,
-        "comparison_group": "Higher/greater exposure",
         "comparison_group_imputed": true,
-        "reference_group": "Lower/smaller exposure",
         "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "standard_error": null,
-        "effect_type_source": "Validated title/abstract adjudication",
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "5caa0daa2307701eebbb70836e2d4ad3a8e96dd2ba0ee661c3f976a1d543c2d6",
-          "estimate_bundle_digest": "440bf46695c882df0f145090c9a131d79478d60a4ed491a51e2e23f82eca48d6",
-          "numeric_fields": {
-            "total_n": 470.0,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -573,49 +504,69 @@
       "adjusted_model": "adjusted for potential confounders (not specified in abstract)",
       "subgroup": null,
       "stratum": null,
-      "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
-      "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": null,
-        "extraction": null,
-        "higher_jbi": {
-          "checklist_type": "case_control",
-          "answers": {
-            "q1": "Yes",
-            "q2": "Unclear",
-            "q3": "Yes",
-            "q4": "Yes",
-            "q5": "Yes",
-            "q6": "Yes",
-            "q7": "Yes",
-            "q8": "Yes",
-            "q9": "Unclear",
-            "q10": "Yes"
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
           },
-          "score_percent": 80.0,
-          "grade": "Moderate"
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
         },
-        "higher_jbi_grade": "Moderate",
-        "review_ids": [
-          "metaGut-1140"
-        ],
-        "source_fingerprint": "a8ee65d5871754a5e3485ea6b129e651187d6404f3fcde211c78d610b8b5658d",
-        "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": false,
-        "reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates."
+        "equal_information": false
       },
-      "manual_poolable": false,
-      "display_only_reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates.",
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "inherited_exposure_memberships": [],
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Calcium",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "fe1e4424a0bfab94d473a71bbafa9be5736547724d493135f76b6ca3c4c26ddc",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "ad122ecd11460bf357684d3f8c404df6421f6f6d8d314a99de1cb9384e53d554"
     }
   ],
   "canonical_track": "combined",
@@ -623,11 +574,12 @@
   "plot_url": null,
   "funnel_plot_url": null,
   "baujat_plot_url": null,
-  "requires_key_review": true,
+  "requires_key_review": false,
   "astra_adjudication_version": "provisional-human-review-2026-09-07-v2",
   "subexposure_projection": {
     "mode": "yes",
     "table_rows": 3,
     "pooling_rows": 0
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

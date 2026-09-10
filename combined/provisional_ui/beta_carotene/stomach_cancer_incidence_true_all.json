@@ -94,7 +94,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 708,
-      "Cases": 354,
+      "Cases": 354.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 80.0,
@@ -131,45 +131,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -196,54 +159,16 @@
         "needs_inversion": false,
         "supporting_text": "In a multivariate model adjusted for several dietary factors, no association was found between intake of any of the studied carotenoids and the risk of gastric cancer.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "1881ac994c64f9a32c0ea079b54a1e304d67d401640fc439a922cf2b9041b377",
+        "estimate_bundle_digest": "af624c3fbc9271e9af9436c605ea0dddab527f9e64e6ce8a4486ccd8b1c39018",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "1881ac994c64f9a32c0ea079b54a1e304d67d401640fc439a922cf2b9041b377",
-          "estimate_bundle_digest": "af624c3fbc9271e9af9436c605ea0dddab527f9e64e6ce8a4486ccd8b1c39018",
-          "numeric_fields": {
-            "total_n": 708.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "quartiles of intake",
-            "adjusted_model": "multivariate model adjusted for several dietary factors; matched on age, gender, area of residence and hospital"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -254,15 +179,70 @@
       "adjusted_model": "multivariate model adjusted for several dietary factors; matched on age, gender, area of residence and hospital",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Beta-carotene",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "23ab840fef1809e49267b5107eaf1ca6ea181c6c091f94343c20a0e3bf90e2a0",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "c2dd3bbf7f09a9e9c743b73ba2da4bf08b6798de04cd1e91b4fee37a91c097e9"
     },
     {
       "Record ID": "combined:b7095ff66472c1b19db6",
@@ -495,7 +475,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1732,
-      "Cases": 567,
+      "Cases": 567.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 80.0,
@@ -532,41 +512,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -593,53 +540,16 @@
         "needs_inversion": false,
         "supporting_text": "beta-carotene was also strongly and negatively associated with risk, particularly with the intestinal type.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "4d14143f6d078061e965b8e44eb30fc7f36ef0d0de293da75e8d3c234b47d52d",
+        "estimate_bundle_digest": "8434ec715209ef74af7eca1a54d2a6c1dd2b414328162faa3652fc9e9794a46a",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "4d14143f6d078061e965b8e44eb30fc7f36ef0d0de293da75e8d3c234b47d52d",
-          "estimate_bundle_digest": "8434ec715209ef74af7eca1a54d2a6c1dd2b414328162faa3652fc9e9794a46a",
-          "numeric_fields": {
-            "total_n": 1732.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "intestinal type emphasized",
-            "comparison_type": "quartiles of dietary beta-carotene intake (estimate not reported in abstract)",
-            "adjusted_model": "frequency matched for age and sex; multivariable odds ratios reported"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -650,19 +560,75 @@
       "adjusted_model": "frequency matched for age and sex; multivariable odds ratios reported",
       "subgroup": "intestinal type emphasized",
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Beta-carotene",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "57298b34fc26aaca35c60dfdd41ad8bbe5c0183869f7945437ca81f12eec950a",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "78d82e18601a525ed1d3043f59ecc7032f05872ec284f8d153cbfc8c87a44aab"
     },
     {
-      "Record ID": "combined:fedf8968c354a7f07fb8",
-      "Effect ID": "combined:fedf8968c354a7f07fb8",
+      "Record ID": "combined:793e29a15dd103911d27",
+      "Effect ID": "combined:793e29a15dd103911d27",
       "context_id": "10925371|Beta-carotene|Stomach cancer",
       "PMID": "10925371",
       "PMCID": "",
@@ -687,8 +653,8 @@
       "effect_inverted": false,
       "combined_direction_harmonization": null,
       "P Value": null,
-      "Sample Size": 1073,
-      "Cases": 258,
+      "Sample Size": 1423,
+      "Cases": 258.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 60.0,
@@ -704,15 +670,15 @@
         "q9": "Unclear",
         "q10": "Yes"
       },
-      "Design": "nationwide population-based case-control study",
-      "Timing": "retrospective dietary assessment in a case-control study",
+      "Design": "case_control",
+      "Timing": "prediagnostic dietary recall",
       "Continent": "Europe",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "higher versus lower dietary beta-carotene intake",
+      "comparison_type": "high vs low beta-carotene intake",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -722,19 +688,10 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "chatgpt",
-      "requires_key_review": true,
+      "combined_source": "claude_gemini",
+      "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "adjusted_model",
-          "value": "multivariate"
-        },
-        {
-          "field": "subgroup",
-          "value": "gastric cardia adenocarcinoma"
-        }
-      ],
+      "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
@@ -742,117 +699,115 @@
         "ci_lower": null,
         "ci_upper": null,
         "p_value": null,
-        "total_n": 1073.0,
+        "total_n": 1423.0,
         "cases": 258.0,
-        "comparison_type": "higher versus lower dietary beta-carotene intake",
-        "design": "nationwide population-based case-control study",
-        "timing": "retrospective dietary assessment in a case-control study",
-        "continent": "Europe",
-        "exposure_measurement_type": "dietary_intake",
-        "needs_inversion": false,
-        "supporting_text": "The study included 258 gastric cardia adenocarcinoma cases and 815 controls; the abstract states that antioxidant intake was not associated with gastric cardia adenocarcinoma risk.",
-        "poolability_policy_version": "manual-poolability-2026-09-05-v1",
-        "exposure_unit": null,
-        "exposure_scale": null,
+        "p_value_provenance": null,
+        "ci_provenance": null,
+        "comparison_type": "high vs low beta-carotene intake",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "high beta-carotene intake",
+        "reference_group": "low beta-carotene intake",
         "unit": null,
         "scale": null,
         "adjusted_model": "multivariate",
-        "subgroup_or_stratum": null,
         "subgroup": "gastric cardia adenocarcinoma",
         "stratum": null,
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "Higher/greater exposure",
-        "comparison_group_imputed": true,
-        "reference_group": "Lower/smaller exposure",
-        "reference_group_imputed": true,
+        "design": "case_control",
+        "timing": "prediagnostic dietary recall",
+        "continent": "Europe",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "supporting_text": "we studied intakes of vitamin C, beta-carotene and alpha-tocopherol ... Antioxidant intake was not associated with the risk of gastric cardia adenocarcinoma.",
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "81b7ba50884e946ce8ad60e48df3707173d59c029e653718e03a88c3c0001e5a",
+        "estimate_bundle_digest": "04598b9e4708ff480da662202978580830dfc8063450a584ebde5ba2fd3aa1ce",
+        "poolability_policy_version": "manual-poolability-2026-09-05-v1",
+        "exposure_unit": null,
+        "exposure_scale": null,
+        "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "standard_error": null,
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "856905053cfa7d22ee32ce935ca43787954b16ec84458c90c8a24fc04390b6d8",
-          "estimate_bundle_digest": "440b9668a4081a7960e9066ec6ee808bc0b772f1d50a5a2f8306bd1c0813ad28",
-          "numeric_fields": {
-            "total_n": 1073.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "higher versus lower dietary beta-carotene intake",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "Higher/greater exposure",
-      "reference_group": "Lower/smaller exposure",
+      "comparison_group": "high beta-carotene intake",
+      "reference_group": "low beta-carotene intake",
       "unit": null,
       "scale": null,
       "adjusted_model": "multivariate",
       "subgroup": "gastric cardia adenocarcinoma",
       "stratum": null,
-      "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
-      "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": null,
-        "extraction": null,
-        "higher_jbi": {
-          "checklist_type": "case_control",
-          "answers": {
-            "q1": "Yes",
-            "q2": "Unclear",
-            "q3": "Yes",
-            "q4": "Unclear",
-            "q5": "Unclear",
-            "q6": "Yes",
-            "q7": "Yes",
-            "q8": "Yes",
-            "q9": "Unclear",
-            "q10": "Yes"
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
           },
-          "score_percent": 60.0,
-          "grade": "Moderate"
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
         },
-        "higher_jbi_grade": "Moderate",
-        "review_ids": [
-          "metaGut-0080"
-        ],
-        "source_fingerprint": "f698032d123c4982694ec6446b848802fe8b2bf1da3047fc3b909c739435f037",
-        "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": false,
-        "reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates."
+        "equal_information": false
       },
-      "manual_poolable": false,
-      "display_only_reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates.",
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "inherited_exposure_memberships": [],
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Beta-carotene",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "d50c0146225e4d1b842a3eda1d115b863f613f7150f6372e849cadd48ea7b757",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "3afdfed1f039d127a9c76270fde4333635c29c79a448bcc1a53594f120ab578d"
     },
     {
-      "Record ID": "combined:b67032eb98a204d1abe5",
-      "Effect ID": "combined:b67032eb98a204d1abe5",
+      "Record ID": "combined:1dd33c32e473d531098d",
+      "Effect ID": "combined:1dd33c32e473d531098d",
       "context_id": "11246845|Beta-carotene|Stomach cancer",
       "PMID": "11246845",
       "PMCID": "",
@@ -878,23 +833,23 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 943,
-      "Cases": 382,
+      "Cases": 382.0,
       "SE": null,
-      "Quality Score": "Moderate",
-      "Quality %": 60.0,
+      "Quality Score": "Fair",
+      "Quality %": 40.0,
       "JBI": {
-        "q1": "Unclear",
+        "q1": "Yes",
         "q2": "Unclear",
         "q3": "Unclear",
-        "q4": "Yes",
-        "q5": "Yes",
+        "q4": "Unclear",
+        "q5": "Unclear",
         "q6": "Yes",
         "q7": "Yes",
-        "q8": "Yes",
+        "q8": "Unclear",
         "q9": "Unclear",
         "q10": "Yes"
       },
-      "Design": "case_control",
+      "Design": "population-based case-control study",
       "Timing": "retrospective dietary assessment in a case-control study",
       "Continent": "Europe",
       "Population": null,
@@ -902,7 +857,7 @@
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "high vs low energy-adjusted intake",
+      "comparison_type": "high versus lower energy-adjusted beta-carotene intake",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -912,48 +867,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "timing",
-          "value": "retrospective dietary assessment in a case-control study"
-        },
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -962,31 +880,22 @@
         "p_value": null,
         "total_n": 943.0,
         "cases": 382.0,
-        "p_value_provenance": null,
-        "ci_provenance": null,
-        "comparison_type": "high vs low energy-adjusted intake",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "high beta-carotene intake",
-        "reference_group": "low beta-carotene intake",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": "multivariate logistic models using energy-adjusted residuals",
-        "subgroup": null,
-        "stratum": null,
-        "design": "case_control",
+        "comparison_type": "high versus lower energy-adjusted beta-carotene intake",
+        "design": "population-based case-control study",
         "timing": "retrospective dietary assessment in a case-control study",
         "continent": "Europe",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "Gastric cancer risk was inversely related to high energy-adjusted intakes of vegetable fat, sugar, beta-carotene, vitamin C, alpha-tocopherol, and nitrates.",
-        "standard_error": null,
+        "supporting_text": "Among 382 gastric cancer cases and 561 controls, gastric cancer risk was inversely related to high energy-adjusted beta-carotene intake.",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
+        "subgroup": null,
+        "stratum": null,
         "comparison_direction_imputed": true,
         "policy_derivations": [
           {
@@ -995,57 +904,93 @@
             "policy_version": "manual-poolability-2026-09-05-v1"
           }
         ],
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "Higher/greater exposure",
         "comparison_group_imputed": true,
+        "reference_group": "Lower/smaller exposure",
         "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "93290f5f5886441f92387f75d107779600b12236e545d3b2550cf36b40b89356",
-          "estimate_bundle_digest": "175b3c0ebc3012359b149fd2d61f38034c47bcd3b975f77ade6f34789a4fad44",
-          "numeric_fields": {
-            "total_n": 943.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "high vs low energy-adjusted intake",
-            "adjusted_model": "multivariate logistic models using energy-adjusted residuals"
-          }
-        },
-        "combined_derived_estimate": true
+        "reference_category": "Lower/smaller exposure",
+        "reference_category_imputed": true,
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "77b49f5d681f59864e564f275b6d94258c2372846400b4221dfeb66d5e76eb2d",
+        "estimate_bundle_digest": "49667c79b9b239d70c95463849bbb72b0cbccdf2ad2d3a7fdb2a1ca80469756c"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "high beta-carotene intake",
-      "reference_group": "low beta-carotene intake",
+      "comparison_group": "Higher/greater exposure",
+      "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
-      "adjusted_model": "multivariate logistic models using energy-adjusted residuals",
+      "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Beta-carotene",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "4d5bb4853361df48a1519334e66a614570e57a157bbd54e48d1b94ced83b7014",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "d55bb0adf76fe7c4e11761ee12349580ad77b2612999664f74d81b47a84e31b4"
     },
     {
       "Record ID": "combined:e31817f71443665d9ff4",
@@ -1075,7 +1020,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1294,
-      "Cases": 607,
+      "Cases": 607.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 80.0,
@@ -1110,32 +1055,9 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "claude_gemini",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
+      "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
@@ -1163,42 +1085,16 @@
         "needs_inversion": false,
         "supporting_text": "The following nutrients were significantly inversely associated with risk of all four tumor types: fiber, beta-carotene, folate, and vitamins C and B6.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "7c1408d1029c89bacab603dcef80039345f24100191308c05833f7ab79d1ebd0",
+        "estimate_bundle_digest": "b488d0a4965dd08c8b8478e27129c2618d91768d550b62fb68228b2346a4e4f5",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "7c1408d1029c89bacab603dcef80039345f24100191308c05833f7ab79d1ebd0",
-          "estimate_bundle_digest": "b488d0a4965dd08c8b8478e27129c2618d91768d550b62fb68228b2346a4e4f5",
-          "numeric_fields": {
-            "total_n": 1294.0,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "75th vs 25th percentile of intake",
-            "adjusted_model": "adjusted odds ratios (covariates not specified in abstract)"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -1209,49 +1105,72 @@
       "adjusted_model": "adjusted odds ratios (covariates not specified in abstract)",
       "subgroup": null,
       "stratum": null,
-      "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
-      "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": null,
-        "extraction": null,
-        "higher_jbi": {
-          "checklist_type": "case_control",
-          "answers": {
-            "q1": "Yes",
-            "q2": "Unclear",
-            "q3": "Yes",
-            "q4": "Yes",
-            "q5": "Yes",
-            "q6": "Yes",
-            "q7": "Yes",
-            "q8": "Yes",
-            "q9": "Unclear",
-            "q10": "Yes"
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
           },
-          "score_percent": 80.0,
-          "grade": "Moderate"
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
         },
-        "higher_jbi_grade": "Moderate",
-        "review_ids": [
-          "metaGut-0116"
-        ],
-        "source_fingerprint": "d2e73153d3fe96c577178e2fbcf10eae05509768809afac671a05dbb19e39dbc",
-        "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": false,
-        "reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates."
+        "equal_information": false
       },
-      "manual_poolable": false,
-      "display_only_reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates.",
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "inherited_exposure_memberships": [],
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Beta-carotene",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "4d6df9963a28d88a1caf659557f7ae8189ea3588095cbe32517e25215dde1a1d",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "3ee9740e3423d92a510d98e7c8acdee12cf41a33ae555c7537c1b960dbd44c0d"
     },
     {
       "Record ID": "combined:72aec067bb2d5fc35cd3",
@@ -1484,7 +1403,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 216,
-      "Cases": 5,
+      "Cases": 5.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 46.2,
@@ -1524,41 +1443,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -1585,53 +1471,16 @@
         "needs_inversion": false,
         "supporting_text": "A total of 7 new cases of gastrointestinal cancers were diagnosed with 3 stomach... in the placebo group; 1 stomach cancer in both of the N-betaC and S-betaC groups... For development of gastric cancer, any one of the three active-treated groups did not reach statistically significant reduction.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "cff6151f507375a9826d1857876e7fe717023c8b135ae03f52bcfcdd00e8cd82",
+        "estimate_bundle_digest": "b25fa3d9b4a18cc2ffe220e0b67ca2bf920395b03f7aa8cc17ddabe5a5ec05f4",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "cff6151f507375a9826d1857876e7fe717023c8b135ae03f52bcfcdd00e8cd82",
-          "estimate_bundle_digest": "b25fa3d9b4a18cc2ffe220e0b67ca2bf920395b03f7aa8cc17ddabe5a5ec05f4",
-          "numeric_fields": {
-            "total_n": 216.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "patients with atrophic gastritis",
-            "comparison_type": "intervention vs placebo",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -1642,15 +1491,70 @@
       "adjusted_model": null,
       "subgroup": "patients with atrophic gastritis",
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_unit",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Beta-carotene",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "fda90ded0b21658066ef4aea33344b74e20520b6a1bb8bf47ad3dabb3a00318b",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "8a19b6c4951569eb3c65a45eeb337be74a95cdd68878341fd460432e1a0d313a"
     },
     {
       "Record ID": "combined:742c39af0009cb9f2883",
@@ -1680,7 +1584,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 746,
-      "Cases": 300,
+      "Cases": 300.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 60.0,
@@ -1717,45 +1621,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -1782,54 +1649,16 @@
         "needs_inversion": false,
         "supporting_text": "When these nutrients were analyzed simultaneously, the inverse association was mainly with beta-carotene.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "350f11ffc6d9419d1c9877e95d16f800a53ed8d0657f4e4209e90f5255192d30",
+        "estimate_bundle_digest": "c8567b46ce624748db9732db562e1cf194bca392905383c205268e0b56c4e262",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "350f11ffc6d9419d1c9877e95d16f800a53ed8d0657f4e4209e90f5255192d30",
-          "estimate_bundle_digest": "c8567b46ce624748db9732db562e1cf194bca392905383c205268e0b56c4e262",
-          "numeric_fields": {
-            "total_n": 746.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "dietary intake categories (unspecified)",
-            "adjusted_model": "logistic models; nutrients analyzed simultaneously"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -1840,19 +1669,73 @@
       "adjusted_model": "logistic models; nutrients analyzed simultaneously",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Beta-carotene",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "64eb2bfca8a4c44bf8dd027d3f562b11fcf38a9e8eb2fdbb7da26c45b58a09f4",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "290ed1489ba23db04cc765d6258b5147bc1d326b38f5973c01f9d11a65eb1b02"
     },
     {
-      "Record ID": "combined:7d32cb8ac57a7a2521c1",
-      "Effect ID": "combined:7d32cb8ac57a7a2521c1",
+      "Record ID": "combined:ad1fd773c0ff170093a8",
+      "Effect ID": "combined:ad1fd773c0ff170093a8",
       "context_id": "14575362|Beta-carotene|Stomach cancer",
       "PMID": "14575362",
       "PMCID": "",
@@ -1866,19 +1749,19 @@
       "Direct Exposure": "Beta-carotene",
       "direct_exposure": "Beta-carotene",
       "Displayed Exposure": "Beta-carotene",
-      "Effect Type": "RR",
+      "Effect Type": null,
       "Effect Size": null,
       "Lower CI": null,
       "Upper CI": null,
       "Original Effect Size": null,
       "Original Lower CI": null,
       "Original Upper CI": null,
-      "Original Effect Type": "RR",
+      "Original Effect Type": null,
       "effect_inverted": false,
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1535,
-      "Cases": 482,
+      "Cases": 482.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 54.5,
@@ -1914,52 +1797,13 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "claude_gemini",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_category",
-          "value": "Lower/smaller exposure"
-        },
-        {
-          "field": "reference_category_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_imputation_method",
-          "value": "default_higher_or_yes_versus_lower_or_no"
-        }
-      ],
+      "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
-        "effect_type": "RR",
+        "effect_type": null,
         "ci_lower": null,
         "ci_upper": null,
         "p_value": null,
@@ -1983,44 +1827,13 @@
         "needs_inversion": false,
         "supporting_text": "395 gastric cardia, and 87 gastric non-cardia case subjects as well as ... 1053 control subjects ... there were no strong associations between any of the other analytes and any of the cancer sites.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "4626d81915d7e16642337a174e78905a315e6f55ace5ae3af0ef3e105cc4f1ed",
+        "estimate_bundle_digest": "e6904a782055133b943076722f923654100c1fde7f514aec84b88893f36bd4ba",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
-        "subgroup_or_stratum": null,
-        "effect_type_source": "Validated title/abstract adjudication",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "4626d81915d7e16642337a174e78905a315e6f55ace5ae3af0ef3e105cc4f1ed",
-          "estimate_bundle_digest": "e6904a782055133b943076722f923654100c1fde7f514aec84b88893f36bd4ba",
-          "numeric_fields": {
-            "total_n": 1535.0,
-            "effect_type": "RR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": "gastric cardia (n=395) and gastric non-cardia (n=87) adenocarcinoma",
-            "subgroup": null,
-            "comparison_type": "quartile increase in serum concentration",
-            "adjusted_model": "Cox proportional hazards models, stratified case-cohort"
-          }
-        },
-        "combined_derived_estimate": true
+        "subgroup_or_stratum": null
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "per_unit_increase",
@@ -2031,50 +1844,72 @@
       "adjusted_model": "Cox proportional hazards models, stratified case-cohort",
       "subgroup": null,
       "stratum": "gastric cardia (n=395) and gastric non-cardia (n=87) adenocarcinoma",
-      "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
-      "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": null,
-        "extraction": null,
-        "higher_jbi": {
-          "checklist_type": "cohort",
-          "answers": {
-            "q1": "Yes",
-            "q2": "Yes",
-            "q3": "Yes",
-            "q4": "Unclear",
-            "q5": "Unclear",
-            "q6": "Yes",
-            "q7": "Yes",
-            "q8": "Unclear",
-            "q9": "Unclear",
-            "q10": "Unclear",
-            "q11": "Yes"
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
           },
-          "score_percent": 54.5,
-          "grade": "Moderate"
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_unit",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
         },
-        "higher_jbi_grade": "Moderate",
-        "review_ids": [
-          "metaGut-0272"
-        ],
-        "source_fingerprint": "0c43f65150ff52d95824179d64aa5b9a04028259aec0acfa428945ec7f6c7de7",
-        "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": false,
-        "reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates."
+        "equal_information": false
       },
-      "manual_poolable": false,
-      "display_only_reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates.",
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "inherited_exposure_memberships": [],
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Beta-carotene",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "e0b3951458cd9025c87b3306fc3562ca7427ac4f318e8ad7c8560079dceda754",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "f3d264510e4f1f112753973695d96e5675a0687f27dbc50e28318dcb48ccb6c9"
     },
     {
       "Record ID": "combined:d8bd68d48fa340dc255a",
@@ -3165,7 +3000,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 777,
-      "Cases": 230,
+      "Cases": 230.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 90.0,
@@ -3202,41 +3037,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 0.42,
         "effect_type": "OR",
@@ -3263,53 +3065,16 @@
         "needs_inversion": false,
         "supporting_text": "We found decreased ORs for the highest versus lowest quartile of vitamin E (OR=0.50), alpha-carotene (OR=0.52) and beta-carotene (OR=0.42) intake.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "63a874dd554b7086dd61c4f60e786e205581a2eb540923ddecd03307ab9a1261",
+        "estimate_bundle_digest": "6262f9db9854acf2ee63bbf625bd138f2599bfacbf8e8b298c7c87df46a2b030",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "63a874dd554b7086dd61c4f60e786e205581a2eb540923ddecd03307ab9a1261",
-          "estimate_bundle_digest": "6262f9db9854acf2ee63bbf625bd138f2599bfacbf8e8b298c7c87df46a2b030",
-          "numeric_fields": {
-            "total_n": 777.0,
-            "effect_type": "OR",
-            "effect_size": 0.42,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "quartile",
-            "adjusted_model": "conditional logistic regression adjusted for energy intake and selected covariates"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -3320,15 +3085,74 @@
       "adjusted_model": "conditional logistic regression adjusted for energy intake and selected covariates",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Beta-carotene",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "990776018e0a97c96070e985a32971dee8ac8e262567dc10a42691cbe16bddc3",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "a4d01cd3da8bbcde273d3fbf467a225f981b7b69978fda4ad53fe27b267fbbec"
     },
     {
       "Record ID": "combined:d09be257dabc0f45c79d",
@@ -3358,7 +3182,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 2175,
-      "Cases": 1016,
+      "Cases": 1016.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 60.0,
@@ -3395,37 +3219,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -3452,6 +3247,9 @@
         "needs_inversion": false,
         "supporting_text": "Risk ... decreased in proportion to intake of ascorbic acid, beta-carotene, alpha-tocopherol, and vegetable fat. The associations with nitrite and beta-carotene tended to fade, however, in multivariate analyses adjusting for intake of other nutrients.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "e21ba4b5e04378626f2a1ff5ffc2e4481ac5a34738273b136e985bbded180333",
+        "estimate_bundle_digest": "011e3ce794c94dd29d003523de372570ecd91bdbc9354ceb22e1864a637921ad",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -3460,46 +3258,7 @@
         "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "e21ba4b5e04378626f2a1ff5ffc2e4481ac5a34738273b136e985bbded180333",
-          "estimate_bundle_digest": "011e3ce794c94dd29d003523de372570ecd91bdbc9354ceb22e1864a637921ad",
-          "numeric_fields": {
-            "total_n": 2175.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "categorical intake levels (unspecified)",
-            "adjusted_model": "multivariate analyses adjusting for intake of other nutrients"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -3510,15 +3269,69 @@
       "adjusted_model": "multivariate analyses adjusting for intake of other nutrients",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Beta-carotene",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "54aae3e4d514ba75006a626123222b209d9cc107d0a2120be1424855ccbadb4f",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "69adc106d813529ef888d4655a338e98756c2262b39baf2eca116ba0f8eafe64"
     },
     {
       "Record ID": "combined:aed7311c74ada5c8763a",
@@ -4009,7 +3822,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 680,
-      "Cases": 206,
+      "Cases": 206.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 60.0,
@@ -4046,37 +3859,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -4103,6 +3887,9 @@
         "needs_inversion": false,
         "supporting_text": "Indices of beta-carotene and ascorbate intake were negatively and strongly related with gastric cancer risk, but the association with these micronutrients was no longer evident after simultaneous allowance for various food items.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "04111dddb2323c4b7fecba9d64d80c88a4ca5637b87765907efab2f192b0fd54",
+        "estimate_bundle_digest": "8df3c172c3cba56ae3b4375b4c4ac4adde34e9138f2e3cbc6cecad2e653fe9ce",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -4111,46 +3898,7 @@
         "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "04111dddb2323c4b7fecba9d64d80c88a4ca5637b87765907efab2f192b0fd54",
-          "estimate_bundle_digest": "8df3c172c3cba56ae3b4375b4c4ac4adde34e9138f2e3cbc6cecad2e653fe9ce",
-          "numeric_fields": {
-            "total_n": 680.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "beta-carotene intake index categories",
-            "adjusted_model": "adjusted for socio-economic status and other food items in some models"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -4161,19 +3909,74 @@
       "adjusted_model": "adjusted for socio-economic status and other food items in some models",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Beta-carotene",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "de2d708fcc34ec24bb867eb869c5a197b6878aa9c8ca785fc534839ccd307637",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "4d9a5ef60b648c05b0325d9c0ea76728de378d9a0c2c835d15e56c6bd79b1574"
     },
     {
-      "Record ID": "combined:5f22eca128bbba0e3acd",
-      "Effect ID": "combined:5f22eca128bbba0e3acd",
+      "Record ID": "combined:3024b5bde3afb07ecdb2",
+      "Effect ID": "combined:3024b5bde3afb07ecdb2",
       "context_id": "37705441|Beta-carotene|Stomach cancer",
       "PMID": "37705441",
       "PMCID": "",
@@ -4199,23 +4002,23 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 486,
-      "Cases": 173,
+      "Cases": 173.0,
       "SE": null,
       "Quality Score": "Moderate",
-      "Quality %": 80.0,
+      "Quality %": 60.0,
       "JBI": {
         "q1": "Yes",
         "q2": "Yes",
         "q3": "Unclear",
         "q4": "Yes",
         "q5": "Yes",
-        "q6": "Yes",
-        "q7": "Unclear",
-        "q8": "Yes",
-        "q9": "Yes",
+        "q6": "Unclear",
+        "q7": "Yes",
+        "q8": "Unclear",
+        "q9": "Unclear",
         "q10": "Yes"
       },
-      "Design": "case-control",
+      "Design": "Population-based case-control study",
       "Timing": "Dietary intake assessed by FFQ in cases and controls; prediagnostic reference period not specified",
       "Continent": "Asia",
       "Population": null,
@@ -4223,7 +4026,7 @@
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "tertiles of intake",
+      "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -4233,52 +4036,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "timing",
-          "value": "Dietary intake assessed by FFQ in cases and controls; prediagnostic reference period not specified"
-        },
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "OR",
@@ -4287,31 +4049,22 @@
         "p_value": null,
         "total_n": 486.0,
         "cases": 173.0,
-        "p_value_provenance": null,
-        "ci_provenance": null,
-        "comparison_type": "tertiles of intake",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "higher tertile of beta-carotene intake",
-        "reference_group": "lowest tertile of beta-carotene intake",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": "multinomial logistic regression",
-        "subgroup": null,
-        "stratum": null,
-        "design": "case-control",
+        "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
+        "design": "Population-based case-control study",
         "timing": "Dietary intake assessed by FFQ in cases and controls; prediagnostic reference period not specified",
         "continent": "Asia",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "GC was inversely associated with the consumption of vitamin A, beta-carotene, vitamins D, E, K, B2, B3, B6, B12, and C, folate, chromium, iodine, and selenium.",
-        "standard_error": null,
+        "supporting_text": "The study included 173 gastric cancer patients and 313 population-based controls; dietary micronutrient intake was assessed using a validated FFQ, and gastric cancer was inversely associated with beta-carotene consumption.",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
+        "subgroup": null,
+        "stratum": null,
         "comparison_direction_imputed": true,
         "policy_derivations": [
           {
@@ -4320,58 +4073,96 @@
             "policy_version": "manual-poolability-2026-09-05-v1"
           }
         ],
+        "comparison_direction": "higher_vs_lower",
         "comparison_type_imputed": true,
+        "comparison_group": "Higher/greater exposure",
         "comparison_group_imputed": true,
+        "reference_group": "Lower/smaller exposure",
         "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "8cf482b9b717956d0e762976adbd6457c09e06880f2eb526f1bfce38aae687c3",
-          "estimate_bundle_digest": "acfb8e03ac9eece8d95b70d23bff35d614cb073fdad773be788144ca37f09ed7",
-          "numeric_fields": {
-            "total_n": 486.0,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "tertiles of intake",
-            "adjusted_model": "multinomial logistic regression"
-          }
-        },
-        "combined_derived_estimate": true
+        "reference_category": "Lower/smaller exposure",
+        "reference_category_imputed": true,
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "ecc2e217b1c9eb8acc322025961f74103546e46a44a4067ce539e15df3087a24",
+        "estimate_bundle_digest": "e513b95480eb8d7f23b57959f54a25b7b9b78fcdedca4443716472534bb48209"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "higher tertile of beta-carotene intake",
-      "reference_group": "lowest tertile of beta-carotene intake",
+      "comparison_group": "Higher/greater exposure",
+      "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
-      "adjusted_model": "multinomial logistic regression",
+      "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Beta-carotene",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "1111f6de8f109e603548240c5429c9e9714b95c8c228c5c13ba2145d28149946",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "65359be0f956e6d1d2d18eb7120b22a9caaeb84f5f7507c45d5fa111121fcd31"
     },
     {
       "Record ID": "combined:fe790617ded49799fa83",
@@ -4557,7 +4348,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 2799,
-      "Cases": 746,
+      "Cases": 746.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 70.0,
@@ -4594,53 +4385,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_category",
-          "value": "Lower/smaller exposure"
-        },
-        {
-          "field": "reference_category_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_imputation_method",
-          "value": "default_higher_or_yes_versus_lower_or_no"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -4667,53 +4413,13 @@
         "needs_inversion": false,
         "supporting_text": "The ARs were 48% for low intake of beta-carotene ... 746 incident, histologically confirmed gastric cancer cases and 2,053 controls",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "ced88c9728a4319cd3c36290b5a5d3aa92d609303782335c432a9fdf4cc76c2f",
+        "estimate_bundle_digest": "d93a5cf00c193a4be973f619ef82380e2d5c6e63f5fec84927647ed00fb96cf5",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
-        "subgroup_or_stratum": null,
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "ced88c9728a4319cd3c36290b5a5d3aa92d609303782335c432a9fdf4cc76c2f",
-          "estimate_bundle_digest": "d93a5cf00c193a4be973f619ef82380e2d5c6e63f5fec84927647ed00fb96cf5",
-          "numeric_fields": {
-            "total_n": 2799.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "low vs higher dietary beta-carotene intake (attributable risk reported)",
-            "adjusted_model": "attributable risk computation from case-control data (education, traditional foods, refrigerator use, family history considered)"
-          }
-        },
-        "combined_derived_estimate": true
+        "subgroup_or_stratum": null
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "lower_vs_higher",
@@ -4724,182 +4430,70 @@
       "adjusted_model": "attributable risk computation from case-control data (education, traditional foods, refrigerator use, family history considered)",
       "subgroup": null,
       "stratum": null,
-      "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
-      "subexposure_source": "Beta-carotene",
-      "subexposure_inherited": false,
-      "include_subexposures": "no",
-      "subexposure_projection_id": "2e6c75d72b27745754fdd15f3008880fd8853e88bd05c70633f3d8c49b6b4715",
-      "subexposure_pooling_selected": false
-    },
-    {
-      "Record ID": "combined:7dbee4553a0a875f9065",
-      "Effect ID": "combined:7dbee4553a0a875f9065",
-      "context_id": "7920206|Beta-carotene|Stomach cancer",
-      "PMID": "7920206",
-      "PMCID": "",
-      "Study": "La Vecchia C et al. (1994) [PMID: 7920206] — estimate 1",
-      "Reference": "Selected micronutrient intake and the risk of gastric cancer.",
-      "Title": "Selected micronutrient intake and the risk of gastric cancer.",
-      "Authors": "La Vecchia C, Ferraroni M, D'Avanzo B, Decarli A, Franceschi S",
-      "Journal": "Cancer epidemiology, biomarkers & prevention : a publication of the American Association for Cancer Research, cosponsored by the American Society of Preventive Oncology",
-      "Year": "1994",
-      "Link": "https://pubmed.ncbi.nlm.nih.gov/7920206/",
-      "Direct Exposure": "Beta-carotene",
-      "direct_exposure": "Beta-carotene",
-      "Displayed Exposure": "Beta-carotene",
-      "Effect Type": "RR",
-      "Effect Size": 0.38,
-      "Lower CI": null,
-      "Upper CI": null,
-      "Original Effect Size": 0.38,
-      "Original Lower CI": null,
-      "Original Upper CI": null,
-      "Original Effect Type": "RR",
-      "effect_inverted": false,
-      "combined_direction_harmonization": null,
-      "P Value": null,
-      "Sample Size": 2747,
-      "Cases": 723,
-      "SE": null,
-      "Quality Score": "Moderate",
-      "Quality %": 70.0,
-      "JBI": {
-        "q1": "Yes",
-        "q2": "Unclear",
-        "q3": "Yes",
-        "q4": "Unclear",
-        "q5": "Yes",
-        "q6": "Yes",
-        "q7": "Yes",
-        "q8": "Yes",
-        "q9": "Unclear",
-        "q10": "Yes"
-      },
-      "Design": "case-control",
-      "Timing": null,
-      "Continent": "Europe",
-      "Population": null,
-      "Gender": null,
-      "Ethnicity": null,
-      "Smoking Status": null,
-      "Stage": null,
-      "comparison_type": "highest versus lowest intake quintile",
-      "exposure_measurement_type": "dietary_intake",
-      "exposure_subtype": null,
-      "extraction_evidence": {},
-      "extraction_supporting_text": {},
-      "exposure_measurement_supporting_text": null,
-      "policy_poolable": false,
-      "Primary Estimate": false,
-      "combined_source_estimate_index": 0,
-      "canonical_track": "combined",
-      "combined_source": "chatgpt",
-      "requires_key_review": true,
-      "key_differences": [
-        "effect_size"
-      ],
-      "combined_nonkey_fills": [],
-      "combined_p_value_resolution": null,
-      "combined_source_extraction": {
-        "effect_size": 0.38,
-        "effect_type": "RR",
-        "ci_lower": null,
-        "ci_upper": null,
-        "p_value": null,
-        "total_n": 2747.0,
-        "cases": 723.0,
-        "comparison_type": "highest versus lowest intake quintile",
-        "design": "case-control",
-        "timing": null,
-        "continent": "Europe",
-        "exposure_measurement_type": "dietary_intake",
-        "needs_inversion": false,
-        "supporting_text": "The study included 723 cases of histologically confirmed, incident gastric cancer and 2024 controls; the risk estimate for the upper beta-carotene intake quintile was 0.38 after simultaneous consideration of micronutrients and other covariates.",
-        "poolability_policy_version": "manual-poolability-2026-09-05-v1",
-        "exposure_unit": null,
-        "exposure_scale": null,
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup_or_stratum": null,
-        "subgroup": null,
-        "stratum": null,
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "Higher/greater exposure",
-        "comparison_group_imputed": true,
-        "reference_group": "Lower/smaller exposure",
-        "reference_group_imputed": true,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "standard_error": null,
-        "inversion_applied": false,
-        "estimate_identity_digest": "69cb022b9ad4c25d2947a2ee368de24a9fccadecdee8a2aa045f6dff81ddfcff",
-        "estimate_bundle_digest": "91a6056c3a835e53a54af89e0eedd8a193743684e0b32ce94530af8c18470955"
-      },
-      "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "comparison_direction": "higher_vs_lower",
-      "comparison_group": "Higher/greater exposure",
-      "reference_group": "Lower/smaller exposure",
-      "unit": null,
-      "scale": null,
-      "adjusted_model": null,
-      "subgroup": null,
-      "stratum": null,
-      "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
-      "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": null,
-        "extraction": null,
-        "higher_jbi": {
-          "checklist_type": "case_control",
-          "answers": {
-            "q1": "Yes",
-            "q2": "Unclear",
-            "q3": "Yes",
-            "q4": "Unclear",
-            "q5": "Yes",
-            "q6": "Yes",
-            "q7": "Yes",
-            "q8": "Yes",
-            "q9": "Unclear",
-            "q10": "Yes"
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
           },
-          "score_percent": 70.0,
-          "grade": "Moderate"
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
         },
-        "higher_jbi_grade": "Moderate",
-        "review_ids": [
-          "metaGut-2196"
-        ],
-        "source_fingerprint": "36afae583e7a201eca159a256e0fa654a1aa8d271396ab324ca69b9805086e1c",
-        "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": false,
-        "reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates."
+        "equal_information": false
       },
-      "manual_poolable": false,
-      "display_only_reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates.",
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "inherited_exposure_memberships": [],
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Beta-carotene",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "7b731c4f38395348eb619efb9e8edc79f75a760fd22aa5e9edaeb1e12f731b28",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "afae69753c57c82afafcb6a63d5200c99718484e0467eaffda8c754596f40523"
     },
     {
       "Record ID": "combined:fdcbbce19f31d9456fca",
@@ -4929,7 +4523,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 2747,
-      "Cases": 723,
+      "Cases": 723.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 70.0,
@@ -4964,10 +4558,8 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "claude_gemini",
-      "requires_key_review": true,
-      "key_differences": [
-        "effect_size"
-      ],
+      "requires_key_review": false,
+      "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
@@ -5016,47 +4608,73 @@
       "adjusted_model": "sex, age, other potential confounders including total calorie intake",
       "subgroup": null,
       "stratum": null,
-      "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
-      "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": null,
-        "extraction": null,
-        "higher_jbi": {
-          "checklist_type": "case_control",
-          "answers": {
-            "q1": "Yes",
-            "q2": "Unclear",
-            "q3": "Yes",
-            "q4": "Unclear",
-            "q5": "Yes",
-            "q6": "Yes",
-            "q7": "Yes",
-            "q8": "Yes",
-            "q9": "Unclear",
-            "q10": "Yes"
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
           },
-          "score_percent": 70.0,
-          "grade": "Moderate"
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
         },
-        "higher_jbi_grade": "Moderate",
-        "review_ids": [
-          "metaGut-2196"
-        ],
-        "source_fingerprint": "36afae583e7a201eca159a256e0fa654a1aa8d271396ab324ca69b9805086e1c",
-        "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": false,
-        "reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates."
+        "equal_information": false
       },
-      "manual_poolable": false,
-      "display_only_reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates.",
-      "Estimated Cases": null,
+      "inherited_exposure_memberships": [],
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Beta-carotene",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "85bc210fe73523b88215886a345691b7b7cb0735b09a0806f94e45a0a8c88cb7",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "2e1ece1e805427d0fb9eb9c9f15fafc743d41931a8ca3f4e1961e37b704d59c1"
     },
     {
       "Record ID": "combined:1627d7498158441ca2c9",
@@ -5086,7 +4704,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1017,
-      "Cases": 338,
+      "Cases": 338.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 90.0,
@@ -5123,37 +4741,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -5180,6 +4769,9 @@
         "needs_inversion": false,
         "supporting_text": "Ascorbic acid and beta-carotene had an unequivocal protective effect... 338 (74.1%) of all eligible cases and 679 (77.3%) of the selected controls",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "9e2d07e2ea2d46747335612ea66f45cbd06001a5bf4cb8a78570bd99b6799156",
+        "estimate_bundle_digest": "7fb0287914cb7126c08028166dff8720e8f53cc38dfae70dcce1daba6839a22a",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -5188,46 +4780,7 @@
         "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "9e2d07e2ea2d46747335612ea66f45cbd06001a5bf4cb8a78570bd99b6799156",
-          "estimate_bundle_digest": "7fb0287914cb7126c08028166dff8720e8f53cc38dfae70dcce1daba6839a22a",
-          "numeric_fields": {
-            "total_n": 1017.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "dietary intake categories (unspecified)",
-            "adjusted_model": "multivariate analysis including several nutrients"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -5238,15 +4791,70 @@
       "adjusted_model": "multivariate analysis including several nutrients",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Beta-carotene",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "89573ed839806c46eb2a31bb173da2a7d68eecc0c59b1bf92ba46d6566c4328d",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "4a0c2b0d6b2deef4f4bbc7a070b1f53dee25b734a5d0441505f4966016818795"
     },
     {
       "Record ID": "combined:4679473a1532248330f9",
@@ -5311,7 +4919,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "claude_gemini",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -5374,7 +4982,7 @@
       "subgroup": null,
       "stratum": null,
       "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -5457,7 +5065,7 @@
         "overrides_pending_astra_partial": false
       },
       "manual_poolable": false,
-      "display_only_reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "direction_imputed": true,
       "comparison_direction_imputed": true,
       "Estimated Cases": null,
@@ -5465,7 +5073,23 @@
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "ab29047c7731695ecfdfd069fc3811182afa212ea3693986adac3ef41b539ef5",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
       "Record ID": "combined:dc727632ca31bfe5a26d",
@@ -5495,7 +5119,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 3152,
-      "Cases": 301,
+      "Cases": 301.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 70.0,
@@ -5532,41 +5156,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -5593,53 +5184,16 @@
         "needs_inversion": false,
         "supporting_text": "High intake of vitamin C, beta carotene and vitamins B1 (thiamine), B3 (nicotinic acid) or B6 (pyridoxine) was also associated with decreased risk",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "b4f1db898b0a65da515b7684a766eb397dbc702ffbee1e2891e66dd962ac69ef",
+        "estimate_bundle_digest": "f8229951814e2a81054ed5ffc81a5f96bb8c6d405e47a519c35323bc840c49ba",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "b4f1db898b0a65da515b7684a766eb397dbc702ffbee1e2891e66dd962ac69ef",
-          "estimate_bundle_digest": "f8229951814e2a81054ed5ffc81a5f96bb8c6d405e47a519c35323bc840c49ba",
-          "numeric_fields": {
-            "total_n": 3152.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "quartiles of energy-adjusted intake",
-            "adjusted_model": "energy-adjusted residuals / energy decomposition models"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -5650,15 +5204,69 @@
       "adjusted_model": "energy-adjusted residuals / energy decomposition models",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Beta-carotene",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "fadb97195a80dc1713f90d6fbffc6a723539c16653e63a8c7511151258ed712a",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "a3e3a79751d037934a0018bbef6b63e30fe906338a85845e9dae58db3a6f052b"
     }
   ],
   "exposure": "Beta-carotene",
@@ -5670,9 +5278,11 @@
   "plot_url": null,
   "funnel_plot_url": null,
   "baujat_plot_url": null,
-  "requires_key_review": true,
+  "requires_key_review": false,
   "combined_reconciliation": {
     "source": "outputs/track_comparison_2026-09-07/discrepancies.json",
     "original_screening_tracks_unchanged": true
-  }
+  },
+  "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

@@ -71,31 +71,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": 0.6242699514374392,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": 0.6242699514374392,
-        "combined_p_value_relation": "derived_exact",
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 0.81,
         "effect_type": "IRR",
@@ -131,6 +108,9 @@
         "needs_inversion": false,
         "supporting_text": "there was no significant change in the rate of infant acute lymphoblastic leukemia ... or hepatoblastoma (incidence rate ratio, 0.81; 95% confidence interval, 0.35-1.89).",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "3b8dc7d84d19d58de230467e2d1c1aa174348ea2e7fd570ee6cfccf9e0506f30",
+        "estimate_bundle_digest": "b9f8bb02dea560ea4e89593b649cbca1dc62c5b15b18e66eb16f638f8e36e88e",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -152,40 +132,7 @@
               "upper": 1.89
             }
           }
-        ],
-        "comparison_direction_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": 0.6242699514374392,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": 0.6242699514374392,
-          "combined_p_value_relation": "derived_exact",
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "3b8dc7d84d19d58de230467e2d1c1aa174348ea2e7fd570ee6cfccf9e0506f30",
-          "estimate_bundle_digest": "b9f8bb02dea560ea4e89593b649cbca1dc62c5b15b18e66eb16f638f8e36e88e",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": "IRR",
-            "effect_size": 0.81,
-            "ci_lower": 0.35,
-            "ci_upper": 1.89,
-            "p_value": 0.6242699514374392,
-            "gender": null,
-            "stratum": "Ontario, Canada pediatric cancer registry",
-            "subgroup": "hepatoblastoma",
-            "comparison_type": "period after vs before folic acid flour fortification",
-            "adjusted_model": "crude incidence rate ratio from interventional time series analysis"
-          }
-        },
-        "combined_derived_estimate": true
+        ]
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -196,15 +143,77 @@
       "adjusted_model": "crude incidence rate ratio from interventional time series analysis",
       "subgroup": "hepatoblastoma",
       "stratum": "Ontario, Canada pediatric cancer registry",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 18,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "stratum",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Folic acid",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "e03a8c8b9f2e655d9dd120bc9a6447e602db2541164461d3289cfe930aaf481b",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "e03a8c8b9f2e655d9dd120bc9a6447e602db2541164461d3289cfe930aaf481b"
     },
     {
       "Record ID": "combined:0b78eeeee8f0447ee11b",
@@ -2043,7 +2052,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 80371,
-      "Cases": 99,
+      "Cases": 99.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 72.7,
@@ -2081,41 +2090,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "HR",
@@ -2142,53 +2118,16 @@
         "needs_inversion": false,
         "supporting_text": "From the analysis of relevant nutrients... folate... No decreased risk of GBC and IHBDC was found.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "5e147895c937dac8f89f33944c9823a19f4a95405db736fdb29ac37be1abcb66",
+        "estimate_bundle_digest": "60056410064536b4625a7e8d3f8110919684ace7c4a31e8c22d3394ee57e7f49",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "5e147895c937dac8f89f33944c9823a19f4a95405db736fdb29ac37be1abcb66",
-          "estimate_bundle_digest": "60056410064536b4625a7e8d3f8110919684ace7c4a31e8c22d3394ee57e7f49",
-          "numeric_fields": {
-            "total_n": 80371.0,
-            "effect_type": "HR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "intrahepatic bile duct cancer",
-            "comparison_type": "quartiles of intake",
-            "adjusted_model": "Cox proportional hazards model"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -2199,15 +2138,72 @@
       "adjusted_model": "Cox proportional hazards model",
       "subgroup": "intrahepatic bile duct cancer",
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Folic acid",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "0f19ac672ab3e67f74cb6991fb493312541e019cb5611ce06776b4839c638031",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "72442fc623c17368887587c427af7920f4d68ed99344bb167b5cfd85d47c57f1"
     },
     {
       "Record ID": "combined:9fa2de05b1f448dc07f1",
@@ -2662,5 +2658,6 @@
     "mode": "no",
     "table_rows": 10,
     "pooling_rows": 0
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

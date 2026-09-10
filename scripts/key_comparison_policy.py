@@ -7,7 +7,7 @@ import math
 import re
 from statistics import NormalDist
 
-VERSION = 'key-comparison-2026-09-05-v1'
+VERSION = 'key-comparison-2026-09-08-both-nonpoolable-v3'
 KEY_FIELDS = ('total_n', 'effect_size', 'ci_lower', 'ci_upper')
 ALIASES = {
     'total_n': ('total_n', 'sample_size', 'Sample Size', 'Participants'),
@@ -213,8 +213,44 @@ def merge_missing_fields(preferred, other, protected_fields=()):
     return result, fills
 
 
+def nonpoolable_status_resolution(chatgpt, claude_gemini):
+    """Resolve this one status pair for display without a pooling decision.
+
+    Explicit human decisions remain authoritative. No agreement about numeric
+    values or eligibility for pooling is inferred from the automatic resolution.
+    """
+    records = {'chatgpt': chatgpt, 'claude_gemini': claude_gemini}
+    if not all(isinstance(row, dict) for row in records.values()):
+        return None
+    for row in records.values():
+        authority = str(row.get('decision_authority') or row.get('decision_origin') or '').strip().lower()
+        resolution = str((row.get('combined_adjudication') or {}).get('resolution') or '').upper()
+        if (row.get('manual_review') or row.get('manual_adjudication') or row.get('human_adjudication')
+                or row.get('manual_full_text_adjudication') or row.get('manual_full_text_review')
+                or ('PENDING' not in resolution and any(word in resolution for word in ('HUMAN', 'MANUAL')))
+                or row.get('combined_manual_authority') or authority in {'human', 'manual', 'human_manual_review'}):
+            return None
+    statuses = {}
+    for track, row in records.items():
+        eligibility = row.get('eligibility')
+        if isinstance(eligibility, dict):eligibility = eligibility.get('decision')
+        fallback = 'EXCLUDE' if str(eligibility or '').strip().upper() == 'EXCLUDE' else ''
+        statuses[track] = str(row.get('final_status') or row.get('full_text_status') or fallback).strip().upper()
+    if set(statuses.values()) == {'ELIGIBLE_NOT_POOLABLE'}:
+        from scripts.nonpoolable_display_selection import select_display_source
+        return select_display_source(chatgpt, claude_gemini)
+    if set(statuses.values()) != {'EXCLUDE', 'ELIGIBLE_NOT_POOLABLE'}:
+        return None
+    return {'retained_track': next(track for track, status in statuses.items() if status == 'ELIGIBLE_NOT_POOLABLE'),
+            'final_status': 'ELIGIBLE_NOT_POOLABLE'}
+
+
 def compare_context(chatgpt, claude_gemini):
     """Pair numeric estimates, using non-key metadata only to break equal-cost ties."""
+    resolution = nonpoolable_status_resolution(chatgpt, claude_gemini)
+    if resolution:
+        return {'pairs': [], 'has_key_discrepancy': False, 'both_excluded': False,
+                'nonpoolable_status_resolution': resolution}
     if is_excluded(chatgpt) and is_excluded(claude_gemini):
         return {'pairs':[], 'has_key_discrepancy':False, 'both_excluded':True}
     a = [] if is_excluded(chatgpt) else extracts(chatgpt)

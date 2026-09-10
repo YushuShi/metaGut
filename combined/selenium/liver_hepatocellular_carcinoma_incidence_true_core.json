@@ -31,7 +31,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 208,
-      "Cases": 69,
+      "Cases": 69.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 90.0,
@@ -68,41 +68,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 0.62,
         "effect_type": "OR",
@@ -129,53 +96,16 @@
         "needs_inversion": false,
         "supporting_text": "Mean selenium levels were significantly lower in the HCC cases than in the HBsAg-positive controls (p = 0.01); adjusted odds ratios by increasing quintiles were 1.00, 0.52, 0.32, 0.19, and 0.62.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "40067259f6f20f5947225ad227881a45cf4d4a5d80e309f5ea15d47ab0613bee",
+        "estimate_bundle_digest": "4c78be7642be8284536763b16cbbc816fbc6c6295bad327931e4b5724b19c8c2",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "40067259f6f20f5947225ad227881a45cf4d4a5d80e309f5ea15d47ab0613bee",
-          "estimate_bundle_digest": "4c78be7642be8284536763b16cbbc816fbc6c6295bad327931e4b5724b19c8c2",
-          "numeric_fields": {
-            "total_n": 208.0,
-            "effect_type": "OR",
-            "effect_size": 0.62,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": "hepatocellular carcinoma",
-            "subgroup": "hepatitis B surface antigen-positive men",
-            "comparison_type": "quintiles of plasma selenium",
-            "adjusted_model": "adjusted odds ratios (covariates not specified in abstract)"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -186,19 +116,79 @@
       "adjusted_model": "adjusted odds ratios (covariates not specified in abstract)",
       "subgroup": "hepatitis B surface antigen-positive men",
       "stratum": "hepatocellular carcinoma",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 17,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Selenium",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "c9939cfa606f80f0436bf1ceb9a4a06d035dbb484133003dda63f4ed56ffb409",
-      "subexposure_pooling_selected": false,
-      "direction_imputed": true,
-      "comparison_direction_imputed": true
+      "subexposure_projection_id": "c8b7c07e8c66c4f1691de06c2a19fa5fbcfbd4bce7b52efbfce2481d869c3f91"
     },
     {
-      "Record ID": "combined:c031794ef011467254c5",
-      "Effect ID": "combined:c031794ef011467254c5",
+      "Record ID": "combined:4179494e94ccb583fd38",
+      "Effect ID": "combined:4179494e94ccb583fd38",
       "context_id": "16595784|Selenium|Liver hepatocellular carcinoma",
       "PMID": "16595784",
       "PMCID": "",
@@ -224,31 +214,31 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1300,
-      "Cases": 213,
+      "Cases": 213.0,
       "SE": null,
-      "Quality Score": "Good",
-      "Quality %": 90.0,
+      "Quality Score": "Fair",
+      "Quality %": 50.0,
       "JBI": {
         "q1": "Yes",
-        "q2": "Yes",
+        "q2": "Unclear",
         "q3": "Unclear",
-        "q4": "Yes",
-        "q5": "Yes",
+        "q4": "Unclear",
+        "q5": "Unclear",
         "q6": "Yes",
         "q7": "Yes",
-        "q8": "Yes",
+        "q8": "Unclear",
         "q9": "Yes",
         "q10": "Yes"
       },
-      "Design": "nested case-control within prospective cohort",
-      "Timing": "prediagnostic serum",
+      "Design": "nested case-control study within a prospective cohort",
+      "Timing": "prediagnostic serum collected at recruitment before HCC development; cohort monitored from 1986 through 2001",
       "Continent": "Asia",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "quartiles of serum concentration",
+      "comparison_type": "quartiles of prediagnostic serum concentration",
       "exposure_measurement_type": "human_biospecimen",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -258,48 +248,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "effect_type",
-          "value": "OR"
-        },
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "OR",
@@ -308,31 +261,22 @@
         "p_value": null,
         "total_n": 1300.0,
         "cases": 213.0,
-        "p_value_provenance": null,
-        "ci_provenance": null,
-        "comparison_type": "quartiles of serum concentration",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "highest quartile of serum selenium",
-        "reference_group": "lowest quartile of serum selenium",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": "adjusted for cigarette smoking, alcohol intake, history of hepatitis/cirrhosis, HBsAg seropositivity",
-        "subgroup": null,
-        "stratum": null,
-        "design": "nested case-control within prospective cohort",
-        "timing": "prediagnostic serum",
+        "comparison_type": "quartiles of prediagnostic serum concentration",
+        "design": "nested case-control study within a prospective cohort",
+        "timing": "prediagnostic serum collected at recruitment before HCC development; cohort monitored from 1986 through 2001",
         "continent": "Asia",
         "exposure_measurement_type": "human_biospecimen",
         "needs_inversion": false,
-        "supporting_text": "No independent effect of serum levels of ... or selenium on HCC risk were observed.",
-        "standard_error": null,
+        "supporting_text": "We examined prospectively the relationship between prediagnostic serum concentrations of multiple micronutrients, including selenium, and the risk of developing HCC among 213 patients with HCC and 1087 matched control subjects from a cohort of 18,244 men in Shanghai, China; no independent effect of serum selenium on HCC risk was observed.",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
+        "subgroup": null,
+        "stratum": null,
         "comparison_direction_imputed": true,
         "policy_derivations": [
           {
@@ -341,57 +285,95 @@
             "policy_version": "manual-poolability-2026-09-05-v1"
           }
         ],
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "Higher/greater exposure",
         "comparison_group_imputed": true,
+        "reference_group": "Lower/smaller exposure",
         "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "c233709aaa6ebb94bd5cfaf35e35684e9a2ee5dc94e516850a8688e4b5a2343a",
-          "estimate_bundle_digest": "874c98616cf7cfb2e0ec43b915a61860ba2e63105e1779318822979f1a55e46a",
-          "numeric_fields": {
-            "total_n": 1300.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "quartiles of serum concentration",
-            "adjusted_model": "adjusted for cigarette smoking, alcohol intake, history of hepatitis/cirrhosis, HBsAg seropositivity"
-          }
-        },
-        "combined_derived_estimate": true
+        "reference_category": "Lower/smaller exposure",
+        "reference_category_imputed": true,
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "0b98a636a684a88486472593cfd680311bd44a3dec40a89c5019500e05338c38",
+        "estimate_bundle_digest": "892e0dc936805712d672daa708a830dbc6295df2e16e58414f17683d71fdced2"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "highest quartile of serum selenium",
-      "reference_group": "lowest quartile of serum selenium",
+      "comparison_group": "Higher/greater exposure",
+      "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
-      "adjusted_model": "adjusted for cigarette smoking, alcohol intake, history of hepatitis/cirrhosis, HBsAg seropositivity",
+      "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "direction_imputed": true,
+      "comparison_direction_imputed": true,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Selenium",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "77187a454fae144151e9b6a34d19783b90384f59a97dca6c181f8198081ac0b1",
-      "subexposure_pooling_selected": false,
-      "direction_imputed": true,
-      "comparison_direction_imputed": true
+      "subexposure_projection_id": "68df3ca02422102cfcd4e3f5a4f4646a4bb42467259d38b75ba8ad83f472819b"
     },
     {
       "Record ID": "combined:3d8e3bca29ca638d68c2",
@@ -520,7 +502,25 @@
       "subexposure_projection_id": "652bb6c08c985a5679db25f7f095cb3dbb7db0647f771ed90f389ddfacdcf0f1",
       "subexposure_pooling_selected": false,
       "direction_imputed": true,
-      "comparison_direction_imputed": true
+      "comparison_direction_imputed": true,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": false,
+        "manual_review_pending": null
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      },
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required."
     },
     {
       "Record ID": "combined:b8fb497c3e075be0192a",
@@ -827,5 +827,7 @@
   "combined_reconciliation": {
     "source": "outputs/track_comparison_2026-09-07/discrepancies.json",
     "original_screening_tracks_unchanged": true
-  }
+  },
+  "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

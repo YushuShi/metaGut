@@ -4,8 +4,8 @@
   "screening_stats": null,
   "studies": [
     {
-      "Record ID": "combined:e861d44062aec0c63bc6",
-      "Effect ID": "combined:e861d44062aec0c63bc6",
+      "Record ID": "combined:5fb88aa86407bb8ad1ab",
+      "Effect ID": "combined:5fb88aa86407bb8ad1ab",
       "context_id": "27748414|Pyridoxal 5′-phosphate (PLP)|Stomach cancer",
       "PMID": "27748414",
       "PMCID": "PMC5066215",
@@ -31,7 +31,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": null,
-      "Cases": 255,
+      "Cases": 255.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 100.0,
@@ -48,8 +48,8 @@
         "q10": "Yes",
         "q11": "Yes"
       },
-      "Design": "case-cohort within intervention trial cohort",
-      "Timing": "prediagnostic baseline serum",
+      "Design": "Prospective case-cohort study",
+      "Timing": "Baseline serum measurement before incident cancer",
       "Continent": "Asia",
       "Population": null,
       "Gender": null,
@@ -66,30 +66,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "effect_type",
-          "value": "HR"
-        },
-        {
-          "field": "stratum",
-          "value": "General Population Nutrition Intervention Trial, Linxian, China"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "HR",
@@ -106,16 +87,19 @@
         "reference_group": "Lower/smaller exposure",
         "unit": null,
         "scale": null,
-        "adjusted_model": "Cox proportional hazards with adjustment for potential confounders",
-        "subgroup": "gastric cardia adenocarcinoma",
+        "adjusted_model": "Cox proportional hazards model adjusted for potential confounders",
+        "subgroup": "Gastric cardia adenocarcinoma",
         "stratum": "General Population Nutrition Intervention Trial, Linxian, China",
-        "design": "case-cohort within intervention trial cohort",
-        "timing": "prediagnostic baseline serum",
+        "design": "Prospective case-cohort study",
+        "timing": "Baseline serum measurement before incident cancer",
         "continent": "Asia",
         "exposure_measurement_type": "human_biospecimen",
         "needs_inversion": false,
-        "supporting_text": "Baseline serum riboflavin, pyridoxal phosphate (PLP), folate, vitamin B12, and flavin mononucleotide (FMN) were measured for all subjects.",
+        "supporting_text": "Baseline serum PLP was measured among subjects including 255 incident gastric cardia adenocarcinomas, and associations were estimated with adjusted Cox models, but no PLP-specific result is given.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "9961c7079faac1b487b8b615ab1ee29766148c31fc5efdca94ad86e00eaa65be",
+        "estimate_bundle_digest": "5b5b3c18ab5af55a47bad2d9613aacce87b46255f3713ce6c9c450e0e4ea43c2",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -133,37 +117,7 @@
         "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "e1654454af96cbac2a3115c4b4090624957303518e525a3c63beb6cb8ff9e855",
-          "estimate_bundle_digest": "48992f2743411d1bf3695e77b7d0a9f1038342206a24ad2b28eaf1e3c9b937b5",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "gastric cardia adenocarcinoma",
-            "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-            "adjusted_model": "Cox proportional hazards with adjustment for potential confounders"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -171,20 +125,79 @@
       "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
-      "adjusted_model": "Cox proportional hazards with adjustment for potential confounders",
-      "subgroup": "gastric cardia adenocarcinoma",
+      "adjusted_model": "Cox proportional hazards model adjusted for potential confounders",
+      "subgroup": "Gastric cardia adenocarcinoma",
       "stratum": "General Population Nutrition Intervention Trial, Linxian, China",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [
         "Vitamin B6"
       ],
-      "Estimated Cases": null,
+      "direction_imputed": true,
+      "comparison_direction_imputed": true,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Pyridoxal 5′-phosphate (PLP)",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "7e2a5832122f647461c8fc5a751cdfcd0a820fcec926a2113780297c56d1549a",
-      "subexposure_pooling_selected": false,
-      "direction_imputed": true,
-      "comparison_direction_imputed": true
+      "subexposure_projection_id": "f141dffa14b9a2ab0913c64a08d433b81b987f6471efd4d36c8adaa2fab99f77"
     },
     {
       "Record ID": "combined:683ff6614b1bb343e9a3",
@@ -214,7 +227,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 704,
-      "Cases": 352,
+      "Cases": 352.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 100.0,
@@ -251,45 +264,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -316,54 +292,16 @@
         "needs_inversion": false,
         "supporting_text": "None of the measured vitamin B levels was associated with the risk of ESCC and GC ... Risk of GC was higher for the highest versus lowest quartile of HK-r (OR = 1.95, 95%CI = 1.19-3.21).",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "bc1bc55252cdf25201057645644779cf502ecc7edc4670c2f678e06f48f7cdad",
+        "estimate_bundle_digest": "91be7f1491b3bdfae6e08d6b372229d98d720f7f6882a29ef89fbaf9d28ee062",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "bc1bc55252cdf25201057645644779cf502ecc7edc4670c2f678e06f48f7cdad",
-          "estimate_bundle_digest": "91be7f1491b3bdfae6e08d6b372229d98d720f7f6882a29ef89fbaf9d28ee062",
-          "numeric_fields": {
-            "total_n": 704.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": "gastric cancer",
-            "subgroup": null,
-            "comparison_type": "quartiles of plasma biomarker",
-            "adjusted_model": "conditional logistic regression adjusted for matching factors and potential confounders"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -374,17 +312,74 @@
       "adjusted_model": "conditional logistic regression adjusted for matching factors and potential confounders",
       "subgroup": null,
       "stratum": "gastric cancer",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [
         "Vitamin B6"
       ],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Pyridoxal 5′-phosphate (PLP)",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "4dd052da3fbe405b5050a800a73da6993e4687645cf2bc19a2d087aeaeefaaac",
-      "subexposure_pooling_selected": false,
-      "direction_imputed": true,
-      "comparison_direction_imputed": true
+      "subexposure_projection_id": "eb2a07fdcdb7c8a9689420df5b5f7968eb3f24561b81394990447ab47c0c9b1f"
     }
   ],
   "exposure": "Pyridoxal 5′-phosphate (PLP)",
@@ -400,5 +395,6 @@
   "combined_reconciliation": {
     "source": "outputs/track_comparison_2026-09-07/discrepancies.json",
     "original_screening_tracks_unchanged": true
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

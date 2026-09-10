@@ -56,7 +56,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 132,
-      "Cases": 60,
+      "Cases": 60.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 70.0,
@@ -93,45 +93,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "HR",
@@ -158,54 +121,16 @@
         "needs_inversion": false,
         "supporting_text": "There was no association between copper, iron, or nickel concentrations and risk of esophageal cancer.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "f938f799ba212614e8a114857ce1754f24d8e9054331f4210b73069d8e5868f0",
+        "estimate_bundle_digest": "538ea1c88fc95c83ab0b15f2c80f70c3899536252ece1f624944fec4220fbc79",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "f938f799ba212614e8a114857ce1754f24d8e9054331f4210b73069d8e5868f0",
-          "estimate_bundle_digest": "538ea1c88fc95c83ab0b15f2c80f70c3899536252ece1f624944fec4220fbc79",
-          "numeric_fields": {
-            "total_n": 132.0,
-            "effect_type": "HR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "quartiles of tissue iron concentration",
-            "adjusted_model": "Cox proportional hazards models"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -216,15 +141,72 @@
       "adjusted_model": "Cox proportional hazards models",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Iron",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "75e99bed73cb798df3b5517f652f47ce576bc5878dd33c2d05534e6823eeb4d5",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "6ec4bee5f0393f2c40b1c334726a6b21a28d7f45e1bdc32f9c8a8d22d6de0f7f"
     },
     {
       "Record ID": "combined:fabed4d41cf623f0ba99",
@@ -290,7 +272,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "claude_gemini",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -348,7 +330,7 @@
       "subgroup": null,
       "stratum": "esophageal cancer subset (23 cases) within upper digestive tract cancer",
       "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -425,13 +407,29 @@
         "overrides_pending_astra_partial": false
       },
       "manual_poolable": false,
-      "display_only_reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "Estimated Cases": null,
       "subexposure_source": "Iron",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
       "subexposure_projection_id": "c525505e39cc294522f0c0aeb3f98d728b48551ffa93a413e5c35e4d88bdd288",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
       "Record ID": "combined:b98f2a5b70de90736b34",
@@ -496,7 +494,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "claude_gemini",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -549,7 +547,7 @@
       "subgroup": null,
       "stratum": null,
       "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -622,13 +620,29 @@
         "overrides_pending_astra_partial": false
       },
       "manual_poolable": false,
-      "display_only_reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "Estimated Cases": null,
       "subexposure_source": "Iron",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
       "subexposure_projection_id": "44802d5d31d67ef1fbfcba32c80ac2ebb2b02bb80c3a3c29f12f48614b2e52fb",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
       "Record ID": "combined:dae406df5f0949a88bfb",
@@ -1253,8 +1267,8 @@
       "subexposure_pooling_selected": false
     },
     {
-      "Record ID": "combined:cc290e70bdff00cc3249",
-      "Effect ID": "combined:cc290e70bdff00cc3249",
+      "Record ID": "combined:d8b9ce0852e377240cdd",
+      "Effect ID": "combined:d8b9ce0852e377240cdd",
       "context_id": "23193003|Iron|Esophagus cancer",
       "PMID": "23193003",
       "PMCID": "",
@@ -1280,7 +1294,7 @@
       "combined_direction_harmonization": null,
       "P Value": 0.03,
       "Sample Size": 120852,
-      "Cases": 110,
+      "Cases": 110.0,
       "SE": 0.31659577382517884,
       "Quality Score": "Fair",
       "Quality %": 36.4,
@@ -1318,16 +1332,7 @@
       "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "unit",
-          "value": "mg/d heme iron"
-        },
-        {
-          "field": "adjusted_model",
-          "value": "multivariate case-cohort Cox model"
-        }
-      ],
+      "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 1.83,
@@ -1347,9 +1352,9 @@
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
-        "unit": "mg/d heme iron",
+        "unit": null,
         "scale": null,
-        "adjusted_model": "multivariate case-cohort Cox model",
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
         "subgroup": null,
         "stratum": null,
@@ -1375,46 +1380,91 @@
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
         "ci_level_imputed": true,
-        "ci_level": 95.0,
+        "ci_level": 95,
         "standard_error": null,
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "3a2ab59dbbffaf7e5ef774aac10908bfddfbc1e01a9c8a3c27c203d9d82ae42c",
-          "estimate_bundle_digest": "602cf8f32354d0cda068627c3a99145d2cdfb3d51cb081bf9fc7aacbef1c2173",
-          "numeric_fields": {
-            "total_n": 120852.0,
-            "effect_type": "HR",
-            "effect_size": 1.83,
-            "ci_lower": 0.98,
-            "ci_upper": 3.39,
-            "p_value": 0.03,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "per 1 mg/day increase in heme iron intake for esophageal squamous cell carcinoma",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        "inversion_applied": false,
+        "estimate_identity_digest": "3a2ab59dbbffaf7e5ef774aac10908bfddfbc1e01a9c8a3c27c203d9d82ae42c",
+        "estimate_bundle_digest": "602cf8f32354d0cda068627c3a99145d2cdfb3d51cb081bf9fc7aacbef1c2173"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
       "comparison_group": "Higher/greater exposure",
       "reference_group": "Lower/smaller exposure",
-      "unit": "mg/d heme iron",
+      "unit": null,
       "scale": null,
-      "adjusted_model": "multivariate case-cohort Cox model",
+      "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 18,
+            "extraction_fields": [
+              [
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_measurement_type",
+                "exposure_unit",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Iron",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "75856b4fd4b004ef010489b5efcc3cac8bd1a545c22ab50d57eeed53cab736b3",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "c2e5cd576512f28de3b41e51aa61d2e26a93072ae577ce6d0abdcf0d6320dac7"
     },
     {
       "Record ID": "combined:15814dbbdc50522394fa",
@@ -2070,178 +2120,6 @@
       "subexposure_pooling_selected": true
     },
     {
-      "Record ID": "combined:52062ec56b032f8dab05",
-      "Effect ID": "combined:52062ec56b032f8dab05",
-      "context_id": "8348053|Iron|Esophagus cancer",
-      "PMID": "8348053",
-      "PMCID": "",
-      "Study": "Rogers MA et al. (1993) [PMID: 8348053] — estimate 1",
-      "Reference": "A case-control study of element levels and cancer of the upper aerodigestive tract.",
-      "Title": "A case-control study of element levels and cancer of the upper aerodigestive tract.",
-      "Authors": "Rogers MA, Thomas DB, Davis S, Vaughan TL, Nevissi AE",
-      "Journal": "Cancer epidemiology, biomarkers & prevention : a publication of the American Association for Cancer Research, cosponsored by the American Society of Preventive Oncology",
-      "Year": "1993",
-      "Link": "https://pubmed.ncbi.nlm.nih.gov/8348053/",
-      "Direct Exposure": "Iron",
-      "direct_exposure": "Iron",
-      "Displayed Exposure": "Iron",
-      "Effect Type": "OR",
-      "Effect Size": 0.5,
-      "Lower CI": null,
-      "Upper CI": null,
-      "Original Effect Size": 0.5,
-      "Original Lower CI": null,
-      "Original Upper CI": null,
-      "Original Effect Type": "OR",
-      "effect_inverted": false,
-      "combined_direction_harmonization": null,
-      "P Value": null,
-      "Sample Size": 1127,
-      "Cases": null,
-      "SE": null,
-      "Quality Score": "Moderate",
-      "Quality %": 70.0,
-      "JBI": {
-        "q1": "Yes",
-        "q2": "Unclear",
-        "q3": "Yes",
-        "q4": "Unclear",
-        "q5": "Yes",
-        "q6": "Yes",
-        "q7": "Yes",
-        "q8": "Yes",
-        "q9": "Unclear",
-        "q10": "Yes"
-      },
-      "Design": "population-based case-control",
-      "Timing": "past dietary intake assessed in cases and controls; prediagnostic reference period not specified",
-      "Continent": "North America",
-      "Population": null,
-      "Gender": null,
-      "Ethnicity": null,
-      "Smoking Status": null,
-      "Stage": null,
-      "comparison_type": "highest versus lowest quartile of dietary iron intake",
-      "exposure_measurement_type": "dietary_intake",
-      "exposure_subtype": null,
-      "extraction_evidence": {},
-      "extraction_supporting_text": {},
-      "exposure_measurement_supporting_text": null,
-      "policy_poolable": false,
-      "Primary Estimate": false,
-      "combined_source_estimate_index": 0,
-      "canonical_track": "combined",
-      "combined_source": "chatgpt",
-      "requires_key_review": true,
-      "key_differences": [
-        "total_n",
-        "effect_size"
-      ],
-      "combined_nonkey_fills": [],
-      "combined_p_value_resolution": null,
-      "combined_source_extraction": {
-        "effect_size": 0.5,
-        "effect_type": "OR",
-        "ci_lower": null,
-        "ci_upper": null,
-        "p_value": null,
-        "total_n": 1127.0,
-        "cases": null,
-        "comparison_type": "highest versus lowest quartile of dietary iron intake",
-        "design": "population-based case-control",
-        "timing": "past dietary intake assessed in cases and controls; prediagnostic reference period not specified",
-        "continent": "North America",
-        "exposure_measurement_type": "dietary_intake",
-        "needs_inversion": false,
-        "supporting_text": "Among 661 upper-aerodigestive cancer cases and 466 controls, the adjusted OR for laryngeal and esophageal cancers was 0.5 for dietary iron in the upper versus lowest quartile; a separate esophageal cancer OR of 2.9 was reported for high versus low nail iron quartiles.",
-        "poolability_policy_version": "manual-poolability-2026-09-05-v1",
-        "exposure_unit": null,
-        "exposure_scale": null,
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup_or_stratum": null,
-        "subgroup": null,
-        "stratum": null,
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "Higher/greater exposure",
-        "comparison_group_imputed": true,
-        "reference_group": "Lower/smaller exposure",
-        "reference_group_imputed": true,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "standard_error": null,
-        "inversion_applied": false,
-        "estimate_identity_digest": "af93d0c4fae0e6bb75e3f089f1bfa9a19dee1d0c7e1e24304a609917910e142d",
-        "estimate_bundle_digest": "5b3c732c52bdb507365d059e772935c2709fadd693e8c20a47ab41e26d4573b0",
-        "estimated_cases": 6,
-        "estimated_cases_method": "Total N × configured disease-specific lifetime risk; display estimate, not observed study cases",
-        "estimated_cases_lifetime_risk": 0.005,
-        "estimated_cases_risk_source": "digestive_cancer_types.csv: 50:50 lifetime risk (%)"
-      },
-      "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "comparison_direction": "higher_vs_lower",
-      "comparison_group": "Higher/greater exposure",
-      "reference_group": "Lower/smaller exposure",
-      "unit": null,
-      "scale": null,
-      "adjusted_model": null,
-      "subgroup": null,
-      "stratum": null,
-      "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
-      "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": null,
-        "extraction": null,
-        "higher_jbi": {
-          "checklist_type": "case_control",
-          "answers": {
-            "q1": "Yes",
-            "q2": "Unclear",
-            "q3": "Yes",
-            "q4": "Unclear",
-            "q5": "Yes",
-            "q6": "Yes",
-            "q7": "Yes",
-            "q8": "Yes",
-            "q9": "Unclear",
-            "q10": "Yes"
-          },
-          "score_percent": 70.0,
-          "grade": "Moderate"
-        },
-        "higher_jbi_grade": "Moderate",
-        "review_ids": [
-          "metaGut-2244"
-        ],
-        "source_fingerprint": "3420f28fd05072d93889a2e2498523ac77902018c9a60c33f57f622ff5cefc9e",
-        "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": false,
-        "reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates."
-      },
-      "manual_poolable": false,
-      "display_only_reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates.",
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": 6,
-      "subexposure_source": "Iron",
-      "subexposure_inherited": false,
-      "include_subexposures": "yes",
-      "subexposure_projection_id": "18199999ca36d1b4b91ae9b0db6516b7807f46e1238a31ae1330ff75f97ef4b5",
-      "subexposure_pooling_selected": false
-    },
-    {
       "Record ID": "combined:3e27c8e2e4d4b7f822dc",
       "Effect ID": "combined:3e27c8e2e4d4b7f822dc",
       "context_id": "8348053|Iron|Esophagus cancer",
@@ -2304,11 +2182,8 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "claude_gemini",
-      "requires_key_review": true,
-      "key_differences": [
-        "total_n",
-        "effect_size"
-      ],
+      "requires_key_review": false,
+      "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
@@ -2361,47 +2236,74 @@
       "adjusted_model": "unclear for nail analyses",
       "subgroup": "esophageal cancer",
       "stratum": null,
-      "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
-      "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": null,
-        "extraction": null,
-        "higher_jbi": {
-          "checklist_type": "case_control",
-          "answers": {
-            "q1": "Yes",
-            "q2": "Unclear",
-            "q3": "Yes",
-            "q4": "Unclear",
-            "q5": "Yes",
-            "q6": "Yes",
-            "q7": "Yes",
-            "q8": "Yes",
-            "q9": "Unclear",
-            "q10": "Yes"
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
           },
-          "score_percent": 70.0,
-          "grade": "Moderate"
+          "claude_gemini": {
+            "score": 17,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_unit",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
         },
-        "higher_jbi_grade": "Moderate",
-        "review_ids": [
-          "metaGut-2244"
-        ],
-        "source_fingerprint": "3420f28fd05072d93889a2e2498523ac77902018c9a60c33f57f622ff5cefc9e",
-        "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": false,
-        "reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates."
+        "equal_information": false
       },
-      "manual_poolable": false,
-      "display_only_reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates.",
-      "Estimated Cases": 5,
+      "inherited_exposure_memberships": [],
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Iron",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "be2684b86c120c3b271539e1eea8d0e010c79c61ecec6258e97f8371dd275337",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "be2684b86c120c3b271539e1eea8d0e010c79c61ecec6258e97f8371dd275337"
     }
   ],
   "canonical_track": "combined",
@@ -2409,11 +2311,13 @@
   "plot_url": null,
   "funnel_plot_url": null,
   "baujat_plot_url": null,
-  "requires_key_review": true,
+  "requires_key_review": false,
   "astra_adjudication_version": "provisional-human-review-2026-09-07-v2",
   "subexposure_projection": {
     "mode": "yes",
-    "table_rows": 12,
+    "table_rows": 11,
     "pooling_rows": 2
-  }
+  },
+  "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

@@ -390,6 +390,36 @@ SUBEXPOSURE_ROOT = os.path.join(PROVISIONAL_UI_DIR, 'subexposure_views')
 _BASE_CANONICAL_CACHE = CACHE_DIR
 _BASE_CANONICAL_PLOT = PLOT_DIR
 
+from scripts.fair_quality_selection import adapt_trusted_source_rows, annotate_rows, is_fair_opt_in, prepare_quality_opt_in_rows
+
+
+@app.after_request
+def annotate_quality_selection(response):
+    """Expose trusted Fair-only permissions without changing saved analyses."""
+    if request.path in {'/analyze', '/reanalyze'} and response.is_json and response.status_code == 200:
+        payload = response.get_json(silent=True)
+        if isinstance(payload, dict) and isinstance(payload.get('studies'), list):
+            data = request.get_json(silent=True) or {}
+            trusted_rows = adapt_trusted_source_rows(payload['studies'], BASE_DIR, data.get('exposure'))
+            payload['studies'] = annotate_rows(trusted_rows, data.get('exposure'))
+            payload['quality_filter'] = data.get('quality_filter', 'Moderate+')
+            payload['allow_fair_quality'] = is_fair_opt_in(data)
+            response.set_data(app.json.dumps(payload))
+    return response
+
+
+def quality_request_rows(studies, data, exposure):
+    """Apply the user's inclusion threshold only to trusted request copies."""
+    quality = data.get('quality_filter', 'Moderate+')
+    trusted_rows = adapt_trusted_source_rows(studies, BASE_DIR, exposure)
+    rows = prepare_quality_opt_in_rows(
+        trusted_rows, quality, allow_fair_quality=is_fair_opt_in(data), target_exposure=exposure)
+    return [row for row in rows if
+            (str(row.get('Quality Score') or '').strip().lower() == 'good')
+            or (quality != 'Good' and str(row.get('Quality Score') or '').strip().lower() == 'moderate')
+            or (is_fair_opt_in(data) and row.get('fair_quality_opted_in') is True)]
+
+
 @app.before_request
 def require_current_saved_view():
     if (CACHE_DIR == _BASE_CANONICAL_CACHE
@@ -1085,13 +1115,19 @@ def reanalyze():
     exposure = data.get('exposure', 'Custom Exposure')
     
     saved = load_json(get_cache_path(disease, exposure, data.get('outcome', 'Incidence'), True, False), {})
+    saved['studies'] = adapt_trusted_source_rows(saved.get('studies', []), BASE_DIR, exposure)
     try:
         studies = provisional_ui_runtime.bind_submitted_rows(studies, saved, BASE_DIR, 'yes' if requested_subexposures() else 'no')
     except ValueError as exc:
         return jsonify({'error': str(exc)}), 409
 
     from scripts.subexposure_views import submitted_rows
-    studies = submitted_rows(studies, exposure, requested_subexposures())
+    # Rerun the existing overlap election for ordinary rows before adding
+    # quality-only Fair candidates; the shared helper keeps selected studies first.
+    fair_candidates = [row for row in studies if str(row.get('Quality Score') or '').strip().lower() == 'fair']
+    ordinary_rows = [row for row in studies if str(row.get('Quality Score') or '').strip().lower() != 'fair']
+    studies = submitted_rows(ordinary_rows, exposure, requested_subexposures())
+    studies = quality_request_rows(studies + fair_candidates, data, exposure)
 
     if not studies:
         return jsonify({"error": "No studies provided for analysis."})

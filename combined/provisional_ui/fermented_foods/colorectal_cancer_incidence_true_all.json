@@ -321,7 +321,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1492,
-      "Cases": 746,
+      "Cases": 746.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 80.0,
@@ -358,33 +358,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -411,6 +386,9 @@
         "needs_inversion": false,
         "supporting_text": "yogurt was protective ... After adjustment for sources of calories, no individual food was associated with excess risk, but yogurt remained significantly protective.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "220805a87ec26e96cf441849e4d59e76c0d4c3e472fe2efeb05938a41fab1933",
+        "estimate_bundle_digest": "d6bd4bd1c940034c31f9cb6e1c2e28a40600fb9577c3e3b2f1f84ad5f8aa02ef",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -433,45 +411,7 @@
           "exposure": "Fermented foods",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "220805a87ec26e96cf441849e4d59e76c0d4c3e472fe2efeb05938a41fab1933",
-          "estimate_bundle_digest": "d6bd4bd1c940034c31f9cb6e1c2e28a40600fb9577c3e3b2f1f84ad5f8aa02ef",
-          "numeric_fields": {
-            "total_n": 1492.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-            "adjusted_model": "adjusted for sources of calories"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -495,15 +435,70 @@
       "adjusted_model": "adjusted for sources of calories",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Fermented foods",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "e7941469c4f182b58d87b0044751b1839a4af95fc3f146952cd5404529ebedee",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "e57f26a98663c636859b1ce28bfe9436e478d919eca2f73b84c537e7cc3ddb6e"
     },
     {
       "Record ID": "combined:52f927c953db3026ea15",
@@ -905,7 +900,7 @@
       "subgroup": null,
       "stratum": null,
       "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -1015,7 +1010,24 @@
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "aeab405dc53c4705ce4440c53746660616b36c84e3b1cd37c48bbebee040f2b6",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": false,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      },
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required."
     },
     {
       "Record ID": "combined:b9715958d6c00ac0adcc",
@@ -1497,7 +1509,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -1584,7 +1596,7 @@
       "subgroup": null,
       "stratum": null,
       "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -1679,7 +1691,7 @@
         "overrides_pending_astra_partial": false
       },
       "manual_poolable": false,
-      "display_only_reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "direction_imputed": true,
       "comparison_direction_imputed": true,
       "Estimated Cases": null,
@@ -1687,7 +1699,23 @@
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "b13813495688c431c08df3d3040a939621dc55754207854bc25e3f1fe36ac4ca",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
       "Record ID": "combined:924cd10d25e7ef46a118",
@@ -1717,7 +1745,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 501,
-      "Cases": 220,
+      "Cases": 220.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 60.0,
@@ -1754,37 +1782,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -1811,6 +1810,9 @@
         "needs_inversion": false,
         "supporting_text": "The results of the study suggest that the consumption of some types of meat, processed meats and Labaneh (strained yogurt) may be associated with the risk of developing CRC.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "3ec899b60645a9c9c4c21723b72ea9a5979209f50f7174697f4e9d60ceac46b4",
+        "estimate_bundle_digest": "1143e2078f5b9840e8c65380d6000ea97756428c9f26ab029238fc5dd3329ef4",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -1832,46 +1834,7 @@
           "exposure": "Fermented foods",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "3ec899b60645a9c9c4c21723b72ea9a5979209f50f7174697f4e9d60ceac46b4",
-          "estimate_bundle_digest": "1143e2078f5b9840e8c65380d6000ea97756428c9f26ab029238fc5dd3329ef4",
-          "numeric_fields": {
-            "total_n": 501.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "consumption levels/frequency categories",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -1895,15 +1858,68 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Fermented foods",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "866e626412dd5a1daf6be3de41b43cf6241c98a4b66586d4b10133918663e004",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "fe1c5d9b1551ea787d1b8f1a2fbeef9500323db293b0109d8ffaa85463ed0dee"
     },
     {
       "Record ID": "combined:84bd52e2bf4d25d64871",
@@ -2178,8 +2194,8 @@
       "subexposure_pooling_selected": true
     },
     {
-      "Record ID": "combined:23d2d40722828a21ac77",
-      "Effect ID": "combined:23d2d40722828a21ac77",
+      "Record ID": "combined:cf101a5f57b764b8419f",
+      "Effect ID": "combined:cf101a5f57b764b8419f",
       "context_id": "29663376|Fermented foods|Colorectal cancer",
       "PMID": "29663376",
       "PMCID": "",
@@ -2205,15 +2221,15 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 7216,
-      "Cases": 101,
+      "Cases": 101.0,
       "SE": null,
       "Quality Score": "Moderate",
-      "Quality %": 72.7,
+      "Quality %": 63.6,
       "JBI": {
         "q1": "Yes",
         "q2": "Yes",
         "q3": "Yes",
-        "q4": "Yes",
+        "q4": "Unclear",
         "q5": "Yes",
         "q6": "Yes",
         "q7": "Unclear",
@@ -2222,15 +2238,15 @@
         "q10": "Unclear",
         "q11": "Yes"
       },
-      "Design": "prospective cohort within PREDIMED trial",
-      "Timing": "baseline and yearly during follow-up (median 6.0 years)",
+      "Design": "Prospective cohort analysis",
+      "Timing": "Dairy intake was assessed at baseline and annually before incident colorectal cancer during follow-up",
       "Continent": "Europe",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "tertiles of mean consumption during follow-up",
+      "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -2240,52 +2256,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "effect_type",
-          "value": "HR"
-        },
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "HR",
@@ -2294,31 +2269,43 @@
         "p_value": null,
         "total_n": 7216.0,
         "cases": 101.0,
-        "p_value_provenance": null,
-        "ci_provenance": null,
-        "comparison_type": "tertiles of mean consumption during follow-up",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "highest tertile of fermented dairy product consumption",
-        "reference_group": "lowest tertile",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": "multivariable-adjusted Cox model",
-        "subgroup": null,
-        "stratum": null,
-        "design": "prospective cohort within PREDIMED trial",
-        "timing": "baseline and yearly during follow-up (median 6.0 years)",
+        "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
+        "design": "Prospective cohort analysis",
+        "timing": "Dairy intake was assessed at baseline and annually before incident colorectal cancer during follow-up",
         "continent": "Europe",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "No significant associations with other dairy products (whole-fat and low-fat dairy products; total, low-fat and whole-fat yogurt; cheese; total, low-fat and whole-fat milk; concentrated full-fat dairy products, sugar-enriched dairy products and fermented dairy products) were found.",
-        "standard_error": null,
+        "supporting_text": "Among 7,216 participants without CRC at baseline, 101 incident CRC cases occurred during a median 6.0 years; Cox HRs were estimated, and no significant association with fermented dairy products was found.",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
+        "subgroup": null,
+        "stratum": null,
+        "comparison_direction_imputed": true,
+        "policy_derivations": [
+          {
+            "field": "comparison_direction",
+            "method": "default_higher_or_yes_versus_lower_or_no",
+            "policy_version": "manual-poolability-2026-09-05-v1"
+          }
+        ],
+        "comparison_direction": "higher_vs_lower",
+        "comparison_type_imputed": true,
+        "comparison_group": "Higher/greater exposure",
+        "comparison_group_imputed": true,
+        "reference_group": "Lower/smaller exposure",
+        "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "a40dd33faa70b81accfd607cb5c817ec7dbaf593ec4c47e92801b0fb8c06766e",
+        "estimate_bundle_digest": "363f26f4bc32ba53cebc0a096fed2df0fa148be72a3a6cb5589bf11232d23384",
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -2331,48 +2318,7 @@
           "exposure": "Fermented foods",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "5bddb0f0b9b670caec3bfbea3f6bbe089ce4ca65c7670637e2548116f35030e1",
-          "estimate_bundle_digest": "c39ddb7d72335d30e5cced3328363c53d912a36b21cd92a60db96a0e4e045f0b",
-          "numeric_fields": {
-            "total_n": 7216.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "tertiles of mean consumption during follow-up",
-            "adjusted_model": "multivariable-adjusted Cox model"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -2389,22 +2335,80 @@
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "highest tertile of fermented dairy product consumption",
-      "reference_group": "lowest tertile",
+      "comparison_group": "Higher/greater exposure",
+      "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
-      "adjusted_model": "multivariable-adjusted Cox model",
+      "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Fermented foods",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "4bd73081b667cc0011b9f0957f6ff9e757d1bc802ffd6c47b964e7fea37eda24",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "a864534934cd19e454aa9d709327fa8c3e14ca89a511d5e963e8fc9ca4524391"
     },
     {
       "Record ID": "combined:d52787c94320cf2594ff",
@@ -2573,8 +2577,8 @@
       "subexposure_pooling_selected": true
     },
     {
-      "Record ID": "combined:e4627d821e334a0a97f5",
-      "Effect ID": "combined:e4627d821e334a0a97f5",
+      "Record ID": "combined:c80c2b93f0248399e1df",
+      "Effect ID": "combined:c80c2b93f0248399e1df",
       "context_id": "32767215|Fermented foods|Colorectal cancer",
       "PMID": "32767215",
       "PMCID": "",
@@ -2600,31 +2604,31 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 400,
-      "Cases": 200,
+      "Cases": 200.0,
       "SE": null,
       "Quality Score": "Fair",
-      "Quality %": 50.0,
+      "Quality %": 30.0,
       "JBI": {
-        "q1": "Yes",
+        "q1": "Unclear",
         "q2": "Yes",
         "q3": "Unclear",
         "q4": "Unclear",
         "q5": "Yes",
         "q6": "Yes",
         "q7": "Unclear",
-        "q8": "Yes",
+        "q8": "Unclear",
         "q9": "Unclear",
         "q10": "Unclear"
       },
-      "Design": "case-control",
-      "Timing": "questionnaire-based dietary history collected after diagnosis",
+      "Design": "case-control study",
+      "Timing": "Prediagnostic dietary history assessed by questionnaire in patients with colorectal cancer and cancer-free controls",
       "Continent": "Africa",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "consumption of fermented items (yogurt, cheese) vs lower/no consumption",
+      "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -2634,48 +2638,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -2684,32 +2651,43 @@
         "p_value": null,
         "total_n": 400.0,
         "cases": 200.0,
-        "p_value_provenance": null,
-        "ci_provenance": null,
-        "comparison_type": "consumption of fermented items (yogurt, cheese) vs lower/no consumption",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "consumers of yogurt/cheese",
-        "reference_group": "non/low consumers",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup": null,
-        "stratum": null,
-        "design": "case-control",
-        "timing": "questionnaire-based dietary history collected after diagnosis",
+        "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
+        "design": "case-control study",
+        "timing": "Prediagnostic dietary history assessed by questionnaire in patients with colorectal cancer and cancer-free controls",
         "continent": "Africa",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "Yogurt, cereals, sugar, butter, and margarine consumption were significant protective factors, while cheese, dried fruits, red meat, juice, and fizzy drink consumption was associated with increased risk.",
-        "p_value_provenance_placeholder": null,
-        "standard_error": null,
+        "supporting_text": "The study included 200 patients diagnosed with colorectal cancer and 200 age-matched controls; yogurt was reported as protective, whereas cheese consumption was associated with increased risk.",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
-        "reference_category": "No/absent exposure",
+        "subgroup": null,
+        "stratum": null,
+        "comparison_direction_imputed": true,
+        "policy_derivations": [
+          {
+            "field": "comparison_direction",
+            "method": "default_higher_or_yes_versus_lower_or_no",
+            "policy_version": "manual-poolability-2026-09-05-v1"
+          }
+        ],
+        "comparison_direction": "higher_vs_lower",
+        "comparison_type_imputed": true,
+        "comparison_group": "Higher/greater exposure",
+        "comparison_group_imputed": true,
+        "reference_group": "Lower/smaller exposure",
+        "reference_group_imputed": true,
+        "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "7911f6ca39327caba596b9e38d9497d6c00f1e675a2a1e8cc1c53d07a0757610",
+        "estimate_bundle_digest": "e097ab7f92fb1f2af81514ac55bced744fb4ae1cde48e091b811241d3d7c6862",
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -2722,48 +2700,7 @@
           "exposure": "Fermented foods",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "c410defe2fd87ff834f1ac8ba01c64746b0b392097d22f860a6416f9a1dd480d",
-          "estimate_bundle_digest": "8b1805592aa44f51dae8fb0aee66f4f661a6e22b2998467c13f212804bec6995",
-          "numeric_fields": {
-            "total_n": 400.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "consumption of fermented items (yogurt, cheese) vs lower/no consumption",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -2780,22 +2717,78 @@
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "consumers of yogurt/cheese",
-      "reference_group": "non/low consumers",
+      "comparison_group": "Higher/greater exposure",
+      "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Fermented foods",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "cf44677b0585373449c597ec4f70ddeeb06b92c750835253dec19ed48aa2ae9c",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "8b64ec9a4b429ca355bb24bdb389df8c015409c11ee6d274c128c6b59cd4452e"
     },
     {
       "Record ID": "combined:16b505b7cbe80734f11a",
@@ -5166,9 +5159,11 @@
   "plot_url": null,
   "funnel_plot_url": null,
   "baujat_plot_url": null,
-  "requires_key_review": true,
+  "requires_key_review": false,
   "combined_reconciliation": {
     "source": "outputs/track_comparison_2026-09-07/discrepancies.json",
     "original_screening_tracks_unchanged": true
-  }
+  },
+  "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

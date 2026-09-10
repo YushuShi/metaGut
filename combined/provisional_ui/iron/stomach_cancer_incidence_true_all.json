@@ -87,25 +87,25 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 92,
-      "Cases": 46,
+      "Cases": 46.0,
       "SE": null,
-      "Quality Score": "Moderate",
-      "Quality %": 70.0,
+      "Quality Score": "Fair",
+      "Quality %": 40.0,
       "JBI": {
         "q1": "Yes",
-        "q2": "Yes",
+        "q2": "Unclear",
         "q3": "Unclear",
-        "q4": "Yes",
+        "q4": "Unclear",
         "q5": "Yes",
-        "q6": "Unclear",
-        "q7": "Unclear",
+        "q6": "No",
+        "q7": "No",
         "q8": "Yes",
         "q9": "Yes",
-        "q10": "Yes"
+        "q10": "Unclear"
       },
       "Design": "nested case-control",
       "Timing": "Serum collected in 1967-1970 before gastric cancer diagnosis, with surveillance exceeding 20 years",
-      "Continent": "North America",
+      "Continent": null,
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
@@ -122,18 +122,9 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "continent",
-          "value": "North America"
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        }
-      ],
+      "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
@@ -146,7 +137,7 @@
         "comparison_type": "Mean baseline serum ferritin in incident gastric cancer cases versus matched controls among previously unthawed specimens",
         "design": "nested case-control",
         "timing": "Serum collected in 1967-1970 before gastric cancer diagnosis, with surveillance exceeding 20 years",
-        "continent": "North America",
+        "continent": null,
         "exposure_measurement_type": "human_biospecimen",
         "needs_inversion": false,
         "supporting_text": "After surveillance of over 20 years, 121 incident tissue-confirmed gastric cancers were identified; detailed analyses were limited to 46 cases and 46 matched controls with previously unthawed sera, whose mean log serum ferritin levels were 5.26 and 5.68, respectively (P < 0.01).",
@@ -177,26 +168,9 @@
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
         "reported_p_value_not_used": "<0.01",
         "standard_error": null,
-        "comparison_type_imputed": true,
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "6cffce64e5bddc6f498467f712db46e2f223b63316f5d796a23217db20d7b49f",
-          "estimate_bundle_digest": "c98491c490256cc45fdda16a8d12dbaccb2f5f82d9cae26b86677fd00e31c86a",
-          "numeric_fields": {
-            "total_n": 92.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "Mean baseline serum ferritin in incident gastric cancer cases versus matched controls among previously unthawed specimens",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        "inversion_applied": false,
+        "estimate_identity_digest": "6cffce64e5bddc6f498467f712db46e2f223b63316f5d796a23217db20d7b49f",
+        "estimate_bundle_digest": "c98491c490256cc45fdda16a8d12dbaccb2f5f82d9cae26b86677fd00e31c86a"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -207,49 +181,68 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
-      "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": null,
-        "extraction": null,
-        "higher_jbi": {
-          "checklist_type": "case_control",
-          "answers": {
-            "q1": "Yes",
-            "q2": "Yes",
-            "q3": "Unclear",
-            "q4": "Yes",
-            "q5": "Yes",
-            "q6": "Unclear",
-            "q7": "Unclear",
-            "q8": "Yes",
-            "q9": "Yes",
-            "q10": "Yes"
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
           },
-          "score_percent": 70.0,
-          "grade": "Moderate"
+          "claude_gemini": {
+            "score": 11,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
         },
-        "higher_jbi_grade": "Moderate",
-        "review_ids": [
-          "metaGut-0247"
-        ],
-        "source_fingerprint": "636a15158addff6eb20e93983ef2aecd3eb671a1599b37510d90e1a3f4e5ec66",
-        "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": false,
-        "reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates."
+        "equal_information": false
       },
-      "manual_poolable": false,
-      "display_only_reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates.",
+      "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Iron",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "48a94cea9ef4890468158924517421701f220094add4cd07072bde1e38a4854c",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "ed212f095b0d1412b0d8c3cb5efb379113e84d242d40471efa6b979768048ce9"
     },
     {
       "Record ID": "combined:14db3d1ea4d99877a928",
@@ -315,7 +308,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "claude_gemini",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -373,7 +366,7 @@
       "subgroup": null,
       "stratum": "gastric cancer subset (52 cases) within upper digestive tract cancer",
       "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -450,13 +443,29 @@
         "overrides_pending_astra_partial": false
       },
       "manual_poolable": false,
-      "display_only_reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "Estimated Cases": null,
       "subexposure_source": "Iron",
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "b33cfff860b6c6dc0724c350b8b1ffe17245640e044ac16102c5910c112c1906",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
       "Record ID": "combined:4ed741dd740770cf2a53",
@@ -486,7 +495,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 777,
-      "Cases": 230,
+      "Cases": 230.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 90.0,
@@ -523,45 +532,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "OR",
@@ -588,54 +560,16 @@
         "needs_inversion": false,
         "supporting_text": "No significant relation emerged with iron, calcium, potassium, zinc, ...",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "94d304299e275359e6189fc5fd6d29888826280f1f96839edf18b2e6b28edf50",
+        "estimate_bundle_digest": "0715b370c1a4b4165ebc703ba0232131e83c11ae96ad700075333346ccc6492c",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "94d304299e275359e6189fc5fd6d29888826280f1f96839edf18b2e6b28edf50",
-          "estimate_bundle_digest": "0715b370c1a4b4165ebc703ba0232131e83c11ae96ad700075333346ccc6492c",
-          "numeric_fields": {
-            "total_n": 777.0,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "quartile",
-            "adjusted_model": "conditional logistic regression adjusted for energy intake and selected covariates"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -646,15 +580,71 @@
       "adjusted_model": "conditional logistic regression adjusted for energy intake and selected covariates",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Iron",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "10a0b668d6b1d5ac9832769bc9980ed4e16629863001879aff699f63e53e7db6",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "afa613e21af63f54b6d811c2ba1624d8081cf494c13d1b6cba54be21264a8026"
     },
     {
       "Record ID": "combined:bef346674873802f0f1b",
@@ -776,7 +766,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "astra_fulltext",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -944,7 +934,7 @@
       "subgroup": null,
       "stratum": "Overall gastric cancer requested; cardia and non-cardia reported separately",
       "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -978,13 +968,29 @@
         "reason": "Retain supported full-text correction; neither pipeline supplies a complete eligible estimate."
       },
       "manual_poolable": false,
-      "display_only_reason": "Retain supported full-text correction; neither pipeline supplies a complete eligible estimate.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "Estimated Cases": 2425,
       "subexposure_source": "Iron",
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "92e1e47274a3e1c8bcd7cec12fb457534214b5bd7e931eb24483b7f81b973744",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
       "Record ID": "combined:620672cf1c44f441a0a6",
@@ -1014,7 +1020,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 590,
-      "Cases": 286,
+      "Cases": 286.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 70.0,
@@ -1052,17 +1058,7 @@
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -1109,18 +1105,7 @@
         "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        }
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -1131,15 +1116,72 @@
       "adjusted_model": "multiple logistic regression (includes Helicobacter pylori antibody data)",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Iron",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "76d1e0b251ec3561fac82c9f4d4f50b9d1a38ee5d2f719aaacc195263a51c6bd",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "7e68db8f3cbba23a305f7f390cc270806a312b98ee23c124bc5f4a5fdbcd91e2"
     },
     {
       "Record ID": "combined:9fe11e7d2e08f51352a6",
@@ -2062,8 +2104,8 @@
       "subexposure_pooling_selected": true
     },
     {
-      "Record ID": "combined:38d2713b4fad49f98d11",
-      "Effect ID": "combined:38d2713b4fad49f98d11",
+      "Record ID": "combined:50a940dbf452b4ce4da6",
+      "Effect ID": "combined:50a940dbf452b4ce4da6",
       "context_id": "23193003|Iron|Stomach cancer",
       "PMID": "23193003",
       "PMCID": "",
@@ -2089,32 +2131,32 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 120852,
-      "Cases": 663,
+      "Cases": 663.0,
       "SE": null,
-      "Quality Score": "Good",
-      "Quality %": 81.8,
+      "Quality Score": "Fair",
+      "Quality %": 36.4,
       "JBI": {
         "q1": "Yes",
         "q2": "Yes",
-        "q3": "Yes",
-        "q4": "Yes",
-        "q5": "Yes",
-        "q6": "Yes",
-        "q7": "Yes",
+        "q3": "Unclear",
+        "q4": "Unclear",
+        "q5": "Unclear",
+        "q6": "Unclear",
+        "q7": "Unclear",
         "q8": "Yes",
         "q9": "Unclear",
         "q10": "Unclear",
         "q11": "Yes"
       },
-      "Design": "prospective cohort (case-cohort analysis)",
-      "Timing": "prediagnostic dietary assessment at baseline, 16.3 y follow-up",
+      "Design": "prospective case-cohort study",
+      "Timing": "diet assessed at cohort recruitment before 16.3 years of cancer follow-up",
       "Continent": "Europe",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "per-unit increase in heme iron intake",
+      "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -2124,68 +2166,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group",
-          "value": "Higher/greater exposure"
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group",
-          "value": "Lower/smaller exposure"
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_category",
-          "value": "Lower/smaller exposure"
-        },
-        {
-          "field": "reference_category_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_imputation_method",
-          "value": "default_higher_or_yes_versus_lower_or_no"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -2194,28 +2179,22 @@
         "p_value": null,
         "total_n": 120852.0,
         "cases": 663.0,
-        "p_value_provenance": null,
-        "ci_provenance": null,
-        "comparison_type": "per-unit increase in heme iron intake",
-        "comparison_direction": "per_unit_increase",
-        "comparison_group": "Higher/greater exposure",
-        "reference_group": "Lower/smaller exposure",
-        "unit": "mg/d heme iron",
-        "scale": null,
-        "adjusted_model": "multivariate case-cohort Cox model",
-        "subgroup": null,
-        "stratum": null,
-        "design": "prospective cohort (case-cohort analysis)",
-        "timing": "prediagnostic dietary assessment at baseline, 16.3 y follow-up",
+        "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
+        "design": "prospective case-cohort study",
+        "timing": "diet assessed at cohort recruitment before 16.3 years of cancer follow-up",
         "continent": "Europe",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "166 gastric cardia adenocarcinoma, and 497 gastric noncardia adenocarcinoma (GNCA) cases were analyzed... there are no clear associations for other esophageal and gastric subtypes.",
-        "standard_error": null,
+        "supporting_text": "The analysis included 166 gastric cardia and 497 gastric noncardia adenocarcinomas, but the abstract only states that there were no clear associations for gastric subtypes without reporting a heme-iron estimate.",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
+        "subgroup": null,
+        "stratum": null,
         "comparison_direction_imputed": true,
         "policy_derivations": [
           {
@@ -2224,61 +2203,94 @@
             "policy_version": "manual-poolability-2026-09-05-v1"
           }
         ],
+        "comparison_direction": "higher_vs_lower",
         "comparison_type_imputed": true,
+        "comparison_group": "Higher/greater exposure",
         "comparison_group_imputed": true,
+        "reference_group": "Lower/smaller exposure",
         "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "1bc2f2b3342ba86c8f708c581616003f9e20b2672f2bf1ab97782314dc488671",
-          "estimate_bundle_digest": "0612960bed6ef792f04e8841a79a1f6e2fb89407e78de219219122669480aeb1",
-          "numeric_fields": {
-            "total_n": 120852.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "per-unit increase in heme iron intake",
-            "adjusted_model": "multivariate case-cohort Cox model"
-          }
-        },
-        "combined_derived_estimate": true
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "c40328311bcf349542dc84f4757d9edf7e0556e668c90f35015b6353075fd7f7",
+        "estimate_bundle_digest": "f51b8b92b7c9c5f05a6f1d802cd4a2cc61ebaeb6cb83a2d9248766d779e9f293"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "comparison_direction": "per_unit_increase",
+      "comparison_direction": "higher_vs_lower",
       "comparison_group": "Higher/greater exposure",
       "reference_group": "Lower/smaller exposure",
-      "unit": "mg/d heme iron",
+      "unit": null,
       "scale": null,
-      "adjusted_model": "multivariate case-cohort Cox model",
+      "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_measurement_type",
+                "exposure_unit",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Iron",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "ecf03e4666d26cf682b58ee1085ea9455c8882845e8371c63db74cda8488c257",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "1fcb400cbbb29a1cc59b77126f9be1ebe1f690b5a6d94abb1e1bb95c5393f033"
     },
     {
       "Record ID": "combined:d2450afb3041613ef62a",
@@ -3213,7 +3225,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1356,
-      "Cases": 456,
+      "Cases": 456.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 100.0,
@@ -3250,23 +3262,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "OR",
@@ -3293,6 +3290,9 @@
         "needs_inversion": false,
         "supporting_text": "we conducted a nested case-control study (EURGAST) within the ... EPIC study... We measured serum levels of hepcidin-25, iron, ferritin, transferrin and C-reactive protein",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "5e526525123cee09d7e6e88abaea103a091716782606b32c439ebb2c55186e23",
+        "estimate_bundle_digest": "74329a080d7b7fb75e8a179f9edfc671b7cddc6f43b8ccc29acb4939a657d80b",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -3309,38 +3309,7 @@
         "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_type_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "5e526525123cee09d7e6e88abaea103a091716782606b32c439ebb2c55186e23",
-          "estimate_bundle_digest": "74329a080d7b7fb75e8a179f9edfc671b7cddc6f43b8ccc29acb4939a657d80b",
-          "numeric_fields": {
-            "total_n": 1356.0,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "serum biomarker levels",
-            "adjusted_model": "multivariable conditional logistic regression adjusted for relevant confounders"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -3351,15 +3320,73 @@
       "adjusted_model": "multivariable conditional logistic regression adjusted for relevant confounders",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Iron",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "085ed18dc231a8f1a392924d42dcd6b5f4ce19a1c47a161a5d90891c376b8476",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "229711042508b18d9b0fce7b6c347ed6ba8d99298dc3b2367fa23825aceba30f"
     },
     {
       "Record ID": "combined:19b5617d5da509485f06",
@@ -3622,7 +3649,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 9783,
-      "Cases": 6,
+      "Cases": 6.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 100.0,
@@ -3660,53 +3687,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_category",
-          "value": "Lower/smaller exposure"
-        },
-        {
-          "field": "reference_category_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_imputation_method",
-          "value": "default_higher_or_yes_versus_lower_or_no"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -3733,53 +3715,13 @@
         "needs_inversion": false,
         "supporting_text": "Incidences per 1000 for gastric cancer with and without iron deficiency (ID) were 0.60 (95% CI 0.23 to 1.55) and 0.63 (95% CI 0.17 to 2.31).",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "e0d97184cbaceb58f6ed4e5629cec64f45320694ce91de20ac0c05e4047d2e1c",
+        "estimate_bundle_digest": "5ff45168b5fb941a2cd52b46494fd63acc19c9effd857eac96cd641fbf95820e",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
-        "subgroup_or_stratum": null,
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "e0d97184cbaceb58f6ed4e5629cec64f45320694ce91de20ac0c05e4047d2e1c",
-          "estimate_bundle_digest": "5ff45168b5fb941a2cd52b46494fd63acc19c9effd857eac96cd641fbf95820e",
-          "numeric_fields": {
-            "total_n": 9783.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "women aged 20-49 years",
-            "comparison_type": "iron deficiency present vs absent among anaemic women",
-            "adjusted_model": "controlled for anaemia (per abstract statement)"
-          }
-        },
-        "combined_derived_estimate": true
+        "subgroup_or_stratum": null
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "lower_vs_higher",
@@ -3790,15 +3732,71 @@
       "adjusted_model": "controlled for anaemia (per abstract statement)",
       "subgroup": "women aged 20-49 years",
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Iron",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "aad0f8a6cc820783c4e5c715711442e2e71179388abe90e87115fa9a4695dbb6",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "b1e8091d45330717c10e499de602cafd2c86c560c85041fc0ebf76c074195306"
     },
     {
       "Record ID": "combined:8b44e5fb023affc982be",
@@ -4029,7 +4027,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 486,
-      "Cases": 173,
+      "Cases": 173.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 80.0,
@@ -4066,45 +4064,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "OR",
@@ -4131,54 +4092,16 @@
         "needs_inversion": false,
         "supporting_text": "Additionally, a protective effect was observed for consumption of calcium, copper, iron, magnesium, phosphate, sodium, and zinc.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "ad5d09d2d6ad1f84ccad97e0925463d4fc614c62e189fcbe648fef620d099358",
+        "estimate_bundle_digest": "206a01be28abcb1194a5375811f7b02b90effbaf7dbbd5547166c838496650d7",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "ad5d09d2d6ad1f84ccad97e0925463d4fc614c62e189fcbe648fef620d099358",
-          "estimate_bundle_digest": "206a01be28abcb1194a5375811f7b02b90effbaf7dbbd5547166c838496650d7",
-          "numeric_fields": {
-            "total_n": 486.0,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "tertiles of dietary intake",
-            "adjusted_model": "multinomial logistic regression (ORs with 95% CIs)"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -4189,15 +4112,71 @@
       "adjusted_model": "multinomial logistic regression (ORs with 95% CIs)",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Iron",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "3f80123d4bee039f119132b0822fd5fdfe5014cc87b9b64ddffdc58185d9fb19",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "cc542f773fba4c74dde374febdbedd7c984e0ed362c21d05bfe752b23e8b58dd"
     },
     {
       "Record ID": "combined:312ab83617037e53cc91",
@@ -4883,7 +4862,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 220,
-      "Cases": 92,
+      "Cases": 92.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 90.0,
@@ -4920,41 +4899,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 0.41,
         "effect_type": "OR",
@@ -4981,53 +4927,16 @@
         "needs_inversion": false,
         "supporting_text": "A decreased risk was observed with intake of ... iron (OR2: 0.70; OR3: 0.41).",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "5f0e87c834b1fef3f371913734cf30e3ea39f7450ec70ae48d551f323fe97da2",
+        "estimate_bundle_digest": "d638180c5ad0e5627be6071a7a8cd52c01a6aea11157a02feffbc72c8031b3be",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "5f0e87c834b1fef3f371913734cf30e3ea39f7450ec70ae48d551f323fe97da2",
-          "estimate_bundle_digest": "d638180c5ad0e5627be6071a7a8cd52c01a6aea11157a02feffbc72c8031b3be",
-          "numeric_fields": {
-            "total_n": 220.0,
-            "effect_type": "OR",
-            "effect_size": 0.41,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "tertile of intake",
-            "adjusted_model": "adjusted for age, sex, occupation and energy intake"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -5038,15 +4947,74 @@
       "adjusted_model": "adjusted for age, sex, occupation and energy intake",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Iron",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "7f49c5bd65995c2e5543533ecb0c17547d7928fd1e7d2eb7a1b505c1d2fc963f",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "8908ef32fd322a8331db84e49c1ea2324d2ede0c6beb65e938e8ea9f099beca2"
     },
     {
       "Record ID": "combined:85291e9838e727d883df",
@@ -5254,8 +5222,8 @@
       "subexposure_pooling_selected": false
     },
     {
-      "Record ID": "combined:e7b2c756c3a95f4d8c09",
-      "Effect ID": "combined:e7b2c756c3a95f4d8c09",
+      "Record ID": "combined:0d38f2342fae555f5d25",
+      "Effect ID": "combined:0d38f2342fae555f5d25",
       "context_id": "8314326|Iron|Stomach cancer",
       "PMID": "8314326",
       "PMCID": "",
@@ -5283,30 +5251,30 @@
       "Sample Size": 41276,
       "Cases": null,
       "SE": null,
-      "Quality Score": "Good",
-      "Quality %": 81.8,
+      "Quality Score": "Moderate",
+      "Quality %": 63.6,
       "JBI": {
         "q1": "Yes",
         "q2": "Yes",
-        "q3": "Yes",
+        "q3": "Unclear",
         "q4": "Yes",
         "q5": "Yes",
         "q6": "Yes",
-        "q7": "Yes",
+        "q7": "Unclear",
         "q8": "Yes",
         "q9": "Unclear",
         "q10": "Unclear",
         "q11": "Yes"
       },
       "Design": "prospective cohort",
-      "Timing": "prediagnostic baseline serum measurement",
+      "Timing": "baseline measurement before cancer diagnosis; mean follow-up 14 years",
       "Continent": "Europe",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "serum iron / transferrin saturation levels",
+      "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
       "exposure_measurement_type": "human_biospecimen",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -5316,48 +5284,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -5366,35 +5297,22 @@
         "p_value": null,
         "total_n": 41276.0,
         "cases": null,
-        "p_value_provenance": null,
-        "ci_provenance": null,
-        "comparison_type": "serum iron / transferrin saturation levels",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "higher serum iron / transferrin saturation",
-        "reference_group": "lower serum iron / transferrin saturation",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup": null,
-        "stratum": null,
+        "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
         "design": "prospective cohort",
-        "timing": "prediagnostic baseline serum measurement",
+        "timing": "baseline measurement before cancer diagnosis; mean follow-up 14 years",
         "continent": "Europe",
         "exposure_measurement_type": "human_biospecimen",
         "needs_inversion": false,
-        "supporting_text": "For the risk of stomach cancer, we detected inverse relationships with serum iron and with transferrin saturation and a positive relationship with TIBC, but these associations weakened when the cancer cases occurring during the 5 first years of follow-up were excluded.",
-        "standard_error": null,
+        "supporting_text": "Inverse relationships of stomach cancer with serum iron and transferrin saturation and a positive relationship with total iron-binding capacity were reported, but they weakened after excluding cancers diagnosed during the first five years.",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "estimated_cases": 330,
-        "estimated_cases_method": "Total N × configured disease-specific lifetime risk; display estimate, not observed study cases",
-        "estimated_cases_lifetime_risk": 0.008,
-        "estimated_cases_risk_source": "digestive_cancer_types.csv: 50:50 lifetime risk (%)",
+        "subgroup": null,
+        "stratum": null,
         "comparison_direction_imputed": true,
         "policy_derivations": [
           {
@@ -5403,58 +5321,96 @@
             "policy_version": "manual-poolability-2026-09-05-v1"
           }
         ],
+        "comparison_direction": "higher_vs_lower",
         "comparison_type_imputed": true,
+        "comparison_group": "Higher/greater exposure",
         "comparison_group_imputed": true,
+        "reference_group": "Lower/smaller exposure",
         "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "5d782f9e928cd7f1decf73d9fa2666856c0f7fe657b8ee1c624016624f63b66c",
-          "estimate_bundle_digest": "27eb9e81f879c0b70ccaac28ad0a9f99de68645a5a7b3bc4a365c5a4c3dc140c",
-          "numeric_fields": {
-            "total_n": 41276.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "serum iron / transferrin saturation levels",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        "reference_category": "Lower/smaller exposure",
+        "reference_category_imputed": true,
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "e680622b88da11cfd14aeaab1c4ca93c2eb2ffdfcc37785d07833438e8d1051a",
+        "estimate_bundle_digest": "2b39316e81edf06f138008231f161a2487c03e36274fb1432d71553355808229",
+        "estimated_cases": 330,
+        "estimated_cases_method": "Total N × configured disease-specific lifetime risk; display estimate, not observed study cases",
+        "estimated_cases_lifetime_risk": 0.008,
+        "estimated_cases_risk_source": "digestive_cancer_types.csv: 50:50 lifetime risk (%)"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "higher serum iron / transferrin saturation",
-      "reference_group": "lower serum iron / transferrin saturation",
+      "comparison_group": "Higher/greater exposure",
+      "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": 330,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Iron",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "653cbd7eac56e0ed142cb27f9fcd1632566d51acda843b44a76f718d51d54273",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "87c52795c89f13ccbe97b5246a18cede70b9a880a1e90feb31023fdea23fba8e"
     },
     {
       "Record ID": "combined:d050b59af35c18ebd68f",
@@ -5484,7 +5440,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 223,
-      "Cases": 91,
+      "Cases": 91.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 50.0,
@@ -5522,17 +5478,7 @@
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -5579,18 +5525,7 @@
         "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        }
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -5601,15 +5536,72 @@
       "adjusted_model": "logistic regression including dietary factors",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Iron",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "2fb306150784b3ea7a49928e2d09f056589c8f07f832b7f38efb156905becb28",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "f9603df4eed40232bc5d4f51af2bb0625533d87d19649aa0eb3e570cff3186d6"
     }
   ],
   "exposure": "Iron",
@@ -5621,9 +5613,11 @@
   "plot_url": null,
   "funnel_plot_url": null,
   "baujat_plot_url": null,
-  "requires_key_review": true,
+  "requires_key_review": false,
   "combined_reconciliation": {
     "source": "outputs/track_comparison_2026-09-07/discrepancies.json",
     "original_screening_tracks_unchanged": true
-  }
+  },
+  "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

@@ -468,7 +468,7 @@
       "combined_direction_harmonization": null,
       "P Value": 0.8603855578848629,
       "Sample Size": null,
-      "Cases": 326,
+      "Cases": 326.0,
       "SE": 0.16805909247621548,
       "Quality Score": "Moderate",
       "Quality %": 72.7,
@@ -506,31 +506,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": true,
-        "wald_p_value": 0.8603855578848629,
-        "chatgpt_matches": false,
-        "claude_gemini_matches": true,
-        "matching_source": "claude_gemini",
-        "combined_p_value": 0.8603855578848629,
-        "combined_p_value_relation": "=",
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "computed_two_sided_wald"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 1.03,
         "effect_type": "RR",
@@ -539,7 +516,7 @@
         "p_value": 0.8603855578848629,
         "total_n": null,
         "cases": 326.0,
-        "p_value_provenance": "combined_two_sided_wald",
+        "p_value_provenance": null,
         "ci_provenance": {
           "level": 95,
           "two_sided": null,
@@ -566,6 +543,9 @@
         "needs_inversion": false,
         "supporting_text": "Compared with participants in the lowest category of folate intake, participants in increasing 100-µg categories of total energy-adjusted folate intake had pooled multivariate relative risks for pancreatic cancer of 1.08, 1.10, and 1.03 (95% confidence interval: 0.74, 1.43; p(trend) = 0.99).",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "341e6d1984cdd7147cb8e4d5c9256bf50aafddd7edf672bffe47302c5156807f",
+        "estimate_bundle_digest": "5416d876e39e8573634e6b7f55c7c63320b03d1a2feb6dcec6294e5c3898ecd2",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -574,8 +554,8 @@
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
         "ci_level": 95.0,
-        "p_value_relation": "=",
-        "p_value_method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
+        "p_value_relation": "derived_exact",
+        "p_value_method": "two-sided log-Wald p from CI (user assumption)",
         "policy_derivations": [
           {
             "field": "p_value",
@@ -587,42 +567,7 @@
               "upper": 1.43
             }
           }
-        ],
-        "comparison_direction_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_original_p_value": 0.8603855578848629,
-        "p_value_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": true,
-          "wald_p_value": 0.8603855578848629,
-          "chatgpt_matches": false,
-          "claude_gemini_matches": true,
-          "matching_source": "claude_gemini",
-          "combined_p_value": 0.8603855578848629,
-          "combined_p_value_relation": "=",
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "computed_two_sided_wald"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "341e6d1984cdd7147cb8e4d5c9256bf50aafddd7edf672bffe47302c5156807f",
-          "estimate_bundle_digest": "5416d876e39e8573634e6b7f55c7c63320b03d1a2feb6dcec6294e5c3898ecd2",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": "RR",
-            "effect_size": 1.03,
-            "ci_lower": 0.74,
-            "ci_upper": 1.43,
-            "p_value": 0.8603855578848629,
-            "gender": null,
-            "stratum": "pooled men and women",
-            "subgroup": null,
-            "comparison_type": "categorical (100-µg increments of total energy-adjusted folate intake)",
-            "adjusted_model": "adjusted for age, energy intake, cigarette smoking, body mass index, diabetes, and height"
-          }
-        },
-        "combined_derived_estimate": true
+        ]
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -633,15 +578,80 @@
       "adjusted_model": "adjusted for age, energy intake, cigarette smoking, body mass index, diabetes, and height",
       "subgroup": null,
       "stratum": "pooled men and women",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 17,
+            "extraction_fields": [
+              [
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 20,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_unit",
+                "p_value",
+                "reference_category",
+                "stratum",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Folic acid",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "8953601ef00109b861d23dac384e8379ace70a9b38de2fc021c80a7691ea7398",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "fd9c23393ca0b9489dd370f43008d9efc8a534258539b11f8729503508bbcd85"
     },
     {
       "Record ID": "combined:51c7fbb8be4ba784dde1",
@@ -2919,45 +2929,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -2984,54 +2957,16 @@
         "needs_inversion": false,
         "supporting_text": "correlations were found between pancreatic cancer incidence rates and ... folate (-0.45 and -0.49) intake",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "044ee8970f427f035e7c3b0de3dda5c82a2c63650552a86adf60be18146ff6c5",
+        "estimate_bundle_digest": "a06c79c5b1e55aadf726025512145ef93e8063863dd0f9135b97e0aa35af13dc",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "044ee8970f427f035e7c3b0de3dda5c82a2c63650552a86adf60be18146ff6c5",
-          "estimate_bundle_digest": "a06c79c5b1e55aadf726025512145ef93e8063863dd0f9135b97e0aa35af13dc",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": "1960-1989",
-            "subgroup": "males and females reported separately",
-            "comparison_type": "ecological correlation between per-capita folate intake and pancreatic cancer incidence rate",
-            "adjusted_model": "unadjusted correlation coefficients"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -3042,15 +2977,67 @@
       "adjusted_model": "unadjusted correlation coefficients",
       "subgroup": "males and females reported separately",
       "stratum": "1960-1989",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 11,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Folic acid",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "527059760e14b794c0c76f9af3e885f4a83861b1d176119c5a28dab5d47e1251",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "527059760e14b794c0c76f9af3e885f4a83861b1d176119c5a28dab5d47e1251"
     },
     {
       "Record ID": "combined:ca555ee9c9d0652538ff",
@@ -4420,5 +4407,6 @@
   "combined_reconciliation": {
     "source": "outputs/track_comparison_2026-09-07/discrepancies.json",
     "original_screening_tracks_unchanged": true
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

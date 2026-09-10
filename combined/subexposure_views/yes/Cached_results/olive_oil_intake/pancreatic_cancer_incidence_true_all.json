@@ -153,11 +153,29 @@
       "subexposure_inherited": false,
       "include_subexposures": "yes",
       "subexposure_projection_id": "0f9c8843b1b88d563c082f9ed46d9c53e464af218709a965d3c02542fb0b5086",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": false,
+        "manual_review_pending": null
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      },
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required."
     },
     {
-      "Record ID": "combined:e0a78997406ad6dbae20",
-      "Effect ID": "combined:e0a78997406ad6dbae20",
+      "Record ID": "combined:125b72088d8b359bdef9",
+      "Effect ID": "combined:125b72088d8b359bdef9",
       "context_id": "9926293|Olive oil intake|Pancreatic cancer",
       "PMID": "9926293",
       "PMCID": "",
@@ -183,31 +201,31 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1914,
-      "Cases": 362,
+      "Cases": 362.0,
       "SE": null,
       "Quality Score": "Moderate",
-      "Quality %": 70.0,
+      "Quality %": 60.0,
       "JBI": {
         "q1": "Yes",
         "q2": "Unclear",
         "q3": "Yes",
         "q4": "Unclear",
-        "q5": "Yes",
+        "q5": "Unclear",
         "q6": "Yes",
         "q7": "Yes",
         "q8": "Yes",
         "q9": "Unclear",
         "q10": "Yes"
       },
-      "Design": "case-control",
-      "Timing": "pre-diagnosis dietary history collected at interview",
+      "Design": "case-control study",
+      "Timing": "1983 to 1992",
       "Continent": "Europe",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "tertile",
+      "comparison_type": "highest versus lowest frequency tertile",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -217,30 +235,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "scale",
-          "value": "frequency tertiles"
-        },
-        {
-          "field": "stratum",
-          "value": "pancreatic cancer overall"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 0.58,
         "effect_type": "OR",
@@ -251,22 +250,25 @@
         "cases": 362.0,
         "p_value_provenance": null,
         "ci_provenance": null,
-        "comparison_type": "tertile",
+        "comparison_type": "highest versus lowest frequency tertile",
         "comparison_direction": "higher_vs_lower",
-        "comparison_group": "highest tertile of olive oil consumption",
-        "reference_group": "lowest tertile of olive oil consumption",
+        "comparison_group": "highest frequency tertile of olive oil intake",
+        "reference_group": "lowest frequency tertile of olive oil intake",
         "unit": null,
         "scale": "frequency tertiles",
-        "adjusted_model": "adjusted for sociodemographic factors and tobacco smoking",
+        "adjusted_model": "Adjusted for sociodemographic factors and tobacco smoking",
         "subgroup": null,
         "stratum": "pancreatic cancer overall",
-        "design": "case-control",
-        "timing": "pre-diagnosis dietary history collected at interview",
+        "design": "case-control study",
+        "timing": "1983 to 1992",
         "continent": "Europe",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "inversely with consumption of fresh fruit (OR = 0.59), fish (OR = 0.65) and olive oil (OR = 0.58)",
+        "supporting_text": "The study included 362 patients with histologically confirmed incident pancreatic cancers and 1,552 controls; after allowance for sociodemographic factors and tobacco smoking, the OR for the highest olive-oil frequency tertile was 0.58.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "6a1c32468360762d8d79c5340ec0c7ec349dc4e521a7b1b3b10d3b7ebd97fdfe",
+        "estimate_bundle_digest": "4f38b5e6502d855a38f9f47307defca618aa02d6a02078b945b00815a23f5012",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -286,37 +288,7 @@
           "exposure": "Olive oil intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "f430ed72ac1add58d8cc37905a08eb3a715a253a0893689846520a9794ace505",
-          "estimate_bundle_digest": "daf1c78c1e90e847bd20f551ab19735e96fe405f4ec2759e3fc76b3ca62c5e09",
-          "numeric_fields": {
-            "total_n": 1914.0,
-            "effect_type": "OR",
-            "effect_size": 0.58,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "tertile",
-            "adjusted_model": "adjusted for sociodemographic factors and tobacco smoking"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -333,20 +305,83 @@
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "highest tertile of olive oil consumption",
-      "reference_group": "lowest tertile of olive oil consumption",
+      "comparison_group": "highest frequency tertile of olive oil intake",
+      "reference_group": "lowest frequency tertile of olive oil intake",
       "unit": null,
       "scale": "frequency tertiles",
-      "adjusted_model": "adjusted for sociodemographic factors and tobacco smoking",
+      "adjusted_model": "Adjusted for sociodemographic factors and tobacco smoking",
       "subgroup": null,
       "stratum": "pancreatic cancer overall",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 17,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Olive oil intake",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "45434f32167d066e625e0edb7fdee54c2034dccf0f083d1950499bec2aee7d4d",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "9059e0abc2f57073fec0ebee100cb9a3dd396371acc4539634371214fe160155"
     }
   ],
   "canonical_track": "combined",
@@ -360,5 +395,7 @@
     "mode": "yes",
     "table_rows": 2,
     "pooling_rows": 0
-  }
+  },
+  "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

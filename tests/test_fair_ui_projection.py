@@ -95,7 +95,7 @@ class FairUiProjectionTests(unittest.TestCase):
     def test_ui_default_shows_fair_without_fabricating_missing_quantities(self):
         template = (ROOT / "templates/index.html").read_text()
         script = (ROOT / "static/script.js").read_text()
-        self.assertIn('<option value="Fair+" selected>', template)
+        self.assertIn('<option value="Moderate+" selected>', template)
         self.assertIn('placeholder="NA"', script)
         self.assertIn("${study['Effect Type'] || 'NA'}", script)
         for field, default in [("Effect Size", 1), ("Lower CI", 0.5), ("Upper CI", 1.5)]:

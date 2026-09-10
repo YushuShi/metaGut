@@ -76,15 +76,16 @@ class ProvisionalReviewTests(unittest.TestCase):
         self.assertTrue(items[0]['provisional_ui_selection']['selection_poolable_candidate'])
         self.assertFalse(reconcile.app_row(items[0])['policy_poolable'])
 
-    def test_independent_pending_scientific_review_stays_visible_with_higher_jbi(self):
+    def test_independent_pending_scientific_review_keeps_chosen_source_jbi(self):
         for record in (self.a, self.b):
             record['extraction'] = {'total_n': None, 'effect_size': None, 'ci_lower': None, 'ci_upper': None}
             record['final_status'] = 'ELIGIBLE_NOT_POOLABLE'
-        self.a['jbi']['grade'] = 'Moderate'; self.b['jbi']['grade'] = 'Fair'
-        _, items, _ = provisional_ui.apply_context(self.current(), self.tracks, [self.pending()])
+        self.a['jbi']['grade'] = 'Fair'; self.b['jbi']['grade'] = 'Moderate'
+        pending = self.pending(); pending['remaining_category'] = 'Independent scientific/manual adjudication'
+        _, items, _ = provisional_ui.apply_context(self.current(), self.tracks, [pending])
         self.assertTrue(items)
         rows = [reconcile.app_row(item) for item in items]
-        self.assertTrue(all(row['Quality Score'] == 'Moderate' for row in rows))
+        self.assertTrue(all(row['Quality Score'] == 'Fair' for row in rows))
         self.assertTrue(all(not row['policy_poolable'] and row['manual_review_pending'] for row in rows))
 
     def test_human_context_is_preserved(self):

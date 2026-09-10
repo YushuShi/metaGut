@@ -313,8 +313,8 @@
       "subexposure_pooling_selected": true
     },
     {
-      "Record ID": "combined:94efc2083db2cf00a141",
-      "Effect ID": "combined:94efc2083db2cf00a141",
+      "Record ID": "combined:7a07a23984cbaa82d800",
+      "Effect ID": "combined:7a07a23984cbaa82d800",
       "context_id": "11525596|Tomato|Esophagus cancer",
       "PMID": "11525596",
       "PMCID": "",
@@ -339,8 +339,8 @@
       "effect_inverted": false,
       "combined_direction_harmonization": null,
       "P Value": null,
-      "Sample Size": 1000,
-      "Cases": 185,
+      "Sample Size": 1258,
+      "Cases": 185.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 40.0,
@@ -350,13 +350,13 @@
         "q3": "Yes",
         "q4": "Unclear",
         "q5": "Yes",
-        "q6": "Yes",
+        "q6": "Unclear",
         "q7": "Unclear",
-        "q8": "Unclear",
+        "q8": "Yes",
         "q9": "Unclear",
         "q10": "Unclear"
       },
-      "Design": "nationwide population-based case-control study",
+      "Design": "case_control",
       "Timing": "prediagnostic dietary recall",
       "Continent": "Europe",
       "Population": null,
@@ -374,19 +374,10 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "chatgpt",
-      "requires_key_review": true,
+      "combined_source": "claude_gemini",
+      "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "subgroup",
-          "value": "esophageal adenocarcinoma"
-        },
-        {
-          "field": "timing",
-          "value": "prediagnostic dietary recall"
-        }
-      ],
+      "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
@@ -394,24 +385,33 @@
         "ci_lower": null,
         "ci_upper": null,
         "p_value": null,
-        "total_n": 1000.0,
+        "total_n": 1258.0,
         "cases": 185.0,
+        "p_value_provenance": null,
+        "ci_provenance": null,
         "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-        "design": "nationwide population-based case-control study",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "Higher/greater exposure",
+        "reference_group": "Lower/smaller exposure",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": "esophageal adenocarcinoma",
+        "stratum": null,
+        "design": "case_control",
         "timing": "prediagnostic dietary recall",
         "continent": "Europe",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "The Swedish study included 185 esophageal adenocarcinoma cases and 815 controls and examined intakes of foods including tomatoes; no important association with esophageal malignancy was reported.",
+        "supporting_text": "Several foods, including dietary fat, chocolate, mints, coffee, onions, citrus fruit, and tomatoes... We studied intakes of LES-relaxing foods ... in a nationwide population-based case-control study in Sweden, with 185 and 258 cases of esophageal adenocarcinoma and gastric cardia adenocarcinoma, respectively, and 815 controls ... we found no association between dietary factors known to cause LES relaxation and the risk of adenocarcinoma of the esophagus or gastric cardia.",
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "2049e1c95c0aa23b7cd082b64e9a8d81376810427f550520dbc94c94800aa148",
+        "estimate_bundle_digest": "f5ec45ce55247f4a77f8f21a411889a1379124a9fcc77a08c6c5a643b897a376",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
         "subgroup_or_stratum": null,
-        "subgroup": "esophageal adenocarcinoma",
-        "stratum": null,
         "comparison_direction_imputed": true,
         "policy_derivations": [
           {
@@ -420,16 +420,12 @@
             "policy_version": "manual-poolability-2026-09-05-v1"
           }
         ],
-        "comparison_direction": "higher_vs_lower",
         "comparison_type_imputed": true,
-        "comparison_group": "Higher/greater exposure",
         "comparison_group_imputed": true,
-        "reference_group": "Lower/smaller exposure",
         "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "standard_error": null,
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -442,26 +438,7 @@
           "exposure": "Tomato",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "7598e9b69058cc84716940973c6d1144e18c046c14fb391e64f4d720a5a38b7e",
-          "estimate_bundle_digest": "9b0ed4390722d5ec43c637ffac7743390c2f5c36a2ff26f69a6f97702e365bfe",
-          "numeric_fields": {
-            "total_n": 1000.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -485,49 +462,71 @@
       "adjusted_model": null,
       "subgroup": "esophageal adenocarcinoma",
       "stratum": null,
-      "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
-      "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": null,
-        "extraction": null,
-        "higher_jbi": {
-          "checklist_type": "case_control",
-          "answers": {
-            "q1": "Yes",
-            "q2": "Unclear",
-            "q3": "Yes",
-            "q4": "Unclear",
-            "q5": "Yes",
-            "q6": "Yes",
-            "q7": "Unclear",
-            "q8": "Unclear",
-            "q9": "Unclear",
-            "q10": "Unclear"
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
           },
-          "score_percent": 40.0,
-          "grade": "Fair"
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
         },
-        "higher_jbi_grade": "Fair",
-        "review_ids": [
-          "metaGut-0105"
-        ],
-        "source_fingerprint": "77a015e23b124f6b8a9c8f7592d2f9fa2ebe21edfe8ae8d5df4a748f0602233b",
-        "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": false,
-        "reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates."
+        "equal_information": false
       },
-      "manual_poolable": false,
-      "display_only_reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates.",
+      "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tomato",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "1b1cf1459a83a500296c5c4ba28351beb9bdb2f9eb4860a16bb893ea603b8658",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "562f2eb40978d1f010b555abf4e8364690c3aeb4b62d3f88d94d5c7b307b19fa"
     },
     {
       "Record ID": "combined:4f3058b12f85e6c92df0",
@@ -557,7 +556,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": null,
-      "Cases": 304,
+      "Cases": 304.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 80.0,
@@ -595,17 +594,7 @@
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -665,17 +654,6 @@
           "exposure": "Tomato",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
         }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
@@ -700,15 +678,68 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 11,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tomato",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "90a7e06b8539e60c1e1611d71dd5c1266ada89f22e9c7b74a9792694f4f12995",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "d9980a58bcd0b152f77981738c6e49c735a4439c7f1d715ee32ff108c5c63595"
     }
   ],
   "canonical_track": "combined",
@@ -716,11 +747,12 @@
   "plot_url": null,
   "funnel_plot_url": null,
   "baujat_plot_url": null,
-  "requires_key_review": true,
+  "requires_key_review": false,
   "astra_adjudication_version": "provisional-human-review-2026-09-07-v2",
   "subexposure_projection": {
     "mode": "no",
     "table_rows": 3,
     "pooling_rows": 1
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

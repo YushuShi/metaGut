@@ -2124,7 +2124,7 @@
       "combined_direction_harmonization": null,
       "P Value": 0.03205834706332246,
       "Sample Size": null,
-      "Cases": 4355,
+      "Cases": 4355.0,
       "SE": 0.05436151305369904,
       "Quality Score": "Good",
       "Quality %": 81.8,
@@ -2162,31 +2162,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": 0.03205834706332246,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": 0.03205834706332246,
-        "combined_p_value_relation": "derived_exact",
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 0.89,
         "effect_type": "HR",
@@ -2222,6 +2199,9 @@
         "needs_inversion": false,
         "supporting_text": "A decreased risk of CRC, of 8 and 11 % was estimated when comparing the highest (scores 6-9) with the lowest (scores 0-3) adherence to CSMMDS and MMDS respectively. For MMDS the HR was 0.89 (95 % CI: 0.80, 0.99). After 5,296,617 person-years of follow-up, 4,355 incident CRC cases were identified.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "6dfd6404bfc273ae46d8b82beaf5fd36b2050f8549a326d408cad7aa91ef6fb7",
+        "estimate_bundle_digest": "a48f898dadd7356b91c8137ec7e67fa5d3715a192e6c63ab5d7454b316da777e",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -2256,40 +2236,7 @@
           "exposure": "Mediterranean diet",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": 0.03205834706332246,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": 0.03205834706332246,
-          "combined_p_value_relation": "derived_exact",
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "6dfd6404bfc273ae46d8b82beaf5fd36b2050f8549a326d408cad7aa91ef6fb7",
-          "estimate_bundle_digest": "a48f898dadd7356b91c8137ec7e67fa5d3715a192e6c63ab5d7454b316da777e",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": "HR",
-            "effect_size": 0.89,
-            "ci_lower": 0.8,
-            "ci_upper": 0.99,
-            "p_value": 0.03205834706332246,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "highest vs lowest score category",
-            "adjusted_model": "Adjusted hazard ratios (covariates not specified in abstract)"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -2313,15 +2260,78 @@
       "adjusted_model": "Adjusted hazard ratios (covariates not specified in abstract)",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 17,
+            "extraction_fields": [
+              [
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 18,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Mediterranean diet",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "4207bd636b760ab63281b574023c699b310beddbfc471298a39535437a23403c",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "6b38d8ddd8ba53eeb539f6b04328bc4ddb9ddb5a7d300b6eeb62c055ba44c409"
     },
     {
       "Record ID": "combined:748983b989c18507c6ac",
@@ -3258,31 +3268,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": 0.007360987256104335,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": 0.007360987256104335,
-        "combined_p_value_relation": "derived_exact",
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 0.51,
         "effect_type": "HR",
@@ -3318,6 +3305,9 @@
         "needs_inversion": false,
         "supporting_text": "The total effect of IMI was protective on CRC risk and was mainly explained by the PDE (HR for an IMI of 6-11 vs. 0-1: 0.51, 95%CI: 0.31-0.83), whereas the NIE was 1.00 (95%CI: 0.94-1.10).",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "e550d75890ffa1208b217dfa1221950976f409998aa3aa778c7558c988f02d99",
+        "estimate_bundle_digest": "5fff5d19ae1c852cb1ac01d1fd4c3d183916be605d21964ec29955fdac945d05",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -3352,40 +3342,7 @@
           "exposure": "Mediterranean diet",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": 0.007360987256104335,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": 0.007360987256104335,
-          "combined_p_value_relation": "derived_exact",
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "e550d75890ffa1208b217dfa1221950976f409998aa3aa778c7558c988f02d99",
-          "estimate_bundle_digest": "5fff5d19ae1c852cb1ac01d1fd4c3d183916be605d21964ec29955fdac945d05",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": "HR",
-            "effect_size": 0.51,
-            "ci_lower": 0.31,
-            "ci_upper": 0.83,
-            "p_value": 0.007360987256104335,
-            "gender": null,
-            "stratum": "pure direct effect (PDE)",
-            "subgroup": null,
-            "comparison_type": "category_contrast",
-            "adjusted_model": "age, sex, education, physical activity, smoking, EPIC centre; mediation analysis pure direct effect (unmediated by waist-to-hip ratio)"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -3409,15 +3366,77 @@
       "adjusted_model": "age, sex, education, physical activity, smoking, EPIC centre; mediation analysis pure direct effect (unmediated by waist-to-hip ratio)",
       "subgroup": null,
       "stratum": "pure direct effect (PDE)",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 18,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "stratum",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Mediterranean diet",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "90ff4ea8f249096421f304c7e1cac91272c2ece31a24a47b12caba3e6ee250c3",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "90ff4ea8f249096421f304c7e1cac91272c2ece31a24a47b12caba3e6ee250c3"
     },
     {
       "Record ID": "combined:7a8254572174b5b8f8b4",
@@ -4415,8 +4434,8 @@
       "subexposure_pooling_selected": true
     },
     {
-      "Record ID": "combined:df01850c09425731761e",
-      "Effect ID": "combined:df01850c09425731761e",
+      "Record ID": "combined:183f8c31e31134f72153",
+      "Effect ID": "combined:183f8c31e31134f72153",
       "context_id": "30049821|Mediterranean diet|Colorectal cancer",
       "PMID": "30049821",
       "PMCID": "",
@@ -4452,15 +4471,15 @@
         "q3": "Unclear",
         "q4": "Unclear",
         "q5": "Unclear",
-        "q6": "Yes",
-        "q7": "Unclear",
+        "q6": "Unclear",
+        "q7": "Yes",
         "q8": "Yes",
         "q9": "Unclear",
         "q10": "Unclear",
         "q11": "Yes"
       },
-      "Design": "prospective cohort",
-      "Timing": "prediagnostic",
+      "Design": "prospective population-based cohort",
+      "Timing": "Nutritional scores assessed in the 2009-2017 NutriNet-Santé cohort before incident cancer ascertainment",
       "Continent": "Europe",
       "Population": null,
       "Gender": null,
@@ -4477,21 +4496,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -4500,31 +4509,22 @@
         "p_value": null,
         "total_n": 41543.0,
         "cases": null,
-        "p_value_provenance": null,
-        "ci_provenance": null,
         "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "Higher/greater exposure",
-        "reference_group": "Lower/smaller exposure",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup": null,
-        "stratum": null,
-        "design": "prospective cohort",
-        "timing": "prediagnostic",
+        "design": "prospective population-based cohort",
+        "timing": "Nutritional scores assessed in the 2009-2017 NutriNet-Santé cohort before incident cancer ascertainment",
         "continent": "Europe",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "we investigated the associations between four nutritional scores and overall, breast, prostate, and colorectal cancer risk in a large prospective population-based cohort: ... a score based on adherence to the Mediterranean diet (MEDI-LITE) ... This study included 41,543 participants aged ≥40 years from the NutriNet-Santé cohort (2009-2017). A total of 1,489 overall incident cancers were diagnosed.",
-        "standard_error": null,
-        "inversion_applied": false,
-        "estimate_identity_digest": "c2649d68bbd775de41e5755e4729a4bf43a7dc48e2cf5164f81fdb3f7096b4df",
-        "estimate_bundle_digest": "a4a7298b2c30dd984a0766515a0c3fbe37ad9d76ea07725e975c3036034bdc9f",
+        "supporting_text": "The MEDI-LITE Mediterranean diet score was one of four nutritional scores investigated in 41,543 participants, but the abstract reports no MEDI-LITE-specific colorectal cancer result or colorectal case count.",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
+        "subgroup": null,
+        "stratum": null,
         "comparison_direction_imputed": true,
         "policy_derivations": [
           {
@@ -4533,12 +4533,19 @@
             "policy_version": "manual-poolability-2026-09-05-v1"
           }
         ],
+        "comparison_direction": "higher_vs_lower",
         "comparison_type_imputed": true,
+        "comparison_group": "Higher/greater exposure",
         "comparison_group_imputed": true,
+        "reference_group": "Lower/smaller exposure",
         "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "c2649d68bbd775de41e5755e4729a4bf43a7dc48e2cf5164f81fdb3f7096b4df",
+        "estimate_bundle_digest": "a4a7298b2c30dd984a0766515a0c3fbe37ad9d76ea07725e975c3036034bdc9f",
         "estimated_cases": 1641,
         "estimated_cases_method": "Total N × configured disease-specific lifetime risk; display estimate, not observed study cases",
         "estimated_cases_lifetime_risk": 0.0395,
@@ -4555,17 +4562,6 @@
           "exposure": "Mediterranean diet",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
         }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
@@ -4590,15 +4586,69 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": 1641,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Mediterranean diet",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "a5faa5d337835388069611da41c7df5b2b1b61a19c7dc1842408bf219ebc135e",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "96560cd07826b834848a658d34bb716acbd95cf7c2e8c36e8f615d2c4b690562"
     },
     {
       "Record ID": "combined:e04b89cdc2399c0338da",
@@ -6330,7 +6380,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 213,
-      "Cases": 71,
+      "Cases": 71.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 70.0,
@@ -6367,45 +6417,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "OR",
@@ -6432,6 +6445,9 @@
         "needs_inversion": false,
         "supporting_text": "There was no significant association between the MED diet and the risk of CRC.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "d239bb8a513dc4ffdb574832351c5068ff53453dd71a78512b7a7d5e3db89c1b",
+        "estimate_bundle_digest": "0fc261077fc602944a22a4bdf27117abf3343c058f92726d7c1c5d1f4cc1f5b8",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -6451,48 +6467,7 @@
           "exposure": "Mediterranean diet",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "d239bb8a513dc4ffdb574832351c5068ff53453dd71a78512b7a7d5e3db89c1b",
-          "estimate_bundle_digest": "0fc261077fc602944a22a4bdf27117abf3343c058f92726d7c1c5d1f4cc1f5b8",
-          "numeric_fields": {
-            "total_n": 213.0,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "tertile of Mediterranean diet score",
-            "adjusted_model": "adjusted for confounding factors (logistic regression)"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -6516,15 +6491,71 @@
       "adjusted_model": "adjusted for confounding factors (logistic regression)",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Mediterranean diet",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "d9f0d0a9f928b7b03c67b206c6a651855fbdc6a0402b351ef0dea347d25d4adb",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "9dfba2cbd4d433f1d91bc105974b6b0ebdaaf9cb3cd41b40858943e2d3639c6a"
     },
     {
       "Record ID": "combined:7acf5e2818e321942c60",
@@ -6992,5 +7023,6 @@
     "mode": "no",
     "table_rows": 24,
     "pooling_rows": 18
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

@@ -88,41 +88,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -149,6 +116,9 @@
         "needs_inversion": false,
         "supporting_text": "Cumulative tumor-free survival and cumulative survival rate tended to be higher in the Vit E group than in controls, albeit statistically insignificant... it could neither improve liver function, suppress hepatocarcinogenesis, nor improve cumulative survival.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "3b675938f5d9277a1c5e58d297af342ae7f4421d408e18d26813e4560566c312",
+        "estimate_bundle_digest": "4c0e828862eb0fb3c7f1caedafe926544111d7fe6851c078bd14ddda871f26b7",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -159,47 +129,7 @@
         "estimated_cases": 1,
         "estimated_cases_method": "Total N × configured disease-specific lifetime risk; display estimate, not observed study cases",
         "estimated_cases_lifetime_risk": 0.00928,
-        "estimated_cases_risk_source": "digestive_cancer_types.csv: 50:50 lifetime risk (%)",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "3b675938f5d9277a1c5e58d297af342ae7f4421d408e18d26813e4560566c312",
-          "estimate_bundle_digest": "4c0e828862eb0fb3c7f1caedafe926544111d7fe6851c078bd14ddda871f26b7",
-          "numeric_fields": {
-            "total_n": 83.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "HCV-related liver cirrhosis",
-            "comparison_type": "supplementation vs no supplementation",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        "estimated_cases_risk_source": "digestive_cancer_types.csv: 50:50 lifetime risk (%)"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -210,19 +140,70 @@
       "adjusted_model": null,
       "subgroup": "HCV-related liver cirrhosis",
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 10,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "design",
+                "exposure_category",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": 1,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Vitamin E",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "ab25e68f17104e374a2c119a3eda9cf710ff480dd00861bf550a1adb59bd690a",
-      "subexposure_pooling_selected": false,
-      "direction_imputed": true,
-      "comparison_direction_imputed": true
+      "subexposure_projection_id": "ab25e68f17104e374a2c119a3eda9cf710ff480dd00861bf550a1adb59bd690a"
     },
     {
-      "Record ID": "combined:c69da0a44b9c8564058e",
-      "Effect ID": "combined:c69da0a44b9c8564058e",
+      "Record ID": "combined:e53fbe4f407d3a5eb14f",
+      "Effect ID": "combined:e53fbe4f407d3a5eb14f",
       "context_id": "16595784|Vitamin E|Liver hepatocellular carcinoma",
       "PMID": "16595784",
       "PMCID": "",
@@ -236,19 +217,19 @@
       "Direct Exposure": "Vitamin E",
       "direct_exposure": "Vitamin E",
       "Displayed Exposure": "Vitamin E",
-      "Effect Type": "OR",
+      "Effect Type": null,
       "Effect Size": null,
       "Lower CI": null,
       "Upper CI": null,
       "Original Effect Size": null,
       "Original Lower CI": null,
       "Original Upper CI": null,
-      "Original Effect Type": "OR",
+      "Original Effect Type": null,
       "effect_inverted": false,
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1300,
-      "Cases": 213,
+      "Cases": 213.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 90.0,
@@ -285,52 +266,11 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "effect_type",
-          "value": "OR"
-        },
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
-        "effect_type": "OR",
+        "effect_type": null,
         "ci_lower": null,
         "ci_upper": null,
         "p_value": null,
@@ -354,54 +294,16 @@
         "needs_inversion": false,
         "supporting_text": "No independent effect of serum levels of ... alpha-, gamma-, and delta-tocopherols ... on HCC risk were observed.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "187c0b8d5d5e2ea42f034dd0bccd30645566c95cce0d8cfcd913cf180179718b",
+        "estimate_bundle_digest": "5394e50c858f77e7dd7abd56bc6084334dd56c75e5e6d2887d620c9c6abaf65e",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "187c0b8d5d5e2ea42f034dd0bccd30645566c95cce0d8cfcd913cf180179718b",
-          "estimate_bundle_digest": "5394e50c858f77e7dd7abd56bc6084334dd56c75e5e6d2887d620c9c6abaf65e",
-          "numeric_fields": {
-            "total_n": 1300.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": "men",
-            "subgroup": null,
-            "comparison_type": "quartiles of serum concentration",
-            "adjusted_model": "adjusted for cigarette smoking, alcohol intake, history of hepatitis/cirrhosis, HBsAg seropositivity"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -412,15 +314,72 @@
       "adjusted_model": "adjusted for cigarette smoking, alcohol intake, history of hepatitis/cirrhosis, HBsAg seropositivity",
       "subgroup": null,
       "stratum": "men",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Vitamin E",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "a8c263c7833d0ff93afd707218ab1bbd31b8d013321420a1ae76b271c8a7700a",
-      "subexposure_pooling_selected": false,
-      "direction_imputed": true,
-      "comparison_direction_imputed": true
+      "subexposure_projection_id": "237f1b36b7ed1611020725e34b98476ebb3904bf71afa399045e713d07d9a793"
     },
     {
       "Record ID": "combined:9035e693264c0a159c70",
@@ -546,7 +505,25 @@
       "subexposure_inherited": false,
       "include_subexposures": "yes",
       "subexposure_projection_id": "6d1afb6c00974624479b7d09d4c4379f3a2d4e347285ef5846540d43b790fad5",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": false,
+        "manual_review_pending": null
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      },
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required."
     },
     {
       "Record ID": "combined:8f256eec784cd2547562",
@@ -751,8 +728,8 @@
       "comparison_direction_imputed": true
     },
     {
-      "Record ID": "combined:8de6a4bada294351db6e",
-      "Effect ID": "combined:8de6a4bada294351db6e",
+      "Record ID": "combined:3d3b65e7917161a4b7b8",
+      "Effect ID": "combined:3d3b65e7917161a4b7b8",
       "context_id": "8275192|Vitamin E|Liver hepatocellular carcinoma",
       "PMID": "8275192",
       "PMCID": "",
@@ -778,10 +755,10 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 160,
-      "Cases": 59,
+      "Cases": 59.0,
       "SE": null,
-      "Quality Score": "Moderate",
-      "Quality %": 60.0,
+      "Quality Score": "Fair",
+      "Quality %": 40.0,
       "JBI": {
         "q1": "Yes",
         "q2": "Unclear",
@@ -789,20 +766,20 @@
         "q4": "Unclear",
         "q5": "Yes",
         "q6": "Yes",
-        "q7": "Yes",
-        "q8": "Yes",
-        "q9": "No",
+        "q7": "Unclear",
+        "q8": "Unclear",
+        "q9": "Unclear",
         "q10": "Yes"
       },
-      "Design": "case_control",
-      "Timing": "exposure assessed at time of hospital admission/new diagnosis",
+      "Design": "case-control",
+      "Timing": "Vitamin E status assessed in newly diagnosed cases and controls; dietary reference period not reported",
       "Continent": "Asia",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
+      "comparison_type": "Vitamin E status in hepatocellular carcinoma cases versus controls; quantitative contrast unspecified",
       "exposure_measurement_type": null,
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -812,26 +789,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "continent",
-          "value": "Asia"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -840,28 +802,22 @@
         "p_value": null,
         "total_n": 160.0,
         "cases": 59.0,
-        "p_value_provenance": null,
-        "ci_provenance": null,
-        "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "Higher/greater exposure",
-        "reference_group": "Lower/smaller exposure",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup": "male hepatitis B carriers",
-        "stratum": null,
-        "design": "case_control",
-        "timing": "exposure assessed at time of hospital admission/new diagnosis",
+        "comparison_type": "Vitamin E status in hepatocellular carcinoma cases versus controls; quantitative contrast unspecified",
+        "design": "case-control",
+        "timing": "Vitamin E status assessed in newly diagnosed cases and controls; dietary reference period not reported",
         "continent": "Asia",
         "exposure_measurement_type": null,
         "needs_inversion": false,
-        "supporting_text": "Vitamin E status did not differ in case patients and control subjects.",
-        "standard_error": null,
+        "supporting_text": "A case-control study was carried out in 59 patients with newly diagnosed hepatocellular carcinoma and 101 control subjects; vitamin E status did not differ in case patients and control subjects.",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
+        "subgroup": null,
+        "stratum": null,
         "comparison_direction_imputed": true,
         "policy_derivations": [
           {
@@ -870,42 +826,18 @@
             "policy_version": "manual-poolability-2026-09-05-v1"
           }
         ],
-        "comparison_type_imputed": true,
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "Higher/greater exposure",
         "comparison_group_imputed": true,
+        "reference_group": "Lower/smaller exposure",
         "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "d7431d7890c8e1e4ec9d830a40d7853632de83ac8905a84b5b0b48f741875b79",
-          "estimate_bundle_digest": "31f64084e4608699f08e9a94d3e29299bf2131db770dd86a26d2019742094d0f",
-          "numeric_fields": {
-            "total_n": 160.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "male hepatitis B carriers",
-            "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "d92df5b19457bbaf39bbec38a347f2a5224cc34ab773fb7a271dfa40c026b670",
+        "estimate_bundle_digest": "24123825d99de15aa764ff7ca1f94ffd887e2bc7d659b1ad752a00f026c433ba"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -914,17 +846,71 @@
       "unit": null,
       "scale": null,
       "adjusted_model": null,
-      "subgroup": "male hepatitis B carriers",
+      "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "design",
+                "exposure_category",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "direction_imputed": true,
+      "comparison_direction_imputed": true,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Vitamin E",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "5be9e0c2d42759ac65c03987fb3abb20725014d23b55f3768ec6f3730e043a86",
-      "subexposure_pooling_selected": false,
-      "direction_imputed": true,
-      "comparison_direction_imputed": true
+      "subexposure_projection_id": "f239dfc34668229dba1790a7f89f0eb6faaa7827fc04ebf196c81f1c723bec8a"
     }
   ],
   "canonical_track": "combined",
@@ -938,5 +924,7 @@
     "mode": "yes",
     "table_rows": 5,
     "pooling_rows": 1
-  }
+  },
+  "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

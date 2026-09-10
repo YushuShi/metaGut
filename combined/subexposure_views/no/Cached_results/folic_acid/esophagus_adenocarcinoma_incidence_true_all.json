@@ -36,7 +36,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 969,
-      "Cases": 282,
+      "Cases": 282.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 80.0,
@@ -73,30 +73,7 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
+      "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
@@ -124,42 +101,16 @@
         "needs_inversion": false,
         "supporting_text": "The following nutrients were significantly inversely associated with risk of all four tumor types: fiber, beta-carotene, folate, and vitamins C and B6.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "7f1289f519cf8b294a4b60b03f1379691bc38fd776b2f7858331b1329a46e1c4",
+        "estimate_bundle_digest": "6ff369a9c1eecfca4a3dc2a3f24a2b5e3d800f68d7c38075a0378e4dae60fd5f",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "7f1289f519cf8b294a4b60b03f1379691bc38fd776b2f7858331b1329a46e1c4",
-          "estimate_bundle_digest": "6ff369a9c1eecfca4a3dc2a3f24a2b5e3d800f68d7c38075a0378e4dae60fd5f",
-          "numeric_fields": {
-            "total_n": 969.0,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "esophageal adenocarcinoma",
-            "comparison_type": "75th vs 25th percentile of intake",
-            "adjusted_model": "adjusted odds ratios (covariates not specified in abstract)"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -170,15 +121,72 @@
       "adjusted_model": "adjusted odds ratios (covariates not specified in abstract)",
       "subgroup": "esophageal adenocarcinoma",
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Folic acid",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "541bb12640504929048017bac91ac42bbdc538e06567c624671c1644201978b5",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "1dd2a4d890577fd918e839477c9412d97f13f5a9d4de95ba74d95d15e41bac9e"
     },
     {
       "Record ID": "combined:8d19437e72331267c164",
@@ -186,7 +194,7 @@
       "context_id": "12235648|Folic acid|Esophagus adenocarcinoma",
       "PMID": "12235648",
       "PMCID": "",
-      "Study": "Chen H et al. (2002) [PMID: 12235648] — estimate 1 · ChatGPT review candidate",
+      "Study": "Chen H et al. (2002) [PMID: 12235648] — estimate 1",
       "Reference": "Nutrient intakes and adenocarcinoma of the esophagus and distal stomach.",
       "Title": "Nutrient intakes and adenocarcinoma of the esophagus and distal stomach.",
       "Authors": "Chen H, Tucker KL, Graubard BI, Heineman EF, Markin RS, Potischman NA, Russell RM, Weisenburger DD, Ward MH",
@@ -208,7 +216,7 @@
       "combined_direction_harmonization": null,
       "P Value": 0.03,
       "Sample Size": 573,
-      "Cases": 124,
+      "Cases": 124.0,
       "SE": 0.3194093608817616,
       "Quality Score": "Fair",
       "Quality %": 50.0,
@@ -243,10 +251,8 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
-      "key_differences": [
-        "ci"
-      ],
+      "requires_key_review": false,
+      "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
@@ -312,151 +318,80 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 18,
+            "extraction_fields": [
+              [
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 17,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Folic acid",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "399cce3d640c71a1d2299d4939046eb9e74f1eb283572fe92a4d209e5b3dafc2",
-      "subexposure_pooling_selected": false
-    },
-    {
-      "Record ID": "combined:b8c0f5001e1024d77e2d",
-      "Effect ID": "combined:b8c0f5001e1024d77e2d",
-      "context_id": "12235648|Folic acid|Esophagus adenocarcinoma",
-      "PMID": "12235648",
-      "PMCID": "",
-      "Study": "Chen H et al. (2002) [PMID: 12235648] — estimate 1 · Claude+Gemini review candidate",
-      "Reference": "Nutrient intakes and adenocarcinoma of the esophagus and distal stomach.",
-      "Title": "Nutrient intakes and adenocarcinoma of the esophagus and distal stomach.",
-      "Authors": "Chen H, Tucker KL, Graubard BI, Heineman EF, Markin RS, Potischman NA, Russell RM, Weisenburger DD, Ward MH",
-      "Journal": "Nutrition and cancer",
-      "Year": "2002",
-      "Link": "https://pubmed.ncbi.nlm.nih.gov/12235648/",
-      "Direct Exposure": "Folic acid",
-      "direct_exposure": "Folic acid",
-      "Displayed Exposure": "Folic acid",
-      "Effect Type": "OR",
-      "Effect Size": 0.5,
-      "Lower CI": null,
-      "Upper CI": null,
-      "Original Effect Size": 0.5,
-      "Original Lower CI": null,
-      "Original Upper CI": null,
-      "Original Effect Type": "OR",
-      "effect_inverted": false,
-      "combined_direction_harmonization": null,
-      "P Value": 0.03,
-      "Sample Size": 573,
-      "Cases": 124,
-      "SE": null,
-      "Quality Score": "Moderate",
-      "Quality %": 80.0,
-      "JBI": {
-        "q1": "Yes",
-        "q2": "Unclear",
-        "q3": "Yes",
-        "q4": "Yes",
-        "q5": "Yes",
-        "q6": "Yes",
-        "q7": "Yes",
-        "q8": "Yes",
-        "q9": "Unclear",
-        "q10": "Yes"
-      },
-      "Design": "case_control",
-      "Timing": "prediagnostic dietary recall (case-control interview)",
-      "Continent": "North America",
-      "Population": null,
-      "Gender": null,
-      "Ethnicity": null,
-      "Smoking Status": null,
-      "Stage": null,
-      "comparison_type": "highest vs lowest energy-adjusted quartile",
-      "exposure_measurement_type": "dietary_intake",
-      "exposure_subtype": null,
-      "extraction_evidence": {},
-      "extraction_supporting_text": {},
-      "exposure_measurement_supporting_text": null,
-      "policy_poolable": false,
-      "Primary Estimate": false,
-      "combined_source_estimate_index": 0,
-      "canonical_track": "combined",
-      "combined_source": "claude_gemini",
-      "requires_key_review": true,
-      "key_differences": [
-        "ci"
-      ],
-      "combined_nonkey_fills": [],
-      "combined_p_value_resolution": null,
-      "combined_source_extraction": {
-        "effect_size": 0.5,
-        "effect_type": "OR",
-        "ci_lower": null,
-        "ci_upper": null,
-        "p_value": 0.03,
-        "total_n": 573.0,
-        "cases": 124.0,
-        "p_value_provenance": {
-          "exact": false,
-          "two_sided": null,
-          "same_estimate": false,
-          "same_model": true,
-          "same_stratum": true,
-          "kind": "trend",
-          "supporting_text": "folate (OR = 0.5, P = 0.03)",
-          "test": null
-        },
-        "ci_provenance": null,
-        "comparison_type": "highest vs lowest energy-adjusted quartile",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "highest quartile of dietary folate intake",
-        "reference_group": "lowest quartile of dietary folate intake",
-        "unit": null,
-        "scale": "ratio",
-        "adjusted_model": "multivariate odds ratio, energy-adjusted (residual method)",
-        "subgroup": null,
-        "stratum": null,
-        "design": "case_control",
-        "timing": "prediagnostic dietary recall (case-control interview)",
-        "continent": "North America",
-        "exposure_measurement_type": "dietary_intake",
-        "needs_inversion": false,
-        "supporting_text": "We observed significant inverse associations with risk of esophageal adenocarcinoma for dietary intakes of ... folate (OR = 0.5, P = 0.03)",
-        "standard_error": null,
-        "inversion_applied": false,
-        "estimate_identity_digest": "6ee0c660825321dbd01e4e8bc690876998ed60839249707b0fcf57a4157ad6a9",
-        "estimate_bundle_digest": "143a6d0dd91d32b2b505bc8f73ddf3eeb381d57dff9d6cc5eeb33c487de76cd0",
-        "poolability_policy_version": "manual-poolability-2026-09-05-v1",
-        "exposure_unit": null,
-        "exposure_scale": null,
-        "subgroup_or_stratum": null,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
-      },
-      "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "comparison_direction": "higher_vs_lower",
-      "comparison_group": "highest quartile of dietary folate intake",
-      "reference_group": "lowest quartile of dietary folate intake",
-      "unit": null,
-      "scale": "ratio",
-      "adjusted_model": "multivariate odds ratio, energy-adjusted (residual method)",
-      "subgroup": null,
-      "stratum": null,
-      "inherited_exposure_memberships": [],
-      "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
-      "Estimated Cases": null,
-      "subexposure_source": "Folic acid",
-      "subexposure_inherited": false,
-      "include_subexposures": "no",
-      "subexposure_projection_id": "38df28e651aff9bce85ff01d8d64d8e21a4fd700d32f607dea134ea809777603",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "375212efebe9b457fa0a3574fea79126300716e75cbe7dc96c03bf18af55ac23"
     },
     {
       "Record ID": "combined:212902c9b03f97519610",
@@ -1148,12 +1083,12 @@
       "subexposure_pooling_selected": false
     },
     {
-      "Record ID": "combined:691ce2bdaa19113bb6be",
-      "Effect ID": "combined:691ce2bdaa19113bb6be",
+      "Record ID": "combined:df74215c00da1de825e9",
+      "Effect ID": "combined:df74215c00da1de825e9",
       "context_id": "24481406|Folic acid|Esophagus adenocarcinoma",
       "PMID": "24481406",
       "PMCID": "PMC3950867",
-      "Study": "Xiao Q et al. (2014) [PMID: 24481406] — estimate 1 · Both",
+      "Study": "Xiao Q et al. (2014) [PMID: 24481406] — estimate 1",
       "Reference": "Intakes of folate, methionine, vitamin B6, and vitamin B12 with risk of esophageal and gastric cancer in a large cohort study.",
       "Title": "Intakes of folate, methionine, vitamin B6, and vitamin B12 with risk of esophageal and gastric cancer in a large cohort study.",
       "Authors": "Xiao Q, Freedman ND, Ren J, Hollenbeck AR, Abnet CC, Park Y",
@@ -1176,12 +1111,12 @@
         "method": "Reciprocal ratio and reversed reciprocal CI bounds, matching the saved source inversion flag.",
         "source_needs_inversion": true
       },
-      "P Value": 0.09900550042365137,
+      "P Value": 0.09,
       "Sample Size": 492292,
-      "Cases": 574,
+      "Cases": 574.0,
       "SE": 0.12548639101547213,
       "Quality Score": "Good",
-      "Quality %": 100.0,
+      "Quality %": 81.8,
       "JBI": {
         "q1": "Yes",
         "q2": "Yes",
@@ -1191,482 +1126,117 @@
         "q6": "Yes",
         "q7": "Yes",
         "q8": "Yes",
-        "q9": "Yes",
-        "q10": "Yes",
+        "q9": "Unclear",
+        "q10": "Unclear",
         "q11": "Yes"
       },
-      "Design": "Prospective cohort",
-      "Timing": null,
-      "Continent": null,
-      "Population": "NIH-AARP analytical cohort of men and women",
-      "Gender": "Both",
+      "Design": "prospective cohort",
+      "Timing": "Baseline dietary intake assessed in 1995–1996; follow-up through 31 December 2006",
+      "Continent": "North America",
+      "Population": null,
+      "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "Quintiles",
-      "exposure_measurement_type": "dietary_intake",
+      "comparison_type": "Dietary folate Q1 versus Q3",
+      "exposure_measurement_type": "self-administered food-frequency questionnaire",
       "exposure_subtype": null,
-      "extraction_evidence": {
-        "total_n": {
-          "source": "pmc_full_text",
-          "excerpt": "The analytical cohort consisted of 492 292 men and women.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Materials and methods",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        },
-        "population": {
-          "source": "pmc_full_text",
-          "excerpt": "The analytical cohort consisted of 492 292 men and women.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Materials and methods",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        },
-        "total_n_basis": {
-          "source": "pmc_full_text",
-          "excerpt": "The analytical cohort consisted of 492 292 men and women.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Materials and methods",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        },
-        "cases": {
-          "source": "pmc_full_text",
-          "excerpt": "During 4 471 303 person-years of follow-up, we identified 185 ESCC, 574 EAC, 424 GCA, and 515 NCGA cases.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Results",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        },
-        "stratum": {
-          "source": "pmc_full_text",
-          "excerpt": "During 4 471 303 person-years of follow-up, we identified 185 ESCC, 574 EAC, 424 GCA, and 515 NCGA cases.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Results",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        },
-        "effect_size": {
-          "source": "pmc_full_text",
-          "excerpt": "Multivariate RRa | 1.23 (0.96, 1.57) | 0.90 (0.70, 1.17) | Ref. | 0.81 (0.61, 1.06) | 1.00 (0.76, 1.31) | 0.09",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Table 1, esophageal adenocarcinoma, folate",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        },
-        "ci_lower": {
-          "source": "pmc_full_text",
-          "excerpt": "Multivariate RRa | 1.23 (0.96, 1.57) | 0.90 (0.70, 1.17) | Ref. | 0.81 (0.61, 1.06) | 1.00 (0.76, 1.31) | 0.09",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Table 1, esophageal adenocarcinoma, folate",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        },
-        "ci_upper": {
-          "source": "pmc_full_text",
-          "excerpt": "Multivariate RRa | 1.23 (0.96, 1.57) | 0.90 (0.70, 1.17) | Ref. | 0.81 (0.61, 1.06) | 1.00 (0.76, 1.31) | 0.09",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Table 1, esophageal adenocarcinoma, folate",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        },
-        "effect_is_adjusted": {
-          "source": "pmc_full_text",
-          "excerpt": "Multivariate RRa | 1.23 (0.96, 1.57) | 0.90 (0.70, 1.17) | Ref. | 0.81 (0.61, 1.06) | 1.00 (0.76, 1.31) | 0.09",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Table 1, esophageal adenocarcinoma, folate",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        },
-        "comparison_group": {
-          "source": "pmc_full_text",
-          "excerpt": " | Q1 | Q2 | Q3 | Q4 | Q5 | P for trend",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Table 1 header",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        },
-        "reference_group": {
-          "source": "pmc_full_text",
-          "excerpt": " | Q1 | Q2 | Q3 | Q4 | Q5 | P for trend",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Table 1 header",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        },
-        "comparison_type": {
-          "source": "pmc_full_text",
-          "excerpt": " | Q1 | Q2 | Q3 | Q4 | Q5 | P for trend",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Table 1 header",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        },
-        "p_value_targets_selected_estimate": {
-          "source": "pmc_full_text",
-          "excerpt": " | Q1 | Q2 | Q3 | Q4 | Q5 | P for trend",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Table 1 header",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        },
-        "ci_level": {
-          "source": "pmc_full_text",
-          "excerpt": "We estimated relative risks (RRs) and two-sided 95% confidence intervals (CIs) with the Cox proportional hazards model (SAS 9.3; SAS Institute, Cary, NC, USA).",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Materials and methods",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        },
-        "effect_type": {
-          "source": "pmc_full_text",
-          "excerpt": "We estimated relative risks (RRs) and two-sided 95% confidence intervals (CIs) with the Cox proportional hazards model (SAS 9.3; SAS Institute, Cary, NC, USA).",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Materials and methods",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        },
-        "reported_effect_type": {
-          "source": "pmc_full_text",
-          "excerpt": "We estimated relative risks (RRs) and two-sided 95% confidence intervals (CIs) with the Cox proportional hazards model (SAS 9.3; SAS Institute, Cary, NC, USA).",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Materials and methods",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        },
-        "design": {
-          "source": "pmc_full_text",
-          "excerpt": "We estimated relative risks (RRs) and two-sided 95% confidence intervals (CIs) with the Cox proportional hazards model (SAS 9.3; SAS Institute, Cary, NC, USA).",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Materials and methods",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        },
-        "sample_size": {
-          "source": "pmc_full_text",
-          "excerpt": "The analytical cohort consisted of 492 292 men and women.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Materials and methods",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        },
-        "confidence_interval": {
-          "source": "pmc_full_text",
-          "excerpt": "Multivariate RRa | 1.23 (0.96, 1.57) | 0.90 (0.70, 1.17) | Ref. | 0.81 (0.61, 1.06) | 1.00 (0.76, 1.31) | 0.09",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Table 1, esophageal adenocarcinoma, folate",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        }
-      },
-      "extraction_supporting_text": {
-        "total_n": "The analytical cohort consisted of 492 292 men and women.",
-        "population": "The analytical cohort consisted of 492 292 men and women.",
-        "total_n_basis": "The analytical cohort consisted of 492 292 men and women.",
-        "cases": "During 4 471 303 person-years of follow-up, we identified 185 ESCC, 574 EAC, 424 GCA, and 515 NCGA cases.",
-        "stratum": "During 4 471 303 person-years of follow-up, we identified 185 ESCC, 574 EAC, 424 GCA, and 515 NCGA cases.",
-        "effect_size": "Multivariate RRa | 1.23 (0.96, 1.57) | 0.90 (0.70, 1.17) | Ref. | 0.81 (0.61, 1.06) | 1.00 (0.76, 1.31) | 0.09",
-        "ci_lower": "Multivariate RRa | 1.23 (0.96, 1.57) | 0.90 (0.70, 1.17) | Ref. | 0.81 (0.61, 1.06) | 1.00 (0.76, 1.31) | 0.09",
-        "ci_upper": "Multivariate RRa | 1.23 (0.96, 1.57) | 0.90 (0.70, 1.17) | Ref. | 0.81 (0.61, 1.06) | 1.00 (0.76, 1.31) | 0.09",
-        "effect_is_adjusted": "Multivariate RRa | 1.23 (0.96, 1.57) | 0.90 (0.70, 1.17) | Ref. | 0.81 (0.61, 1.06) | 1.00 (0.76, 1.31) | 0.09",
-        "comparison_group": " | Q1 | Q2 | Q3 | Q4 | Q5 | P for trend",
-        "reference_group": " | Q1 | Q2 | Q3 | Q4 | Q5 | P for trend",
-        "comparison_type": " | Q1 | Q2 | Q3 | Q4 | Q5 | P for trend",
-        "p_value_targets_selected_estimate": " | Q1 | Q2 | Q3 | Q4 | Q5 | P for trend",
-        "ci_level": "We estimated relative risks (RRs) and two-sided 95% confidence intervals (CIs) with the Cox proportional hazards model (SAS 9.3; SAS Institute, Cary, NC, USA).",
-        "effect_type": "We estimated relative risks (RRs) and two-sided 95% confidence intervals (CIs) with the Cox proportional hazards model (SAS 9.3; SAS Institute, Cary, NC, USA).",
-        "reported_effect_type": "We estimated relative risks (RRs) and two-sided 95% confidence intervals (CIs) with the Cox proportional hazards model (SAS 9.3; SAS Institute, Cary, NC, USA).",
-        "design": "We estimated relative risks (RRs) and two-sided 95% confidence intervals (CIs) with the Cox proportional hazards model (SAS 9.3; SAS Institute, Cary, NC, USA).",
-        "sample_size": "The analytical cohort consisted of 492 292 men and women.",
-        "confidence_interval": "Multivariate RRa | 1.23 (0.96, 1.57) | 0.90 (0.70, 1.17) | Ref. | 0.81 (0.61, 1.06) | 1.00 (0.76, 1.31) | 0.09"
-      },
+      "extraction_evidence": {},
+      "extraction_supporting_text": {},
       "exposure_measurement_supporting_text": null,
       "policy_poolable": false,
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "astra_fulltext",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
-        "total_n": 492292.0,
-        "cases": 574.0,
         "effect_size": 1.23,
+        "effect_type": "RR",
         "ci_lower": 0.96,
         "ci_upper": 1.57,
-        "ci_level": 95.0,
-        "p_value": 0.09900550042365137,
-        "effect_type": "RR",
-        "reported_effect_type": "RR",
-        "comparison_type": "Quintiles",
-        "comparison_group": "Dietary folate Q1",
-        "reference_group": "Dietary folate Q3",
-        "population": "NIH-AARP analytical cohort of men and women",
-        "stratum": "Esophageal adenocarcinoma",
-        "subgroup": null,
-        "gender": "Both",
-        "adjusted_model": "Table 1 multivariate model, footnote a",
-        "design": "Prospective cohort",
-        "exposure_measurement_type": "dietary_intake",
-        "unit": "mcg per day",
-        "scale": "Energy-adjusted dietary intake quintiles",
-        "country": "United States",
-        "follow_up": "1995–1996 baseline through December 31, 2006",
-        "total_n_basis": "Explicit analytical cohort in Materials and methods",
-        "ci_scale": "original",
-        "p_value_relation": null,
-        "comparison_direction": "lower_vs_higher",
-        "effect_is_adjusted": true,
-        "p_value_targets_selected_estimate": false,
-        "ci_targets_selected_estimate": true,
-        "wald_inputs_same_estimate": null,
-        "direction_imputed": false,
-        "ci_level_assumed": false,
-        "derivations": [],
-        "ci_confidence_level": 95.0,
-        "poolability_policy_version": "manual-poolability-2026-09-05-v1",
-        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
-        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
-        "p_value_imputed": true,
-        "standard_error": 0.12548639101547215,
+        "p_value": 0.09,
+        "total_n": 492292,
+        "cases": 574,
+        "comparison_type": "Dietary folate Q1 versus Q3",
+        "design": "prospective cohort",
+        "timing": "Baseline dietary intake assessed in 1995–1996; follow-up through 31 December 2006",
+        "continent": "North America",
+        "exposure_measurement_type": "self-administered food-frequency questionnaire",
         "needs_inversion": true,
-        "astra_fulltext_quantitative_complete": true,
-        "evidence": {
-          "total_n": {
-            "source": "pmc_full_text",
-            "excerpt": "The analytical cohort consisted of 492 292 men and women.",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Materials and methods",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          },
-          "population": {
-            "source": "pmc_full_text",
-            "excerpt": "The analytical cohort consisted of 492 292 men and women.",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Materials and methods",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          },
-          "total_n_basis": {
-            "source": "pmc_full_text",
-            "excerpt": "The analytical cohort consisted of 492 292 men and women.",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Materials and methods",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          },
-          "cases": {
-            "source": "pmc_full_text",
-            "excerpt": "During 4 471 303 person-years of follow-up, we identified 185 ESCC, 574 EAC, 424 GCA, and 515 NCGA cases.",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Results",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          },
-          "stratum": {
-            "source": "pmc_full_text",
-            "excerpt": "During 4 471 303 person-years of follow-up, we identified 185 ESCC, 574 EAC, 424 GCA, and 515 NCGA cases.",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Results",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          },
-          "effect_size": {
-            "source": "pmc_full_text",
-            "excerpt": "Multivariate RRa | 1.23 (0.96, 1.57) | 0.90 (0.70, 1.17) | Ref. | 0.81 (0.61, 1.06) | 1.00 (0.76, 1.31) | 0.09",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Table 1, esophageal adenocarcinoma, folate",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          },
-          "ci_lower": {
-            "source": "pmc_full_text",
-            "excerpt": "Multivariate RRa | 1.23 (0.96, 1.57) | 0.90 (0.70, 1.17) | Ref. | 0.81 (0.61, 1.06) | 1.00 (0.76, 1.31) | 0.09",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Table 1, esophageal adenocarcinoma, folate",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          },
-          "ci_upper": {
-            "source": "pmc_full_text",
-            "excerpt": "Multivariate RRa | 1.23 (0.96, 1.57) | 0.90 (0.70, 1.17) | Ref. | 0.81 (0.61, 1.06) | 1.00 (0.76, 1.31) | 0.09",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Table 1, esophageal adenocarcinoma, folate",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          },
-          "effect_is_adjusted": {
-            "source": "pmc_full_text",
-            "excerpt": "Multivariate RRa | 1.23 (0.96, 1.57) | 0.90 (0.70, 1.17) | Ref. | 0.81 (0.61, 1.06) | 1.00 (0.76, 1.31) | 0.09",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Table 1, esophageal adenocarcinoma, folate",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          },
-          "comparison_group": {
-            "source": "pmc_full_text",
-            "excerpt": " | Q1 | Q2 | Q3 | Q4 | Q5 | P for trend",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Table 1 header",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          },
-          "reference_group": {
-            "source": "pmc_full_text",
-            "excerpt": " | Q1 | Q2 | Q3 | Q4 | Q5 | P for trend",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Table 1 header",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          },
-          "comparison_type": {
-            "source": "pmc_full_text",
-            "excerpt": " | Q1 | Q2 | Q3 | Q4 | Q5 | P for trend",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Table 1 header",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          },
-          "p_value_targets_selected_estimate": {
-            "source": "pmc_full_text",
-            "excerpt": " | Q1 | Q2 | Q3 | Q4 | Q5 | P for trend",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Table 1 header",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          },
-          "ci_level": {
-            "source": "pmc_full_text",
-            "excerpt": "We estimated relative risks (RRs) and two-sided 95% confidence intervals (CIs) with the Cox proportional hazards model (SAS 9.3; SAS Institute, Cary, NC, USA).",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Materials and methods",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          },
-          "effect_type": {
-            "source": "pmc_full_text",
-            "excerpt": "We estimated relative risks (RRs) and two-sided 95% confidence intervals (CIs) with the Cox proportional hazards model (SAS 9.3; SAS Institute, Cary, NC, USA).",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Materials and methods",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          },
-          "reported_effect_type": {
-            "source": "pmc_full_text",
-            "excerpt": "We estimated relative risks (RRs) and two-sided 95% confidence intervals (CIs) with the Cox proportional hazards model (SAS 9.3; SAS Institute, Cary, NC, USA).",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Materials and methods",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          },
-          "design": {
-            "source": "pmc_full_text",
-            "excerpt": "We estimated relative risks (RRs) and two-sided 95% confidence intervals (CIs) with the Cox proportional hazards model (SAS 9.3; SAS Institute, Cary, NC, USA).",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Materials and methods",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          },
-          "sample_size": {
-            "source": "pmc_full_text",
-            "excerpt": "The analytical cohort consisted of 492 292 men and women.",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Materials and methods",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          },
-          "confidence_interval": {
-            "source": "pmc_full_text",
-            "excerpt": "Multivariate RRa | 1.23 (0.96, 1.57) | 0.90 (0.70, 1.17) | Ref. | 0.81 (0.61, 1.06) | 1.00 (0.76, 1.31) | 0.09",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Table 1, esophageal adenocarcinoma, folate",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          }
-        },
-        "astra_fulltext_provenance": {
-          "id": "metaGut-0998",
-          "model": "gpt-6-astra",
-          "source_scope": "PMC_FULL_TEXT_TEXT_ONLY",
-          "source": {
-            "pmid": "24481406",
-            "pmcid": "PMC3950867",
-            "text_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde",
-            "text_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/screening_status_reports/astra_fulltext_adjudication_2026-09-07/sources/articles/PMC3950867/article.txt",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "source_format": "jats_xml",
-            "raw_sha256": "3425d25baf688665f5d5752ac6b27366f4eee8cd2ca782e6a8a4256ba927e058"
-          },
-          "source_fingerprint": "d7faf82bcf7c08520548f07c6c6009ef711efd29a33cd2be7528966358399943",
-          "reason": "Methods explicitly identifies the analytical N, resolving the abstract's one-person discrepancy. Table 1 supports A's Q1-versus-Q3 estimate. The p=.09 is for trend, not this contrast.",
-          "reported_extraction": {
-            "total_n": 492292,
-            "cases": 574,
-            "effect_size": 1.23,
-            "ci_lower": 0.96,
-            "ci_upper": 1.57,
-            "ci_level": 95,
-            "p_value": null,
-            "effect_type": "RR",
-            "reported_effect_type": "RR",
-            "comparison_type": "Quintiles",
-            "comparison_group": "Dietary folate Q1",
-            "reference_group": "Dietary folate Q3",
-            "population": "NIH-AARP analytical cohort of men and women",
-            "stratum": "Esophageal adenocarcinoma",
-            "subgroup": null,
-            "gender": "Both",
-            "adjusted_model": "Table 1 multivariate model, footnote a",
-            "design": "Prospective cohort",
-            "exposure_measurement_type": "dietary_intake",
-            "unit": "mcg per day",
-            "scale": "Energy-adjusted dietary intake quintiles",
-            "country": "United States",
-            "follow_up": "1995–1996 baseline through December 31, 2006",
-            "total_n_basis": "Explicit analytical cohort in Materials and methods",
-            "ci_scale": "original",
-            "p_value_relation": null,
-            "comparison_direction": "lower_vs_higher",
-            "effect_is_adjusted": true,
-            "p_value_targets_selected_estimate": false,
-            "ci_targets_selected_estimate": true,
-            "wald_inputs_same_estimate": null,
-            "direction_imputed": false,
-            "ci_level_assumed": false,
-            "derivations": []
-          }
-        },
-        "astra_fulltext_numeric_matches_sources": {
-          "chatgpt": true,
-          "claude_gemini": false
-        },
-        "exposure_unit": null,
-        "exposure_scale": null,
-        "subgroup_or_stratum": null
+        "supporting_text": "Multivariate RR for esophageal adenocarcinoma comparing the lowest with third quintile of dietary folate was 1.23 (95% CI 0.96–1.57), with no association reported; 574 EAC cases occurred during follow-up."
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "direction_imputed": false,
-      "ci_level_assumed": false,
-      "effect_is_adjusted": true,
-      "comparison_direction": "lower_vs_higher",
-      "comparison_group": "Dietary folate Q1",
-      "reference_group": "Dietary folate Q3",
-      "unit": "mcg per day",
-      "scale": "Energy-adjusted dietary intake quintiles",
-      "adjusted_model": "Table 1 multivariate model, footnote a",
-      "subgroup": null,
-      "stratum": "Esophageal adenocarcinoma",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_measurement_type",
+                "p_value",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Folic acid",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "f5ecd5b6ba238e54680287e2ae962d3528e0155a9730b6d353eb24f618b58892",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "918c75a15e7b25e8344b419ceba08190ac8a1704effd8f7f08e3b00a59988423"
     }
   ],
   "canonical_track": "combined",
@@ -1674,11 +1244,12 @@
   "plot_url": null,
   "funnel_plot_url": null,
   "baujat_plot_url": null,
-  "requires_key_review": true,
+  "requires_key_review": false,
   "astra_adjudication_version": "astra-pmc-fulltext-2026-09-07-v1",
   "subexposure_projection": {
     "mode": "no",
-    "table_rows": 6,
+    "table_rows": 5,
     "pooling_rows": 0
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

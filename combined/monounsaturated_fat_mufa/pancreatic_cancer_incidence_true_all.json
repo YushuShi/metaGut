@@ -1153,17 +1153,7 @@
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -1210,18 +1200,7 @@
         "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        }
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -1232,15 +1211,66 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 10,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 11,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "direction_imputed": true,
+      "comparison_direction_imputed": true,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Monounsaturated fat (MUFA)",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "43af6efcdd250d396101131969b1b506295fbe370d139bf10d0b8ac3b095ea47",
-      "subexposure_pooling_selected": false,
-      "direction_imputed": true,
-      "comparison_direction_imputed": true
+      "subexposure_projection_id": "43af6efcdd250d396101131969b1b506295fbe370d139bf10d0b8ac3b095ea47"
     },
     {
       "Record ID": "combined:0d15bd4066dc7df739f2",
@@ -1415,7 +1445,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 249165,
-      "Cases": 776,
+      "Cases": 776.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 81.8,
@@ -1453,41 +1483,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "HR",
@@ -1514,53 +1511,16 @@
         "needs_inversion": false,
         "supporting_text": "MUFAs% were not associated with PC risk. ... 249,165 cancer-free participants from the UK Biobank ... 776 PC cases occurred.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "e873392b5bd3c529a0f9c4c6020a1c71ca84448907e0e01919133f1d52a7f317",
+        "estimate_bundle_digest": "28f0c161d30b32e45d40b1202c9db11f04f1dcbf3ff7f5723559d020aa4aa15f",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "e873392b5bd3c529a0f9c4c6020a1c71ca84448907e0e01919133f1d52a7f317",
-          "estimate_bundle_digest": "28f0c161d30b32e45d40b1202c9db11f04f1dcbf3ff7f5723559d020aa4aa15f",
-          "numeric_fields": {
-            "total_n": 249165.0,
-            "effect_type": "HR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "quartiles of plasma MUFA percentage of total fatty acids",
-            "adjusted_model": "multivariable-adjusted Cox regression"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -1571,19 +1531,78 @@
       "adjusted_model": "multivariable-adjusted Cox regression",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_unit",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_unit",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Monounsaturated fat (MUFA)",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "a2bb4e4b41e94e9560b9824acde684a51336b6d2afc3cda00e8e0b9029921e13",
-      "subexposure_pooling_selected": false,
-      "direction_imputed": true,
-      "comparison_direction_imputed": true
+      "subexposure_projection_id": "7865610e575947572fa3c2286771702199ff7d7101897afdff01263cf9a6c11b"
     },
     {
-      "Record ID": "combined:50c3591cd7fe88751bef",
-      "Effect ID": "combined:50c3591cd7fe88751bef",
+      "Record ID": "combined:bc3f8878b9b811232d14",
+      "Effect ID": "combined:bc3f8878b9b811232d14",
       "context_id": "8394150|Monounsaturated fat (MUFA)|Pancreatic cancer",
       "PMID": "8394150",
       "PMCID": "",
@@ -1609,15 +1628,15 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 543,
-      "Cases": 181,
+      "Cases": 181.0,
       "SE": null,
-      "Quality Score": "Good",
-      "Quality %": 90.0,
+      "Quality Score": "Moderate",
+      "Quality %": 70.0,
       "JBI": {
         "q1": "Yes",
         "q2": "Yes",
-        "q3": "Yes",
-        "q4": "Yes",
+        "q3": "Unclear",
+        "q4": "Unclear",
         "q5": "Yes",
         "q6": "Yes",
         "q7": "Yes",
@@ -1625,15 +1644,15 @@
         "q9": "Unclear",
         "q10": "Yes"
       },
-      "Design": "case-control",
-      "Timing": "prediagnostic dietary recall (1991-92)",
+      "Design": "Hospital-based matched case-control study",
+      "Timing": "Dietary intake assessed retrospectively by in-person semiquantitative food-frequency questionnaire during hospitalization",
       "Continent": "Europe",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "per approximately 1 standard deviation increment of residual daily nutrient intake",
+      "comparison_type": "Increment approximately equal to one standard deviation of the nutrient residual",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -1643,26 +1662,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "stratum",
-          "value": "Compared separately with hospital patient controls and hospital visitor controls"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "OR",
@@ -1673,73 +1677,109 @@
         "cases": 181.0,
         "p_value_provenance": null,
         "ci_provenance": null,
-        "comparison_type": "per approximately 1 standard deviation increment of residual daily nutrient intake",
+        "comparison_type": "Increment approximately equal to one standard deviation of the nutrient residual",
         "comparison_direction": "per_unit_increase",
-        "comparison_group": "higher monounsaturated fat intake",
-        "reference_group": "lower monounsaturated fat intake",
-        "unit": "~1 SD of residual daily intake",
-        "scale": "ratio",
-        "adjusted_model": "conditional logistic regression adjusted for tobacco smoking, total energy intake, and mutual confounding among nutrients",
+        "comparison_group": "Higher dietary MUFA intake by approximately one residual standard deviation",
+        "reference_group": "Lower dietary MUFA intake",
+        "unit": "approximately one standard deviation of daily nutrient residual",
+        "scale": "daily intake adjusted for energy",
+        "adjusted_model": "Conditional logistic regression controlling for tobacco smoking, total energy intake, and mutual confounding among nutrients",
         "subgroup": null,
         "stratum": "Compared separately with hospital patient controls and hospital visitor controls",
-        "design": "case-control",
-        "timing": "prediagnostic dietary recall (1991-92)",
+        "design": "Hospital-based matched case-control study",
+        "timing": "Dietary intake assessed retrospectively by in-person semiquantitative food-frequency questionnaire during hospitalization",
         "continent": "Europe",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "No substantial, statistically significant or consistent, independent associations were noted for ... monounsaturated fat ...",
+        "supporting_text": "The study included 181 histologically confirmed exocrine pancreatic cancer cases and two individually matched control groups in a 1:1:1 ratio; no substantial, statistically significant, or consistent independent association was noted for monounsaturated fat.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "824f3bcfd414acb8ecbf4a3327e25604dc56d11fd41a2e846ea3db9018fe9607",
+        "estimate_bundle_digest": "10c4bb89e3ae25155b25fca709911c979cf4e1a062ef3a953faf2873c5402a49",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
-        "subgroup_or_stratum": null,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "35cdbf500ef2a93957472e9d6d4d36fb3b8f5fb5bf9fa8ba8ee7b553e48adb57",
-          "estimate_bundle_digest": "c06acffb99aabdd4088fd68ee4aed1a35fbd05deae0712b2b4910ccfd4ddae28",
-          "numeric_fields": {
-            "total_n": 543.0,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "per approximately 1 standard deviation increment of residual daily nutrient intake",
-            "adjusted_model": "conditional logistic regression adjusted for tobacco smoking, total energy intake, and mutual confounding among nutrients"
-          }
-        },
-        "combined_derived_estimate": true
+        "subgroup_or_stratum": null
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "per_unit_increase",
-      "comparison_group": "higher monounsaturated fat intake",
-      "reference_group": "lower monounsaturated fat intake",
-      "unit": "~1 SD of residual daily intake",
-      "scale": "ratio",
-      "adjusted_model": "conditional logistic regression adjusted for tobacco smoking, total energy intake, and mutual confounding among nutrients",
+      "comparison_group": "Higher dietary MUFA intake by approximately one residual standard deviation",
+      "reference_group": "Lower dietary MUFA intake",
+      "unit": "approximately one standard deviation of daily nutrient residual",
+      "scale": "daily intake adjusted for energy",
+      "adjusted_model": "Conditional logistic regression controlling for tobacco smoking, total energy intake, and mutual confounding among nutrients",
       "subgroup": null,
       "stratum": "Compared separately with hospital patient controls and hospital visitor controls",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 17,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_unit",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_unit",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Monounsaturated fat (MUFA)",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "1d6ace447b133e5d918d88e0dcd595dc73b0d05cbc62ef70ef7899ebef45ecdc",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "da8cf80ac8da2a1f8d8f243f994659ef8fc9944cefc2b93cbe669a764d203667"
     }
   ],
   "exposure": "Monounsaturated fat (MUFA)",
@@ -1755,5 +1795,6 @@
   "combined_reconciliation": {
     "source": "outputs/track_comparison_2026-09-07/discrepancies.json",
     "original_screening_tracks_unchanged": true
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

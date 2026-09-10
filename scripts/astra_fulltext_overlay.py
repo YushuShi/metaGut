@@ -37,6 +37,16 @@ def apply_context(prior,tracks,entries):
     items=candidates_for_record(prior,tracks)
     if any(common.is_human(row) for row in (prior,a,b)):
         return copy.deepcopy(prior),items,[{'id':entry['id'],'applied':False,'follow_up_required':False,'reason':'Existing human/manual authority preserved.'} for entry in entries]
+    if policy.nonpoolable_status_resolution(a,b):
+        resolved, candidates, _ = reconcile.reconcile_context(a,b)
+        independent_ids = reconcile.preserve_independent_review(resolved,candidates,entries)
+        existing_resolution = prior.get('nonpoolable_status_resolution') or {}
+        resolution = resolved['nonpoolable_status_resolution']
+        unchanged_retention = (resolution.get('resolution_kind') == 'both_eligible_not_poolable' and existing_resolution == resolution)
+        previous = prior.get('prior_automated_adjudication') if unchanged_retention else prior
+        if previous is not None:resolved['prior_automated_adjudication'] = copy.deepcopy(previous)
+        return resolved, candidates, [{'id': entry['id'], 'applied': False, 'follow_up_required': entry['id'] in independent_ids,
+            'reason': ('Independent scientific/manual adjudication remains pending.' if entry['id'] in independent_ids else resolved['poolability_reason'])} for entry in entries]
     accepted=[item for item in items if not item['requires_key_review']]
     pending=[item for item in items if item['requires_key_review']]
     pair_counts=Counter(common.pair_index(entry) for entry in entries)
@@ -116,6 +126,11 @@ def _checkpoint(path,mtime_ns,size):return json.loads(Path(path).read_text())
 
 def replay_record(record,a,b,combined_root):
     """Restore finalized snapshot only while both source records are unchanged."""
+    if record.get('nonpoolable_status_resolution') and not any(common.is_human(row) for row in (record,a,b)):
+        resolution=policy.nonpoolable_status_resolution(a,b)
+        if resolution and resolution.get('resolution_kind')=='both_eligible_not_poolable' and record.get('nonpoolable_status_resolution')!=resolution:
+            return reconcile.reconcile_context(a,b)[0]
+        return record
     path=Path(combined_root)/common.CHECKPOINT_NAME
     if not path.exists() or any(common.is_human(row) for row in (record,a,b)):return record
     stat=path.stat();packet=_checkpoint(str(path),stat.st_mtime_ns,stat.st_size)

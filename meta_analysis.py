@@ -943,7 +943,8 @@ def perform_meta_analysis(
     if 'ui_display_only' in df_clean.columns:
         df_clean = df_clean.loc[~df_clean['ui_display_only'].fillna(False).astype(bool)].copy()
     if 'Quality Score' in df_clean.columns:
-        df_clean = df_clean.loc[df_clean['Quality Score'].astype(str).str.lower().ne('fair')].copy()
+        df_clean = df_clean.loc[df_clean['Quality Score'].astype(str).str.lower().ne('fair')
+            | df_clean.get('fair_quality_opted_in', pd.Series(False, index=df_clean.index)).eq(True)].copy()
 
     # Defense in depth: even legacy/saved frames must not return or pool MR,
     # genetic-proxy, or genotype-interaction estimates.

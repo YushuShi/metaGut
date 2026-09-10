@@ -84,7 +84,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "claude_gemini",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [
         "total_n",
         "effect_size",
@@ -140,13 +140,30 @@
         "Polyunsaturated fat (PUFA)"
       ],
       "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "Estimated Cases": null,
       "subexposure_source": "Linoleic acid",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
       "subexposure_projection_id": "d57e74ca1fbd2240a0fafb9719cfaa0fdb82652d2f4422ac2b2c3f21b575d9cd",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": null
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
       "Record ID": "combined:fcf4578780bd449f1c43",
@@ -656,8 +673,8 @@
       "subexposure_pooling_selected": false
     },
     {
-      "Record ID": "combined:e1de9a5cb33a6cc57fde",
-      "Effect ID": "combined:e1de9a5cb33a6cc57fde",
+      "Record ID": "combined:2e86566344f4a6d86402",
+      "Effect ID": "combined:2e86566344f4a6d86402",
       "context_id": "25683336|Linoleic acid|Colorectal cancer",
       "PMID": "25683336",
       "PMCID": "",
@@ -683,25 +700,25 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 41514,
-      "Cases": 395,
+      "Cases": null,
       "SE": null,
-      "Quality Score": "Moderate",
-      "Quality %": 72.7,
+      "Quality Score": "Fair",
+      "Quality %": 45.5,
       "JBI": {
         "q1": "Yes",
         "q2": "Yes",
-        "q3": "Yes",
+        "q3": "Unclear",
         "q4": "Yes",
         "q5": "Yes",
-        "q6": "Yes",
+        "q6": "Unclear",
         "q7": "Unclear",
-        "q8": "Yes",
+        "q8": "Unclear",
         "q9": "Unclear",
         "q10": "Unclear",
         "q11": "Yes"
       },
-      "Design": "prospective cohort with case-cohort biomarker sub-study",
-      "Timing": "prediagnostic baseline 1990-94",
+      "Design": "prospective cohort",
+      "Timing": "Baseline exposure assessment in 1990-1994",
       "Continent": "Oceania",
       "Population": null,
       "Gender": null,
@@ -718,56 +735,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "exposure_measurement_type",
-          "value": "dietary_intake"
-        },
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "estimated_cases",
-          "value": 1640
-        },
-        {
-          "field": "estimated_cases_method",
-          "value": "Total N × configured disease-specific lifetime risk; display estimate, not observed study cases"
-        },
-        {
-          "field": "estimated_cases_lifetime_risk",
-          "value": 0.0395
-        },
-        {
-          "field": "estimated_cases_risk_source",
-          "value": "digestive_cancer_types.csv: 50:50 lifetime risk (%)"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "HR",
@@ -775,7 +747,7 @@
         "ci_upper": null,
         "p_value": null,
         "total_n": 41514.0,
-        "cases": 395.0,
+        "cases": null,
         "p_value_provenance": null,
         "ci_provenance": null,
         "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
@@ -784,26 +756,23 @@
         "reference_group": "Lower/smaller exposure",
         "unit": null,
         "scale": null,
-        "adjusted_model": "Cox regression adjusted for education, alcohol intake, smoking status, physical activity, total energy intake; stratified by gender, ethnicity, family history of cancer, age as time scale",
+        "adjusted_model": "Cox regression adjusted for education, alcohol intake, smoking status, physical activity, and total energy intake; stratified by gender, ethnicity, and family history of cancer, with age as the time scale",
         "subgroup": null,
         "stratum": null,
-        "design": "prospective cohort with case-cohort biomarker sub-study",
-        "timing": "prediagnostic baseline 1990-94",
+        "design": "prospective cohort",
+        "timing": "Baseline exposure assessment in 1990-1994",
         "continent": "Oceania",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "No significant associations were observed for dietary fatty acid intakes but positive associations with CRC of borderline significance were seen for both dietary and PPL linoleic acid.",
+        "supporting_text": "For 41,514 men and women, baseline dietary intakes of fatty acids were estimated using a food frequency questionnaire. Hazard ratios were computed using Cox regression. Positive associations with CRC of borderline significance were seen for both dietary and PPL linoleic acid.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "444844942b8c0661954dd329ae0dd01969359d60172cba6f0de2188d88e17aa6",
+        "estimate_bundle_digest": "4f97fe6b6cff882e5b5030902998932eaf9ece234863474168c6cc76639c1e3e",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
         "comparison_direction_imputed": true,
         "policy_derivations": [
           {
@@ -812,40 +781,16 @@
             "policy_version": "manual-poolability-2026-09-05-v1"
           }
         ],
+        "comparison_type_imputed": true,
+        "comparison_group_imputed": true,
+        "reference_group_imputed": true,
+        "reference_category": "Lower/smaller exposure",
+        "reference_category_imputed": true,
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
         "estimated_cases": 1640,
         "estimated_cases_method": "Total N × configured disease-specific lifetime risk; display estimate, not observed study cases",
         "estimated_cases_lifetime_risk": 0.0395,
-        "estimated_cases_risk_source": "digestive_cancer_types.csv: 50:50 lifetime risk (%)",
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "c481ba2f533451226f245a631db69085c4da70f5489e62781e8489533e6a3bcd",
-          "estimate_bundle_digest": "9d7ba497107543e88b7cac09c7b8c056d6429b417f33720db151379928b723e3",
-          "numeric_fields": {
-            "total_n": 41514.0,
-            "effect_type": "HR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-            "adjusted_model": "Cox regression adjusted for education, alcohol intake, smoking status, physical activity, total energy intake; stratified by gender, ethnicity, family history of cancer, age as time scale"
-          }
-        },
-        "combined_derived_estimate": true
+        "estimated_cases_risk_source": "digestive_cancer_types.csv: 50:50 lifetime risk (%)"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -853,25 +798,83 @@
       "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
-      "adjusted_model": "Cox regression adjusted for education, alcohol intake, smoking status, physical activity, total energy intake; stratified by gender, ethnicity, family history of cancer, age as time scale",
+      "adjusted_model": "Cox regression adjusted for education, alcohol intake, smoking status, physical activity, and total energy intake; stratified by gender, ethnicity, and family history of cancer, with age as the time scale",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [
         "Omega-6 fatty acids",
         "Polyunsaturated fat (PUFA)"
       ],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Linoleic acid",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "7ad3bb509408efc76b83f30d828db4882bc4abd186e8d31f877cfadf17a609b0",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "2446328061bd2236a47870d451e5abf5924d836a044820a14bd1d40eae118583"
     },
     {
-      "Record ID": "combined:16cf30b87ec3071ecf60",
-      "Effect ID": "combined:16cf30b87ec3071ecf60",
+      "Record ID": "combined:739647a8975b3b421f8f",
+      "Effect ID": "combined:739647a8975b3b421f8f",
       "context_id": "2829139|Linoleic acid|Colorectal cancer",
       "PMID": "2829139",
       "PMCID": "",
@@ -897,23 +900,23 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 3669,
-      "Cases": 818,
+      "Cases": 818.0,
       "SE": null,
-      "Quality Score": "Moderate",
-      "Quality %": 60.0,
+      "Quality Score": "Fair",
+      "Quality %": 50.0,
       "JBI": {
-        "q1": "Unclear",
+        "q1": "Yes",
         "q2": "Unclear",
-        "q3": "Yes",
+        "q3": "Unclear",
         "q4": "Unclear",
         "q5": "Yes",
         "q6": "Yes",
         "q7": "Yes",
-        "q8": "Yes",
+        "q8": "Unclear",
         "q9": "Unclear",
         "q10": "Yes"
       },
-      "Design": "case-control",
+      "Design": "case-control study",
       "Timing": "prediagnostic dietary intake assessed in a case-control study",
       "Continent": "Europe",
       "Population": null,
@@ -931,42 +934,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "effect_type",
-          "value": "RR"
-        },
-        {
-          "field": "scale",
-          "value": "daily intake levels"
-        },
-        {
-          "field": "subgroup",
-          "value": "males and females with colon or rectal cancer"
-        },
-        {
-          "field": "stratum",
-          "value": "two Belgian provinces"
-        },
-        {
-          "field": "timing",
-          "value": "prediagnostic dietary intake assessed in a case-control study"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "RR",
@@ -979,77 +951,109 @@
         "ci_provenance": null,
         "comparison_type": "four levels of daily intake",
         "comparison_direction": "higher_vs_lower",
-        "comparison_group": "highest daily intake level of linoleic acid",
-        "reference_group": "lowest daily intake level of linoleic acid",
+        "comparison_group": "higher linoleic acid intake",
+        "reference_group": "lower linoleic acid intake",
         "unit": null,
         "scale": "daily intake levels",
-        "adjusted_model": "further adjustment for total calorie intake did not affect trends",
+        "adjusted_model": "Further adjustment for total calorie intake",
         "subgroup": "males and females with colon or rectal cancer",
         "stratum": "two Belgian provinces",
-        "design": "case-control",
+        "design": "case-control study",
         "timing": "prediagnostic dietary intake assessed in a case-control study",
         "continent": "Europe",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "In both provinces, in males and females having cancer of the colon or the rectum, the intake of linoleic acid was lower than among controls... There was a constant and significant negative trend for linoleic acid.",
+        "supporting_text": "There were 453 colonic and 365 rectal cancer cases and 2,851 population controls; relative risks were computed for four levels of daily intake, and there was a constant significant negative trend for linoleic acid that was unaffected by adjustment for total calorie intake.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "08297258c7306062c03a6bf5d4711368e824383479f095a8375cb777da5091a7",
+        "estimate_bundle_digest": "280b86d287c2307e9bcb82f7a8b70e63f055af5081ae9516311146a96aef582a",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "6bdbc7d0ba608afaa3f87da216162485a48b27d5f442122b85aa9240cf549a07",
-          "estimate_bundle_digest": "b9d4f8ec7f293abfd77192b21a8c95f4ee3d8c926624f23a2ab17a061329b53a",
-          "numeric_fields": {
-            "total_n": 3669.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "four levels of daily intake",
-            "adjusted_model": "further adjustment for total calorie intake did not affect trends"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "highest daily intake level of linoleic acid",
-      "reference_group": "lowest daily intake level of linoleic acid",
+      "comparison_group": "higher linoleic acid intake",
+      "reference_group": "lower linoleic acid intake",
       "unit": null,
       "scale": "daily intake levels",
-      "adjusted_model": "further adjustment for total calorie intake did not affect trends",
+      "adjusted_model": "Further adjustment for total calorie intake",
       "subgroup": "males and females with colon or rectal cancer",
       "stratum": "two Belgian provinces",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [
         "Omega-6 fatty acids",
         "Polyunsaturated fat (PUFA)"
       ],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Linoleic acid",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "9697a6a1ad191c44036baa08e1e621c8adcc035cffcb45e4a4b305252314fe6a",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "e7a568df8636931a9ff3d6ce85f3aa118dab7b30338c0cfe809d4f128b41cbcb"
     },
     {
       "Record ID": "combined:9f3e766019dff270a656",
@@ -2028,7 +2032,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 261395,
-      "Cases": 3217,
+      "Cases": 3217.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 81.8,
@@ -2067,17 +2071,7 @@
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "HR",
@@ -2110,18 +2104,7 @@
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
-        "subgroup_or_stratum": null,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        }
+        "subgroup_or_stratum": null
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "per_unit_increase",
@@ -2132,20 +2115,81 @@
       "adjusted_model": "multivariable-adjusted Cox regression",
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_unit",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_unit",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [
         "Omega-6 fatty acids",
         "Polyunsaturated fat (PUFA)"
       ],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Linoleic acid",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "56ac7537750a0afa3a9629fa205affb9af6fa8e7e30e35b9a4b27456be941c85",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "535dee637d192628819ea97779d0525a0f2f84a365645cb41c1fdb77ad86e6dc"
     },
     {
-      "Record ID": "combined:f3b038c68a93f19e0d09",
-      "Effect ID": "combined:f3b038c68a93f19e0d09",
+      "Record ID": "combined:596c8927d51cad6c1801",
+      "Effect ID": "combined:596c8927d51cad6c1801",
       "context_id": "7216545|Linoleic acid|Colorectal cancer",
       "PMID": "7216545",
       "PMCID": "",
@@ -2171,31 +2215,31 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1619,
-      "Cases": 542,
+      "Cases": 542.0,
       "SE": null,
       "Quality Score": "Moderate",
-      "Quality %": 80.0,
+      "Quality %": 60.0,
       "JBI": {
         "q1": "Yes",
         "q2": "Yes",
         "q3": "Unclear",
-        "q4": "Yes",
+        "q4": "Unclear",
         "q5": "Yes",
         "q6": "Yes",
         "q7": "Yes",
-        "q8": "Yes",
-        "q9": "Unclear",
+        "q8": "Unclear",
+        "q9": "No",
         "q10": "Yes"
       },
       "Design": "case-control",
-      "Timing": "diet in 2-month period up to 6 months before interview (prediagnostic)",
+      "Timing": "Diet during the 2-month period ending 6 months before interview, antedating diagnosis and usually symptoms",
       "Continent": "North America",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "higher versus lower dietary intake category",
+      "comparison_type": "intake category",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -2205,26 +2249,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "stratum",
-          "value": "colon and rectal cancer combined"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -2235,79 +2264,110 @@
         "cases": 542.0,
         "p_value_provenance": null,
         "ci_provenance": null,
-        "comparison_type": "higher versus lower dietary intake category",
+        "comparison_type": "intake category",
         "comparison_direction": "higher_vs_lower",
         "comparison_group": "elevated linoleic acid intake",
-        "reference_group": "lower linoleic acid intake",
+        "reference_group": "non-elevated linoleic acid intake",
         "unit": null,
         "scale": null,
-        "adjusted_model": "logistic regression multivariate analysis of correlated nutrients",
+        "adjusted_model": null,
         "subgroup": null,
         "stratum": "colon and rectal cancer combined",
         "design": "case-control",
-        "timing": "diet in 2-month period up to 6 months before interview (prediagnostic)",
+        "timing": "Diet during the 2-month period ending 6 months before interview, antedating diagnosis and usually symptoms",
         "continent": "North America",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "No association was seen with an elevated intake of crude fibre, Vitamin C and linoleic acid.",
+        "supporting_text": "The study included 348 colon and 194 rectal cancer cases, 542 population controls, and 535 hospital controls; a quantitative diet history assessed prediagnostic intake, and no association was seen with elevated linoleic acid intake.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "784a4e465840012f9f2f2c49faf9b51b262d48aed23203d5e4c809efcc8c97a1",
+        "estimate_bundle_digest": "793e4a3011a2da15a740fe2c8e86f492318865bd2591b49c9687cd8a68e25a05",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "ebe02d134a1c7ee3e6557a2d403cdf463cd188271f521655db0cca2a01adcc3a",
-          "estimate_bundle_digest": "d40470cdbcd1f4b329ac82a9add173f9818df63f3a28df7535f4effa4da3510f",
-          "numeric_fields": {
-            "total_n": 1619.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "higher versus lower dietary intake category",
-            "adjusted_model": "logistic regression multivariate analysis of correlated nutrients"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
       "comparison_group": "elevated linoleic acid intake",
-      "reference_group": "lower linoleic acid intake",
+      "reference_group": "non-elevated linoleic acid intake",
       "unit": null,
       "scale": null,
-      "adjusted_model": "logistic regression multivariate analysis of correlated nutrients",
+      "adjusted_model": null,
       "subgroup": null,
       "stratum": "colon and rectal cancer combined",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [
         "Omega-6 fatty acids",
         "Polyunsaturated fat (PUFA)"
       ],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Linoleic acid",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "ad98fa3cd9a53579352851b4a3565ecf8c8067f095fff4b05b3021a1107461a8",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "442662f942727920b404091b53d0ca328b759b7b06367331d23658054e3ad598"
     },
     {
       "Record ID": "combined:098199b28063fabc0a76",
@@ -2442,7 +2502,25 @@
       "subexposure_inherited": false,
       "include_subexposures": "yes",
       "subexposure_projection_id": "8329fec0aa10c603ed5b4b58725af8a9b7016c2a3e9abf92083dcf2c60c94e68",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": false,
+        "manual_review_pending": null
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      },
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required."
     }
   ],
   "canonical_track": "combined",
@@ -2456,5 +2534,7 @@
     "mode": "yes",
     "table_rows": 11,
     "pooling_rows": 1
-  }
+  },
+  "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

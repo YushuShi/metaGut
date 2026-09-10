@@ -16,8 +16,8 @@
   "screening_stats": null,
   "studies": [
     {
-      "Record ID": "combined:f01e33d181a5e166449d",
-      "Effect ID": "combined:f01e33d181a5e166449d",
+      "Record ID": "combined:d19511deeb65ad32cc68",
+      "Effect ID": "combined:d19511deeb65ad32cc68",
       "context_id": "22342990|Omega-3 fatty acids|Liver and intrahepatic bile duct cancer",
       "PMID": "22342990",
       "PMCID": "",
@@ -43,7 +43,7 @@
       "combined_direction_harmonization": null,
       "P Value": 0.008156686640791087,
       "Sample Size": 90296,
-      "Cases": 398,
+      "Cases": 398.0,
       "SE": 0.21917043496996186,
       "Quality Score": "Fair",
       "Quality %": 36.4,
@@ -81,16 +81,7 @@
       "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "scale",
-          "value": "ratio"
-        },
-        {
-          "field": "adjusted_model",
-          "value": "multivariable-adjusted Cox proportional hazards model"
-        }
-      ],
+      "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 0.56,
@@ -112,8 +103,8 @@
         "exposure_unit": null,
         "exposure_scale": null,
         "unit": null,
-        "scale": "ratio",
-        "adjusted_model": "multivariable-adjusted Cox proportional hazards model",
+        "scale": null,
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
         "subgroup": null,
         "stratum": null,
@@ -139,48 +130,95 @@
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
         "ci_level_imputed": true,
-        "ci_level": 95.0,
+        "ci_level": 95,
         "standard_error": null,
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "2235063961e9bab5fe5d5cdd8253c453868e0b0ae73bf2948777a2d715c4e74c",
-          "estimate_bundle_digest": "3954747cb2ab1c17d310c62785ca77f032d44e7514b0d4b86aedd85b4ab474ab",
-          "numeric_fields": {
-            "total_n": 90296.0,
-            "effect_type": "HR",
-            "effect_size": 0.56,
-            "ci_lower": 0.36,
-            "ci_upper": 0.85,
-            "p_value": 0.008156686640791087,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "Highest versus lowest quintile of EPA consumption",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        "inversion_applied": false,
+        "estimate_identity_digest": "2235063961e9bab5fe5d5cdd8253c453868e0b0ae73bf2948777a2d715c4e74c",
+        "estimate_bundle_digest": "3954747cb2ab1c17d310c62785ca77f032d44e7514b0d4b86aedd85b4ab474ab"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
       "comparison_group": "Higher/greater exposure",
       "reference_group": "Lower/smaller exposure",
       "unit": null,
-      "scale": "ratio",
-      "adjusted_model": "multivariable-adjusted Cox proportional hazards model",
+      "scale": null,
+      "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 18,
+            "extraction_fields": [
+              [
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [
         "Polyunsaturated fat (PUFA)"
       ],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Omega-3 fatty acids",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "5dc07669f7611ac0edac9f27086c4c27d0c3bc032a5ca619f939fca21be308eb",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "6c77bf8048b5eeead9d73240108e921db38904dd8f46070676105c568516aad4"
     },
     {
       "Record ID": "combined:51d99153ee6c7d757264",
@@ -870,7 +908,25 @@
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "faf9b56ffe173033a7cba6db056066c017662d556a5d40f6582f6c68cab5829b",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": false,
+        "manual_review_pending": null
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      },
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required."
     },
     {
       "Record ID": "combined:fcaea46e42b03b1eb683",
@@ -1289,7 +1345,25 @@
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "3d7caf18c5813cc4cf83014a986d831b9b47bad7aecd211da45b5b7e58993e5b",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": false,
+        "manual_review_pending": null
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      },
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required."
     }
   ],
   "exposure": "Omega-3 fatty acids",
@@ -1305,5 +1379,7 @@
   "combined_reconciliation": {
     "source": "outputs/track_comparison_2026-09-07/discrepancies.json",
     "original_screening_tracks_unchanged": true
-  }
+  },
+  "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

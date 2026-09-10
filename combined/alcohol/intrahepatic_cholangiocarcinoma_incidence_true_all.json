@@ -73,7 +73,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 850,
-      "Cases": 26,
+      "Cases": 26.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 70.0,
@@ -110,45 +110,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "OR",
@@ -175,54 +138,16 @@
         "needs_inversion": false,
         "supporting_text": "Seropositivity for anti-HCV, HBsAg, alcohol intake >80 g/day and history of hepatolithiasis were found in 25%, 13%, 23.1%, and 26.9% of ICC cases and in 5.8%, 6.7%, 32.9%, and 10.6% of controls... whereas no association was found with alcohol drinking.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "afc5b0dfd1b21f0cc576198f9655323872b7e5047b2d042f8b34a67dbc936425",
+        "estimate_bundle_digest": "e548bb5a3fc02ebda42c709c66f8aa366d338442d7e5f99736ed234153e1823a",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "afc5b0dfd1b21f0cc576198f9655323872b7e5047b2d042f8b34a67dbc936425",
-          "estimate_bundle_digest": "e548bb5a3fc02ebda42c709c66f8aa366d338442d7e5f99736ed234153e1823a",
-          "numeric_fields": {
-            "total_n": 850.0,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "intrahepatic cholangiocarcinoma cases",
-            "comparison_type": "alcohol intake >80 g/day vs lower",
-            "adjusted_model": "logistic regression adjusted for demographic factors"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -233,15 +158,73 @@
       "adjusted_model": "logistic regression adjusted for demographic factors",
       "subgroup": "intrahepatic cholangiocarcinoma cases",
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 17,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_unit",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Alcohol",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "1a9659fb034beab7e5e2e02242155ef78d4f4550601d9a949b5757450605a928",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "53cf72f0d1309744c8178c5fe0bfa667cfb7bfb8b3be739e135f0a4739b8d941"
     },
     {
       "Record ID": "combined:3c602eb6b70062e613d0",
@@ -917,8 +900,8 @@
       "subexposure_pooling_selected": false
     },
     {
-      "Record ID": "combined:11afe073eb246c50b2e3",
-      "Effect ID": "combined:11afe073eb246c50b2e3",
+      "Record ID": "combined:b9e072e16521033e7e1b",
+      "Effect ID": "combined:b9e072e16521033e7e1b",
       "context_id": "18557716|Alcohol|Intrahepatic cholangiocarcinoma",
       "PMID": "18557716",
       "PMCID": "",
@@ -944,23 +927,23 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 3110,
-      "Cases": 622,
+      "Cases": 622.0,
       "SE": null,
-      "Quality Score": "Fair",
-      "Quality %": 40.0,
+      "Quality Score": "Moderate",
+      "Quality %": 60.0,
       "JBI": {
-        "q1": "Unclear",
+        "q1": "Yes",
         "q2": "Yes",
         "q3": "Unclear",
         "q4": "Unclear",
         "q5": "Unclear",
         "q6": "Yes",
-        "q7": "Unclear",
+        "q7": "Yes",
         "q8": "Yes",
         "q9": "Unclear",
         "q10": "Yes"
       },
-      "Design": "case-control (matched 4:1 by sex and year of birth)",
+      "Design": "matched case-control study",
       "Timing": "Prediagnostic exposure assessment in a case-control study; exact exposure period not reported",
       "Continent": "Asia",
       "Population": null,
@@ -968,7 +951,7 @@
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "heavy alcohol consumption vs not heavy",
+      "comparison_type": "Heavy alcohol consumption versus an unspecified reference group",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -978,48 +961,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "timing",
-          "value": "Prediagnostic exposure assessment in a case-control study; exact exposure period not reported"
-        },
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 6.6,
         "effect_type": "OR",
@@ -1028,31 +974,22 @@
         "p_value": null,
         "total_n": 3110.0,
         "cases": 622.0,
-        "p_value_provenance": null,
-        "ci_provenance": null,
-        "comparison_type": "heavy alcohol consumption vs not heavy",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "heavy alcohol consumption",
-        "reference_group": "non-heavy/no alcohol consumption (implied)",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup": null,
-        "stratum": null,
-        "design": "case-control (matched 4:1 by sex and year of birth)",
+        "comparison_type": "Heavy alcohol consumption versus an unspecified reference group",
+        "design": "matched case-control study",
         "timing": "Prediagnostic exposure assessment in a case-control study; exact exposure period not reported",
         "continent": "Asia",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "Other significant risk factors for ICC included liver cirrhosis (OR 13.6), heavy alcohol consumption (OR 6.6)... 622 patients diagnosed between 2000 and 2004 with histologically confirmed ICC and 2,488 healthy controls.",
-        "standard_error": null,
+        "supporting_text": "The study included 622 histologically confirmed ICC cases and 2,488 healthy controls matched 4:1; heavy alcohol consumption was a significant risk factor for ICC (OR 6.6).",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
+        "subgroup": null,
+        "stratum": null,
         "comparison_direction_imputed": true,
         "policy_derivations": [
           {
@@ -1061,57 +998,96 @@
             "policy_version": "manual-poolability-2026-09-05-v1"
           }
         ],
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "Higher/greater exposure",
         "comparison_group_imputed": true,
+        "reference_group": "Lower/smaller exposure",
         "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "4ad3b6283ce784717656fdf194ca688fd1d1d8f631d122d67a209a8a7155bf98",
-          "estimate_bundle_digest": "2f3b1c86f71e5bd974badaf274a7b70ffb81fdd232a88e4cdd2f274dd41081c6",
-          "numeric_fields": {
-            "total_n": 3110.0,
-            "effect_type": "OR",
-            "effect_size": 6.6,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "heavy alcohol consumption vs not heavy",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        "reference_category": "Lower/smaller exposure",
+        "reference_category_imputed": true,
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "3d0c4ae9b58930bfc2ca1020b8cd021b69c3d8a22f4777d388e4777dab8cc7a7",
+        "estimate_bundle_digest": "1943c7682e69ed43e654f0d00f9d89b8014942ebcb0d9c278d3b9ae6e486c553"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "heavy alcohol consumption",
-      "reference_group": "non-heavy/no alcohol consumption (implied)",
+      "comparison_group": "Higher/greater exposure",
+      "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Alcohol",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "6d9f9e7b5e07334502421f1c947f5bfad9c0baa47d33a8a138e9ea827cbe25f8",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "5903f4fe4b8dd5d141e88339d17d08d1e27c8ee6b01fc0cf8d26e89e856b9d1b"
     },
     {
       "Record ID": "combined:decb9da85460dc9f09e2",
@@ -1795,5 +1771,6 @@
   "combined_reconciliation": {
     "source": "outputs/track_comparison_2026-09-07/discrepancies.json",
     "original_screening_tracks_unchanged": true
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

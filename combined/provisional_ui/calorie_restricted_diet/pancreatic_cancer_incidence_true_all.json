@@ -4,8 +4,8 @@
   "screening_stats": null,
   "studies": [
     {
-      "Record ID": "combined:27b7f6f4be571ab27a17",
-      "Effect ID": "combined:27b7f6f4be571ab27a17",
+      "Record ID": "combined:d8a284ad789ec99ce098",
+      "Effect ID": "combined:d8a284ad789ec99ce098",
       "context_id": "21955648|Calorie-restricted diet|Pancreatic cancer",
       "PMID": "21955648",
       "PMCID": "",
@@ -29,34 +29,34 @@
       "Original Effect Type": "HR",
       "effect_inverted": false,
       "combined_direction_harmonization": null,
-      "P Value": 0.0030687703507174435,
+      "P Value": 0.002,
       "Sample Size": 120852,
-      "Cases": 408,
+      "Cases": 408.0,
       "SE": 0.3955678330423624,
       "Quality Score": "Fair",
-      "Quality %": 45.5,
+      "Quality %": 36.4,
       "JBI": {
         "q1": "Yes",
         "q2": "Yes",
-        "q3": "No",
+        "q3": "Unclear",
         "q4": "Unclear",
         "q5": "Unclear",
-        "q6": "Yes",
+        "q6": "Unclear",
         "q7": "Unclear",
         "q8": "Yes",
         "q9": "Unclear",
         "q10": "Unclear",
         "q11": "Yes"
       },
-      "Design": "prospective cohort",
-      "Timing": "baseline questionnaire 1986, 13.3 y follow-up",
+      "Design": "prospective cohort study",
+      "Timing": "Historical adolescent exposure assessed at baseline in 1986 with 13.3 years of follow-up",
       "Continent": "Europe",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "proxy for energy restriction (father unemployed during Economic Depression)",
+      "comparison_type": "categorical joint exposure-height comparison",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -66,70 +66,58 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "p_value_provenance",
-          "value": {
-            "exact": false,
-            "two_sided": null,
-            "same_estimate": false,
-            "same_model": null,
-            "same_stratum": false,
-            "kind": "interaction",
-            "supporting_text": "When the results for energy restriction were stratified by height, a significant multiplicative interaction was observed for the Economic Depression period (P = 0.002).",
-            "test": "multiplicative interaction"
-          }
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": true,
-        "wald_p_value": 0.0030687703507174435,
-        "chatgpt_matches": false,
-        "claude_gemini_matches": true,
-        "matching_source": "claude_gemini",
-        "combined_p_value": 0.0030687703507174435,
-        "combined_p_value_relation": "=",
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "computed_two_sided_wald"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 0.31,
         "effect_type": "HR",
         "ci_lower": 0.14,
         "ci_upper": 0.66,
-        "p_value": 0.0030687703507174435,
+        "p_value": 0.002,
         "total_n": 120852.0,
         "cases": 408.0,
-        "p_value_provenance": "combined_two_sided_wald",
+        "p_value_provenance": {
+          "exact": false,
+          "two_sided": null,
+          "same_estimate": false,
+          "same_model": null,
+          "same_stratum": false,
+          "kind": "interaction",
+          "supporting_text": "When the results for energy restriction were stratified by height, a significant multiplicative interaction was observed for the Economic Depression period (P = 0.002).",
+          "test": "multiplicative interaction"
+        },
         "ci_provenance": {
           "level": 95,
           "two_sided": null,
           "same_estimate": true,
           "same_model": true,
           "same_stratum": true,
-          "kind": "reported",
-          "supporting_text": "Shorter individuals ... with an unemployed father during the Economic Depression period had a significantly lower cancer risk (HR: 0.31; 95% CI: 0.14, 0.66)",
+          "kind": "confidence interval",
+          "supporting_text": "HR: 0.31; 95% CI: 0.14, 0.66",
           "method": null
         },
-        "comparison_type": "proxy for energy restriction (father unemployed during Economic Depression)",
+        "comparison_type": "categorical joint exposure-height comparison",
         "comparison_direction": "higher_vs_lower",
-        "comparison_group": "shorter individuals with unemployed father during Economic Depression (energy restricted)",
-        "reference_group": "taller individuals with employed father",
+        "comparison_group": "Shorter individuals with an unemployed father during the Economic Depression",
+        "reference_group": "Taller individuals with an employed father during the Economic Depression",
         "unit": null,
-        "scale": "ratio",
+        "scale": "historical proxy for energy restriction",
         "adjusted_model": null,
-        "subgroup": "height-stratified interaction analysis",
-        "stratum": "height below sex-specific median",
-        "design": "prospective cohort",
-        "timing": "baseline questionnaire 1986, 13.3 y follow-up",
+        "subgroup": "Individuals shorter than the sex-specific median adult height",
+        "stratum": "Economic Depression period, 1932-1940",
+        "design": "prospective cohort study",
+        "timing": "Historical adolescent exposure assessed at baseline in 1986 with 13.3 years of follow-up",
         "continent": "Europe",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "Proxies for energy restriction were not related to pancreatic cancer risk. ... Shorter individuals ... with an unemployed father during the Economic Depression period had a significantly lower cancer risk (HR: 0.31; 95% CI: 0.14, 0.66).",
+        "supporting_text": "The Netherlands Cohort Study consisted of 120,852 individuals who completed a baseline questionnaire in 1986. After 13.3 y of follow-up, 408 cases were available for analysis. Shorter individuals with an unemployed father during the Economic Depression period had a significantly lower pancreatic cancer risk (HR: 0.31; 95% CI: 0.14, 0.66) than did taller individuals with an employed father.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "e111c96761f3bfb141dd5949906dc75bcae1235c5e05caaf6d1a602b15358144",
+        "estimate_bundle_digest": "ebe59b08d9022dacaa51d663e0f7dd0578c57717d2a1fdeb83135af5c52e5bf3",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -138,20 +126,6 @@
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
         "ci_level": 95.0,
-        "p_value_relation": "=",
-        "p_value_method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "policy_derivations": [
-          {
-            "field": "p_value",
-            "method": "two_sided_log_wald_from_ci",
-            "policy_version": "manual-poolability-2026-09-05-v1",
-            "source": {
-              "effect_size": 0.31,
-              "lower": 0.14,
-              "upper": 0.66
-            }
-          }
-        ],
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": null
         },
@@ -164,39 +138,7 @@
           "exposure": "Calorie-restricted diet",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_original_p_value": 0.0030687703507174435,
-        "p_value_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": true,
-          "wald_p_value": 0.0030687703507174435,
-          "chatgpt_matches": false,
-          "claude_gemini_matches": true,
-          "matching_source": "claude_gemini",
-          "combined_p_value": 0.0030687703507174435,
-          "combined_p_value_relation": "=",
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "computed_two_sided_wald"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "ceca9789978ee4b8c5be8b94d9bb36e24318a5c6267abd5e6dd9927298d7dd09",
-          "estimate_bundle_digest": "bb1f4f406fe8024822794e5d77a97c8a48fb449708fb1c6e69fa995a3aa5ecd9",
-          "numeric_fields": {
-            "total_n": 120852.0,
-            "effect_type": "HR",
-            "effect_size": 0.31,
-            "ci_lower": 0.14,
-            "ci_upper": 0.66,
-            "p_value": 0.0030687703507174435,
-            "gender": null,
-            "stratum": "height below sex-specific median",
-            "subgroup": "height-stratified interaction analysis",
-            "comparison_type": "proxy for energy restriction (father unemployed during Economic Depression)",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": null,
@@ -213,20 +155,88 @@
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "shorter individuals with unemployed father during Economic Depression (energy restricted)",
-      "reference_group": "taller individuals with employed father",
+      "comparison_group": "Shorter individuals with an unemployed father during the Economic Depression",
+      "reference_group": "Taller individuals with an employed father during the Economic Depression",
       "unit": null,
-      "scale": "ratio",
+      "scale": "historical proxy for energy restriction",
       "adjusted_model": null,
-      "subgroup": "height-stratified interaction analysis",
-      "stratum": "height below sex-specific median",
+      "subgroup": "Individuals shorter than the sex-specific median adult height",
+      "stratum": "Economic Depression period, 1932-1940",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 19,
+            "extraction_fields": [
+              [
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 19,
+            "extraction_fields": [
+              [
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Calorie-restricted diet",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "63041e1baccc4fa25dff186686bc9d70ae99c67d87284148b52aa9480b1ea0da",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "272e65d06be78ce4b17e4dc52f6be5602c8dc1e8d499ae84dbe44bf03625ea54"
     }
   ],
   "exposure": "Calorie-restricted diet",
@@ -242,5 +252,6 @@
   "combined_reconciliation": {
     "source": "outputs/track_comparison_2026-09-07/discrepancies.json",
     "original_screening_tracks_unchanged": true
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

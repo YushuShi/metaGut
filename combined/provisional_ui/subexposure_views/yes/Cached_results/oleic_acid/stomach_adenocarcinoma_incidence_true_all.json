@@ -190,8 +190,8 @@
       "subexposure_pooling_selected": true
     },
     {
-      "Record ID": "combined:484d3e15637939df493f",
-      "Effect ID": "combined:484d3e15637939df493f",
+      "Record ID": "combined:639dffc7201d42f86ff3",
+      "Effect ID": "combined:639dffc7201d42f86ff3",
       "context_id": "9305701|Oleic acid|Stomach adenocarcinoma",
       "PMID": "9305701",
       "PMCID": "",
@@ -217,7 +217,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 223,
-      "Cases": 91,
+      "Cases": 91.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 50.0,
@@ -254,23 +254,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "stratum",
-          "value": "Intestinal and diffuse histologic subtypes"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -289,7 +274,7 @@
         "scale": null,
         "adjusted_model": "logistic regression including dietary factors",
         "subgroup": "intestinal and diffuse subtypes",
-        "stratum": "Intestinal and diffuse histologic subtypes",
+        "stratum": null,
         "design": "case_control",
         "timing": "prediagnostic dietary recall via questionnaire",
         "continent": "North America",
@@ -297,6 +282,9 @@
         "needs_inversion": false,
         "supporting_text": "Several dietary factors were significantly associated with both subtypes of gastric adenocarcinoma, including dietary intakes of fiber, oleic acid, potassium, and fruits.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "c9bfc6d63d026a9267f44f84b14626949318ea41335af87a1da492fb2e58b1a8",
+        "estimate_bundle_digest": "5e048b200a8f10830bca3014930389a49780d7cad7246b0ea8dbb686ac548bba",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -314,37 +302,7 @@
         "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "c9bfc6d63d026a9267f44f84b14626949318ea41335af87a1da492fb2e58b1a8",
-          "estimate_bundle_digest": "5e048b200a8f10830bca3014930389a49780d7cad7246b0ea8dbb686ac548bba",
-          "numeric_fields": {
-            "total_n": 223.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "intestinal and diffuse subtypes",
-            "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-            "adjusted_model": "logistic regression including dietary factors"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -354,19 +312,78 @@
       "scale": null,
       "adjusted_model": "logistic regression including dietary factors",
       "subgroup": "intestinal and diffuse subtypes",
-      "stratum": "Intestinal and diffuse histologic subtypes",
+      "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [
         "Monounsaturated fat (MUFA)",
         "Omega-9 fatty acids"
       ],
-      "Estimated Cases": null,
+      "direction_imputed": true,
+      "comparison_direction_imputed": true,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Oleic acid",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "a9a090e4edd3fbd2434858ee2a5fb508e70f16fc839e4e15d8658fad8690c05d",
-      "subexposure_pooling_selected": false,
-      "direction_imputed": true,
-      "comparison_direction_imputed": true
+      "subexposure_projection_id": "b84891be67d0c40b78a7864dc4ec2579e968ebc006392f0e58239c53a9f9f376"
     }
   ],
   "canonical_track": "combined",
@@ -380,5 +397,6 @@
     "mode": "yes",
     "table_rows": 2,
     "pooling_rows": 1
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

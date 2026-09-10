@@ -36,15 +36,15 @@
       "combined_direction_harmonization": null,
       "P Value": 0.06835449160268764,
       "Sample Size": null,
-      "Cases": 230,
+      "Cases": 230.0,
       "SE": 0.28026338681063107,
       "Quality Score": "Moderate",
-      "Quality %": 80.0,
+      "Quality %": 60.0,
       "JBI": {
-        "q1": "Yes",
+        "q1": "Unclear",
         "q2": "Unclear",
         "q3": "Yes",
-        "q4": "Yes",
+        "q4": "Unclear",
         "q5": "Yes",
         "q6": "Yes",
         "q7": "Yes",
@@ -71,18 +71,9 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
+      "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 0.6,
@@ -119,6 +110,9 @@
         "needs_inversion": false,
         "supporting_text": "There were 230 incident histologically confirmed stomach cancer cases; usual intake was assessed by food frequency questionnaire, and the adjusted OR for the third versus first tertile of raffinose intake was 0.6 (95% CI 0.3 to 0.9).",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "8b764ca4a2a70b2819d229415af52972e7e7d26348d981464e3ff74c385052b3",
+        "estimate_bundle_digest": "02586ed3f26b25423158e552666890dc1160b915c3bc211edf4faca0aad68c86",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -140,28 +134,7 @@
               "upper": 0.9
             }
           }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "8b764ca4a2a70b2819d229415af52972e7e7d26348d981464e3ff74c385052b3",
-          "estimate_bundle_digest": "02586ed3f26b25423158e552666890dc1160b915c3bc211edf4faca0aad68c86",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": "OR",
-            "effect_size": 0.6,
-            "ci_lower": 0.3,
-            "ci_upper": 0.9,
-            "p_value": 0.06835449160268764,
-            "gender": null,
-            "stratum": "stomach cancer",
-            "subgroup": null,
-            "comparison_type": "third versus first tertile",
-            "adjusted_model": "Logistic regression adjusted for major confounders and energy intake"
-          }
-        },
-        "combined_derived_estimate": true
+        ]
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -172,47 +145,76 @@
       "adjusted_model": "Logistic regression adjusted for major confounders and energy intake",
       "subgroup": null,
       "stratum": "stomach cancer",
-      "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
-      "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": null,
-        "extraction": null,
-        "higher_jbi": {
-          "checklist_type": "case_control",
-          "answers": {
-            "q1": "Yes",
-            "q2": "Unclear",
-            "q3": "Yes",
-            "q4": "Yes",
-            "q5": "Yes",
-            "q6": "Yes",
-            "q7": "Yes",
-            "q8": "Yes",
-            "q9": "Unclear",
-            "q10": "Yes"
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 19,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "stratum",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
           },
-          "score_percent": 80.0,
-          "grade": "Moderate"
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
         },
-        "higher_jbi_grade": "Moderate",
-        "review_ids": [
-          "metaGut-1833"
-        ],
-        "source_fingerprint": "3595ff9cc008e407988e0af1fdde62de6779eb073b75fcf6418a8de064f83d31",
-        "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": false,
-        "reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates."
+        "equal_information": false
       },
-      "manual_poolable": false,
-      "display_only_reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates.",
-      "Estimated Cases": null,
+      "inherited_exposure_memberships": [],
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Prebiotics",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "682cdac3b615c8b655dbcb22dc9f988ac8f86dd01435871c12464b3304261903",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "c6a760e37b95f9f0b32560d47858b3f763410fbb5c08833e5d0db4cc07e5d8bf"
     }
   ],
   "canonical_track": "combined",
@@ -220,11 +222,12 @@
   "plot_url": null,
   "funnel_plot_url": null,
   "baujat_plot_url": null,
-  "requires_key_review": true,
+  "requires_key_review": false,
   "astra_adjudication_version": "provisional-human-review-2026-09-07-v2",
   "subexposure_projection": {
     "mode": "no",
     "table_rows": 1,
     "pooling_rows": 0
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

@@ -31,7 +31,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 893,
-      "Cases": 206,
+      "Cases": 206.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 80.0,
@@ -68,30 +68,7 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
+      "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
@@ -119,42 +96,16 @@
         "needs_inversion": false,
         "supporting_text": "esophageal squamous cell carcinoma (n = 206) ... folate ... significantly inversely associated with risk of all four tumor types",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "fc58ecf19ccfdccd05a8b758541fe15e8fd3be5112d27c15a3ffdbd57c2f8bcd",
+        "estimate_bundle_digest": "c222d9b01eefbae92162e80a7fca873f345457b1111c5245c2cc174b5f16c596",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "fc58ecf19ccfdccd05a8b758541fe15e8fd3be5112d27c15a3ffdbd57c2f8bcd",
-          "estimate_bundle_digest": "c222d9b01eefbae92162e80a7fca873f345457b1111c5245c2cc174b5f16c596",
-          "numeric_fields": {
-            "total_n": 893.0,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "esophageal squamous cell carcinoma",
-            "comparison_type": "75th vs 25th percentile of intake",
-            "adjusted_model": "adjusted odds ratios (covariates not specified in abstract)"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -165,15 +116,72 @@
       "adjusted_model": "adjusted odds ratios (covariates not specified in abstract)",
       "subgroup": "esophageal squamous cell carcinoma",
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Folic acid",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "8a957629b1a6b3552691b1a95df497d14d932b0c22eae7c61f1505c97087b679",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "005eac1070cd34eb25e189c4bdadbee648ee2745127493692fcd17a50b6464b8"
     },
     {
       "Record ID": "combined:60d3aae12a18859c59c6",
@@ -1531,12 +1539,12 @@
       "subexposure_pooling_selected": false
     },
     {
-      "Record ID": "combined:ec874f08d5fc4b112a74",
-      "Effect ID": "combined:ec874f08d5fc4b112a74",
+      "Record ID": "combined:6237f0d5c7dcdded1d57",
+      "Effect ID": "combined:6237f0d5c7dcdded1d57",
       "context_id": "28568053|Folic acid|Esophagus squamous cell carcinoma",
       "PMID": "28568053",
       "PMCID": "PMC5550828",
-      "Study": "Miranti EH et al. (2017) [PMID: 28568053] — estimate 1 · Male",
+      "Study": "Miranti EH et al. (2017) [PMID: 28568053] — estimate 1",
       "Reference": "Low vitamin B<sub>12</sub> increases risk of gastric cancer: A prospective study of one-carbon metabolism nutrients and risk of upper gastrointestinal tract cancer.",
       "Title": "Low vitamin B<sub>12</sub> increases risk of gastric cancer: A prospective study of one-carbon metabolism nutrients and risk of upper gastrointestinal tract cancer.",
       "Authors": "Miranti EH, Stolzenberg-Solomon R, Weinstein SJ, Selhub J, Männistö S, Taylor PR, Freedman ND, Albanes D, Abnet CC, Murphy G",
@@ -1559,9 +1567,9 @@
         "method": "Reciprocal ratio and reversed reciprocal CI bounds, matching the saved source inversion flag.",
         "source_needs_inversion": true
       },
-      "P Value": 0.1302598038283913,
-      "Sample Size": null,
-      "Cases": null,
+      "P Value": 0.12,
+      "Sample Size": 386,
+      "Cases": 60.0,
       "SE": 0.7530571158909151,
       "Quality Score": "Good",
       "Quality %": 100.0,
@@ -1577,372 +1585,118 @@
         "q9": "Yes",
         "q10": "Yes"
       },
-      "Design": "Nested case-control",
-      "Timing": null,
-      "Continent": null,
-      "Population": "Male Finnish smokers",
-      "Gender": "Male",
+      "Design": "Nested case-control study",
+      "Timing": "Baseline fasting serum collected up to 17 years before diagnosis",
+      "Continent": "Europe",
+      "Population": null,
+      "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "Q1 versus Q4",
-      "exposure_measurement_type": "circulating_biomarker",
+      "comparison_type": "Lowest serum folate quartile versus highest quartile (Q1 vs Q4)",
+      "exposure_measurement_type": "serum biomarker",
       "exposure_subtype": null,
-      "extraction_evidence": {
-        "effect_size": {
-          "source": "pmc_full_text",
-          "excerpt": "[rowspan=6] Folate (nmol/L) | Q1 (<6.8) | 40/81 | 1.60 (0.88, 2.90) | 1.40 (0.73, 2.68) | 0.74 (0.24, 2.23) | 12/81 | 0.62 (0.27, 1.43) | 0.60 (0.23, 1.57) | 0.05 (0.00, 0.72) | 11/81 | 0.53 (0.24, 1.18) | 0.70 (0.28, 1.72) | 0.32 (0.07, 1.34)",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-          "section": "Table 3",
-          "pmcid": "PMC5550828",
-          "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-        },
-        "ci_lower": {
-          "source": "pmc_full_text",
-          "excerpt": "[rowspan=6] Folate (nmol/L) | Q1 (<6.8) | 40/81 | 1.60 (0.88, 2.90) | 1.40 (0.73, 2.68) | 0.74 (0.24, 2.23) | 12/81 | 0.62 (0.27, 1.43) | 0.60 (0.23, 1.57) | 0.05 (0.00, 0.72) | 11/81 | 0.53 (0.24, 1.18) | 0.70 (0.28, 1.72) | 0.32 (0.07, 1.34)",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-          "section": "Table 3",
-          "pmcid": "PMC5550828",
-          "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-        },
-        "ci_upper": {
-          "source": "pmc_full_text",
-          "excerpt": "[rowspan=6] Folate (nmol/L) | Q1 (<6.8) | 40/81 | 1.60 (0.88, 2.90) | 1.40 (0.73, 2.68) | 0.74 (0.24, 2.23) | 12/81 | 0.62 (0.27, 1.43) | 0.60 (0.23, 1.57) | 0.05 (0.00, 0.72) | 11/81 | 0.53 (0.24, 1.18) | 0.70 (0.28, 1.72) | 0.32 (0.07, 1.34)",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-          "section": "Table 3",
-          "pmcid": "PMC5550828",
-          "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-        },
-        "comparison_group": {
-          "source": "pmc_full_text",
-          "excerpt": "[rowspan=6] Folate (nmol/L) | Q1 (<6.8) | 40/81 | 1.60 (0.88, 2.90) | 1.40 (0.73, 2.68) | 0.74 (0.24, 2.23) | 12/81 | 0.62 (0.27, 1.43) | 0.60 (0.23, 1.57) | 0.05 (0.00, 0.72) | 11/81 | 0.53 (0.24, 1.18) | 0.70 (0.28, 1.72) | 0.32 (0.07, 1.34)",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-          "section": "Table 3",
-          "pmcid": "PMC5550828",
-          "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-        },
-        "reference_group": {
-          "source": "pmc_full_text",
-          "excerpt": "Q4 (>10.8) | 26/82 | 1.0 (ref) | 1.0 (ref) | 1.0 (ref) | 17/82 | 1.0 (ref) | 1.0 (ref) | 1.0 (ref) | 23/82 | 1.0 (ref) | 1.0 (ref) | 1.0 (ref)",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-          "section": "Table 3",
-          "pmcid": "PMC5550828",
-          "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-        },
-        "p_value_targets_selected_estimate": {
-          "source": "pmc_full_text",
-          "excerpt": "Ptrend |  | 0.04 | 0.115 | 0.99 |  | 0.16 | 0.18 | 0.04 |  | 0.15 | 0.658 | 0.12",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-          "section": "Table 3",
-          "pmcid": "PMC5550828",
-          "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-        },
-        "adjusted_model": {
-          "source": "pmc_full_text",
-          "excerpt": "3Additional adj = Multivariable adjusted odds ratios are from conditional logistic regression models (conditioned on batch) adjusted for age, BMI, number of cigarettes smoked, years of cigarette smoking, educational attainment, alcohol consumption, energy intake, fruit, vegetables, as well as H. pylori positivity by multiplex and low pepsinogen.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-          "section": "Table 3 note",
-          "pmcid": "PMC5550828",
-          "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-        },
-        "effect_is_adjusted": {
-          "source": "pmc_full_text",
-          "excerpt": "3Additional adj = Multivariable adjusted odds ratios are from conditional logistic regression models (conditioned on batch) adjusted for age, BMI, number of cigarettes smoked, years of cigarette smoking, educational attainment, alcohol consumption, energy intake, fruit, vegetables, as well as H. pylori positivity by multiplex and low pepsinogen.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-          "section": "Table 3 note",
-          "pmcid": "PMC5550828",
-          "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-        },
-        "total_n_basis": {
-          "source": "pmc_full_text",
-          "excerpt": "3H. pylori status was assessed in 64 controls, 115 NCGA cases, 44 EGJA cases, and 56 ESCC cases",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-          "section": "Table 1 note",
-          "pmcid": "PMC5550828",
-          "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-        },
-        "ci_level": {
-          "source": "pmc_full_text",
-          "excerpt": "Odds ratios (ORs) and 95% confidence intervals (CIs) for serum one-carbon nutrient concentration (quartiles4 and continuous5) and the risk of non-cardia gastric adenocarcinoma (NCGA), esophago-gastric junctional carcinoma (EGJA), or esophageal squamous cell carcinoma (ESCC), in the ATBC Study",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-          "section": "Table 3 title",
-          "pmcid": "PMC5550828",
-          "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-        },
-        "stratum": {
-          "source": "pmc_full_text",
-          "excerpt": "Odds ratios (ORs) and 95% confidence intervals (CIs) for serum one-carbon nutrient concentration (quartiles4 and continuous5) and the risk of non-cardia gastric adenocarcinoma (NCGA), esophago-gastric junctional carcinoma (EGJA), or esophageal squamous cell carcinoma (ESCC), in the ATBC Study",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-          "section": "Table 3 title",
-          "pmcid": "PMC5550828",
-          "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-        },
-        "confidence_interval": {
-          "source": "pmc_full_text",
-          "excerpt": "[rowspan=6] Folate (nmol/L) | Q1 (<6.8) | 40/81 | 1.60 (0.88, 2.90) | 1.40 (0.73, 2.68) | 0.74 (0.24, 2.23) | 12/81 | 0.62 (0.27, 1.43) | 0.60 (0.23, 1.57) | 0.05 (0.00, 0.72) | 11/81 | 0.53 (0.24, 1.18) | 0.70 (0.28, 1.72) | 0.32 (0.07, 1.34)",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-          "section": "Table 3",
-          "pmcid": "PMC5550828",
-          "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-        }
-      },
-      "extraction_supporting_text": {
-        "effect_size": "[rowspan=6] Folate (nmol/L) | Q1 (<6.8) | 40/81 | 1.60 (0.88, 2.90) | 1.40 (0.73, 2.68) | 0.74 (0.24, 2.23) | 12/81 | 0.62 (0.27, 1.43) | 0.60 (0.23, 1.57) | 0.05 (0.00, 0.72) | 11/81 | 0.53 (0.24, 1.18) | 0.70 (0.28, 1.72) | 0.32 (0.07, 1.34)",
-        "ci_lower": "[rowspan=6] Folate (nmol/L) | Q1 (<6.8) | 40/81 | 1.60 (0.88, 2.90) | 1.40 (0.73, 2.68) | 0.74 (0.24, 2.23) | 12/81 | 0.62 (0.27, 1.43) | 0.60 (0.23, 1.57) | 0.05 (0.00, 0.72) | 11/81 | 0.53 (0.24, 1.18) | 0.70 (0.28, 1.72) | 0.32 (0.07, 1.34)",
-        "ci_upper": "[rowspan=6] Folate (nmol/L) | Q1 (<6.8) | 40/81 | 1.60 (0.88, 2.90) | 1.40 (0.73, 2.68) | 0.74 (0.24, 2.23) | 12/81 | 0.62 (0.27, 1.43) | 0.60 (0.23, 1.57) | 0.05 (0.00, 0.72) | 11/81 | 0.53 (0.24, 1.18) | 0.70 (0.28, 1.72) | 0.32 (0.07, 1.34)",
-        "comparison_group": "[rowspan=6] Folate (nmol/L) | Q1 (<6.8) | 40/81 | 1.60 (0.88, 2.90) | 1.40 (0.73, 2.68) | 0.74 (0.24, 2.23) | 12/81 | 0.62 (0.27, 1.43) | 0.60 (0.23, 1.57) | 0.05 (0.00, 0.72) | 11/81 | 0.53 (0.24, 1.18) | 0.70 (0.28, 1.72) | 0.32 (0.07, 1.34)",
-        "reference_group": "Q4 (>10.8) | 26/82 | 1.0 (ref) | 1.0 (ref) | 1.0 (ref) | 17/82 | 1.0 (ref) | 1.0 (ref) | 1.0 (ref) | 23/82 | 1.0 (ref) | 1.0 (ref) | 1.0 (ref)",
-        "p_value_targets_selected_estimate": "Ptrend |  | 0.04 | 0.115 | 0.99 |  | 0.16 | 0.18 | 0.04 |  | 0.15 | 0.658 | 0.12",
-        "adjusted_model": "3Additional adj = Multivariable adjusted odds ratios are from conditional logistic regression models (conditioned on batch) adjusted for age, BMI, number of cigarettes smoked, years of cigarette smoking, educational attainment, alcohol consumption, energy intake, fruit, vegetables, as well as H. pylori positivity by multiplex and low pepsinogen.",
-        "effect_is_adjusted": "3Additional adj = Multivariable adjusted odds ratios are from conditional logistic regression models (conditioned on batch) adjusted for age, BMI, number of cigarettes smoked, years of cigarette smoking, educational attainment, alcohol consumption, energy intake, fruit, vegetables, as well as H. pylori positivity by multiplex and low pepsinogen.",
-        "total_n_basis": "3H. pylori status was assessed in 64 controls, 115 NCGA cases, 44 EGJA cases, and 56 ESCC cases",
-        "ci_level": "Odds ratios (ORs) and 95% confidence intervals (CIs) for serum one-carbon nutrient concentration (quartiles4 and continuous5) and the risk of non-cardia gastric adenocarcinoma (NCGA), esophago-gastric junctional carcinoma (EGJA), or esophageal squamous cell carcinoma (ESCC), in the ATBC Study",
-        "stratum": "Odds ratios (ORs) and 95% confidence intervals (CIs) for serum one-carbon nutrient concentration (quartiles4 and continuous5) and the risk of non-cardia gastric adenocarcinoma (NCGA), esophago-gastric junctional carcinoma (EGJA), or esophageal squamous cell carcinoma (ESCC), in the ATBC Study",
-        "confidence_interval": "[rowspan=6] Folate (nmol/L) | Q1 (<6.8) | 40/81 | 1.60 (0.88, 2.90) | 1.40 (0.73, 2.68) | 0.74 (0.24, 2.23) | 12/81 | 0.62 (0.27, 1.43) | 0.60 (0.23, 1.57) | 0.05 (0.00, 0.72) | 11/81 | 0.53 (0.24, 1.18) | 0.70 (0.28, 1.72) | 0.32 (0.07, 1.34)"
-      },
+      "extraction_evidence": {},
+      "extraction_supporting_text": {},
       "exposure_measurement_supporting_text": null,
       "policy_poolable": false,
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "astra_fulltext",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
-        "total_n": null,
-        "cases": null,
         "effect_size": 0.32,
+        "effect_type": "OR",
         "ci_lower": 0.07,
         "ci_upper": 1.34,
-        "ci_level": 95.0,
-        "p_value": 0.1302598038283913,
-        "effect_type": "OR",
-        "reported_effect_type": "Multivariable adjusted odds ratio",
-        "comparison_type": "Q1 versus Q4",
-        "comparison_group": "Serum folate <6.8 nmol/L",
-        "reference_group": "Serum folate >10.8 nmol/L",
-        "population": "Male Finnish smokers",
-        "stratum": "ESCC",
-        "subgroup": null,
-        "gender": "Male",
-        "adjusted_model": "Additional adjustment, including H. pylori and low pepsinogen",
-        "design": "Nested case-control",
-        "exposure_measurement_type": "circulating_biomarker",
-        "unit": "nmol/L",
-        "scale": null,
-        "country": "Finland",
-        "follow_up": "Median 13 years; maximum 17 years",
-        "total_n_basis": null,
-        "ci_scale": "original",
-        "p_value_relation": "derived_exact",
-        "comparison_direction": "lower_vs_higher",
-        "effect_is_adjusted": true,
-        "p_value_targets_selected_estimate": false,
-        "ci_targets_selected_estimate": true,
-        "wald_inputs_same_estimate": false,
-        "direction_imputed": false,
-        "ci_level_assumed": false,
-        "derivations": [],
-        "ci_confidence_level": 95.0,
-        "poolability_policy_version": "manual-poolability-2026-09-05-v1",
+        "p_value": 0.12,
+        "total_n": 386,
+        "cases": 60,
+        "comparison_type": "Lowest serum folate quartile versus highest quartile (Q1 vs Q4)",
+        "design": "Nested case-control study",
+        "timing": "Baseline fasting serum collected up to 17 years before diagnosis",
+        "continent": "Europe",
+        "exposure_measurement_type": "serum biomarker",
         "needs_inversion": true,
-        "astra_fulltext_quantitative_complete": false,
-        "evidence": {
-          "effect_size": {
-            "source": "pmc_full_text",
-            "excerpt": "[rowspan=6] Folate (nmol/L) | Q1 (<6.8) | 40/81 | 1.60 (0.88, 2.90) | 1.40 (0.73, 2.68) | 0.74 (0.24, 2.23) | 12/81 | 0.62 (0.27, 1.43) | 0.60 (0.23, 1.57) | 0.05 (0.00, 0.72) | 11/81 | 0.53 (0.24, 1.18) | 0.70 (0.28, 1.72) | 0.32 (0.07, 1.34)",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-            "section": "Table 3",
-            "pmcid": "PMC5550828",
-            "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-          },
-          "ci_lower": {
-            "source": "pmc_full_text",
-            "excerpt": "[rowspan=6] Folate (nmol/L) | Q1 (<6.8) | 40/81 | 1.60 (0.88, 2.90) | 1.40 (0.73, 2.68) | 0.74 (0.24, 2.23) | 12/81 | 0.62 (0.27, 1.43) | 0.60 (0.23, 1.57) | 0.05 (0.00, 0.72) | 11/81 | 0.53 (0.24, 1.18) | 0.70 (0.28, 1.72) | 0.32 (0.07, 1.34)",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-            "section": "Table 3",
-            "pmcid": "PMC5550828",
-            "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-          },
-          "ci_upper": {
-            "source": "pmc_full_text",
-            "excerpt": "[rowspan=6] Folate (nmol/L) | Q1 (<6.8) | 40/81 | 1.60 (0.88, 2.90) | 1.40 (0.73, 2.68) | 0.74 (0.24, 2.23) | 12/81 | 0.62 (0.27, 1.43) | 0.60 (0.23, 1.57) | 0.05 (0.00, 0.72) | 11/81 | 0.53 (0.24, 1.18) | 0.70 (0.28, 1.72) | 0.32 (0.07, 1.34)",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-            "section": "Table 3",
-            "pmcid": "PMC5550828",
-            "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-          },
-          "comparison_group": {
-            "source": "pmc_full_text",
-            "excerpt": "[rowspan=6] Folate (nmol/L) | Q1 (<6.8) | 40/81 | 1.60 (0.88, 2.90) | 1.40 (0.73, 2.68) | 0.74 (0.24, 2.23) | 12/81 | 0.62 (0.27, 1.43) | 0.60 (0.23, 1.57) | 0.05 (0.00, 0.72) | 11/81 | 0.53 (0.24, 1.18) | 0.70 (0.28, 1.72) | 0.32 (0.07, 1.34)",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-            "section": "Table 3",
-            "pmcid": "PMC5550828",
-            "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-          },
-          "reference_group": {
-            "source": "pmc_full_text",
-            "excerpt": "Q4 (>10.8) | 26/82 | 1.0 (ref) | 1.0 (ref) | 1.0 (ref) | 17/82 | 1.0 (ref) | 1.0 (ref) | 1.0 (ref) | 23/82 | 1.0 (ref) | 1.0 (ref) | 1.0 (ref)",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-            "section": "Table 3",
-            "pmcid": "PMC5550828",
-            "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-          },
-          "p_value_targets_selected_estimate": {
-            "source": "pmc_full_text",
-            "excerpt": "Ptrend |  | 0.04 | 0.115 | 0.99 |  | 0.16 | 0.18 | 0.04 |  | 0.15 | 0.658 | 0.12",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-            "section": "Table 3",
-            "pmcid": "PMC5550828",
-            "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-          },
-          "adjusted_model": {
-            "source": "pmc_full_text",
-            "excerpt": "3Additional adj = Multivariable adjusted odds ratios are from conditional logistic regression models (conditioned on batch) adjusted for age, BMI, number of cigarettes smoked, years of cigarette smoking, educational attainment, alcohol consumption, energy intake, fruit, vegetables, as well as H. pylori positivity by multiplex and low pepsinogen.",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-            "section": "Table 3 note",
-            "pmcid": "PMC5550828",
-            "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-          },
-          "effect_is_adjusted": {
-            "source": "pmc_full_text",
-            "excerpt": "3Additional adj = Multivariable adjusted odds ratios are from conditional logistic regression models (conditioned on batch) adjusted for age, BMI, number of cigarettes smoked, years of cigarette smoking, educational attainment, alcohol consumption, energy intake, fruit, vegetables, as well as H. pylori positivity by multiplex and low pepsinogen.",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-            "section": "Table 3 note",
-            "pmcid": "PMC5550828",
-            "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-          },
-          "total_n_basis": {
-            "source": "pmc_full_text",
-            "excerpt": "3H. pylori status was assessed in 64 controls, 115 NCGA cases, 44 EGJA cases, and 56 ESCC cases",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-            "section": "Table 1 note",
-            "pmcid": "PMC5550828",
-            "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-          },
-          "ci_level": {
-            "source": "pmc_full_text",
-            "excerpt": "Odds ratios (ORs) and 95% confidence intervals (CIs) for serum one-carbon nutrient concentration (quartiles4 and continuous5) and the risk of non-cardia gastric adenocarcinoma (NCGA), esophago-gastric junctional carcinoma (EGJA), or esophageal squamous cell carcinoma (ESCC), in the ATBC Study",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-            "section": "Table 3 title",
-            "pmcid": "PMC5550828",
-            "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-          },
-          "stratum": {
-            "source": "pmc_full_text",
-            "excerpt": "Odds ratios (ORs) and 95% confidence intervals (CIs) for serum one-carbon nutrient concentration (quartiles4 and continuous5) and the risk of non-cardia gastric adenocarcinoma (NCGA), esophago-gastric junctional carcinoma (EGJA), or esophageal squamous cell carcinoma (ESCC), in the ATBC Study",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-            "section": "Table 3 title",
-            "pmcid": "PMC5550828",
-            "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-          },
-          "confidence_interval": {
-            "source": "pmc_full_text",
-            "excerpt": "[rowspan=6] Folate (nmol/L) | Q1 (<6.8) | 40/81 | 1.60 (0.88, 2.90) | 1.40 (0.73, 2.68) | 0.74 (0.24, 2.23) | 12/81 | 0.62 (0.27, 1.43) | 0.60 (0.23, 1.57) | 0.05 (0.00, 0.72) | 11/81 | 0.53 (0.24, 1.18) | 0.70 (0.28, 1.72) | 0.32 (0.07, 1.34)",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-            "section": "Table 3",
-            "pmcid": "PMC5550828",
-            "source_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641"
-          }
-        },
-        "astra_fulltext_provenance": {
-          "id": "metaGut-1244",
-          "model": "gpt-6-astra",
-          "source_scope": "PMC_FULL_TEXT_TEXT_ONLY",
-          "source": {
-            "pmid": "28568053",
-            "pmcid": "PMC5550828",
-            "text_sha256": "6a81e1c3835e93c116c94f09fbf14476750a0eb9e8bdd485d20e9b9ac09bd641",
-            "text_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/screening_status_reports/astra_fulltext_adjudication_2026-09-07/sources/articles/PMC5550828/article.txt",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550828/",
-            "source_format": "jats_xml",
-            "raw_sha256": "b36c18eaad9e2b2a9177359a7af719cc2eda07427a349a1f1c5d6641220d4706"
-          },
-          "source_fingerprint": "3996a7ac2669cb4c2a8064dcab825f0833bc8d45c5f369471d2234e8d37e5a72",
-          "reason": "The additionally adjusted ESCC estimate is directly reported. Its analytical N is unavailable: adjustment biomarkers were measured in subsets, so 386 cannot safely be assigned to this model. The 0.12 p-value is a trend test.",
-          "reported_extraction": {
-            "total_n": null,
-            "cases": null,
-            "effect_size": 0.32,
-            "ci_lower": 0.07,
-            "ci_upper": 1.34,
-            "ci_level": 95,
-            "p_value": null,
-            "effect_type": "OR",
-            "reported_effect_type": "Multivariable adjusted odds ratio",
-            "comparison_type": "Q1 versus Q4",
-            "comparison_group": "Serum folate <6.8 nmol/L",
-            "reference_group": "Serum folate >10.8 nmol/L",
-            "population": "Male Finnish smokers",
-            "stratum": "ESCC",
-            "subgroup": null,
-            "gender": "Male",
-            "adjusted_model": "Additional adjustment, including H. pylori and low pepsinogen",
-            "design": "Nested case-control",
-            "exposure_measurement_type": "circulating_biomarker",
-            "unit": "nmol/L",
-            "scale": null,
-            "country": "Finland",
-            "follow_up": "Median 13 years; maximum 17 years",
-            "total_n_basis": null,
-            "ci_scale": "original",
-            "p_value_relation": null,
-            "comparison_direction": "lower_vs_higher",
-            "effect_is_adjusted": true,
-            "p_value_targets_selected_estimate": false,
-            "ci_targets_selected_estimate": true,
-            "wald_inputs_same_estimate": false,
-            "direction_imputed": false,
-            "ci_level_assumed": false,
-            "derivations": []
-          }
-        },
-        "astra_fulltext_numeric_matches_sources": {
-          "chatgpt": false,
-          "claude_gemini": false
-        },
-        "exposure_unit": null,
-        "exposure_scale": null,
-        "subgroup_or_stratum": null,
-        "p_value_method": "two-sided log-Wald p from CI (user assumption)",
-        "policy_derivations": [
-          {
-            "field": "p_value",
-            "method": "two_sided_log_wald_from_ci",
-            "policy_version": "manual-poolability-2026-09-05-v1",
-            "source": {
-              "effect_size": 0.32,
-              "lower": 0.07,
-              "upper": 1.34
-            }
-          }
-        ]
+        "supporting_text": "Table 3 reported for ESCC an additionally adjusted OR of 0.32 (95% CI 0.07–1.34) for Q1 serum folate (<6.8 nmol/L) versus Q4 (>10.8 nmol/L), with P trend=0.12."
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "direction_imputed": false,
-      "ci_level_assumed": false,
-      "effect_is_adjusted": true,
-      "comparison_direction": "lower_vs_higher",
-      "comparison_group": "Serum folate <6.8 nmol/L",
-      "reference_group": "Serum folate >10.8 nmol/L",
-      "unit": "nmol/L",
-      "scale": null,
-      "adjusted_model": "Additional adjustment, including H. pylori and low pepsinogen",
-      "subgroup": null,
-      "stratum": "ESCC",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "cases",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_measurement_type",
+                "p_value",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Folic acid",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "c3bfd07fe3face5e7899f03ff7e073da5ed553d419c9eca02f03976603def168",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "fc91ea6fc7de7d998326aa88095b9599780f864b27e6e2d3c8cba8cce6ae4d0d"
     },
     {
-      "Record ID": "combined:0bf1d7b2a2e6212c3f25",
-      "Effect ID": "combined:0bf1d7b2a2e6212c3f25",
+      "Record ID": "combined:f686752f697470bede08",
+      "Effect ID": "combined:f686752f697470bede08",
       "context_id": "36327927|Folic acid|Esophagus squamous cell carcinoma",
       "PMID": "36327927",
       "PMCID": "",
@@ -1968,23 +1722,23 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 398,
-      "Cases": 198,
+      "Cases": 198.0,
       "SE": null,
-      "Quality Score": "Moderate",
-      "Quality %": 60.0,
+      "Quality Score": "Fair",
+      "Quality %": 30.0,
       "JBI": {
         "q1": "Yes",
-        "q2": "Yes",
+        "q2": "Unclear",
         "q3": "Unclear",
-        "q4": "Yes",
+        "q4": "Unclear",
         "q5": "Yes",
-        "q6": "Yes",
+        "q6": "Unclear",
         "q7": "Unclear",
         "q8": "Yes",
         "q9": "Unclear",
         "q10": "Unclear"
       },
-      "Design": "case-control",
+      "Design": "group-matched case-control study",
       "Timing": "Dietary history and serum were assessed at case-control recruitment; the dietary reference period relative to diagnosis was not reported",
       "Continent": "Asia",
       "Population": null,
@@ -2002,68 +1756,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_type",
-          "value": "Higher/greater exposure versus Lower/smaller exposure"
-        },
-        {
-          "field": "timing",
-          "value": "Dietary history and serum were assessed at case-control recruitment; the dietary reference period relative to diagnosis was not reported"
-        },
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_category",
-          "value": "Lower/smaller exposure"
-        },
-        {
-          "field": "reference_category_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_imputation_method",
-          "value": "default_higher_or_yes_versus_lower_or_no"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -2072,28 +1769,22 @@
         "p_value": null,
         "total_n": 398.0,
         "cases": 198.0,
-        "p_value_provenance": null,
-        "ci_provenance": null,
         "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-        "comparison_direction": "lower_vs_higher",
-        "comparison_group": "lower folic acid intake / low serum folic acid",
-        "reference_group": "higher folic acid intake / normal serum folic acid",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup": null,
-        "stratum": "ESCC",
-        "design": "case-control",
+        "design": "group-matched case-control study",
         "timing": "Dietary history and serum were assessed at case-control recruitment; the dietary reference period relative to diagnosis was not reported",
         "continent": "Asia",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "198 ESCC cases and 200 controls... intakes of ... folic acid ... were significantly lower than the control group; low serum folic acid level ... associated with increased risk of ESCC",
-        "standard_error": null,
+        "supporting_text": "The food frequency questionnaire investigated dietary nutrient intake, and folic acid intake was significantly lower in 198 ESCC cases than in 200 controls; low serum folic acid was also associated with increased ESCC risk.",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
+        "subgroup": null,
+        "stratum": null,
         "comparison_direction_imputed": true,
         "policy_derivations": [
           {
@@ -2102,61 +1793,93 @@
             "policy_version": "manual-poolability-2026-09-05-v1"
           }
         ],
+        "comparison_direction": "higher_vs_lower",
         "comparison_type_imputed": true,
+        "comparison_group": "Higher/greater exposure",
         "comparison_group_imputed": true,
+        "reference_group": "Lower/smaller exposure",
         "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "bd45a732ceae5f9dda2b55d84265f38ffdfab4fd02888a4791800af8e541e5c7",
-          "estimate_bundle_digest": "f6bfd41227fc187f97e605caa492604a810d364b1302c72d51be7e2fddc9e3d5",
-          "numeric_fields": {
-            "total_n": 398.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": "ESCC",
-            "subgroup": null,
-            "comparison_type": null,
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "5a0a2805d652696aca6b95efcce4a6632af29dc75863a0e123dc1eff7785a2d7",
+        "estimate_bundle_digest": "467bca43017bcd20d32cf4ad95d1d9ea7b2556dad81798c3f5d086f66c62634a"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "comparison_direction": "lower_vs_higher",
-      "comparison_group": "lower folic acid intake / low serum folic acid",
-      "reference_group": "higher folic acid intake / normal serum folic acid",
+      "comparison_direction": "higher_vs_lower",
+      "comparison_group": "Higher/greater exposure",
+      "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
       "adjusted_model": null,
       "subgroup": null,
-      "stratum": "ESCC",
+      "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Folic acid",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "199aa06e1980628109ba55dfab1136dc86bc58171a82c6a0e8fd9dce5e48b6c7",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "4d88e63a192be9184a495cb4ea920555cb7ee6db6a693de1652ba0dc2eff6ddd"
     },
     {
       "Record ID": "combined:01f1684d64ea2d52eed7",
@@ -2607,5 +2330,6 @@
   "combined_reconciliation": {
     "source": "outputs/track_comparison_2026-09-07/discrepancies.json",
     "original_screening_tracks_unchanged": true
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

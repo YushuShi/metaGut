@@ -48,7 +48,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": null,
-      "Cases": 607,
+      "Cases": 607.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 80.0,
@@ -85,41 +85,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "OR",
@@ -146,53 +113,16 @@
         "needs_inversion": false,
         "supporting_text": "adenocarcinoma of the gastric cardia (n = 255) ... noncardia gastric adenocarcinoma (n = 352) ... vitamin B12 were significantly positively associated with risk of all four tumor types.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "32862e5e9e3f9f1fb14afbfd50a29656973e11d8f617c96008e185a7ead90d09",
+        "estimate_bundle_digest": "dd36bf27c5051e2ea0ed396f17ff5f13030f2d8e47308257acbc084b2c2a7d02",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "32862e5e9e3f9f1fb14afbfd50a29656973e11d8f617c96008e185a7ead90d09",
-          "estimate_bundle_digest": "dd36bf27c5051e2ea0ed396f17ff5f13030f2d8e47308257acbc084b2c2a7d02",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": "adenocarcinoma of gastric cardia (n=255) and noncardia gastric adenocarcinoma (n=352)",
-            "subgroup": null,
-            "comparison_type": "75th vs 25th percentile of nutrient intake",
-            "adjusted_model": "adjusted odds ratios (covariates not specified in abstract)"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -203,23 +133,78 @@
       "adjusted_model": "adjusted odds ratios (covariates not specified in abstract)",
       "subgroup": null,
       "stratum": "adenocarcinoma of gastric cardia (n=255) and noncardia gastric adenocarcinoma (n=352)",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Vitamin B12",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "a371aa3c2b5b3bb5c50de7c2c771a5421405863b9f14637834c9072a5634a980",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "6b50f1a5593f59d2781e15c0a49584c3623a20db190a88206de486fd3938d7b4"
     },
     {
-      "Record ID": "combined:b63b4ca5940e42959b66",
-      "Effect ID": "combined:b63b4ca5940e42959b66",
+      "Record ID": "combined:72d0508b5c2e080dbe2b",
+      "Effect ID": "combined:72d0508b5c2e080dbe2b",
       "context_id": "24481406|Vitamin B12|Stomach adenocarcinoma",
       "PMID": "24481406",
       "PMCID": "PMC3950867",
-      "Study": "Xiao Q et al. (2014) [PMID: 24481406] — estimate 1 · Both",
+      "Study": "Xiao Q et al. (2014) [PMID: 24481406] — estimate 1",
       "Reference": "Intakes of folate, methionine, vitamin B6, and vitamin B12 with risk of esophageal and gastric cancer in a large cohort study.",
       "Title": "Intakes of folate, methionine, vitamin B6, and vitamin B12 with risk of esophageal and gastric cancer in a large cohort study.",
       "Authors": "Xiao Q, Freedman ND, Ren J, Hollenbeck AR, Abnet CC, Park Y",
@@ -241,7 +226,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 492292,
-      "Cases": null,
+      "Cases": 939.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 100.0,
@@ -258,260 +243,76 @@
         "q10": "Yes",
         "q11": "Yes"
       },
-      "Design": "Prospective cohort",
-      "Timing": null,
-      "Continent": null,
-      "Population": "NIH-AARP analytical cohort of men and women",
-      "Gender": "Both",
+      "Design": "prospective cohort",
+      "Timing": "Vitamin B12 intake assessed at baseline in 1995–1996; cancer incidence followed through 31 December 2006",
+      "Continent": "North America",
+      "Population": null,
+      "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
       "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_type": "self-administered food-frequency questionnaire measuring dietary intake, energy-adjusted using the residual method",
       "exposure_subtype": null,
-      "extraction_evidence": {
-        "total_n": {
-          "source": "pmc_full_text",
-          "excerpt": "The analytical cohort consisted of 492 292 men and women.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Materials and methods",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        },
-        "population": {
-          "source": "pmc_full_text",
-          "excerpt": "The analytical cohort consisted of 492 292 men and women.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Materials and methods",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        },
-        "total_n_basis": {
-          "source": "pmc_full_text",
-          "excerpt": "The analytical cohort consisted of 492 292 men and women.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Materials and methods",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        },
-        "eligibility": {
-          "source": "pmc_full_text",
-          "excerpt": "Furthermore, dietary intakes of folate, methionine, vitamin B6, or vitamin B12 were not associated with the risk of developing either GCA or NCGA (Table 2).",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Results",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        },
-        "stratum": {
-          "source": "pmc_full_text",
-          "excerpt": "Age-adjusted and multivariate RRs and 95% CIs of risk of gastric cardia adenocarcinoma and non-cardia gastric adenocarcinoma for quintiles of dietary folate, methionine, and vitamin B6 intake in the NIH-AARP study",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Table 2 title",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        },
-        "exposure_measurement_type": {
-          "source": "pmc_full_text",
-          "excerpt": "Furthermore, dietary intakes of folate, methionine, vitamin B6, or vitamin B12 were not associated with the risk of developing either GCA or NCGA (Table 2).",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Results",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        },
-        "sample_size": {
-          "source": "pmc_full_text",
-          "excerpt": "The analytical cohort consisted of 492 292 men and women.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-          "section": "Materials and methods",
-          "pmcid": "PMC3950867",
-          "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-        }
-      },
-      "extraction_supporting_text": {
-        "total_n": "The analytical cohort consisted of 492 292 men and women.",
-        "population": "The analytical cohort consisted of 492 292 men and women.",
-        "total_n_basis": "The analytical cohort consisted of 492 292 men and women.",
-        "eligibility": "Furthermore, dietary intakes of folate, methionine, vitamin B6, or vitamin B12 were not associated with the risk of developing either GCA or NCGA (Table 2).",
-        "stratum": "Age-adjusted and multivariate RRs and 95% CIs of risk of gastric cardia adenocarcinoma and non-cardia gastric adenocarcinoma for quintiles of dietary folate, methionine, and vitamin B6 intake in the NIH-AARP study",
-        "exposure_measurement_type": "Furthermore, dietary intakes of folate, methionine, vitamin B6, or vitamin B12 were not associated with the risk of developing either GCA or NCGA (Table 2).",
-        "sample_size": "The analytical cohort consisted of 492 292 men and women."
-      },
+      "extraction_evidence": {},
+      "extraction_supporting_text": {},
       "exposure_measurement_supporting_text": null,
       "policy_poolable": false,
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "astra_fulltext",
-      "requires_key_review": true,
+      "combined_source": "chatgpt",
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
-        "total_n": 492292.0,
-        "cases": null,
         "effect_size": null,
+        "effect_type": null,
         "ci_lower": null,
         "ci_upper": null,
-        "ci_level": null,
         "p_value": null,
-        "effect_type": null,
-        "reported_effect_type": null,
+        "total_n": 492292.0,
+        "cases": 939.0,
         "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
-        "comparison_group": "Higher/greater exposure",
-        "reference_group": "Lower/smaller exposure",
-        "population": "NIH-AARP analytical cohort of men and women",
-        "stratum": "Gastric adenocarcinoma, combined sites requested",
-        "subgroup": null,
-        "gender": "Both",
-        "adjusted_model": null,
-        "design": "Prospective cohort",
-        "exposure_measurement_type": "dietary_intake",
-        "unit": null,
-        "scale": null,
-        "country": "United States",
-        "follow_up": "1995–1996 baseline through December 31, 2006",
-        "total_n_basis": "Explicit analytical cohort in Materials and methods",
-        "ci_scale": null,
-        "p_value_relation": null,
-        "comparison_direction": "higher_vs_lower",
-        "effect_is_adjusted": null,
-        "p_value_targets_selected_estimate": null,
-        "ci_targets_selected_estimate": null,
-        "wald_inputs_same_estimate": null,
-        "direction_imputed": true,
-        "ci_level_assumed": false,
-        "derivations": [],
+        "design": "prospective cohort",
+        "timing": "Vitamin B12 intake assessed at baseline in 1995–1996; cancer incidence followed through 31 December 2006",
+        "continent": "North America",
+        "exposure_measurement_type": "self-administered food-frequency questionnaire measuring dietary intake, energy-adjusted using the residual method",
+        "needs_inversion": false,
+        "supporting_text": "The study identified 424 gastric cardia adenocarcinoma and 515 non-cardia gastric adenocarcinoma cases; vitamin B12 results were presented separately for these anatomic subtypes and no combined stomach adenocarcinoma estimate was reported.",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
-        "astra_fulltext_quantitative_complete": false,
-        "evidence": {
-          "total_n": {
-            "source": "pmc_full_text",
-            "excerpt": "The analytical cohort consisted of 492 292 men and women.",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Materials and methods",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          },
-          "population": {
-            "source": "pmc_full_text",
-            "excerpt": "The analytical cohort consisted of 492 292 men and women.",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Materials and methods",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          },
-          "total_n_basis": {
-            "source": "pmc_full_text",
-            "excerpt": "The analytical cohort consisted of 492 292 men and women.",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Materials and methods",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          },
-          "eligibility": {
-            "source": "pmc_full_text",
-            "excerpt": "Furthermore, dietary intakes of folate, methionine, vitamin B6, or vitamin B12 were not associated with the risk of developing either GCA or NCGA (Table 2).",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Results",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          },
-          "stratum": {
-            "source": "pmc_full_text",
-            "excerpt": "Age-adjusted and multivariate RRs and 95% CIs of risk of gastric cardia adenocarcinoma and non-cardia gastric adenocarcinoma for quintiles of dietary folate, methionine, and vitamin B6 intake in the NIH-AARP study",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Table 2 title",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          },
-          "exposure_measurement_type": {
-            "source": "pmc_full_text",
-            "excerpt": "Furthermore, dietary intakes of folate, methionine, vitamin B6, or vitamin B12 were not associated with the risk of developing either GCA or NCGA (Table 2).",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Results",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          },
-          "sample_size": {
-            "source": "pmc_full_text",
-            "excerpt": "The analytical cohort consisted of 492 292 men and women.",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "section": "Materials and methods",
-            "pmcid": "PMC3950867",
-            "source_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde"
-          }
-        },
-        "astra_fulltext_provenance": {
-          "id": "metaGut-1006",
-          "model": "gpt-6-astra",
-          "source_scope": "PMC_FULL_TEXT_TEXT_ONLY",
-          "source": {
-            "pmid": "24481406",
-            "pmcid": "PMC3950867",
-            "text_sha256": "98213b04b8d405a9123e54b0a0eb6a2af97019414467521970ad7f8ab2234fde",
-            "text_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/screening_status_reports/astra_fulltext_adjudication_2026-09-07/sources/articles/PMC3950867/article.txt",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950867/",
-            "source_format": "jats_xml",
-            "raw_sha256": "3425d25baf688665f5d5752ac6b27366f4eee8cd2ca782e6a8a4256ba927e058"
-          },
-          "source_fingerprint": "d533072b40c50f4063f21d7dae26a1740b5558742133a208b516ea018d46d1a4",
-          "reason": "A's analytical N is explicitly supported. This is a partial source decision: vitamin B12 and gastric adenocarcinoma incidence are eligible, but only separate cardia and non-cardia estimates are reported. A combined-site estimate is unavailable.",
-          "reported_extraction": {
-            "total_n": 492292,
-            "cases": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "ci_level": null,
-            "p_value": null,
-            "effect_type": null,
-            "reported_effect_type": null,
-            "comparison_type": null,
-            "comparison_group": null,
-            "reference_group": null,
-            "population": "NIH-AARP analytical cohort of men and women",
-            "stratum": "Gastric adenocarcinoma, combined sites requested",
-            "subgroup": null,
-            "gender": "Both",
-            "adjusted_model": null,
-            "design": "Prospective cohort",
-            "exposure_measurement_type": "dietary_intake",
-            "unit": null,
-            "scale": null,
-            "country": "United States",
-            "follow_up": "1995–1996 baseline through December 31, 2006",
-            "total_n_basis": "Explicit analytical cohort in Materials and methods",
-            "ci_scale": null,
-            "p_value_relation": null,
-            "comparison_direction": "higher_vs_lower",
-            "effect_is_adjusted": null,
-            "p_value_targets_selected_estimate": null,
-            "ci_targets_selected_estimate": null,
-            "wald_inputs_same_estimate": null,
-            "direction_imputed": true,
-            "ci_level_assumed": false,
-            "derivations": []
-          }
-        },
-        "astra_fulltext_numeric_matches_sources": {
-          "chatgpt": true,
-          "claude_gemini": false
-        },
         "exposure_unit": null,
         "exposure_scale": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
         "subgroup_or_stratum": null,
-        "needs_inversion": false,
+        "subgroup": null,
+        "stratum": null,
+        "comparison_direction_imputed": true,
+        "policy_derivations": [
+          {
+            "field": "comparison_direction",
+            "method": "default_higher_or_yes_versus_lower_or_no",
+            "policy_version": "manual-poolability-2026-09-05-v1"
+          }
+        ],
+        "comparison_direction": "higher_vs_lower",
         "comparison_type_imputed": true,
+        "comparison_group": "Higher/greater exposure",
         "comparison_group_imputed": true,
+        "reference_group": "Lower/smaller exposure",
         "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
+        "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "a2e88dc9e95362bfdfd87cc07cb5b296f52736f5667b90f6d572fac911dff5c7",
+        "estimate_bundle_digest": "107215a5a3a4199215a0adc76abcb7f3680f13dfa6c4d1ac383cf840b58d98d7"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "direction_imputed": true,
-      "ci_level_assumed": false,
-      "effect_is_adjusted": null,
       "comparison_direction": "higher_vs_lower",
       "comparison_group": "Higher/greater exposure",
       "reference_group": "Lower/smaller exposure",
@@ -519,50 +320,72 @@
       "scale": null,
       "adjusted_model": null,
       "subgroup": null,
-      "stratum": "Gastric adenocarcinoma, combined sites requested",
-      "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
-      "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": null,
-        "extraction": null,
-        "higher_jbi": {
-          "checklist_type": "cohort",
-          "answers": {
-            "q1": "Yes",
-            "q2": "Yes",
-            "q3": "Yes",
-            "q4": "Yes",
-            "q5": "Yes",
-            "q6": "Yes",
-            "q7": "Yes",
-            "q8": "Yes",
-            "q9": "Yes",
-            "q10": "Yes",
-            "q11": "Yes"
+      "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
           },
-          "score_percent": 100.0,
-          "grade": "Good"
+          "claude_gemini": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
         },
-        "higher_jbi_grade": "Good",
-        "review_ids": [
-          "metaGut-1006"
-        ],
-        "source_fingerprint": "d533072b40c50f4063f21d7dae26a1740b5558742133a208b516ea018d46d1a4",
-        "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": true,
-        "reason": "Retain supported full-text correction; neither pipeline supplies a complete eligible estimate."
+        "equal_information": true
       },
-      "manual_poolable": false,
-      "display_only_reason": "Retain supported full-text correction; neither pipeline supplies a complete eligible estimate.",
+      "inherited_exposure_memberships": [],
+      "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": 3643,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Vitamin B12",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "9242b3e0a9fd537ec4861829dc13087a952bfdc740b7f32dc229784b2dd9140f",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "db1033b349b82b36fce429e7587bb6c1dba6765ed0f89223c6906106af6173b4"
     },
     {
       "Record ID": "combined:e2730279293d806867eb",
@@ -1039,7 +862,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 107,
-      "Cases": 25,
+      "Cases": 25.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 63.6,
@@ -1078,17 +901,7 @@
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -1135,18 +948,7 @@
         "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        }
+        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": "higher_vs_lower",
@@ -1157,15 +959,71 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": "Patients with gastric neuroendocrine tumors",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
       "direction_imputed": true,
       "comparison_direction_imputed": true,
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Vitamin B12",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "91c603e257bb2929f67a716b809de61b13c58b41ee232bb94c5ff0882c340339",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "3adcac2bc27c746526e858d9dde3994f10e1ba6dc4dab198ed4797cbe1b35221"
     }
   ],
   "canonical_track": "combined",
@@ -1173,11 +1031,12 @@
   "plot_url": null,
   "funnel_plot_url": null,
   "baujat_plot_url": null,
-  "requires_key_review": true,
+  "requires_key_review": false,
   "astra_adjudication_version": "provisional-human-review-2026-09-07-v2",
   "subexposure_projection": {
     "mode": "yes",
     "table_rows": 4,
     "pooling_rows": 1
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

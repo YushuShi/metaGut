@@ -71,53 +71,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_category",
-          "value": "Lower/smaller exposure"
-        },
-        {
-          "field": "reference_category_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_imputation_method",
-          "value": "default_higher_or_yes_versus_lower_or_no"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -144,6 +99,9 @@
         "needs_inversion": false,
         "supporting_text": "Statistically significant positive associations were observed between colon cancer rates and per capita consumption of vegetable oil (r = 0.91 for men, r = 0.94 for women).",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "99351663560fbe69b2e9f5ebf51629c19a8b95b893dea313f7c87b48e8db83ed",
+        "estimate_bundle_digest": "34b97103060a8576a174a3abb60222827f0f06bc816b8028e899711d9604d319",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -160,50 +118,7 @@
           "exposure": "Vegetable and seed oil intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "reference_category": "Lower/smaller exposure",
-        "reference_category_imputed": true,
-        "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "99351663560fbe69b2e9f5ebf51629c19a8b95b893dea313f7c87b48e8db83ed",
-          "estimate_bundle_digest": "34b97103060a8576a174a3abb60222827f0f06bc816b8028e899711d9604d319",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": "colon cancer r=0.91 (men), r=0.94 (women); weaker for rectal cancer",
-            "subgroup": "men and women separately",
-            "comparison_type": "Pearson correlation between per capita vegetable oil consumption and cancer incidence rates",
-            "adjusted_model": "unadjusted correlation"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -227,19 +142,72 @@
       "adjusted_model": "unadjusted correlation",
       "subgroup": "men and women separately",
       "stratum": "colon cancer r=0.91 (men), r=0.94 (women); weaker for rectal cancer",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Vegetable and seed oil intake",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "bf3e8b908910968caaf4c1487a8a2fb10bf75d78b2f94ede8bff6ddc027dc852",
-      "subexposure_pooling_selected": false,
-      "direction_imputed": true,
-      "comparison_direction_imputed": true
+      "subexposure_projection_id": "bf3e8b908910968caaf4c1487a8a2fb10bf75d78b2f94ede8bff6ddc027dc852"
     },
     {
-      "Record ID": "combined:d9ff32f69c08d493bb3b",
-      "Effect ID": "combined:d9ff32f69c08d493bb3b",
+      "Record ID": "combined:32208d132980663eda18",
+      "Effect ID": "combined:32208d132980663eda18",
       "context_id": "12665213|Vegetable and seed oil intake|Colorectal cancer",
       "PMID": "12665213",
       "PMCID": "",
@@ -265,29 +233,29 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": null,
-      "Cases": 37000,
+      "Cases": 37000.0,
       "SE": null,
       "Quality Score": "Fair",
-      "Quality %": 50.0,
+      "Quality %": 12.5,
       "JBI": {
         "q1": "Unclear",
         "q2": "Yes",
-        "q3": "No",
-        "q4": "Yes",
+        "q3": "Unclear",
+        "q4": "Unclear",
         "q5": "No",
         "q6": "No",
-        "q7": "Yes",
-        "q8": "Yes"
+        "q7": "Unclear",
+        "q8": "Unclear"
       },
-      "Design": "ecological correlation study",
-      "Timing": "1972-1997 incidence data with 1978-97 dietary data",
+      "Design": "Ecological correlation analysis",
+      "Timing": "Cancer incidence from 1972 to 1997 and dietary information during approximately the preceding 20 years",
       "Continent": "Asia",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "ecologic correlation of per capita consumption with incidence rates",
+      "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -297,56 +265,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "subgroup",
-          "value": "Colon cancer"
-        },
-        {
-          "field": "stratum",
-          "value": "Urban Shanghai"
-        },
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -357,26 +280,40 @@
         "cases": 37000.0,
         "p_value_provenance": null,
         "ci_provenance": null,
-        "comparison_type": "ecologic correlation of per capita consumption with incidence rates",
+        "comparison_type": "Higher/greater exposure versus Lower/smaller exposure",
         "comparison_direction": "higher_vs_lower",
-        "comparison_group": "higher per capita vegetable oil consumption",
-        "reference_group": "lower per capita vegetable oil consumption",
+        "comparison_group": "Higher/greater exposure",
+        "reference_group": "Lower/smaller exposure",
         "unit": null,
         "scale": null,
         "adjusted_model": null,
         "subgroup": "Colon cancer",
         "stratum": "Urban Shanghai",
-        "design": "ecological correlation study",
-        "timing": "1972-1997 incidence data with 1978-97 dietary data",
+        "design": "Ecological correlation analysis",
+        "timing": "Cancer incidence from 1972 to 1997 and dietary information during approximately the preceding 20 years",
         "continent": "Asia",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "per capita food consumption in Shanghai of vegetable oil, poultry, eggs, and pork rose rapidly during the period 1978-97... Statistically significant positive associations were observed between colon cancer rates and per capita consumption of vegetable oil",
+        "supporting_text": "Based on incidence data on 37000 colorectal cancers from 1972-1997 and dietary information during the past 20 years, an ecologic correlation analysis was performed; statistically significant positive associations were observed between colon cancer rates and per capita consumption of vegetable oil.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "cdc850c9570b4c309d3cd48fe7d7fab17894f187ada52cae0f737f223e69c18e",
+        "estimate_bundle_digest": "2ed14f5b74abf52e63661f60b8923f635f0767be3fdbb30a54decbe107e7efc4",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
+        "comparison_direction_imputed": true,
+        "policy_derivations": [
+          {
+            "field": "comparison_direction",
+            "method": "default_higher_or_yes_versus_lower_or_no",
+            "policy_version": "manual-poolability-2026-09-05-v1"
+          }
+        ],
+        "comparison_type_imputed": true,
+        "comparison_group_imputed": true,
+        "reference_group_imputed": true,
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
@@ -392,48 +329,7 @@
           "exposure": "Vegetable and seed oil intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "dd28fec9eb1008793b0ee23962df9be5f27f47efaa14d5461be60da5302e86d1",
-          "estimate_bundle_digest": "6bb886c32bd7d3cee0d2eefdc4d1c0c419e5812a93230f975676f102370cdeba",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "ecologic correlation of per capita consumption with incidence rates",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -450,22 +346,77 @@
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "higher per capita vegetable oil consumption",
-      "reference_group": "lower per capita vegetable oil consumption",
+      "comparison_group": "Higher/greater exposure",
+      "reference_group": "Lower/smaller exposure",
       "unit": null,
       "scale": null,
       "adjusted_model": null,
       "subgroup": "Colon cancer",
       "stratum": "Urban Shanghai",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "direction_imputed": true,
+      "comparison_direction_imputed": true,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Vegetable and seed oil intake",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "0f5fb3073889f85063bab95f4cc6029100eca2f510d95a8848866f83e1cf3795",
-      "subexposure_pooling_selected": false,
-      "direction_imputed": true,
-      "comparison_direction_imputed": true
+      "subexposure_projection_id": "45c7815dbdfcb5f0f80b66d107cab410a5d16b544a0394a182006c04c232c35b"
     },
     {
       "Record ID": "combined:eceb23ae654a424dc343",
@@ -495,7 +446,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 501,
-      "Cases": 220,
+      "Cases": 220.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 60.0,
@@ -532,37 +483,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -589,6 +511,9 @@
         "needs_inversion": false,
         "supporting_text": "Added fats and oils were inversely associated with CRC risk with odds ratio = 0.33 (95% confidence interval = 0.13-0.83, Ptrend = 0.005). The predominant fat added by cases and controls was olive oil, followed by corn oil.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "f1fb487e79536a34eb8a535c7d7648c77afce7c64a2d62803b18b0d0c9017620",
+        "estimate_bundle_digest": "1cca7d3c532e7366a84b7cd9c453bca4dd6d451bbdadfbb613af780772672f61",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -610,46 +535,7 @@
           "exposure": "Vegetable and seed oil intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_type_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "f1fb487e79536a34eb8a535c7d7648c77afce7c64a2d62803b18b0d0c9017620",
-          "estimate_bundle_digest": "1cca7d3c532e7366a84b7cd9c453bca4dd6d451bbdadfbb613af780772672f61",
-          "numeric_fields": {
-            "total_n": 501.0,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "added fats and oils consumption categories",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -673,15 +559,68 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Vegetable and seed oil intake",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "992f8c73d585d3bf6284f7223431c601340442ba2a34d674d66d31c6006b69aa",
-      "subexposure_pooling_selected": false,
-      "direction_imputed": true,
-      "comparison_direction_imputed": true
+      "subexposure_projection_id": "ad064b5130a3a7fe0d54073cd3e4bd61240f717804aebc97040a88721fdfdf80"
     },
     {
       "Record ID": "combined:1a23e16511aa772a8642",
@@ -877,8 +816,8 @@
       "subexposure_pooling_selected": false
     },
     {
-      "Record ID": "combined:999a3348f6c18b7e7dd0",
-      "Effect ID": "combined:999a3348f6c18b7e7dd0",
+      "Record ID": "combined:b138011bf324bef4d663",
+      "Effect ID": "combined:b138011bf324bef4d663",
       "context_id": "9452260|Vegetable and seed oil intake|Colorectal cancer",
       "PMID": "9452260",
       "PMCID": "",
@@ -904,7 +843,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 6107,
-      "Cases": 1953,
+      "Cases": 1953.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 90.0,
@@ -941,23 +880,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "stratum",
-          "value": "colorectal carcinoma overall"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 0.91,
         "effect_type": "OR",
@@ -976,7 +900,7 @@
         "scale": "tertile category",
         "adjusted_model": "multivariate model (covariates not specified in abstract)",
         "subgroup": "colorectal carcinoma overall",
-        "stratum": "colorectal carcinoma overall",
+        "stratum": null,
         "design": "case-control",
         "timing": "dietary habits assessed by validated food frequency questionnaire (case-control recall)",
         "continent": "Europe",
@@ -984,6 +908,9 @@
         "needs_inversion": false,
         "supporting_text": "For specific seed oils (including sunflower, maize, peanut, and soya), the OR for colorectal carcinoma was 0.91 in the highest tertile of intake, and the corresponding values were 1.01 for mixed seed oils and 0.93 for butter. None of these estimates was significantly different from the unity.",
         "standard_error": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "62d11b836c9efc58ca1946e76d5f3127bca4216136c9f67ddaf1b476fe69a48c",
+        "estimate_bundle_digest": "ea1685635289bffbe55717fd6b7c807c415e068f4acd1499f8e0af35418e935c",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -1003,37 +930,7 @@
           "exposure": "Vegetable and seed oil intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "62d11b836c9efc58ca1946e76d5f3127bca4216136c9f67ddaf1b476fe69a48c",
-          "estimate_bundle_digest": "ea1685635289bffbe55717fd6b7c807c415e068f4acd1499f8e0af35418e935c",
-          "numeric_fields": {
-            "total_n": 6107.0,
-            "effect_type": "OR",
-            "effect_size": 0.91,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "colorectal carcinoma overall",
-            "comparison_type": "tertile",
-            "adjusted_model": "multivariate model (covariates not specified in abstract)"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -1056,14 +953,77 @@
       "scale": "tertile category",
       "adjusted_model": "multivariate model (covariates not specified in abstract)",
       "subgroup": "colorectal carcinoma overall",
-      "stratum": "colorectal carcinoma overall",
+      "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 17,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
       "inherited_exposure_memberships": [],
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Vegetable and seed oil intake",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "1c001272462d9da878e39bbfad3cf2f9177ae58da48051e61c545b0e9c629b85",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "cb02f628772bce80aeaaffc3b1eefdf71e5b1764004a378fcba3445b889664d5"
     }
   ],
   "canonical_track": "combined",
@@ -1077,5 +1037,6 @@
     "mode": "yes",
     "table_rows": 5,
     "pooling_rows": 0
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }
