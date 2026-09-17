@@ -221,20 +221,25 @@ def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool) -> d
             exclude_meta=True,
             df_all=valid,
             generate_plots=False,
+            return_pooling_rows=True,
         )
     headline = result.get("headline") if isinstance(result, dict) else None
     if not isinstance(headline, dict) or headline.get("pooled_es") is None:
         return None
-    sample_sizes = valid["Sample Size"].fillna(0)
-    case_counts = cases.loc[valid.index].fillna(0)
+    # Use the engine's final selection: numeric display-only rows can survive
+    # the preliminary quality/case filters above but must not inflate totals.
+    pooled = pd.DataFrame(result["pooling_rows"])
+    precise = headline.get("canonical_rr") or headline
+    sample_sizes = _numeric(pooled, "Sample Size").fillna(0)
+    case_counts = analysis_cases(pooled, disease).fillna(0)
     return {
         "Exposure": exposure,
-        "number studies": int(len(valid)),
-        "Pooled RR": float(headline["pooled_es"]),
-        "lower CI RR": float(headline["ci_low"]),
-        "upper CI RR": float(headline["ci_upp"]),
-        "lower PI RR": headline.get("pi_low"),
-        "upper PI RR": headline.get("pi_upp"),
+        "number studies": int(len(pooled)),
+        "Pooled RR": float(precise["pooled_es"]),
+        "lower CI RR": float(precise["ci_low"]),
+        "upper CI RR": float(precise["ci_upp"]),
+        "lower PI RR": precise.get("pi_low"),
+        "upper PI RR": precise.get("pi_upp"),
         "I^2 (%)": round(float(headline.get("i2") or 0), 1),
         "eggers p-value": headline.get("eggers_p"),
         "total N": int(sample_sizes.sum()),
@@ -253,7 +258,7 @@ def inventory(cache_root: Path) -> dict[str, list[tuple[Path, str]]]:
     return dict(grouped)
 
 
-def workbook(path: Path, rows: list[dict[str, Any]]) -> None:
+def workbook(path: Path, rows: list[dict[str, Any]], coverage_note: str = "") -> None:
     export = pd.DataFrame(rows, columns=COLUMNS)
     export.to_excel(path, index=False)
     book = load_workbook(path)
@@ -279,6 +284,12 @@ def workbook(path: Path, rows: list[dict[str, Any]]) -> None:
                 cell.number_format = "0.0000"
             elif index > 2:
                 cell.number_format = "0.00"
+    if coverage_note:
+        footer = sheet.max_row + 3
+        sheet.merge_cells(start_row=footer, start_column=1, end_row=footer, end_column=len(COLUMNS))
+        sheet.cell(footer, 1, coverage_note).alignment = Alignment(wrap_text=True, vertical="center")
+        sheet.cell(footer, 1).font = Font(color="795500", italic=True)
+        sheet.row_dimensions[footer].height = 32
     book.save(path)
 
 
@@ -391,6 +402,7 @@ def forest_plot(
     direction: str,
     dietary: bool,
     locale: str = "en",
+    coverage_note: str = "",
 ) -> int:
     rows = _ordered_plot_rows(rows, direction)
     if not rows:
@@ -596,6 +608,8 @@ def forest_plot(
             wrap=True,
         )
         path.parent.mkdir(parents=True, exist_ok=True)
+        if coverage_note:
+            fig.text(0.02, -0.025, coverage_note, fontsize=8, color="#795500", va="top")
         fig.savefig(path, format="pdf", bbox_inches="tight", metadata={"CreationDate": None})
         plt.close(fig)
     return len(rows)
@@ -700,6 +714,7 @@ def heterogeneity_plot(
     disease: str,
     kind: str,
     locale: str = "en",
+    coverage_note: str = "",
 ) -> int:
     eligible = [row for row in rows if row["number studies"] >= (10 if kind == "egger" else 3) and row["I^2 (%)"] > 0]
     if kind == "egger":
@@ -794,6 +809,8 @@ def heterogeneity_plot(
                 zorder=4,
             )
         _place_close_labels(fig, ax, labels)
+        if coverage_note:
+            fig.text(0.02, -0.025, coverage_note, fontsize=8, color="#795500", va="top")
         path.parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(path, format="pdf", bbox_inches="tight", metadata={"CreationDate": None})
         plt.close(fig)
@@ -804,10 +821,25 @@ def _localized_plot_path(plot_root: Path, filename: str, locale: str) -> Path:
     return plot_root / filename if locale == "en" else plot_root / "locales" / locale / filename
 
 
+def screening_coverage_note(coverage: dict | None, locale: str) -> str:
+    if not coverage:
+        return ""
+    templates = {
+        "en": "Screening incomplete: {retained:,} / {original:,} article-exposure-disease contexts reviewed; {deferred:,} deferred and excluded.",
+        "zh-CN": "筛查尚未完成：已审查 {retained:,} / {original:,} 个文章-暴露-疾病记录；{deferred:,} 个暂缓记录未纳入。",
+        "es": "Cribado incompleto: {retained:,} / {original:,} contextos artículo-exposición-enfermedad revisados; {deferred:,} pendientes y excluidos.",
+        "fr": "Dépistage incomplet : {retained:,} / {original:,} contextes article-exposition-maladie examinés ; {deferred:,} différés et exclus.",
+    }
+    return templates[locale].format(retained=coverage['retained_contexts'],
+        original=coverage['original_contexts'], deferred=coverage['deferred_contexts'])
+
+
 def build(
     cache_root: Path,
     plot_root: Path,
     languages: tuple[str, ...] | None = None,
+    strict: bool = False,
+    screening_coverage: dict | None = None,
 ) -> dict[str, Any]:
     plot_root.mkdir(parents=True, exist_ok=True)
     cache_inventory = inventory(cache_root)
@@ -833,6 +865,9 @@ def build(
         "languages": list(languages),
         "scopes": {},
     }
+    if screening_coverage:
+        manifest["screening_coverage"] = screening_coverage
+        manifest["eligibility_note"] += " Screening incomplete: deferred records are excluded. Native RR/IRR only when no disease reference risk is available."
     for disease, caches in sorted(cache_inventory.items()):
         scope_slug = safe_component(disease)
         datasets: dict[str, list[dict[str, Any]]] = {}
@@ -843,6 +878,8 @@ def build(
                 try:
                     row = summarize_cache(path, disease, exposure, dietary)
                 except Exception as exc:
+                    if strict:
+                        raise
                     print(f"Skipped {path}: {exc}", file=sys.stderr)
                     continue
                 if row:
@@ -850,7 +887,7 @@ def build(
             rows.sort(key=lambda row: row["Pooled RR"])
             datasets[name] = rows
             filename = f"exposures_meta_analysis_{scope_slug}_{name}.xlsx"
-            workbook(plot_root / filename, rows)
+            workbook(plot_root / filename, rows, screening_coverage_note(screening_coverage, "en"))
             workbook_entries[name] = {"filename": filename, "available": bool(rows), "exposure_count": len(rows)}
 
         plot_specs = {
@@ -874,6 +911,7 @@ def build(
                     direction,
                     dietary,
                     locale,
+                    coverage_note=screening_coverage_note(screening_coverage, locale),
                 )
                 if locale_count:
                     localized_files[locale] = str(target.relative_to(plot_root))
@@ -897,6 +935,7 @@ def build(
                     disease,
                     kind,
                     locale,
+                    coverage_note=screening_coverage_note(screening_coverage, locale),
                 )
                 if locale_count:
                     localized_files[locale] = str(target.relative_to(plot_root))

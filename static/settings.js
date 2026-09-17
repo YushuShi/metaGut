@@ -11,9 +11,27 @@
     const number = value => value === null || value === undefined || String(value).trim() === '' ? NaN : Number(value);
     const fields = {baseline_source:'settings-baseline-source',age:'settings-age',years:'settings-years',sex:'settings-sex',race:'settings-race',manual_risk_percent:'settings-manual-risk',effect_measure:'settings-effect-measure',forest_scale:'settings-forest-scale',study_design:'settings-study-design',exposure_rate:'settings-exposure-rate',controls_per_case:'power-controls-per-case'};
 
+    // Settings paragraphs are composed from exact messages. Unknown source
+    // text remains coherent English instead of matching a generic UI template.
+    function tr(source, variables={}) {
+        return window.MetaGutI18n?.tExact ? window.MetaGutI18n.tExact(source,variables)
+            : String(source || '').replace(/\{([a-zA-Z0-9_]+)\}/g,(match,key)=>Object.hasOwn(variables,key) ? String(variables[key]) : match);
+    }
+    function localized(element, value) {
+        if (!element) return;
+        element.setAttribute('translate','no');
+        element.textContent=value;
+    }
+    function diseaseInput() {return $('disease') || $('summary-disease');}
+    function nonmalignantScope() {
+        const input=diseaseInput();
+        return input?.dataset.nonmalignant==='true' || input?.selectedOptions?.[0]?.dataset.nonmalignant==='true';
+    }
+    const nonmalignantBaselineReason='No published reference risk is configured for the selected nonmalignant disease. SEER cancer estimates do not apply to this endpoint.';
+
     function disease() {
         if (!catalog) return null;
-        const input = $('disease'), option = input?.selectedOptions?.[0];
+        const input = diseaseInput(), option = input?.selectedOptions?.[0];
         // A subtype is its own endpoint. Never fall back to its parent baseline.
         const subtype = option?.dataset.subcategory;
         if (subtype && catalog.repository === 'metaFemina') {
@@ -38,7 +56,7 @@
         }
         if (!catalog) return {available:false,p0:NaN,disease:item,reason:loadError || 'Loading published SEER values…'};
         if (state.age + state.years > 90) return {available:false,p0:NaN,disease:item,reason:'The observation interval must end by age 90.'};
-        if (!item) return {available:false,p0:NaN,reason:'No exact SEER disease definition matches the selected endpoint.'};
+        if (!item) return {available:false,p0:NaN,reason:nonmalignantScope() ? nonmalignantBaselineReason : 'No exact SEER disease definition matches the selected endpoint.'};
         const row = (catalog.records || []).find(row => row.disease === item.id && row.sex === state.sex && row.race === state.race && Number(row.age) === state.age && Number(row.years) === state.years);
         const value = number(row?.risk_percent);
         if (row && Number.isFinite(value) && value >= 0 && value < 100) return {available:true,p0:value/100,risk_percent:value,source:row.source,disease:item,record:row};
@@ -61,9 +79,9 @@
     }
     function syncBaseline() {
         const info = baseline(), input = $('pooled-incidence');
-        if (input) {input.value=info.available ? String(info.risk_percent) : '';input.readOnly=true;input.title='Change the age, interval, population or manual reference risk in Settings.';input.placeholder='Unavailable';}
+        if (input) {input.value=info.available ? String(info.risk_percent) : '';input.readOnly=true;input.setAttribute('translate','no');input.title=tr('Change the age, interval, population or manual reference risk in Settings.');input.placeholder=tr('Unavailable');}
         const labels = ['estimated-rr-baseline','baseline-incidence-used','pooled-incidence-label'];
-        labels.forEach(id => {if ($(id)) $(id).textContent = info.available ? `${info.risk_percent}% reference risk over ${state.years} years` : 'Reference risk unavailable';});
+        labels.forEach(id => localized($(id),info.available ? tr('{risk}% reference risk over {years} years',{risk:info.risk_percent,years:state.years}) : tr('Reference risk unavailable')));
         return info;
     }
     function sync() {
@@ -74,26 +92,35 @@
         for (const id of ['power-exposure-field','power-allocation-field']) if ($(id)) $(id).hidden=!retrospective;
         for (const id of ['pooled-incidence-field','power-arms-field','power-expected-cases']) if ($(id)) $(id).hidden=retrospective;
         for (const id of ['power-title-measure','pooled-power-measure']) if ($(id)) $(id).textContent=retrospective ? 'OR' : 'RR';
-        if ($('settings-years')) for (const option of $('settings-years').options) option.disabled = state.age + Number(option.value) > 90;
+        if ($('settings-age')) for (const option of $('settings-age').options) localized(option,tr('Age {age}',{age:option.value}));
+        if ($('settings-years')) for (const option of $('settings-years').options) {
+            option.disabled = state.age + Number(option.value) > 90;
+            localized(option,tr('{years} years',{years:option.value}));
+        }
         $('settings-manual-field')?.classList.toggle('settings-hidden',state.baseline_source !== 'manual');
         $('settings-exposure-rate-field')?.classList.toggle('settings-hidden',state.study_design !== 'retrospective');
         const display = $('display-measure');if (display) display.value = state.effect_measure;
         const info=syncBaseline();
-        if ($('settings-disease-name')) $('settings-disease-name').textContent=info.disease?.label || $('disease')?.selectedOptions?.[0]?.textContent || $('disease')?.value || 'Select a disease on the main page';
-        if ($('settings-disease-definition')) $('settings-disease-definition').textContent=info.disease?.definition || '';
-        if ($('settings-risk-value')) $('settings-risk-value').textContent=info.available ? `${info.risk_percent}%` : 'Unavailable';
-        if ($('settings-risk-context')) $('settings-risk-context').textContent=`Age ${state.age}, observed for ${state.years} years, through age ${state.age+state.years}. ${info.available ? (state.baseline_source==='manual' ? 'Manual reference risk.' : 'Directly published SEER value.') : info.reason}`;
-        const note=info.available ? 'The selected reference risk is used for effect-measure conversion and prospective planning. Case-control planning uses OR and exposure prevalence.' : `${info.reason} HR ≈ RR ≈ OR is used as an identity approximation. Prospective sample size requires a baseline; case-control planning can use the approximate OR and control exposure percentage.`;
-        if ($('settings-baseline-note')) $('settings-baseline-note').textContent=note;
-        if ($('analysis-baseline-notice')) {$('analysis-baseline-notice').textContent=note;$('analysis-baseline-notice').classList.toggle('baseline-unavailable',!info.available);}
+        const publishedOption=$('settings-baseline-source')?.querySelector('option[value="seer"]');
+        localized(publishedOption,tr(nonmalignantScope() ? 'Published baseline unavailable' : 'Published SEER value'));
+        if($('settings-published-reference-note')) $('settings-published-reference-note').hidden=nonmalignantScope();
+        if($('settings-summary-note')) $('settings-summary-note').hidden=!$('summary-disease');
+        localized($('settings-disease-name'),tr(info.disease?.label || diseaseInput()?.selectedOptions?.[0]?.textContent || diseaseInput()?.value || 'Select a disease'));
+        localized($('settings-disease-definition'),tr(info.disease?.definition || ''));
+        localized($('settings-risk-value'),info.available ? `${info.risk_percent}%` : tr('Unavailable'));
+        localized($('settings-risk-context'),`${tr('Age {age}, observed for {years} years, through age {end_age}.',{age:state.age,years:state.years,end_age:state.age+state.years})} ${tr(info.available ? (state.baseline_source==='manual' ? 'Manual reference risk.' : 'Directly published SEER value.') : info.reason)}`);
+        const note=info.available ? tr('The selected reference risk is used for effect-measure conversion and prospective planning. Case-control planning uses OR and exposure prevalence.') : `${tr(info.reason)} ${tr('HR ≈ RR ≈ OR is used as an identity approximation. Prospective sample size requires a baseline; case-control planning can use the approximate OR and control exposure percentage.')}`;
+        localized($('settings-baseline-note'),note);
+        if ($('analysis-baseline-notice')) {localized($('analysis-baseline-notice'),note);$('analysis-baseline-notice').classList.toggle('baseline-unavailable',!info.available);}
         for (const container of [$('analysis-baseline-citation'),$('settings-source-citation')].filter(Boolean)) {
             container.replaceChildren();
             const text=document.createElement('span');
-            if (state.baseline_source==='manual') text.textContent='Baseline source: manual reference risk. Published SEER values are available by choosing SEER in Settings.';
+            if (state.baseline_source==='manual') localized(text,tr(nonmalignantScope() ? 'Baseline source: manual reference risk.' : 'Baseline source: manual reference risk. Published SEER values are available by choosing SEER in Settings.'));
+            else if (nonmalignantScope()) localized(text,tr(nonmalignantBaselineReason));
             else if (catalog) {
-                text.textContent=`Baseline source: ${catalog.source.label || 'SEER*Explorer'}; ${catalog.source.submission}; ${Array.isArray(catalog.source.data_period) ? catalog.source.data_period.join(', ') : catalog.source.data_period}; released ${catalog.source.release_date}. `;
-                const link=document.createElement('a');link.href=info.disease?.source_url || catalog.source.url;link.target='_blank';link.rel='noopener';link.textContent=info.disease?.label ? `Source for ${info.disease.label}` : 'SEER source';container.append(text,link);continue;
-            } else text.textContent=loadError || 'Loading SEER source citation…';
+                localized(text,tr('Baseline source: {label}; {submission}; {period}; released {release_date}.',{label:catalog.source.label || 'SEER*Explorer',submission:catalog.source.submission,period:Array.isArray(catalog.source.data_period) ? catalog.source.data_period.join(', ') : catalog.source.data_period,release_date:catalog.source.release_date})+' ');
+                const link=document.createElement('a');link.href=info.disease?.source_url || catalog.source.url;link.target='_blank';link.rel='noopener';localized(link,info.disease?.label ? tr('Source for {disease}',{disease:tr(info.disease.label)}) : tr('SEER source'));container.append(text,link);continue;
+            } else localized(text,tr(loadError || 'Loading SEER source citation…'));
             container.append(text);
         }
     }
@@ -223,8 +250,8 @@
         target.replaceChildren();
         const parents={};for(const [child,list] of Object.entries(map || {})) for(const parent of list) (parents[parent] ||= []).push(child);
         for(const parent of Object.keys(parents).sort()) {
-            const detail=document.createElement('details'),summary=document.createElement('summary'),list=document.createElement('ul');summary.textContent=`${parent} (${parents[parent].length})`;
-            for(const child of parents[parent].sort()) {const li=document.createElement('li');li.textContent=child;list.append(li);}detail.append(summary,list);target.append(detail);
+            const detail=document.createElement('details'),summary=document.createElement('summary'),list=document.createElement('ul');summary.dataset.exposureSource=parent;summary.dataset.childCount=String(parents[parent].length);localized(summary,`${tr(parent)} (${parents[parent].length})`);
+            for(const child of parents[parent].sort()) {const li=document.createElement('li');li.dataset.exposureSource=child;localized(li,tr(child));list.append(li);}detail.append(summary,list);target.append(detail);
         }
     }
     async function setup() {
@@ -238,7 +265,7 @@
         $('power-study-design')?.addEventListener('change',event=>setField('study_design',event.target.value));
         $('power-exposure-percentage')?.addEventListener('change',event=>setField('exposure_rate',event.target.value==='' ? '' : Number(event.target.value)/100));
         $('display-measure')?.addEventListener('change',event=>setField('effect_measure',event.target.value));
-        $('disease')?.addEventListener('change',()=>{sync();});
+        diseaseInput()?.addEventListener('change',()=>{sync();});
         $('settings-hierarchy-search')?.addEventListener('input',event=>{
             const term=event.target.value.trim().toLowerCase();
             for(const detail of $('settings-exposure-hierarchy').children) {detail.hidden=!!term && !detail.textContent.toLowerCase().includes(term);detail.open=!!term && !detail.hidden;}
@@ -257,6 +284,11 @@
         else if($('settings-exposure-hierarchy'))$('settings-exposure-hierarchy').textContent='The exposure hierarchy could not be loaded.';
         sync();readyResolve();window.dispatchEvent(new Event('analysissettingsready'));
     }
+    window.addEventListener('metagut:languagechange',()=>{
+        sync();
+        $('settings-exposure-hierarchy')?.querySelectorAll('[data-exposure-source]').forEach(element=>
+            localized(element,tr(element.dataset.exposureSource)+(element.dataset.childCount ? ` (${element.dataset.childCount})` : '')));
+    });
     window.AnalysisSettings={ready,get,baseline,p0,sync,syncBaseline,convert,measure,receive,power,plotUrl,set:setField};
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
 })();

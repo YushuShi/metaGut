@@ -355,6 +355,20 @@ vitamin_b7	维生素B7	Vitamina B7	Vitamine B7
 """))
 
 
+# Additional labels present in the reviewed nonmalignant Summary caches.
+GUT_EXPOSURE_LABELS.update(_parse_table("""
+key	zh-CN	es	fr
+ceramides	神经酰胺	Ceramidas	Céramides
+curcumin	姜黄素	Curcumina	Curcumine
+dihomo_gamma_linolenic_acid	二高-γ-亚麻酸	Ácido dihomo-gamma-linolénico	Acide dihomo-gamma-linolénique
+high_fiber_diet	高纤维饮食	Dieta rica en fibra	Régime riche en fibres
+ketogenic_diet	生酮饮食	Dieta cetogénica	Régime cétogène
+lactobacillus	乳杆菌	Lactobacillus	Lactobacillus
+plant_sterols_and_stanols	植物甾醇和甾烷醇	Esteroles y estanoles vegetales	Stérols et stanols végétaux
+taurine	牛磺酸	Taurina	Taurine
+"""))
+
+
 def exposure_label(repo_root: Path, slug: str, locale: str = "en") -> str:
     if locale == "en":
         return display_exposure(slug)
@@ -372,6 +386,32 @@ def exposure_label(repo_root: Path, slug: str, locale: str = "en") -> str:
 
 
 DISEASE_LABELS['Gastroesophageal junction adenocarcinoma'] = {'en':'Gastroesophageal junction adenocarcinoma','zh-CN':'胃食管交界部腺癌','es':'Adenocarcinoma de la unión gastroesofágica','fr':'Adénocarcinome de la jonction gastro-œsophagienne'}
+
+
+
+# Additive labels for the separately preserved nonmalignant campaign.
+DISEASE_LABELS.update({
+    'Metabolic dysfunction-associated steatotic liver disease (MASLD / NAFLD)': {
+        'zh-CN': '代谢功能障碍相关脂肪性肝病（MASLD / NAFLD）',
+        'es': 'Esteatosis hepática asociada a disfunción metabólica (MASLD / NAFLD)',
+        'fr': 'Maladie hépatique stéatosique associée à un dysfonctionnement métabolique (MASLD / NAFLD)',
+    },
+    'Gallstone disease / cholelithiasis': {
+        'zh-CN': '胆石病 / 胆石症',
+        'es': 'Enfermedad por cálculos biliares / colelitiasis',
+        'fr': 'Maladie lithiasique biliaire / cholélithiase',
+    },
+    'Diverticulitis / diverticular disease': {
+        'zh-CN': '憩室炎 / 憩室病',
+        'es': 'Diverticulitis / enfermedad diverticular',
+        'fr': 'Diverticulite / maladie diverticulaire',
+    },
+    'Acute pancreatitis': {
+        'zh-CN': '急性胰腺炎',
+        'es': 'Pancreatitis aguda',
+        'fr': 'Pancréatite aiguë',
+    },
+})
 
 
 def disease_label(disease: str, locale: str = "en") -> str:

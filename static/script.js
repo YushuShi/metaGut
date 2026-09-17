@@ -15,6 +15,7 @@ let currentStudies = [];
 let allStudies = []; // Store full dataset
 let currentSort = { field: 'Quality Score', direction: 'asc' };
 let useDownstream = false;
+let lastScreeningCoverage = null;
 let lastHeadlineData = null; // Store original RR results for transformation
 let lastHeadlineStudyCount = null;
 let lastAnalysisContext = null;
@@ -36,6 +37,26 @@ function uiLocale() {
 
 function uiNumber(value) {
     return Number(value).toLocaleString(uiLocale());
+}
+
+function renderScreeningCoverage(coverage) {
+    lastScreeningCoverage = coverage && coverage.incomplete === true ? coverage : null;
+    const notice = document.getElementById('screening-coverage-notice');
+    if (!notice) return;
+    notice.classList.toggle('hidden', !lastScreeningCoverage);
+    if (!lastScreeningCoverage) return;
+    notice.querySelector('[data-coverage-title]').textContent = uiText('Screening incomplete');
+    const count = Number(lastScreeningCoverage.deferred_contexts);
+    const total = Number(lastScreeningCoverage.original_contexts);
+    const reviewed = Number(lastScreeningCoverage.retained_contexts);
+    const verifiedCounts = [total, reviewed, count].every(Number.isInteger)
+        && reviewed >= 0 && count > 0 && total === reviewed + count;
+    const message = verifiedCounts
+        ? uiText('Interim results cover {reviewed} of {total} screening records. {count} records remain deferred and are excluded from pooled estimates.', {reviewed: uiNumber(reviewed), total: uiNumber(total), count: uiNumber(count)})
+        : Number.isInteger(count) && count > 0
+        ? uiText('Interim results use fully reviewed records. {count} screening records remain deferred and are excluded from pooled estimates.', {count: uiNumber(count)})
+        : uiText('Interim results use fully reviewed records. Deferred records are excluded from pooled estimates.');
+    notice.querySelector('[data-coverage-body]').textContent = message;
 }
 
 function cacheBustedAssetUrl(value) {
@@ -521,6 +542,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     window.addEventListener('metagut:languagechange', () => {
+        renderScreeningCoverage(lastScreeningCoverage);
         const renderedCheckboxes = Array.from(document.querySelectorAll('.study-checkbox'));
         const selectedStudySnapshot = renderedCheckboxes.length
             ? new Set(renderedCheckboxes.filter((checkbox) => checkbox.checked && !checkbox.disabled).map((checkbox) => (
@@ -656,8 +678,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             // Show Read-Only banner
             const banner = document.getElementById('read-only-banner');
-            if (banner) banner.classList.remove('hidden');
-
+            function updateLibraryNotice() {
+                if (banner) banner.classList.toggle('hidden', cachedExposures.length > 0 || elements.disease?.dataset.nonmalignant === 'true');
+            }
+            updateLibraryNotice();
+            elements.disease?.addEventListener('change', updateLibraryNotice);
 
         }
 
@@ -1500,7 +1525,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             // Build Exclusion Reason Title
             let unselectedReason = "";
             if (!isChecked) {
-                if (displayOnly) unselectedReason = nonpoolable ? (study.poolability_reason || 'Eligible but not poolable') : (study.subexposure_pooling_reason || study.ui_display_reason || 'Eligible; JBI Fair — shown for review, not pooled');
+                if (displayOnly) {
+                    unselectedReason = study.poolability_reason || study.display_only_reason || study.subexposure_pooling_reason || study.ui_display_reason
+                        || (nonpoolable ? 'Eligible but not poolable' : (nonmalignantPoolingBlock ? 'Not pooled' : 'Eligible; JBI Fair — shown for review, not pooled'));
+                    unselectedReason = uiText(unselectedReason);
+                }
                 else if (!eligibleQuality) unselectedReason = 'Not pooled: JBI rating is below Moderate';
                 else if (isNaN(finalCasesVal)) unselectedReason = uiText('Excluded: Cases not specified or invalid');
                 else if (finalCasesVal <= minCases) {
@@ -1541,7 +1570,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <td><input type="checkbox" class="study-checkbox" data-index="${index}" ${isChecked} ${displayOnly ? 'disabled' : ''} title="${unselectedReason}"></td>
                 <td>${index + 1}</td>
                 <td title="${unselectedReason}">
-                    ${nonpoolable ? '<small style="display:block">Eligible but not poolable</small>' : (displayOnly ? (String(study['Quality Score'] || '').toLowerCase() === 'fair' ? '<small style="display:block">Eligible · JBI Fair · not pooled</small>' : '<small style="display:block">Overlapping estimate · not pooled</small>') : '')}
+                    ${nonmalignantPoolingBlock ? `<small style="display:block">${uiText('Not pooled')}</small>` : nonpoolable ? '<small style="display:block">Eligible but not poolable</small>' : (displayOnly ? (String(study['Quality Score'] || '').toLowerCase() === 'fair' ? '<small style="display:block">Eligible · JBI Fair · not pooled</small>' : '<small style="display:block">Overlapping estimate · not pooled</small>') : '')}
                     ${study.subexposure_inherited ? `<small style="display:block">Subexposure: ${study.subexposure_source}</small>` : ''}
                     <a href="${study.Link}" target="_blank" class="notranslate" translate="no" style="color: var(--primary); text-decoration: none; font-weight: 800;">
                         ${(() => {
@@ -1896,6 +1925,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         elements.lastUpdated.textContent = isNaN(date.getTime()) ? ts : date.toLocaleString(uiLocale());
     }
     function updateResultsUI(data, analysisContext = null, studyCount = null, plotLocale = null) {
+        renderScreeningCoverage(data.screening_coverage);
         data = window.AnalysisSettings.receive(data);
         // A Fair-only scope must clear the previous scope's pooled result.
         lastHeadlineData = null;

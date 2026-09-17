@@ -1,4 +1,4 @@
-from flask import has_request_context, Flask, render_template, request, jsonify, send_from_directory
+from flask import g, has_request_context, Flask, render_template, request, jsonify, send_from_directory
 import meta_analysis
 from nonmalignant_disease_config import canonical_disease, is_nonmalignant_disease, ui_scope_records
 from scripts.ui_exposure_catalog import (
@@ -395,6 +395,98 @@ _BASE_CANONICAL_PLOT = PLOT_DIR
 from scripts.fair_quality_selection import adapt_trusted_source_rows, annotate_rows, is_fair_opt_in, prepare_quality_opt_in_rows
 
 
+class InvalidInterimView(ValueError):
+    pass
+
+
+def active_nonmalignant_view():
+    """Pin one verified atomic view selection for the duration of a request."""
+    if has_request_context() and hasattr(g, 'nonmalignant_view'):
+        return g.nonmalignant_view
+    pointer_path = os.path.join(NONMALIGNANT_RESULTS_DIR, 'active_interim_view.json')
+    view = None
+    if os.path.lexists(pointer_path):
+        try:
+            with open(pointer_path, encoding='utf-8') as handle:
+                pointer = json.load(handle)
+            if not isinstance(pointer, dict):
+                raise ValueError('Invalid pointer shape')
+            relative = pointer['view_path']
+            campaign = 'nonmalignant_extension_2026-09-10'
+            if (pointer.get('schema_version') != 1 or pointer.get('campaign') != campaign
+                    or not isinstance(relative, str)
+                    or not re.fullmatch(r'interim_views/[A-Za-z0-9][A-Za-z0-9._-]*', relative)):
+                raise ValueError('Invalid view selection')
+            root = os.path.realpath(os.path.join(NONMALIGNANT_RESULTS_DIR, relative))
+            base = os.path.realpath(NONMALIGNANT_RESULTS_DIR)
+            if os.path.commonpath((base, root)) != base:
+                raise ValueError('View path escapes its campaign')
+            with open(os.path.join(root, 'interim_manifest.json'), 'rb') as handle:
+                manifest_bytes = handle.read()
+            if hashlib.sha256(manifest_bytes).hexdigest() != pointer['manifest_sha256']:
+                raise ValueError('Manifest hash mismatch')
+            manifest = json.loads(manifest_bytes)
+            if not isinstance(manifest, dict):
+                raise ValueError('Invalid manifest shape')
+            coverage = pointer['screening_coverage']
+            if (manifest.get('schema_version') != 1 or manifest.get('campaign') != campaign
+                    or manifest.get('view_path') != relative
+                    or manifest.get('publication_status') != 'interim_screening_incomplete'
+                    or manifest.get('screening_coverage') != coverage
+                    or not isinstance(coverage, dict) or coverage.get('incomplete') is not True):
+                raise ValueError('Invalid coverage receipt')
+            counts = [coverage.get(key) for key in ('original_contexts', 'retained_contexts', 'deferred_contexts')]
+            if (any(type(value) is not int or value < 0 for value in counts)
+                    or counts[0] != counts[1] + counts[2] or counts[2] == 0):
+                raise ValueError('Inconsistent coverage counts')
+            view = {'root': root, 'screening_coverage': coverage}
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            raise InvalidInterimView('The interim results could not be verified.') from error
+    if has_request_context():
+        g.nonmalignant_view = view
+    return view
+
+
+def nonmalignant_result_root():
+    view = active_nonmalignant_view()
+    return view['root'] if view else NONMALIGNANT_RESULTS_DIR
+
+
+def nonmalignant_screening_coverage(disease):
+    if not is_nonmalignant_disease(disease):
+        return None
+    view = active_nonmalignant_view()
+    return view['screening_coverage'] if view else None
+
+
+@app.errorhandler(InvalidInterimView)
+def unavailable_interim_view(error):
+    return jsonify({'error': 'Interim results are temporarily unavailable while their saved files are verified.'}), 503
+
+
+@app.before_request
+def verify_requested_interim_view():
+    if request.path in {'/analyze', '/reanalyze'}:
+        data = request.get_json(silent=True) or {}
+        if is_nonmalignant_disease(data.get('disease')):
+            active_nonmalignant_view()
+
+
+@app.after_request
+def annotate_screening_coverage(response):
+    if request.path in {'/analyze', '/reanalyze'} and response.is_json and response.status_code == 200:
+        data = request.get_json(silent=True) or {}
+        payload = response.get_json(silent=True)
+        if isinstance(payload, dict):
+            coverage = nonmalignant_screening_coverage(data.get('disease'))
+            if coverage:
+                payload['screening_coverage'] = coverage
+            else:
+                payload.pop('screening_coverage', None)
+            response.set_data(app.json.dumps(payload))
+    return response
+
+
 @app.after_request
 def annotate_quality_selection(response):
     """Expose trusted Fair-only permissions without changing saved analyses."""
@@ -485,9 +577,10 @@ def get_cache_path(disease, exposure, outcome, exclude_meta, use_downstream=Fals
     if new_disease is not None:
         # A new-scope cache can never resolve to a historical scientific file.
         slug = lambda value: re.sub(r'[^a-z0-9]+', '_', str(value).lower()).strip('_')
-        mode_root = os.path.join(NONMALIGNANT_RESULTS_DIR, 'subexposure_views',
+        result_root = nonmalignant_result_root()
+        mode_root = os.path.join(result_root, 'subexposure_views',
                                  'yes' if requested_subexposures() else 'no', 'Cached_results')
-        cache_root = mode_root if os.path.isdir(mode_root) else os.path.join(NONMALIGNANT_RESULTS_DIR, 'Cached_results')
+        cache_root = mode_root if os.path.isdir(mode_root) else os.path.join(result_root, 'Cached_results')
         suffix = 'all' if use_downstream else 'core'
         filename = f'{slug(new_disease)}_{slug(outcome)}_true_{suffix}.json'
         return os.path.join(cache_root, slug(canonical_exposure), filename)
@@ -516,10 +609,37 @@ def load_json(filepath, default_val):
     return default_val
 
 
+def summary_scope_key(disease):
+    if is_nonmalignant_disease(disease):
+        return re.sub(r'[^a-z0-9]+', '_', str(disease).lower()).strip('_')
+    return safe_path_component(disease)
+
+
+def summary_plot_root(scope_key):
+    new_keys = {summary_scope_key(scope['value']) for scope in ui_scope_records()}
+    if scope_key in new_keys:
+        return os.path.join(nonmalignant_result_root(), 'subexposure_views',
+                            'yes' if requested_subexposures() else 'no', 'Plot')
+    return current_ui_plot_root()
+
+
 def load_summary_manifest():
-    """Load generated cross-exposure plot metadata."""
+    """Read saved summaries, allowing additive scopes only in their own tree."""
     manifest = load_json(os.path.join(current_ui_plot_root(), 'summary_manifest.json'), {})
-    return manifest if isinstance(manifest.get('scopes'), dict) else {'scopes': {}}
+    if not isinstance(manifest.get('scopes'), dict):
+        manifest = {'scopes': {}}
+    new_keys = {summary_scope_key(scope['value']) for scope in ui_scope_records()}
+    try:
+        new_root = summary_plot_root(next(iter(new_keys)))
+        additions = load_json(os.path.join(new_root, 'summary_manifest.json'), {})
+    except InvalidInterimView:
+        # A damaged additive view must not disable historical summaries.
+        additions = {}
+    new_scopes = additions.get('scopes', {})
+    if isinstance(new_scopes, dict):
+        manifest['scopes'].update({key: value for key, value in new_scopes.items()
+                                   if key in new_keys})
+    return manifest
 
 def save_json(filepath, data):
     try:
@@ -579,7 +699,7 @@ def about():
 
 @app.route('/summary')
 def summary():
-    """Show cross-exposure summaries for a selected digestive-cancer scope."""
+    """Show cross-exposure summaries for a selected digestive disease."""
     disease_scopes = load_disease_scopes()
     scopes_by_value = {
         scope["value"]: scope
@@ -592,7 +712,7 @@ def summary():
     if not requested_scope:
         available_scopes = []
         for scope_value in scopes_by_value:
-            manifest_scope = manifest.get('scopes', {}).get(safe_path_component(scope_value), {})
+            manifest_scope = manifest.get('scopes', {}).get(summary_scope_key(scope_value), {})
             exposure_count = (
                 (manifest_scope.get('workbooks') or {})
                 .get('combined', {})
@@ -602,13 +722,13 @@ def summary():
                 available_scopes.append((int(exposure_count), scope_value))
         if available_scopes:
             selected_scope = max(available_scopes)[1]
-    selected_scope_key = safe_path_component(selected_scope) if selected_scope else ''
+    selected_scope_key = summary_scope_key(selected_scope) if selected_scope else ''
+    plot_root = summary_plot_root(selected_scope_key)
+    if is_nonmalignant_disease(selected_scope):
+        manifest = load_json(os.path.join(plot_root, 'summary_manifest.json'), {})
     summary_scope = manifest.get('scopes', {}).get(selected_scope_key)
-    plot_version = (
-        int(os.path.getmtime(SUMMARY_MANIFEST_FILE))
-        if os.path.isfile(SUMMARY_MANIFEST_FILE)
-        else None
-    )
+    manifest_path = os.path.join(plot_root, 'summary_manifest.json')
+    plot_version = int(os.path.getmtime(manifest_path)) if os.path.isfile(manifest_path) else None
     return render_template(
         'summary.html',
         disease_scopes=disease_scopes,
@@ -616,6 +736,7 @@ def summary():
         selected_scope_key=selected_scope_key,
         selected_scope_label=(scopes_by_value.get(selected_scope) or {}).get('label'),
         summary_scope=summary_scope,
+        screening_coverage=nonmalignant_screening_coverage(selected_scope),
         eligibility_note=manifest.get('eligibility_note'),
         generated_at=manifest.get('generated_at'),
         plot_version=plot_version,
@@ -627,6 +748,7 @@ def summary_plot(scope_key, plot_name):
     """Serve only generated PDF plots declared in the summary manifest."""
     if plot_name not in SUMMARY_PLOT_NAMES:
         return jsonify({"error": "Summary plot not found."}), 404
+    plot_root = summary_plot_root(scope_key)
     scope = load_summary_manifest().get('scopes', {}).get(scope_key, {})
     plot = (scope.get('plots') or {}).get(plot_name, {})
     english_filename = os.path.basename(str(plot.get('filename') or ''))
@@ -641,12 +763,12 @@ def summary_plot(scope_key, plot_name):
     )
     filename = (
         localized_filename
-        if localized_is_declared and os.path.isfile(os.path.join(current_ui_plot_root(), localized_filename))
+        if localized_is_declared and os.path.isfile(os.path.join(plot_root, localized_filename))
         else english_filename
     )
-    if not os.path.isfile(os.path.join(current_ui_plot_root(), filename)):
+    if not os.path.isfile(os.path.join(plot_root, filename)):
         return jsonify({"error": "Summary plot is not available yet."}), 404
-    response = send_from_directory(current_ui_plot_root(), filename, mimetype='application/pdf')
+    response = send_from_directory(plot_root, filename, mimetype='application/pdf')
     response.headers['Cache-Control'] = 'no-store, no-cache, max-age=0, must-revalidate'
     response.headers['Pragma'] = 'no-cache'
     return response
@@ -657,13 +779,14 @@ def summary_workbook(scope_key, dataset):
     """Download a generated combined or dietary cross-exposure workbook."""
     if dataset not in {'combined', 'dietary'}:
         return jsonify({"error": "Summary workbook not found."}), 404
+    plot_root = summary_plot_root(scope_key)
     scope = load_summary_manifest().get('scopes', {}).get(scope_key, {})
     workbook = (scope.get('workbooks') or {}).get(dataset, {})
     filename = os.path.basename(str(workbook.get('filename') or ''))
-    if not workbook.get('available') or not filename or not os.path.isfile(os.path.join(current_ui_plot_root(), filename)):
+    if not workbook.get('available') or not filename or not os.path.isfile(os.path.join(plot_root, filename)):
         return jsonify({"error": "Summary workbook is not available yet."}), 404
     return send_from_directory(
-        current_ui_plot_root(),
+        plot_root,
         filename,
         mimetype='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
         as_attachment=True,
@@ -1261,11 +1384,23 @@ def get_config():
         root = os.path.join(SUBEXPOSURE_ROOT, mode, 'Cached_results')
         if os.path.isdir(root):
             exposures.extend(name for name in os.listdir(root) if os.path.isdir(os.path.join(root, name)))
+    last_updated = get_last_updated_time()
+    try:
+        interim = active_nonmalignant_view()
+    except InvalidInterimView:
+        interim = None  # Existing cancer scopes remain available independently.
+    if interim:
+        for mode in ('yes', 'no'):
+            root = os.path.join(interim['root'], 'subexposure_views', mode, 'Cached_results')
+            if os.path.isdir(root):
+                exposures.extend(name for name in os.listdir(root) if os.path.isdir(os.path.join(root, name)))
+        manifest_updated = os.path.getmtime(os.path.join(interim['root'], 'interim_manifest.json'))
+        last_updated = max(last_updated or 0, manifest_updated)
     exposures = sorted(set(exposures))
     return jsonify({
         "read_only": True,
-        "cached_exposures": sorted(exposures),
-        "last_updated": get_last_updated_time()
+        "cached_exposures": exposures,
+        "last_updated": last_updated
     })
 
 @app.route('/api/disease-scopes')
