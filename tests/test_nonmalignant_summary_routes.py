@@ -1,5 +1,4 @@
 import json
-from pathlib import Path
 
 import pytest
 import app as web
@@ -114,8 +113,8 @@ def test_verified_interim_view_routes_caches_and_summary_together(interim_summar
         assert web.summary_plot_root('colorectal_cancer') == str(old)
     page = client.get('/summary',query_string={'disease':disease,'include_subexposures':mode})
     assert page.status_code == 200
-    assert b'Screening incomplete' in page.data
-    assert b'97 / 100' in page.data
+    assert b'Screening incomplete' not in page.data
+    assert b'97 / 100' not in page.data
     historical = client.get('/summary',query_string={'disease':'Colorectal cancer'})
     assert historical.status_code == 200
     assert b'Screening incomplete' not in historical.data
@@ -159,30 +158,3 @@ def test_active_interim_selection_is_pinned_within_request(interim_summaries):
         assert web.nonmalignant_result_root() == str(view)
     with web.app.test_request_context('/analyze'):
         with pytest.raises(web.InvalidInterimView): web.nonmalignant_result_root()
-
-
-def test_interim_notice_renders_count_translates_and_resets():
-    import subprocess
-    root = Path(web.__file__).parent
-    source = (root/'static/script.js').read_text().split('// Global Error Handler')[0]
-    script = r"""
-const assert = require('assert');
-const nodes = {'[data-coverage-title]':{},'[data-coverage-body]':{}};
-const notice = {hidden:true,classList:{toggle(name,value){notice.hidden=value;}},querySelector(key){return nodes[key];}};
-const document = {documentElement:{lang:'en'},getElementById(){return notice;}};
-const window = {};
-""" + source + r"""
-renderScreeningCoverage({incomplete:true,deferred_contexts:1234});
-assert.equal(notice.hidden,false);
-assert.equal(nodes['[data-coverage-title]'].textContent,'Screening incomplete');
-assert(nodes['[data-coverage-body]'].textContent.includes('1,234'));
-renderScreeningCoverage({incomplete:true,original_contexts:2000,retained_contexts:766,deferred_contexts:1234});
-assert(nodes['[data-coverage-body]'].textContent.includes('766 of 2,000'));
-window.MetaGutI18n = {getLanguage:()=> 'es',t:(s,v={})=>'ES '+s.replace('{count}',v.count)};
-renderScreeningCoverage(lastScreeningCoverage);
-assert(nodes['[data-coverage-title]'].textContent.startsWith('ES '));
-renderScreeningCoverage(null);
-assert.equal(notice.hidden,true);
-assert.equal(lastScreeningCoverage,null);
-"""
-    subprocess.run(['node','-e',script],check=True,capture_output=True,text=True)

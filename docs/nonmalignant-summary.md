@@ -9,7 +9,8 @@ Spanish, and French; combined and dietary tables are downloadable as Excel.
 This publication uses the sealed, reviewed September 14 campaign subset:
 53,361 of 53,415 article-exposure-disease contexts. The 54 deferred contexts
 remain excluded. This is an interim analysis, not complete screening. The
-notice appears on the evidence page, summary page, figures, and workbooks.
+notice remains in figures and workbooks. The app omits screening-status
+banners on the evidence and summary pages; coverage metadata is preserved.
 The September 16 standalone ASTRA review CSVs are not a replacement for the
 sealed campaign packet and are not automatically promoted into this view.
 

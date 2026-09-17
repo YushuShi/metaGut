@@ -19,7 +19,7 @@ def test_published_assets_and_summary_downloads_are_complete():
         for key, scope in summaries['scopes'].items():
             page = client.get('/summary?' + urlencode({'disease': scope['label'], 'include_subexposures': mode}))
             assert page.status_code == 200
-            assert b'Screening incomplete' in page.data
+            assert b'Screening incomplete' not in page.data
             for name, plot in scope['plots'].items():
                 for locale in summaries['languages']:
                     response = client.get(f'/summary/plots/{key}/{name}?' + urlencode({'include_subexposures': mode, 'lang': locale}))

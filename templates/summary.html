@@ -55,14 +55,6 @@
             </form>
         </section>
 
-        {% if screening_coverage and screening_coverage.incomplete %}
-        <section class="card" role="status" aria-live="polite">
-            <strong>Screening incomplete</strong>
-            <p>Interim results use fully reviewed records. Deferred records are excluded from pooled estimates.</p>
-            <p><span>Reviewed screening records:</span> {{ "{:,}".format(screening_coverage.retained_contexts) }} / {{ "{:,}".format(screening_coverage.original_contexts) }}; <span>Deferred records:</span> {{ "{:,}".format(screening_coverage.deferred_contexts) }}.</p>
-        </section>
-        {% endif %}
-
         {% if selected_scope and summary_scope %}
         <div class="summary-results" aria-live="polite">
             <div class="summary-results-heading">
@@ -177,7 +169,7 @@
 
             {% if eligibility_note %}
             <p class="summary-method-note"><strong data-i18n="summary.method_label">Summary eligibility:</strong>
-                <span data-summary-eligibility-note>{{ eligibility_note }}</span>
+                <span data-summary-eligibility-note>{{ eligibility_note | replace(' Screening incomplete: deferred records are excluded.', '') }}</span>
             </p>
             {% endif %}
         </div>
