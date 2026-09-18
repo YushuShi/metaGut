@@ -850,7 +850,11 @@ def _validate_second_result(
     item: Mapping[str, Any],
     expected: Mapping[str, Any],
     first_item: Mapping[str, Any],
+    *, use_legacy_policy: bool | None = None,
 ) -> None:
+    if use_legacy_policy is True:
+        from scripts import monthly_evidence_update_pre_policy_20260905 as legacy
+        return legacy._validate_second_result(item, expected, first_item)
     _require_exact_metadata(
         item,
         expected,
@@ -904,7 +908,10 @@ def _validate_second_result(
     _canonicalize_include_extraction(mutable, "second")
     if item.get("jbi") != normalise_jbi(item.get("jbi")):
         raise RuntimeError("Second-screen JBI is not canonical")
-    if not (item.get("extraction") or {}).get("poolability_policy_version"):
+    # A current-policy discarded quantitative bundle intentionally has no
+    # policy marker. Packet callers select the replay contract from its seal;
+    # retain the old heuristic only for direct compatibility callers.
+    if use_legacy_policy is None and not (item.get("extraction") or {}).get("poolability_policy_version"):
         from scripts import monthly_evidence_update_pre_policy_20260905 as legacy
         return legacy._validate_second_result(item, expected, first_item)
     missing = important_missing_fields(item.get("extraction"))
@@ -1202,13 +1209,21 @@ def validate_second_screen_packet(
         cid for cid, item in first_by_context.items() if item.get("decision") == "PASS"
     }
     results = _stage_results(packet, progress=progress)
+    from scripts import monthly_evidence_update_pre_policy_20260905 as legacy
+    contract = packet.get("prompt_contract_digest")
+    if contract == prompt_contract_digest("second"):
+        use_legacy_policy = False
+    elif contract == legacy.prompt_contract_digest("second"):
+        use_legacy_policy = True
+    else:
+        raise RuntimeError("Second-screen packet has an unknown sealed prompt contract")
     by_context: dict[str, dict[str, Any]] = {}
     for item in results:
         cid = str(item.get("context_id") or "")
         if cid in by_context or cid not in expected_ids:
             raise RuntimeError("Second-screen packet has duplicate/unknown contexts")
         _validate_second_result(
-            item, candidate_map[cid], first_by_context[cid]
+            item, candidate_map[cid], first_by_context[cid], use_legacy_policy=use_legacy_policy
         )
         by_context[cid] = item
     _validate_packet_seal(

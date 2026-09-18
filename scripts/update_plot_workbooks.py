@@ -62,12 +62,10 @@ def filtered_result(exposure: str, cancer: str) -> dict:
                 frame[column].astype(str).str.replace(",", "", regex=False).str.strip(),
                 errors="coerce",
             )
-    cases = frame["Cases"].fillna(frame.get("Estimated Cases", np.nan))
     valid = frame[
         (frame["Effect Size"] > 0)
         & (frame["Lower CI"] > 0)
         & (frame["Upper CI"] > 0)
-        & (cases >= 50)
     ].copy()
     if valid.empty:
         raise RuntimeError(f"No studies pass the paper filter for {exposure}/{cancer}")

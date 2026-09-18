@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MetaGut: Digestive System Cancer & Nutrition</title>
+    <title>MetaGut: Digestive Diseases & Nutrition</title>
     <link rel="stylesheet" href="/static/style.css?v=plot-layout-20260907">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 </head>
@@ -36,8 +36,8 @@
         <!-- Main Content -->
         <div id="tab-meta" class="active">
             <section class="hero">
-            <h1 data-i18n="home.hero_title">Synthesize Evidence on Digestive System Cancers & Nutrition</h1>
-            <p data-i18n="home.hero_subtitle">Explore associations between nutritional exposures and primary digestive system cancers</p>
+            <h1 data-i18n="home.hero_title">Synthesize Evidence on Digestive Diseases & Nutrition</h1>
+            <p data-i18n="home.hero_subtitle">Explore associations between nutritional exposures and digestive diseases</p>
 
             <!-- Read Only Mode Banner -->
             <div id="read-only-banner" class="hidden" style="padding-right: 2.2rem;">
@@ -68,11 +68,11 @@
                     <div class="disease-tree" id="disease-tree">
                         <button type="button" id="disease-trigger" class="disease-trigger"
                             aria-haspopup="tree" aria-expanded="false" aria-controls="disease-menu">
-                            <span id="disease-trigger-label" data-i18n="home.loading_scopes">Loading digestive cancer scopes…</span>
+                            <span id="disease-trigger-label" data-i18n="home.loading_scopes">Loading digestive disease scopes…</span>
                             <span class="disease-trigger-chevron" aria-hidden="true">▾</span>
                         </button>
                         <div id="disease-menu" class="disease-menu hidden" role="tree"
-                            data-i18n-aria-label="home.disease_scopes_aria" aria-label="Digestive cancer disease scopes"></div>
+                            data-i18n-aria-label="home.disease_scopes_aria" aria-label="Digestive disease scopes"></div>
                     </div>
                 </div>
                 <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
@@ -96,7 +96,7 @@
         <!-- Loading State -->
         <div id="loading" class="hidden">
             <div class="spinner"></div>
-            <p data-i18n="home.loading">Scanning PubMed & Extracting Data...</p>
+            <p data-i18n="home.loading">Loading saved evidence and analysis…</p>
         </div>
 
         <!-- Error State -->
@@ -134,7 +134,7 @@
                     <div class="filter-group">
                         <label for="filter-min-cases"
                             style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 0.25rem;">Min. Cases</label>
-                        <input type="number" id="filter-min-cases" value="50" min="0" step="50"
+                        <input type="number" id="filter-min-cases" value="0" min="0" step="1"
                             style="padding: 0.4rem; border-radius: 4px; border: 1px solid #ccc; width: 90px;" title="Studies with fewer cases than this are auto-deselected">
                     </div>
                     <div class="filter-group" id="stage-filter-container" style="display: none !important;">
@@ -382,8 +382,8 @@
     </main>
     <footer id="analysis-baseline-citation" class="analysis-baseline-citation" aria-live="polite">Loading baseline source…</footer>
 
-    <script src="/static/i18n.js?v=2.0"></script>
-    <script src="/static/script.js?v=moderate-default-20260908"></script>
+    <script src="/static/i18n.js?v=nonmalignant-20260916"></script>
+    <script src="/static/script.js?v=notice-removal-20260917"></script>
 <script src="/static/subexposure-mode.js?v=1" defer></script>
     <script src="/static/plot_controls.js?v=20260907"></script>
 </body>

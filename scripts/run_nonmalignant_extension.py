@@ -625,7 +625,16 @@ def full_text_loader(run, monthly, comparison):
     return load
 
 
-def publish(run, engine):
+def publish(run, engine, *, artifact_namespace=None, interim=False):
+    coverage = read(run / 'coverage_manifest.json', {})
+    if coverage.get('publication_allowed') is False and not interim:
+        raise RuntimeError('Incomplete screening cannot use the full-publication path.')
+    namespace = artifact_namespace or RUN_NAME
+    namespace_path = Path(namespace)
+    if namespace_path.is_absolute() or '..' in namespace_path.parts:
+        raise RuntimeError('Publication artifact namespace is unsafe.')
+    if interim and (not namespace.startswith(RUN_NAME + '/interim_views/') or namespace == RUN_NAME):
+        raise RuntimeError('Interim publication requires its separate versioned namespace.')
     from nonmalignant_disease_config import NEW_DISEASES
     from scripts import reconcile_screening_tracks as display
     from scripts import key_comparison_policy as policy
@@ -662,7 +671,7 @@ def publish(run, engine):
                        **{'Primary Estimate': quantitative}, ui_display_only=not quantitative, display_only=not quantitative)
             row['reconciliation'] = record.get('reconciliation')
             groups[(record['exposure'], disease)].append(row)
-    destination = ROOT/'combined'/RUN_NAME
+    destination = ROOT/'combined'/namespace
     totals = Counter(); scopes = []
     from scripts import monthly_evidence_update as monthly
     hierarchy = monthly.exposure_hierarchy()
@@ -681,8 +690,8 @@ def publish(run, engine):
             numeric = pooling_rows(selected)
             result = {}
             if numeric:
-                plot_root = ROOT/'static'/RUN_NAME/view
-                plot_prefix = 'static/' + RUN_NAME + '/' + view
+                plot_root = ROOT/'static'/namespace/view
+                plot_prefix = 'static/' + namespace + '/' + view
                 is_gut = hasattr(engine, 'candidate_context_map')
                 plot_options = ({'plot_output_root': str(plot_root), 'plot_url_prefix': plot_prefix}
                                 if is_gut else {'plot_root': str(plot_root)})
@@ -714,6 +723,9 @@ def publish(run, engine):
                                'pooling_pmids': len({r.get('PMID') for r in numeric})})
                 totals.update(displayed_rows=len(selected), pooling_rows=len(numeric))
     result = {'campaign': RUN_NAME, 'publication_version': 2, 'scopes': scopes, **totals}
+    if interim:
+        result.update(publication_status='interim_screening_incomplete', artifact_namespace=namespace,
+                      screening_coverage=coverage, campaign_complete=False)
     write(run/'publication_report.json', result)
     return result
 

@@ -56,18 +56,17 @@ def main():
                 if col in df.columns:
                     df[col] = pd.to_numeric(df[col].astype(str).str.replace(',', '').str.strip(), errors='coerce')
             
-            # Valid studies filter (must have ES, CI, and Cases > 50)
+            # Require a usable effect and interval; case counts do not restrict pooling.
             df_valid = df[
                 (df['Effect Size'] > 0) & 
                 (df['Lower CI'] > 0) & 
-                (df['Upper CI'] > 0) &
-                (df['Cases'] >= 50)
+                (df['Upper CI'] > 0)
             ].copy()
             
             if len(df_valid) == 0:
                 continue
                 
-            # print(f"  {folder}: studies with cases>50: {len(df_valid)}")
+            # print(f"  {folder}: studies with usable effects: {len(df_valid)}")
                 
             # Prep for meta-analysis
             y = np.log(df_valid['Effect Size'].values)

@@ -147,13 +147,11 @@ def run_export(disease_key, disease_config):
                 if col in df.columns:
                     df[col] = pd.to_numeric(df[col].astype(str).str.replace(',', '').str.strip(), errors='coerce')
 
-            # Filter Cases >= 50 (standardised)
-            cases_col = df['Cases'].fillna(df.get('Estimated Cases', np.nan)) if 'Cases' in df.columns else df.get('Estimated Cases', np.nan)
+            # Case counts do not restrict pooling eligibility.
             df_valid = df[
                 (df['Effect Size'] > 0) &
                 (df['Lower CI'] > 0) &
-                (df['Upper CI'] > 0) &
-                (cases_col >= 50)
+                (df['Upper CI'] > 0)
             ].copy()
 
             if len(df_valid) == 0:

@@ -656,8 +656,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             // Show Read-Only banner
             const banner = document.getElementById('read-only-banner');
-            if (banner) banner.classList.remove('hidden');
-
+            function updateLibraryNotice() {
+                if (banner) banner.classList.toggle('hidden', cachedExposures.length > 0 || elements.disease?.dataset.nonmalignant === 'true');
+            }
+            updateLibraryNotice();
+            elements.disease?.addEventListener('change', updateLibraryNotice);
 
         }
 
@@ -1491,8 +1494,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             const displayOnly = nonpoolable || nonmalignantPoolingBlock || study.subexposure_pooling_selected === false || study.ui_display_only === true || (String(study['Quality Score'] || '').toLowerCase() === 'fair' && !study.fair_quality_opted_in);
             const eligibleQuality = matchesQualitySelection(study);
             const isARR = false;
-            const minCases = elements.filterMinCases ? (parseInt(elements.filterMinCases.value) || 0) : 50;
-            const eligibleByDefault = !displayOnly && eligibleQuality && !isNaN(finalCasesVal) && finalCasesVal > minCases;
+            const minCases = elements.filterMinCases ? (parseInt(elements.filterMinCases.value) || 0) : 0;
+            const eligibleByDefault = !displayOnly && eligibleQuality && (minCases <= 0 || (!isNaN(finalCasesVal) && finalCasesVal >= minCases));
             const isChecked = selectedStudySnapshot instanceof Set
                 ? (!displayOnly && eligibleQuality && selectedStudySnapshot.has(sourceStudy) ? 'checked' : '')
                 : (eligibleByDefault ? 'checked' : '');
@@ -1500,12 +1503,16 @@ document.addEventListener('DOMContentLoaded', async () => {
             // Build Exclusion Reason Title
             let unselectedReason = "";
             if (!isChecked) {
-                if (displayOnly) unselectedReason = nonpoolable ? (study.poolability_reason || 'Eligible but not poolable') : (study.subexposure_pooling_reason || study.ui_display_reason || 'Eligible; JBI Fair — shown for review, not pooled');
+                if (displayOnly) {
+                    unselectedReason = study.poolability_reason || study.display_only_reason || study.subexposure_pooling_reason || study.ui_display_reason
+                        || (nonpoolable ? 'Eligible but not poolable' : (nonmalignantPoolingBlock ? 'Not pooled' : 'Eligible; JBI Fair — shown for review, not pooled'));
+                    unselectedReason = uiText(unselectedReason);
+                }
                 else if (!eligibleQuality) unselectedReason = 'Not pooled: JBI rating is below Moderate';
-                else if (isNaN(finalCasesVal)) unselectedReason = uiText('Excluded: Cases not specified or invalid');
-                else if (finalCasesVal <= minCases) {
+                else if (minCases > 0 && isNaN(finalCasesVal)) unselectedReason = uiText('Excluded: Cases not specified or invalid');
+                else if (minCases > 0 && finalCasesVal < minCases) {
                     const isEst = isNaN(casesVal);
-                    unselectedReason = uiText('Excluded: Cases ≤ {minimum}{estimated}', {
+                    unselectedReason = uiText('Excluded: Cases < {minimum}{estimated}', {
                         minimum: minCases,
                         estimated: isEst ? uiText(' (estimated)') : ''
                     });
@@ -1541,7 +1548,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <td><input type="checkbox" class="study-checkbox" data-index="${index}" ${isChecked} ${displayOnly ? 'disabled' : ''} title="${unselectedReason}"></td>
                 <td>${index + 1}</td>
                 <td title="${unselectedReason}">
-                    ${nonpoolable ? '<small style="display:block">Eligible but not poolable</small>' : (displayOnly ? (String(study['Quality Score'] || '').toLowerCase() === 'fair' ? '<small style="display:block">Eligible · JBI Fair · not pooled</small>' : '<small style="display:block">Overlapping estimate · not pooled</small>') : '')}
+                    ${nonmalignantPoolingBlock ? `<small style="display:block">${uiText('Not pooled')}</small>` : nonpoolable ? '<small style="display:block">Eligible but not poolable</small>' : (displayOnly ? (String(study['Quality Score'] || '').toLowerCase() === 'fair' ? '<small style="display:block">Eligible · JBI Fair · not pooled</small>' : '<small style="display:block">Overlapping estimate · not pooled</small>') : '')}
                     ${study.subexposure_inherited ? `<small style="display:block">Subexposure: ${study.subexposure_source}</small>` : ''}
                     <a href="${study.Link}" target="_blank" class="notranslate" translate="no" style="color: var(--primary); text-decoration: none; font-weight: 800;">
                         ${(() => {
@@ -1612,11 +1619,11 @@ document.addEventListener('DOMContentLoaded', async () => {
                                         currentStudies[idx]['Cases'] = isNaN(v) ? inp.value : v;
                                         const est = parseInt(currentStudies[idx]['Estimated Cases']);
                                         const finalVal = !isNaN(v) ? v : (!isNaN(est) ? est : NaN);
-                                        const minC = document.getElementById('filter-min-cases') ? (parseInt(document.getElementById('filter-min-cases').value)||0) : 50;
-                                        const cb = document.querySelector('.study-checkbox[data-index=\''+idx+'\']');
+                                        const minC = document.getElementById('filter-min-cases') ? (parseInt(document.getElementById('filter-min-cases').value)||0) : 0;
+                                        const cb = document.querySelector('.study-checkbox[data-index=\\''+idx+'\\']');
                                         const row = cb ? cb.closest('tr') : null;
                                         if(cb){
-                                            const shouldCheck = !isNaN(finalVal) && finalVal > minC;
+                                            const shouldCheck = minC <= 0 || (!isNaN(finalVal) && finalVal >= minC);
                                             cb.checked = !cb.disabled && shouldCheck;
                                             if(row){ row.style.opacity = shouldCheck ? '' : '0.6'; row.style.backgroundColor = shouldCheck ? '' : 'rgba(200,200,200,0.15)'; }
                                         }

@@ -76,6 +76,9 @@ def candidate_receipt(item):
 
 def candidates_for_record(record,tracks):
     """Recover each saved estimate's provenance without rebuilding its numbers."""
+    from scripts import human_evidence_additions as additions
+    if additions.is_addition(record):
+        return additions.candidates_for_record(record)
     cid=record['context_id'];gpt=tracks['chatgpt'].get(cid);cg=tracks['claude_gemini'].get(cid)
     if record.get('nonpoolable_status_resolution') and not human(record):
         resolution = policy.nonpoolable_status_resolution(gpt,cg)

@@ -265,7 +265,8 @@ def app_row(item):
         row['direction_imputed']=True
         row['comparison_direction_imputed']=True
     if e.get('effect_adjusted') or e.get('effect_is_adjusted'):row['effect_is_adjusted']=True
-    return dietary.apply_row(row,exposure)
+    from scripts.human_evidence_additions import decorate_row
+    return dietary.apply_row(decorate_row(row, record),exposure)
 
 
 
@@ -375,6 +376,15 @@ def main():
             record=replayed;entries=fulltext.candidates_for_record(record,tracks)
         records.append(record);differences.extend(issues)
         groups[scope(record)].extend(entries)
+    from scripts import human_evidence_additions as additions
+    known = {row['context_id'] for row in records}
+    merged, addition_audit = additions.apply_records({row['context_id']: row for row in records}, COMBINED)
+    for entry in addition_audit:
+        if entry['context_id'] not in known:
+            row = merged[entry['context_id']]
+            groups[scope(row)].extend(additions.candidates_for_record(row))
+    records = list(merged.values())
+    write(AUDIT/'human_added_evidence_application.json', addition_audit)
     write(AUDIT/'discrepancies.json',differences)
     write(COMBINED/'effective_results.json',{'canonical_track':'combined','source_packets_unchanged':True,'results':records})
     import csv

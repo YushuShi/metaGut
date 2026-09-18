@@ -41,20 +41,8 @@ for exposure in exposures:
         
     df = pd.DataFrame(data['studies'])
     
-    if 'Cases' not in df.columns:
-        continue
-        
-    def is_valid_cases(row):
-        try:
-            val = row.get('Cases')
-            if pd.isna(val) or val is None:
-                return False
-            # Check for "more than 50 cases" (> 50)
-            return float(str(val).replace(',', '')) > 50
-        except:
-            return False
-
-    df_filtered = df[df.apply(is_valid_cases, axis=1)].copy()
+    # Case counts do not restrict pooling; retain the effect/SE checks below.
+    df_filtered = df.copy()
     
     if len(df_filtered) == 0:
         continue

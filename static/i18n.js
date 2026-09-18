@@ -83,7 +83,7 @@
         return null;
     }
 
-    function translate(source, variables, language) {
+    function translate(source, variables, language, exactOnly) {
         const locale = language || currentLanguage;
         const rawSource = String(source || '');
         const leading = (rawSource.match(/^\s*/) || [''])[0];
@@ -93,7 +93,10 @@
         if (locale === DEFAULT_LANGUAGE) {
             return leading + interpolate(normalizedSource, variables || {}) + trailing;
         }
-        const match = findTranslation(normalizedSource, locale);
+        const exact = translations[normalizedSource];
+        const match = exactOnly
+            ? (exact && exact[locale] ? { value: exact[locale], variables: {} } : null)
+            : findTranslation(normalizedSource, locale);
         const mergedVariables = Object.assign({}, match ? match.variables : {}, variables || {});
         return leading + interpolate(match ? match.value : normalizedSource, mergedVariables) + trailing;
     }
@@ -317,7 +320,7 @@
 
     async function initialize() {
         try {
-            const response = await fetch('/static/i18n-translations.json?v=2.0');
+            const response = await fetch('/static/i18n-translations.json?v=nonmalignant-20260916');
             if (!response.ok) throw new Error('Translation catalogue could not be loaded.');
             translations = await response.json();
             prepareTranslationTemplates();
@@ -337,6 +340,7 @@
 
     window.MetaGutI18n = {
         t: translate,
+        tExact: function (source, variables, language) { return translate(source, variables, language, true); },
         setLanguage,
         apply: setLanguage,
         getLanguage: function () { return currentLanguage; },

@@ -960,6 +960,7 @@ def perform_meta_analysis(
     locale="en",
     plot_output_root="static",
     plot_url_prefix="static",
+    return_pooling_rows=False,
 ):
     """
     Performs random-effects meta-analysis on the provided DataFrame.
@@ -1536,6 +1537,7 @@ def perform_meta_analysis(
         
         return {
             "success": True,
+            **({"pooling_rows": df_clean.to_dict(orient="records")} if return_pooling_rows else {}),
             "studies": studies_data,
             "summary_html": summary,
             "headline": headline,
