@@ -1,5 +1,13 @@
 # MetaGut
 
+The **Minimum cases** control defaults to **0** (no case-count cutoff). A positive
+cutoff uses reported cases, or a labelled estimate of `round(N × selected baseline
+risk)` when cases are unreported. Estimates update with the applicable sex,
+race/ethnicity, starting-age and observation-period settings. Missing N or an
+unavailable baseline leaves the estimate unknown; a cutoff of 0 still passes the
+case-count filter. Other study eligibility rules continue to apply. Visitor
+estimates do not overwrite reported counts or saved evidence caches.
+
 **Meta-Analysis Tool for Digestive System Cancers & Nutrition**
 
 MetaGut synthesizes evidence about nutritional exposures and primary digestive system cancers. The digestive-cancer evidence library starts without saved article-level results or generated plots.
@@ -8,7 +16,7 @@ MetaGut synthesizes evidence about nutritional exposures and primary digestive s
 
 - **Automated Evidence Synthesis**: Automatically searches PubMed for relevant studies based on a specific nutritional exposure (e.g., Coffee, Vitamin D, Fat intake).
 - **Hierarchical Scope**: Expand a digestive cancer category and select either the general category or an indented histology/subtype loaded from `digestive_cancer_types.csv`.
-- **Lifetime-Incidence Inputs**: Sample-size calculations use the selected row's explicit `50:50 lifetime risk (%)`; general categories use their own parent rows rather than a derived sum.
+- **Reference Risk Inputs**: Interactive calculations use the population and observation interval selected in Settings; unavailable disease baselines remain unavailable.
 - **Clean Evidence Store**: Starts without saved analysis records, article-screening records, or generated plots.
 - **Data Extraction**:  Parses abstracts to extract sample sizes, effect sizes, confidence intervals, and study metadata (Year, Journal, Design).
 - **Statistical Analysis**: Performs a **Random-Effects Meta-Analysis** to calculate a pooled effect size.

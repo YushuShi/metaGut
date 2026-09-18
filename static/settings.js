@@ -109,7 +109,7 @@
         localized($('settings-disease-definition'),tr(info.disease?.definition || ''));
         localized($('settings-risk-value'),info.available ? `${info.risk_percent}%` : tr('Unavailable'));
         localized($('settings-risk-context'),`${tr('Age {age}, observed for {years} years, through age {end_age}.',{age:state.age,years:state.years,end_age:state.age+state.years})} ${tr(info.available ? (state.baseline_source==='manual' ? 'Manual reference risk.' : 'Directly published SEER value.') : info.reason)}`);
-        const note=info.available ? tr('The selected reference risk is used for effect-measure conversion and prospective planning. Case-control planning uses OR and exposure prevalence.') : `${tr(info.reason)} ${tr('HR ≈ RR ≈ OR is used as an identity approximation. Prospective sample size requires a baseline; case-control planning can use the approximate OR and control exposure percentage.')}`;
+        const note=info.available ? tr('The selected reference risk is used for effect-measure conversion, missing-case estimation and prospective planning. Case-control planning uses OR and exposure prevalence.') : `${tr(info.reason)} ${tr('HR ≈ RR ≈ OR is used as an identity approximation. Prospective sample size requires a baseline; case-control planning can use the approximate OR and control exposure percentage.')}`;
         localized($('settings-baseline-note'),note);
         if ($('analysis-baseline-notice')) {localized($('analysis-baseline-notice'),note);$('analysis-baseline-notice').classList.toggle('baseline-unavailable',!info.available);}
         for (const container of [$('analysis-baseline-citation'),$('settings-source-citation')].filter(Boolean)) {

@@ -127,9 +127,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         analysisSequence += 1; // Discard responses generated using earlier settings.
         updateBaselineIncidence();
         if (currentStudies.length) {
-            const selected = new Set(Array.from(document.querySelectorAll('.study-checkbox:checked')).map(el => el.dataset.index));
-            renderStudiesTable();
-            document.querySelectorAll('.study-checkbox').forEach(el => {if (!el.disabled) el.checked = selected.has(el.dataset.index);});
+            refreshCaseSelection();
             if (elements.updateBtn) {elements.updateBtn.disabled = false;elements.updateBtn.click();}
         } else if (elements.loading && !elements.loading.classList.contains('hidden')) runAnalysis();
     });
@@ -942,7 +940,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
         const columns = [
             'Row', 'Include subexposures', 'Source Exposure', 'Selected', 'Study', 'PMID', 'PMCID', 'Effect Type', 'Effect Size',
-            'Lower CI', 'Upper CI', 'Sample Size', 'Cases', 'Estimated Cases',
+            'Lower CI', 'Upper CI', 'Sample Size', 'Cases', 'Estimated Cases', 'Estimated Cases Method', 'Case Estimation Baseline', 'Minimum Cases',
             'Quality Score', 'Verified', 'Exclusion Flags', 'Article', 'Comparison',
             'Design', 'Timing', 'Continent', 'Ethnicity', 'Exposure Measurement', 'Journal', 'Year', 'Link'
         ].map(column => uiText(column));
@@ -963,6 +961,9 @@ document.addEventListener('DOMContentLoaded', async () => {
                 study.Participants || study['Sample Size'],
                 study.Cases,
                 study['Estimated Cases'],
+                study['Estimated Cases Method'],
+                study['Case Estimation'] ? JSON.stringify(study['Case Estimation']) : '',
+                window.CaseCounts.minimum(elements.filterMinCases?.value),
                 study['Quality Score'],
                 study.verifications || 0,
                 study.exclusion_flags || 0,
@@ -1026,7 +1027,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Filtering
     if (elements.filterTiming) elements.filterTiming.addEventListener('change', applyFilters);
-    if (elements.filterMinCases) elements.filterMinCases.addEventListener('input', renderStudiesTable);
+    if (elements.filterMinCases) elements.filterMinCases.addEventListener('input', refreshCaseSelection);
     if (elements.filterStage) elements.filterStage.addEventListener('change', applyFilters);
     if (elements.filterQuality) elements.filterQuality.addEventListener('change', applyFilters);
     if (elements.filterMeasure) elements.filterMeasure.addEventListener('change', applyFilters);
@@ -1316,7 +1317,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                 quality_filter: selectedQualityFilter(), allow_fair_quality: fairQualityRequested(),
-                analysis_settings: window.AnalysisSettings.get(), include_subexposures: requestMode,
+                analysis_settings: window.AnalysisSettings.get(),
+                min_cases: window.CaseCounts.minimum(elements.filterMinCases?.value), include_subexposures: requestMode,
                     disease,
                     exposure,
                     outcome,
@@ -1393,7 +1395,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
 
             if (selectedStudies.length === 0) {
-                alert(uiText('Please select at least one study.'));
+                updateResultsUI({headline:null, studies:currentStudies, plot_url:null, funnel_plot_url:null, baujat_plot_url:null,
+                    summary_html:'<p>No studies meet the selected pooling criteria.</p>'});
                 return;
             }
 
@@ -1409,7 +1412,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                 quality_filter: selectedQualityFilter(), allow_fair_quality: fairQualityRequested(),
-                analysis_settings: window.AnalysisSettings.get(), include_subexposures: requestMode,
+                analysis_settings: window.AnalysisSettings.get(),
+                min_cases: window.CaseCounts.minimum(elements.filterMinCases?.value), include_subexposures: requestMode,
                         studies: selectedStudies,
                         disease: selectedDiseaseValue(),
                         exposure: selectedExposureValue(),
@@ -1455,6 +1459,23 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
+    function selectedCaseBaseline(study) {
+        const baseline = {...window.AnalysisSettings.get(), ...window.AnalysisSettings.baseline()};
+        return baseline;
+    }
+
+    function refreshCaseSelection() {
+        window.CaseCounts.rememberSelection(currentStudies);
+        renderStudiesTable();
+        window.CaseCounts.restoreSelection(currentStudies);
+    }
+
+    window.updateStudyCounts = (index, field, value) => {
+        currentStudies[index][field] = window.CaseCounts.count(value, field === 'Cases');
+        if (field === 'Sample Size') currentStudies[index].Participants = currentStudies[index][field];
+        refreshCaseSelection();
+    };
+
     // Render Table
     function renderStudiesTable(selectedStudySnapshot = null) {
         if (!elements.studiesTbody) return;
@@ -1469,24 +1490,12 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (study.verification_status === 'review_requested') tr.style.backgroundColor = '#fff8e1';
 
 
-            // Checkbox logic
-            const rawCases = String(study['Cases'] !== undefined && study['Cases'] !== null ? study['Cases'] : '').replace(/,/g, '');
-            const casesVal = parseInt(rawCases);
-            
-            delete study['Estimated Cases'];
-            let estCasesVal = NaN; // Recompute against the current finite-interval baseline.
-            if (isNaN(estCasesVal)) {
-                const totalN = parseInt(String(study.Participants || study['Sample Size'] || '').replace(/,/g, ''));
-                if (!isNaN(totalN)) {
-                    const prev = getBaselineRisk();
-                    if (prev !== null) {
-                        estCasesVal = Math.round(totalN * prev);
-                        study['Estimated Cases'] = estCasesVal; // Cache it dynamically
-                    }
-                }
-            }
-            if (!Number.isFinite(estCasesVal)) delete study['Estimated Cases'];
-            const finalCasesVal = !isNaN(casesVal) ? casesVal : (!isNaN(estCasesVal) ? estCasesVal : NaN);
+            const caseCounts = window.CaseCounts.refresh(study, selectedCaseBaseline(study));
+            if (study !== sourceStudy) window.CaseCounts.refresh(sourceStudy, selectedCaseBaseline(sourceStudy));
+            const casesVal = caseCounts.reported ?? NaN;
+            const estCasesVal = caseCounts.estimated ?? NaN;
+            const finalCasesVal = caseCounts.value ?? NaN;
+            const passesMinimum = window.CaseCounts.meetsMinimum(caseCounts.value, elements.filterMinCases?.value);
             const status = String(study.final_classification || study.final_status || study.screening_status || '').trim().toLowerCase().replace(/[\s-]+/g, '_');
             const newDisease = elements.disease?.dataset.nonmalignant === 'true';
             const nonpoolable = newDisease && (status === 'eligible_not_poolable' || status === 'eligible_but_not_poolable');
@@ -1495,9 +1504,9 @@ document.addEventListener('DOMContentLoaded', async () => {
             const eligibleQuality = matchesQualitySelection(study);
             const isARR = false;
             const minCases = elements.filterMinCases ? (parseInt(elements.filterMinCases.value) || 0) : 0;
-            const eligibleByDefault = !displayOnly && eligibleQuality && (minCases <= 0 || (!isNaN(finalCasesVal) && finalCasesVal >= minCases));
+            const eligibleByDefault = !displayOnly && eligibleQuality && passesMinimum;
             const isChecked = selectedStudySnapshot instanceof Set
-                ? (!displayOnly && eligibleQuality && selectedStudySnapshot.has(sourceStudy) ? 'checked' : '')
+                ? (eligibleByDefault && selectedStudySnapshot.has(sourceStudy) ? 'checked' : '')
                 : (eligibleByDefault ? 'checked' : '');
 
             // Build Exclusion Reason Title
@@ -1545,7 +1554,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <td style="text-align: center; padding: 0.75rem; vertical-align: middle;">
                     <button class="expand-btn" data-index="${index}" style="background: none; border: none; color: var(--primary); padding: 0; cursor: pointer; font-size: 1.1rem; width: 100%; display: flex; align-items: center; justify-content: center; transition: transform 0.2s;" onclick="window.toggleStudyDetails(${index}, this)">▶</button>
                 </td>
-                <td><input type="checkbox" class="study-checkbox" data-index="${index}" ${isChecked} ${displayOnly ? 'disabled' : ''} title="${unselectedReason}"></td>
+                <td><input type="checkbox" class="study-checkbox" data-index="${index}" ${passesMinimum ? '' : 'disabled'} ${isChecked} ${displayOnly ? 'disabled' : ''} title="${unselectedReason}"></td>
                 <td>${index + 1}</td>
                 <td title="${unselectedReason}">
                     ${nonmalignantPoolingBlock ? `<small style="display:block">${uiText('Not pooled')}</small>` : nonpoolable ? '<small style="display:block">Eligible but not poolable</small>' : (displayOnly ? (String(study['Quality Score'] || '').toLowerCase() === 'fair' ? '<small style="display:block">Eligible · JBI Fair · not pooled</small>' : '<small style="display:block">Overlapping estimate · not pooled</small>') : '')}
@@ -1606,28 +1615,15 @@ document.addEventListener('DOMContentLoaded', async () => {
                             <span style="opacity:0.65;">N:</span>
                             <input type="number" step="1" value="${parseInt(String(study.Participants || study['Sample Size'] || '').replace(/,/g,'')||0) || ''}"
                                    style="width:68px; font-size:0.95em;"
-                                   onchange="currentStudies[${index}]['Sample Size'] = parseInt(this.value); currentStudies[${index}]['Participants'] = parseInt(this.value);">
+                                   onchange="window.updateStudyCounts(${index}, 'Sample Size', this.value)">
                         </div>
                         <div style="display:flex; align-items:center; gap:3px; font-size:0.75em;">
                             <span style="opacity:0.65;">${outcomeTerm}:</span>
                             <input type="number" step="1" 
-                                   value="${study.Cases !== undefined && study.Cases !== null ? parseInt(String(study.Cases).replace(/,/g,'')) : ''}"
+                                   value="${caseCounts.reported ?? ''}"
                                    placeholder="${study['Estimated Cases'] !== undefined && study['Estimated Cases'] !== null ? uiText('est. {count}', { count: study['Estimated Cases'] }) : ''}"
                                    style="width:68px; font-size:0.95em;"
-                                   onchange="(function(inp, idx){
-                                        const v = parseInt(inp.value);
-                                        currentStudies[idx]['Cases'] = isNaN(v) ? inp.value : v;
-                                        const est = parseInt(currentStudies[idx]['Estimated Cases']);
-                                        const finalVal = !isNaN(v) ? v : (!isNaN(est) ? est : NaN);
-                                        const minC = document.getElementById('filter-min-cases') ? (parseInt(document.getElementById('filter-min-cases').value)||0) : 0;
-                                        const cb = document.querySelector('.study-checkbox[data-index=\\''+idx+'\\']');
-                                        const row = cb ? cb.closest('tr') : null;
-                                        if(cb){
-                                            const shouldCheck = minC <= 0 || (!isNaN(finalVal) && finalVal >= minC);
-                                            cb.checked = !cb.disabled && shouldCheck;
-                                            if(row){ row.style.opacity = shouldCheck ? '' : '0.6'; row.style.backgroundColor = shouldCheck ? '' : 'rgba(200,200,200,0.15)'; }
-                                        }
-                                    })(this, ${index})">
+                                   onchange="window.updateStudyCounts(${index}, 'Cases', this.value)">
                         </div>
                     </div>
                 </td>
