@@ -53,6 +53,7 @@ from scripts import pdf_only_r3_policy as pdf_only_policy
 from scripts import reclassification_review
 from scripts import poolability_policy
 from scripts import dietary_only_policy as dietary
+from scripts import incidence_endpoint
 from scripts.pmc_pdf_contract import (
     PmcPdfContractError,
     validate_and_extract_pmc_pdf,
@@ -561,8 +562,13 @@ def configured_screening_model(
     return default_model
 
 
-SECOND_SCREEN_INSTRUCTIONS += poolability_policy.PROMPT + dietary.PROMPT
-FULL_TEXT_INSTRUCTIONS += poolability_policy.PROMPT + dietary.PROMPT
+FIRST_SCREEN_INSTRUCTIONS += incidence_endpoint.PROMPT_RULE
+SECOND_SCREEN_INSTRUCTIONS += (
+    poolability_policy.PROMPT + dietary.PROMPT + incidence_endpoint.PROMPT_RULE
+)
+FULL_TEXT_INSTRUCTIONS += (
+    poolability_policy.PROMPT + dietary.PROMPT + incidence_endpoint.PROMPT_RULE
+)
 
 def screening_gateway_profile(stage: str) -> dict[str, float | int]:
     """Return an isolated copy of the fail-fast transport profile for a stage."""

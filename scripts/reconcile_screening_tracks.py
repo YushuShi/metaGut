@@ -383,8 +383,16 @@ def main():
         if entry['context_id'] not in known:
             row = merged[entry['context_id']]
             groups[scope(row)].extend(additions.candidates_for_record(row))
+    from scripts import human_endpoint_decisions as endpoint_decisions
+    merged, endpoint_audit = endpoint_decisions.apply_records(merged, COMBINED)
+    excluded_contexts = {row['context_id'] for row in endpoint_audit if row['applied']}
+    if excluded_contexts:
+        for key in list(groups):
+            groups[key] = [item for item in groups[key]
+                           if (item.get('source_record') or {}).get('context_id') not in excluded_contexts]
     records = list(merged.values())
     write(AUDIT/'human_added_evidence_application.json', addition_audit)
+    write(AUDIT/'human_endpoint_decision_application.json', endpoint_audit)
     write(AUDIT/'discrepancies.json',differences)
     write(COMBINED/'effective_results.json',{'canonical_track':'combined','source_packets_unchanged':True,'results':records})
     import csv
@@ -411,7 +419,8 @@ def main():
     if '--materialize' in sys.argv:
         report['materialization']=materialize(groups)
     report.update(**p_counts,contexts=len(records),key_discrepancy_pairs=len(differences),key_discrepancy_contexts=len({row['context_id'] for row in differences}),
-        source_files_sha256_verified_unchanged=protected,manual_contexts_preserved=sum(bool(row.get('combined_manual_authority')) for row in records),new_gateway_calls=0)
+        source_files_sha256_verified_unchanged=protected,manual_contexts_preserved=sum(bool(row.get('combined_manual_authority')) for row in records),
+        human_endpoint_exclusions=len(endpoint_audit),new_gateway_calls=0)
     assert protected_sources()==protected
     write(AUDIT/'application_report.json',report)
     print(json.dumps(report,indent=2))

@@ -18,6 +18,7 @@ from scripts import astra_fulltext_overlay as fulltext
 from scripts import apply_astra_adjudication as abstract
 from scripts import reconcile_screening_tracks as reconcile
 from scripts import key_comparison_policy as policy
+from scripts import human_endpoint_decisions as endpoint_decisions
 
 ALIAS = {'MetaCutis_et_ Capillus': 'metaCutis'}.get(ROOT.name, ROOT.name)
 VIEW = ROOT / 'combined/provisional_ui'
@@ -185,11 +186,18 @@ def build(output, apply=False, summary=True):
     tracks = {track: {row['context_id']: row for row in read(path)['results']}
               for track, path in source_paths.items()}
     packet = read(ROOT / 'combined/effective_results.json')
-    entries = provisional.load_pending(ROOT, ALIAS)
+    mapped, endpoint_audit = endpoint_decisions.apply_records(
+        {row['context_id']: row for row in packet['results']}, ROOT / 'combined')
+    packet = {**packet, 'results': list(mapped.values()),
+              'human_endpoint_decision_version': endpoint_decisions.VERSION}
+    excluded_contexts = {row['context_id'] for row in endpoint_audit if row['applied']}
+    entries = [entry for entry in provisional.load_pending(ROOT, ALIAS)
+               if (entry.get('source_row') or {}).get('Context ID') not in excluded_contexts]
     frozen_pending_count = len(entries)
     supplemental = ROOT.parent / 'screening_status_reports/provisional_human_review_2026-09-07' / ('additional_human_reviews_' + ALIAS + '.json')
     if supplemental.exists():
-        entries += read(supplemental).get('rows') or []
+        entries += [entry for entry in (read(supplemental).get('rows') or [])
+                    if (entry.get('source_row') or {}).get('Context ID') not in excluded_contexts]
     if not entries:
         raise ValueError('No pending review manifest was found.')
     ids = [entry['id'] for entry in entries]
@@ -217,7 +225,9 @@ def build(output, apply=False, summary=True):
               'pending_rows': len(entries), 'frozen_pending_rows': frozen_pending_count,
               'supplemental_pending_rows': len(entries) - frozen_pending_count, 'reason_counts': dict(counts),
               'changed_scopes': len(changed_scopes), 'protected_source_hashes': hashes,
-              'model_calls': 0, 'human_review_rows_resolved': 0}
+              'model_calls': 0, 'human_review_rows_resolved': 0,
+              'human_endpoint_exclusions': len(endpoint_audit),
+              'human_endpoint_decision_version': endpoint_decisions.VERSION}
     write(output / 'review_audit.json', audit)
     write(output / 'proposed_effective_results.json', {**packet, 'results': results})
     if apply:
