@@ -62,8 +62,8 @@ effect_heterogeneity_title\tEffect size vs heterogeneity - {disease}\t效应量�
 effect_heterogeneity_x\tEffect size (pooled RR)\t效应量（合并 RR）\tTamaño del efecto (RR combinado)\tTaille de l'effet (RR combiné)\t效應量（合併 RR）\tEffectgrootte (gepoolde RR)\t효과 크기 (통합 RR)
 egger_heterogeneity_title\tEgger's test log(p-value) vs heterogeneity - {disease}\tEgger 检验 log(p 值) 与异质性 - {disease}\tLog(valor p) de la prueba de Egger frente a la heterogeneidad - {disease}\tLog(valeur p) du test d'Egger en fonction de l'hétérogénéité - {disease}\tEgger 檢定 log(p 值) 與異質性 - {disease}\tLog(p-waarde) van Eggers toets versus heterogeniteit - {disease}\tEgger 검정 log(p값)과 이질성 - {disease}
 egger_x\tlog(Egger's p-value)\tlog(Egger 检验 p 值)\tlog(valor p de la prueba de Egger)\tlog(valeur p du test d'Egger)\tlog(Egger 檢定 p 值)\tlog(p-waarde van Eggers toets)\tlog(Egger 검정 p값)
-effect_diagnostic_caption\tPoint size reflects the number of studies; label colors identify exposure groups; the dashed line marks RR = 1.\t点大小反映研究数量；标签颜色表示暴露类别；虚线标示 RR = 1。\tEl tamaño del punto refleja el número de estudios; los colores de las etiquetas identifican los grupos de exposición; la línea discontinua marca RR = 1.\tLa taille du point reflète le nombre d'études ; la couleur des étiquettes indique les groupes d'exposition ; la ligne en tirets marque RR = 1.\t點大小反映研究數量；標籤顏色表示暴露類別；虛線標示 RR = 1。\tDe puntgrootte weerspiegelt het aantal onderzoeken; labelkleuren geven blootstellingsgroepen aan; de streepjeslijn markeert RR = 1.\t점 크기는 연구 수를 반영하며, 라벨 색상은 노출 요인군을 나타내고, 점선은 RR = 1을 표시합니다.
-egger_diagnostic_caption\tPoint size reflects the number of studies; label colors identify exposure groups; the dashed line marks Egger's p = 0.05.\t点大小反映研究数量；标签颜色表示暴露类别；虚线标示 Egger 检验 p = 0.05。\tEl tamaño del punto refleja el número de estudios; los colores de las etiquetas identifican los grupos de exposición; la línea discontinua marca p de Egger = 0,05.\tLa taille du point reflète le nombre d'études ; la couleur des étiquettes indique les groupes d'exposition ; la ligne en tirets marque p d'Egger = 0,05.\t點大小反映研究數量；標籤顏色表示暴露類別；虛線標示 Egger 檢定 p = 0.05。\tDe puntgrootte weerspiegelt het aantal onderzoeken; labelkleuren geven blootstellingsgroepen aan; de streepjeslijn markeert Eggers p = 0,05.\t점 크기는 연구 수를 반영하며, 라벨 색상은 노출 요인군을 나타내고, 점선은 Egger 검정 p = 0.05를 표시합니다.
+effect_diagnostic_caption\tPoint size reflects the number of studies; point and label colors identify exposure groups; the dashed line marks RR = 1.\t点大小反映研究数量；点和标签颜色表示暴露类别；虚线标示 RR = 1。\tEl tamaño del punto refleja el número de estudios; los colores de los puntos y las etiquetas identifican los grupos de exposición; la línea discontinua marca RR = 1.\tLa taille du point reflète le nombre d'études ; la couleur des points et des étiquettes indique les groupes d'exposition ; la ligne en tirets marque RR = 1.\t點大小反映研究數量；點和標籤顏色表示暴露類別；虛線標示 RR = 1。\tDe puntgrootte weerspiegelt het aantal onderzoeken; punt- en labelkleuren geven blootstellingsgroepen aan; de streepjeslijn markeert RR = 1.\t점 크기는 연구 수를 반영하며, 점과 라벨 색상은 노출 요인군을 나타내고, 점선은 RR = 1을 표시합니다.
+egger_diagnostic_caption\tPoint size reflects the number of studies; point and label colors identify exposure groups; the dashed line marks Egger's p = 0.05.\t点大小反映研究数量；点和标签颜色表示暴露类别；虚线标示 Egger 检验 p = 0.05。\tEl tamaño del punto refleja el número de estudios; los colores de los puntos y las etiquetas identifican los grupos de exposición; la línea discontinua marca p de Egger = 0,05.\tLa taille du point reflète le nombre d'études ; la couleur des points et des étiquettes indique les groupes d'exposition ; la ligne en tirets marque p d'Egger = 0,05.\t點大小反映研究數量；點和標籤顏色表示暴露類別；虛線標示 Egger 檢定 p = 0.05。\tDe puntgrootte weerspiegelt het aantal onderzoeken; punt- en labelkleuren geven blootstellingsgroepen aan; de streepjeslijn markeert Eggers p = 0,05.\t점 크기는 연구 수를 반영하며, 점과 라벨 색상은 노출 요인군을 나타내고, 점선은 Egger 검정 p = 0.05를 표시합니다.
 """
 )
 
@@ -304,7 +304,7 @@ n_acetylcysteine	N-乙酰半胱氨酸	N-acetilcisteína	N-acétylcystéine
 nervonic_acid	神经酸	Ácido nervónico	Acide nervonique
 non_nutritive_sweetener_intake	非营养性甜味剂摄入量	Ingesta de edulcorantes no nutritivos	Apport en édulcorants non nutritifs
 oleic_acid	油酸	Ácido oleico	Acide oléique
-olive_oil_intake	橄榄油摄入量	Ingesta de aceite de oliva	Consommation d'huile d'olive
+olive_oil_intake	橄榄油	Aceite de oliva	Huile d'olive
 omega_7_fatty_acids	Omega-7脂肪酸	Ácidos grasos omega-7	Acides gras oméga-7
 omega_9_fatty_acids	Omega-9脂肪酸	Ácidos grasos omega-9	Acides gras oméga-9
 palmitoleic_acid	棕榈油酸	Ácido palmitoleico	Acide palmitoléique
@@ -371,6 +371,8 @@ taurine	牛磺酸	Taurina	Taurine
 
 def exposure_label(repo_root: Path, slug: str, locale: str = "en") -> str:
     if locale == "en":
+        if normalize_key(slug) == "olive_oil_intake":
+            return "Olive oil"
         return display_exposure(slug)
     site = site_key(repo_root)
     if site == "metagut":
@@ -461,4 +463,9 @@ def validate_localizations(
 
 # Shared diagnostic vocabulary follows the requested base-10 scale.
 from scripts.diagnostic_style import STYLE_STRINGS
+_CATEGORY_COLOR_CAPTIONS = {
+    key: PLOT_STRINGS[key]
+    for key in ("effect_diagnostic_caption", "egger_diagnostic_caption")
+}
 PLOT_STRINGS.update(STYLE_STRINGS)
+PLOT_STRINGS.update(_CATEGORY_COLOR_CAPTIONS)

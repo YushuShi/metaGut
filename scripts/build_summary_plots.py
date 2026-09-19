@@ -722,7 +722,7 @@ def heterogeneity_plot(
     locale: str = "en",
     coverage_note: str = "",
 ) -> int:
-    from scripts.diagnostic_style import exposure_color, finish_diagnostic, save_diagnostic
+    from scripts.diagnostic_style import finish_diagnostic, save_diagnostic
     eligible = heterogeneity_rows(rows, kind)
     if len(eligible) < 2:
         path.unlink(missing_ok=True)
@@ -742,7 +742,7 @@ def heterogeneity_plot(
         labels = []
         for index, row in enumerate(eligible):
             category = row["category"]
-            color = exposure_color(row["Exposure"])
+            color = CATEGORY_COLORS.get(category, CATEGORY_COLORS["Other"])
             x = x_values[index]
             y = float(row["I^2 (%)"])
             marker_size = 24 + 220 * row["number studies"] / max(r["number studies"] for r in eligible)

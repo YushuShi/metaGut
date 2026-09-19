@@ -55,6 +55,16 @@ class SummaryPlotLocalizationTests(unittest.TestCase):
                 "Vitamins A, C, D, E, K",
             )
 
+    def test_olive_oil_uses_lipid_group_display_label_and_category_color(self):
+        self.assertEqual(build_summary_plots.exposure_category("olive_oil_intake"), "Fatty Acids & Lipids")
+        self.assertEqual(build_summary_plots.exposure_category("olive_oil"), "Fatty Acids & Lipids")
+        self.assertEqual(build_summary_plots.exposure_category("olive"), "Fruits & Vegetables")
+        self.assertEqual(exposure_label(REPO_ROOT, "olive_oil_intake", "en"), "Olive oil")
+
+        source = inspect.getsource(build_summary_plots.heterogeneity_plot)
+        self.assertIn('color = CATEGORY_COLORS.get(category, CATEGORY_COLORS["Other"])', source)
+        self.assertIn("point and label colors identify exposure groups", plot_text("effect_diagnostic_caption", "en"))
+
     def test_heterogeneity_plot_uses_direct_colored_exposure_labels(self):
         source = inspect.getsource(build_summary_plots.heterogeneity_plot)
         self.assertIn("ax.annotate", source)

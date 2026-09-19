@@ -742,15 +742,17 @@ document.addEventListener('DOMContentLoaded', async () => {
                 return;
             }
             
-            const primaryVal = val.trim();
+            const canonicalVal = val.trim();
+            const primaryVal = uiText(canonicalVal);
             const rawSynonyms = entry && entry.core ? entry.core.split(',') : [];
-            const cleanedSynonyms = cleanAndNormalizeTerms(rawSynonyms, primaryVal);
+            const cleanedSynonyms = cleanAndNormalizeTerms(rawSynonyms, canonicalVal)
+                .filter(term => term.toLocaleLowerCase() !== primaryVal.toLocaleLowerCase());
             const coreTerms = [primaryVal].concat(cleanedSynonyms);
             
             const rawDownstream = entry && entry.downstream ? entry.downstream.split(',') : [];
-            const downstreamTerms = cleanAndNormalizeTerms(rawDownstream, primaryVal);
+            const downstreamTerms = cleanAndNormalizeTerms(rawDownstream, canonicalVal);
             const rawExcluded = entry && entry.excluded ? entry.excluded.split(',') : [];
-            const excludedTerms = cleanAndNormalizeTerms(rawExcluded, primaryVal);
+            const excludedTerms = cleanAndNormalizeTerms(rawExcluded, canonicalVal);
 
             const corePills = coreTerms.map((t, i) => `<span style="
                 display:inline-block; padding: 3px 10px; border-radius: 20px;

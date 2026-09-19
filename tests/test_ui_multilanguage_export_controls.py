@@ -94,6 +94,13 @@ class CanonicalSelectionTests(unittest.TestCase):
         self.assertIn("setSelectedExposure(match.value)", SCRIPT_JS)
         self.assertIn("setSelectedExposure(canonical)", SCRIPT_JS)
 
+        additional = json.loads((REPO_ROOT / "data/additionalExposure.json").read_text())
+        self.assertIn("'Olive oil intake': 'Olive oil'", I18N_JS)
+        self.assertIn("const canonicalVal = val.trim();", SCRIPT_JS)
+        self.assertIn("const primaryVal = uiText(canonicalVal);", SCRIPT_JS)
+        self.assertIn("Olive oil intake", additional)
+        self.assertNotIn("Olive oil", additional)
+
     def test_disease_keeps_canonical_value_while_localizing_display(self):
         self.assertRegex(
             SCRIPT_JS,

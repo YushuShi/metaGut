@@ -3,6 +3,9 @@
 
     const STORAGE_KEY = 'metagut-language';
     const DEFAULT_LANGUAGE = 'en';
+    const ENGLISH_DISPLAY_LABELS = Object.freeze({
+        'Olive oil intake': 'Olive oil'
+    });
     const SUPPORTED_LANGUAGES = new Set(['en', 'zh-CN', 'es', 'fr']);
     const SKIP_SELECTOR = '[translate="no"], .notranslate, script, style, code, pre, object';
     const TRANSLATABLE_ATTRIBUTES = ['aria-label', 'alt', 'placeholder', 'title'];
@@ -91,7 +94,8 @@
         const normalizedSource = normalize(rawSource);
         if (!normalizedSource) return rawSource;
         if (locale === DEFAULT_LANGUAGE) {
-            return leading + interpolate(normalizedSource, variables || {}) + trailing;
+            const displaySource = ENGLISH_DISPLAY_LABELS[normalizedSource] || normalizedSource;
+            return leading + interpolate(displaySource, variables || {}) + trailing;
         }
         const exact = translations[normalizedSource];
         const match = exactOnly
@@ -320,7 +324,7 @@
 
     async function initialize() {
         try {
-            const response = await fetch('/static/i18n-translations.json?v=nonmalignant-20260916');
+            const response = await fetch('/static/i18n-translations.json?v=nonmalignant-20260916-olive-oil-20260919');
             if (!response.ok) throw new Error('Translation catalogue could not be loaded.');
             translations = await response.json();
             prepareTranslationTemplates();
