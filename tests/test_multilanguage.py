@@ -189,7 +189,7 @@ class MultiLanguageCatalogTests(unittest.TestCase):
             "Lower CI",
             "Upper CI",
             "Estimated Cases",
-            "Verified",
+            "VERIFY",
             "Exclusion Flags",
             "Article",
             "Comparison",

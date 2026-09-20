@@ -943,7 +943,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const columns = [
             'Row', 'Include subexposures', 'Source Exposure', 'Selected', 'Study', 'PMID', 'PMCID', 'Effect Type', 'Effect Size',
             'Lower CI', 'Upper CI', 'Sample Size', 'Cases', 'Estimated Cases', 'Estimated Cases Method', 'Case Estimation Baseline', 'Minimum Cases',
-            'Quality Score', 'Verified', 'Exclusion Flags', 'Article', 'Comparison',
+            'Quality Score', 'VERIFY', 'Exclusion Flags', 'Article', 'Comparison',
             'Design', 'Timing', 'Continent', 'Ethnicity', 'Exposure Measurement', 'Journal', 'Year', 'Link'
         ].map(column => uiText(column));
         const rows = currentStudies.map((study, index) => {
