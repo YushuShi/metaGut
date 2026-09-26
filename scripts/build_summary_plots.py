@@ -831,7 +831,7 @@ def screening_coverage_note(coverage: dict | None, locale: str) -> str:
         return ""
     templates = {
         "en": "Screening incomplete: {retained:,} / {original:,} article-exposure-disease contexts reviewed; {deferred:,} deferred and excluded.",
-        "zh-CN": "筛查尚未完成：已审查 {retained:,} / {original:,} 个文章-暴露-疾病记录；{deferred:,} 个暂缓记录未纳入。",
+        "zh-CN": '筛查尚未完成：已审查 {retained:,} / {original:,} 个文章-营养因子-疾病记录；{deferred:,} 个暂缓记录未纳入。',
         "es": "Cribado incompleto: {retained:,} / {original:,} contextos artículo-exposición-enfermedad revisados; {deferred:,} pendientes y excluidos.",
         "fr": "Dépistage incomplet : {retained:,} / {original:,} contextes article-exposition-maladie examinés ; {deferred:,} différés et exclus.",
     }

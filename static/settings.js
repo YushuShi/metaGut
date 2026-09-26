@@ -22,7 +22,7 @@
         element.setAttribute('translate','no');
         element.textContent=value;
     }
-    function diseaseInput() {return $('disease') || $('summary-disease');}
+    function diseaseInput() {return $('disease') || $('summary-disease') || $('selection-disease');}
     function nonmalignantScope() {
         const input=diseaseInput();
         return input?.dataset.nonmalignant==='true' || input?.selectedOptions?.[0]?.dataset.nonmalignant==='true';
@@ -111,7 +111,13 @@
         localized($('settings-risk-context'),`${tr('Age {age}, observed for {years} years, through age {end_age}.',{age:state.age,years:state.years,end_age:state.age+state.years})} ${tr(info.available ? (state.baseline_source==='manual' ? 'Manual reference risk.' : 'Directly published SEER value.') : info.reason)}`);
         const note=info.available ? tr('The selected reference risk is used for effect-measure conversion, missing-case estimation and prospective planning. Case-control planning uses OR and exposure prevalence.') : `${tr(info.reason)} ${tr('HR ≈ RR ≈ OR is used as an identity approximation. Prospective sample size requires a baseline; case-control planning can use the approximate OR and control exposure percentage.')}`;
         localized($('settings-baseline-note'),note);
-        if ($('analysis-baseline-notice')) {localized($('analysis-baseline-notice'),note);$('analysis-baseline-notice').classList.toggle('baseline-unavailable',!info.available);}
+        const notice=$('analysis-baseline-notice');
+        if (notice) {
+            if (info.available) notice.textContent='';
+            else localized(notice,note);
+            notice.hidden=info.available;
+            notice.classList.toggle('baseline-unavailable',!info.available);
+        }
         for (const container of [$('analysis-baseline-citation'),$('settings-source-citation')].filter(Boolean)) {
             container.replaceChildren();
             const text=document.createElement('span');
@@ -158,7 +164,6 @@
             funnel.download=`${disease()?.id || normalize($('disease')?.selectedOptions?.[0]?.textContent || $('disease')?.value) || 'analysis'}-${normalize($('exposure')?.value) || 'exposure'}-funnel.png`;
             funnel.setAttribute('aria-disabled',funnelUrl ? 'false' : 'true');
         }
-        if ($('forest-scale-label')) $('forest-scale-label').textContent=`${state.effect_measure} · logarithmic axis · ${scale==='both' ? 'original and natural-log' : scale==='log' ? 'natural-log' : 'original'} effect and CI labels`;
     }
     function receive(data) {
         if (!data.headline) data={...data,forest_plots:{},plot_url:null,forest_plot:null,funnel_plot_url:null,baujat_plot_url:null};
@@ -184,7 +189,10 @@
             ctx.drawImage(images[0],0,0);
             const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error('PNG encoding failed');
             const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=button.download;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-        } catch(error) {if($('analysis-baseline-notice'))$('analysis-baseline-notice').textContent=`PNG download is unavailable: ${error.message}`;}
+        } catch(error) {
+            const notice=$('analysis-baseline-notice');
+            if (notice) {notice.textContent=`PNG download is unavailable: ${error.message}`;notice.hidden=false;}
+        }
     }
     function zQuantile(p) {
         // Acklam rational approximation, checked against NormalDist.inv_cdf.
@@ -256,11 +264,16 @@
     }
     async function setup() {
         const dialog=$('analysis-settings-dialog');
-        $('open-analysis-settings')?.addEventListener('click',()=>{sync();dialog.showModal();});
+        $('open-analysis-settings')?.addEventListener('click',()=>{sync();if (!dialog.open) dialog.show();});
         $('close-analysis-settings')?.addEventListener('click',()=>dialog.close());
         $('download-forest-png')?.addEventListener('click',event=>downloadPlot(event,'forest'));
         $('download-funnel-png')?.addEventListener('click',event=>downloadPlot(event,'funnel'));
-        dialog?.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
+        document.addEventListener('keydown',event=>{
+            if(event.key==='Escape' && dialog?.open) {dialog.close();$('open-analysis-settings')?.focus();}
+        });
+        document.addEventListener('click',event=>{
+            if(dialog?.open && !dialog.contains(event.target) && !$('open-analysis-settings')?.contains(event.target)) dialog.close();
+        });
         for(const [key,id] of Object.entries(fields)) $(id)?.addEventListener('change',event=>setField(key,key==='exposure_rate' && event.target.value!=='' ? Number(event.target.value)/100 : event.target.value));
         $('power-study-design')?.addEventListener('change',event=>setField('study_design',event.target.value));
         $('power-exposure-percentage')?.addEventListener('change',event=>setField('exposure_rate',event.target.value==='' ? '' : Number(event.target.value)/100));

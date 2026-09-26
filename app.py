@@ -693,6 +693,14 @@ def add_cors_headers(response):
     response.headers['Access-Control-Allow-Headers'] = 'Content-Type,Authorization'
     return response
 
+@app.route('/study-selection')
+def study_selection():
+    from study_selection import build_selection_flow
+    flow = build_selection_flow(request.args.get('disease'), request.args.get('exposure'),
+                                request.args.get('outcome'))
+    return render_template('study_selection.html', flow=flow, site_name='MetaGut')
+
+
 @app.route('/about')
 def about():
     return render_template('about.html')
@@ -1061,10 +1069,18 @@ def analyze():
                 else:
                     study['verification_status'] = 'unverified'
 
-        # Apply the current Egger guidance to legacy caches as well as newly
-        # generated analyses, without requiring an API-backed refresh.
-        if result.get("headline") and len(result["studies"]) < meta_analysis.EGGERS_MIN_STUDIES:
-            result["headline"]["funnel_interpretation"] = meta_analysis.EGGERS_FEWER_THAN_TEN_MESSAGE
+        # Rebuild the narrative at read time so every legacy cache uses the
+        # current guidance without modifying the saved analysis artifact.
+        if result.get("headline"):
+            result["headline"]["funnel_interpretation"] = (
+                meta_analysis.get_funnel_interpretation(
+                    disease,
+                    exposure,
+                    len(result["studies"]),
+                    result["headline"].get("eggers_p"),
+                    None,
+                )
+            )
             
     log_event(
         f"[MetaGut] Analyze complete in {time.time() - started_at:.1f}s: "

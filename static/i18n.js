@@ -31,6 +31,8 @@
     }
 
     function storedLanguage() {
+        const requested = new URL(window.location.href).searchParams.get('lang');
+        if (SUPPORTED_LANGUAGES.has(requested)) return requested;
         try {
             const value = window.localStorage.getItem(STORAGE_KEY);
             return SUPPORTED_LANGUAGES.has(value) ? value : normalizeLanguage(window.navigator.language);
@@ -324,7 +326,7 @@
 
     async function initialize() {
         try {
-            const response = await fetch('/static/i18n-translations.json?v=nonmalignant-20260916-olive-oil-20260919');
+            const response = await fetch('/static/i18n-translations.json?v=20260925-hero');
             if (!response.ok) throw new Error('Translation catalogue could not be loaded.');
             translations = await response.json();
             prepareTranslationTemplates();

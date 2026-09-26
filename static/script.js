@@ -462,6 +462,41 @@ document.addEventListener('DOMContentLoaded', async () => {
             elements.funnelInterpretation.textContent = uiText('No interpretation available.');
             return;
         }
+        const hasStudyCount = lastHeadlineStudyCount !== null
+            && Number.isFinite(Number(lastHeadlineStudyCount));
+        const studyCount = Number(lastHeadlineStudyCount);
+        const hasEggerP = lastHeadlineData.eggers_p !== null
+            && lastHeadlineData.eggers_p !== undefined
+            && String(lastHeadlineData.eggers_p).trim() !== ''
+            && Number.isFinite(Number(lastHeadlineData.eggers_p));
+        const exposure = localizedAnalysisLabel(
+            lastAnalysisContext ? lastAnalysisContext.exposure : selectedExposureValue()
+        );
+        const disease = localizedAnalysisLabel(
+            lastAnalysisContext ? lastAnalysisContext.disease : selectedDiseaseValue()
+        );
+        if (hasStudyCount && studyCount < 10) {
+            elements.funnelInterpretation.textContent = uiText(
+                'Egger’s test was not performed because fewer than 10 studies were available. With a small number of studies, the test generally has insufficient power to reliably detect funnel plot asymmetry.'
+            );
+            return;
+        }
+        if (hasStudyCount && !hasEggerP) {
+            elements.funnelInterpretation.textContent = uiText(
+                'Egger’s test could not be reliably estimated for this meta-analysis.'
+            );
+            return;
+        }
+        if (hasStudyCount && hasEggerP) {
+            const p = Number(lastHeadlineData.eggers_p).toFixed(4);
+            const template = Number(lastHeadlineData.eggers_p) < 0.05
+                ? 'Egger’s test indicates significant funnel plot asymmetry (p={p}) for the meta-analysis of {exposure} and {disease}. This finding suggests the presence of small-study effects, which may arise from publication bias or other sources of heterogeneity related to study size. The pooled estimate should therefore be interpreted with appropriate caution.'
+                : 'Egger’s test does not indicate significant funnel plot asymmetry (p={p}) for the meta-analysis of {exposure} and {disease}. There is no statistical evidence of small-study effects based on this test, although the absence of significance does not rule out publication bias.';
+            elements.funnelInterpretation.textContent = uiText(template, {
+                p, exposure, disease
+            });
+            return;
+        }
         let match = original.match(
             /^Egger's test indicates no significant funnel plot asymmetry \(p=([^)]*)\)\. The distribution of studies appears symmetric, suggesting a lower risk of publication bias\.$/i
         );
@@ -595,7 +630,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Exposure Input Handling
     if (elements.exposure) {
-        setSelectedExposure('Vitamin A');
+        setSelectedExposure(new URL(location.href).searchParams.get('exposure') || 'Vitamin A');
 
         let synonymsMap = {}; // { "soy": {core: "...", downstream: "..."}, ... }
         let isReadOnly = false;
@@ -1874,31 +1909,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     function updateLastUpdated(ts = null) {
-        if (!elements.lastUpdated) return;
+        if (!elements.lastUpdated || ts === null || ts === undefined || ts === '') return;
         if (ts !== null && ts !== undefined) lastUpdatedValue = ts;
-        let date;
-        if (ts) {
-            if (typeof ts === 'number' || !isNaN(Number(ts))) {
-                // It's a Unix timestamp (seconds since epoch)
-                date = new Date(Number(ts) * 1000);
-            } else if (typeof ts === 'string') {
-                // It's a string timestamp (e.g. YYYY-MM-DD HH:MM:SS)
-                // Split on non-digit characters to construct a local Date object
-                const parts = ts.split(/[- :T]/);
-                if (parts.length >= 6) {
-                    date = new Date(parts[0], parts[1] - 1, parts[2], parts[3], parts[4], parts[5]);
-                } else {
-                    const isoStr = ts.replace(' ', 'T');
-                    date = new Date(isoStr);
-                    if (isNaN(date.getTime())) {
-                        date = new Date(ts);
-                    }
-                }
-            }
-        } else {
-            return;
-        }
-        elements.lastUpdated.textContent = isNaN(date.getTime()) ? ts : date.toLocaleString(uiLocale());
+        const date = typeof ts === 'number' || /^\d+(?:\.\d+)?$/.test(String(ts))
+            ? new Date(Number(ts) * 1000)
+            : new Date(String(ts).replace(' ', 'T'));
+        if (!Number.isFinite(date.getTime())) return;
+        elements.lastUpdated.dateTime = date.toISOString();
+        elements.lastUpdated.dataset.savedTimestamp = String(ts);
+        elements.lastUpdated.textContent = date.toLocaleString(window.MetaGutI18n?.getLanguage() || 'en');
     }
     function updateResultsUI(data, analysisContext = null, studyCount = null, plotLocale = null) {
         data = window.AnalysisSettings.receive(data);
@@ -2023,7 +2042,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 }
             }
         }
-        updateLastUpdated(data.last_run);
+
 
 
         // Update Table Head

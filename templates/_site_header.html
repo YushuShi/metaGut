@@ -1,0 +1,18 @@
+<link rel="stylesheet" href="/static/site-navigation.css?v=20260925-hero">
+<script src="/static/site-navigation.js?v=20260925-hero" defer></script>
+{% set nav_params = dict(include_subexposures=subexposure_mode if subexposure_mode is defined else include_subexposures|default('yes')) %}
+{% for key in ['scope', 'disease', 'exposure', 'outcome', 'lang', 'smoking_status', 'ethnicity', 'gender'] %}
+    {% if request.args.get(key) %}{% set _ = nav_params.update({key: request.args.get(key)}) %}{% endif %}
+{% endfor %}
+<header class="site-header">
+    <div class="site-brand">
+        <a class="logo" data-site-link href="{{ url_for('index', **nav_params) }}">MetaGut</a>
+    </div>
+    <nav class="header-actions" aria-label="Site navigation">
+        {% include '_language_picker.html' %}
+        {% include '_subexposure_toggle.html' %}
+        <a class="header-action" data-site-link data-study-selection-link href="{{ url_for('study_selection', **nav_params) }}"{% if request.path == '/study-selection' %} aria-current="page"{% endif %}>Study selection</a>
+        <a class="header-action" data-site-link href="{{ url_for('summary', **nav_params) }}"{% if request.path == '/summary' %} aria-current="page"{% endif %}>Summary</a>
+        <a class="header-action" data-site-link href="{{ url_for('about', **nav_params) }}"{% if request.path == '/about' %} aria-current="page"{% endif %}>About</a>
+    </nav>
+</header>
