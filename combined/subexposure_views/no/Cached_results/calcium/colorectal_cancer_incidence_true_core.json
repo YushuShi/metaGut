@@ -5270,18 +5270,18 @@
       "Displayed Exposure": "Calcium",
       "Effect Type": "RR",
       "Effect Size": 0.6,
-      "Lower CI": 0.3862708480568925,
-      "Upper CI": 0.9319885303562355,
+      "Lower CI": null,
+      "Upper CI": null,
       "Original Effect Size": 0.6,
-      "Original Lower CI": 0.3862708480568925,
-      "Original Upper CI": 0.9319885303562355,
+      "Original Lower CI": null,
+      "Original Upper CI": null,
       "Original Effect Type": "RR",
       "effect_inverted": false,
       "combined_direction_harmonization": null,
       "P Value": 0.023,
       "Sample Size": 73314,
       "Cases": 283,
-      "SE": 0.22469333946069442,
+      "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 63.6,
       "JBI": {
@@ -5387,7 +5387,7 @@
       "stratum": null,
       "inherited_exposure_memberships": [],
       "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
+      "display_only_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
       "direction_imputed": true,
       "comparison_direction_imputed": true,
       "Estimated Cases": null,
@@ -5395,7 +5395,43 @@
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "93d333ff1df11bb817cef589d3169ca34ec4ae92e6b4d66694bce13f310cacf1",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "p_value_ci_retraction": {
+        "version": "trend-p-ci-2026-09-27-v1",
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+        "removed": {
+          "Lower CI": 0.3862708480568925,
+          "Upper CI": 0.9319885303562355,
+          "Original Lower CI": 0.3862708480568925,
+          "Original Upper CI": 0.9319885303562355,
+          "SE": 0.22469333946069442
+        },
+        "source_evidence": [
+          {
+            "field": "study.p_value_context.context.supporting_text",
+            "excerpt": "Among 73,314 women, 283 incident colorectal cancers occurred; after excluding the first two years, the adjusted RR for the highest versus lowest calcium quintile was 0.6 (P for trend=0.023).",
+            "matched_p_value": 0.023,
+            "basis": "trend-labelled number matches source p value"
+          },
+          {
+            "field": "context.supporting_text",
+            "excerpt": "Among 73,314 women, 283 incident colorectal cancers occurred; after excluding the first two years, the adjusted RR for the highest versus lowest calcium quintile was 0.6 (P for trend=0.023).",
+            "matched_p_value": 0.023,
+            "basis": "trend-labelled number matches source p value"
+          }
+        ],
+        "copied_from": "combined_source_extraction",
+        "source_numerical_identity": {
+          "effect_size": 0.6,
+          "ci_lower": 0.3862708480568925,
+          "ci_upper": 0.9319885303562355
+        }
+      },
+      "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+      "p_value_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+      "display_only": true,
+      "ui_display_only": true,
+      "ui_display_reason": "A p value for trend does not supply uncertainty for the selected contrast."
     },
     {
       "Record ID": "combined:7f4618dc34cd17796032",
@@ -22363,5 +22399,7 @@
     "pooling_rows": 44
   },
   "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
-  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1",
+  "trend_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+  "trend_ci_audit": "data/trend_ci_audit/2026-09-27/source_evidence.json"
 }

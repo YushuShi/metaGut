@@ -881,18 +881,18 @@
       "Displayed Exposure": "Green tea",
       "Effect Type": "OR",
       "Effect Size": 0.63,
-      "Lower CI": 0.40536314412216146,
-      "Upper CI": 0.9791220680891232,
+      "Lower CI": null,
+      "Upper CI": null,
       "Original Effect Size": 0.63,
-      "Original Lower CI": 0.40536314412216146,
-      "Original Upper CI": 0.9791220680891232,
+      "Original Lower CI": null,
+      "Original Upper CI": null,
       "Original Effect Type": "OR",
       "effect_inverted": false,
       "combined_direction_harmonization": null,
       "P Value": 0.04,
       "Sample Size": 2003,
       "Cases": 451.0,
-      "SE": 0.2249717369074179,
+      "SE": null,
       "Quality Score": "Fair",
       "Quality %": 50.0,
       "JBI": {
@@ -1089,11 +1089,46 @@
       "subexposure_pooling_selected": false,
       "display_only": true,
       "manual_review_pending": false,
-      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
+      "display_only_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
       "subexposure_source": "Green tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "62976edad1d81d83e2e3c0effd7692ff995f76788857ff22851cf154c0301445"
+      "subexposure_projection_id": "62976edad1d81d83e2e3c0effd7692ff995f76788857ff22851cf154c0301445",
+      "p_value_ci_retraction": {
+        "version": "trend-p-ci-2026-09-27-v1",
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+        "removed": {
+          "Lower CI": 0.40536314412216146,
+          "Upper CI": 0.9791220680891232,
+          "Original Lower CI": 0.40536314412216146,
+          "Original Upper CI": 0.9791220680891232,
+          "SE": 0.2249717369074179
+        },
+        "source_evidence": [
+          {
+            "field": "study.p_value_context.context.supporting_text",
+            "excerpt": "The study included 451 pancreatic cancer cases and 1,552 controls; among men, the OR for at least 300 g/month versus non-regular tea drinking was 0.63 with a trend p-value of 0.04, but no confidence interval was reported.",
+            "matched_p_value": 0.04,
+            "basis": "trend-labelled number matches source p value"
+          },
+          {
+            "field": "context.supporting_text",
+            "excerpt": "The study included 451 pancreatic cancer cases and 1,552 controls; among men, the OR for at least 300 g/month versus non-regular tea drinking was 0.63 with a trend p-value of 0.04, but no confidence interval was reported.",
+            "matched_p_value": 0.04,
+            "basis": "trend-labelled number matches source p value"
+          }
+        ],
+        "copied_from": "combined_source_extraction",
+        "source_numerical_identity": {
+          "effect_size": 0.63,
+          "ci_lower": 0.40536314412216146,
+          "ci_upper": 0.9791220680891232
+        }
+      },
+      "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+      "p_value_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+      "ui_display_only": true,
+      "ui_display_reason": "A p value for trend does not supply uncertainty for the selected contrast."
     }
   ],
   "exposure": "Green tea",
@@ -1110,5 +1145,7 @@
     "source": "outputs/track_comparison_2026-09-07/discrepancies.json",
     "original_screening_tracks_unchanged": true
   },
-  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1",
+  "trend_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+  "trend_ci_audit": "data/trend_ci_audit/2026-09-27/source_evidence.json"
 }

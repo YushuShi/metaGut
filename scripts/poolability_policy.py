@@ -9,6 +9,7 @@ from copy import deepcopy
 import math
 import re
 from statistics import NormalDist
+from scripts import p_value_guard
 from typing import Any
 from scripts.relaxed_poolability import prefer_adjusted
 
@@ -75,6 +76,8 @@ def _mark(ext: dict, field: str, method: str, source: Any = None) -> None:
 
 
 def exact_target_p(ext: dict) -> float | None:
+    if p_value_guard.trend_evidence(ext):
+        return None
     p = number(ext.get("p_value"))
     if p is None or not 0 < p < 1:
         return None
@@ -97,6 +100,7 @@ def exact_target_p(ext: dict) -> float | None:
 
 def normalize(raw: Any) -> dict:
     ext = deepcopy(raw) if isinstance(raw, dict) else {}
+    p_value_guard.retract_trend_ci(ext)
     ext["poolability_policy_version"] = VERSION
     for key in OPTIONAL_FIELDS:
         if missing(ext.get(key)):

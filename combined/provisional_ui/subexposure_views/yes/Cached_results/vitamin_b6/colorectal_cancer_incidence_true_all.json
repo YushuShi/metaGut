@@ -1327,18 +1327,18 @@
       "Displayed Exposure": "Vitamin B6",
       "Effect Type": "RR",
       "Effect Size": 3.23,
-      "Lower CI": 1.12022502118804,
-      "Upper CI": 9.313218150524365,
+      "Lower CI": null,
+      "Upper CI": null,
       "Original Effect Size": 3.23,
-      "Original Lower CI": 1.12022502118804,
-      "Original Upper CI": 9.313218150524365,
+      "Original Lower CI": null,
+      "Original Upper CI": null,
       "Original Effect Type": "RR",
       "effect_inverted": false,
       "combined_direction_harmonization": null,
       "P Value": 0.03,
       "Sample Size": null,
       "Cases": 367,
-      "SE": 0.5402918465265059,
+      "SE": null,
       "Quality Score": "Fair",
       "Quality %": 45.5,
       "JBI": {
@@ -1543,7 +1543,7 @@
         "overrides_pending_astra_partial": false
       },
       "manual_poolable": false,
-      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
+      "display_only_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
       "Estimated Cases": null,
       "subexposure_source": "Vitamin B6",
       "subexposure_inherited": false,
@@ -1565,7 +1565,78 @@
       "nonpoolable_status_resolution": {
         "retained_track": "chatgpt",
         "final_status": "ELIGIBLE_NOT_POOLABLE"
-      }
+      },
+      "p_value_ci_retraction": {
+        "version": "trend-p-ci-2026-09-27-v1",
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+        "removed": {
+          "Lower CI": 1.12022502118804,
+          "Upper CI": 9.313218150524365,
+          "Original Lower CI": 1.12022502118804,
+          "Original Upper CI": 9.313218150524365,
+          "SE": 0.5402918465265059
+        },
+        "source_evidence": [
+          {
+            "field": "study.p_value_context.context.p_value_provenance.kind",
+            "excerpt": "trend",
+            "matched_p_value": 0.03,
+            "basis": "explicit trend-test label"
+          },
+          {
+            "field": "study.p_value_context.context.p_value_provenance.supporting_text",
+            "excerpt": "Among men, vitamin B6 and tumors showing MLH1 hypermethylation had RR=3.23 for the highest versus lowest tertile and P(trend)=0.03.",
+            "matched_p_value": 0.03,
+            "basis": "trend-labelled number matches source p value"
+          },
+          {
+            "field": "study.p_value_context.context.p_value_provenance.test",
+            "excerpt": "P for trend",
+            "matched_p_value": 0.03,
+            "basis": "explicit trend-test label"
+          },
+          {
+            "field": "study.p_value_context.context.supporting_text",
+            "excerpt": "Among men, the highest versus lowest tertile of vitamin B6 intake was associated with MLH1-hypermethylated colorectal tumors (RR 3.23; P for trend=0.03); no confidence interval was given.",
+            "matched_p_value": 0.03,
+            "basis": "trend-labelled number matches source p value"
+          },
+          {
+            "field": "context.p_value_provenance.kind",
+            "excerpt": "trend",
+            "matched_p_value": 0.03,
+            "basis": "explicit trend-test label"
+          },
+          {
+            "field": "context.p_value_provenance.supporting_text",
+            "excerpt": "Among men, vitamin B6 and tumors showing MLH1 hypermethylation had RR=3.23 for the highest versus lowest tertile and P(trend)=0.03.",
+            "matched_p_value": 0.03,
+            "basis": "trend-labelled number matches source p value"
+          },
+          {
+            "field": "context.p_value_provenance.test",
+            "excerpt": "P for trend",
+            "matched_p_value": 0.03,
+            "basis": "explicit trend-test label"
+          },
+          {
+            "field": "context.supporting_text",
+            "excerpt": "Among men, the highest versus lowest tertile of vitamin B6 intake was associated with MLH1-hypermethylated colorectal tumors (RR 3.23; P for trend=0.03); no confidence interval was given.",
+            "matched_p_value": 0.03,
+            "basis": "trend-labelled number matches source p value"
+          }
+        ],
+        "copied_from": "combined_source_extraction",
+        "source_numerical_identity": {
+          "effect_size": 3.23,
+          "ci_lower": 1.12022502118804,
+          "ci_upper": 9.313218150524365
+        }
+      },
+      "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+      "p_value_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+      "ui_display_only": true,
+      "ui_display_reason": "A p value for trend does not supply uncertainty for the selected contrast."
     },
     {
       "Record ID": "combined:274ae4f5266107a7195a",
@@ -8475,5 +8546,7 @@
     "pooling_rows": 14
   },
   "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
-  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1",
+  "trend_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+  "trend_ci_audit": "data/trend_ci_audit/2026-09-27/source_evidence.json"
 }

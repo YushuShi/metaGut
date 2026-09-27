@@ -26,18 +26,18 @@
       "Displayed Exposure": "Vitamin A",
       "Effect Type": "OR",
       "Effect Size": 0.5,
-      "Lower CI": 0.25,
-      "Upper CI": 1.0,
+      "Lower CI": null,
+      "Upper CI": null,
       "Original Effect Size": 0.5,
-      "Original Lower CI": 0.25,
-      "Original Upper CI": 1.0,
+      "Original Lower CI": null,
+      "Original Upper CI": null,
       "Original Effect Type": "OR",
       "effect_inverted": false,
       "combined_direction_harmonization": null,
       "P Value": 0.05,
       "Sample Size": 573,
       "Cases": 124.0,
-      "SE": 0.353653019151067,
+      "SE": null,
       "Quality Score": "Fair",
       "Quality %": 30.0,
       "JBI": {
@@ -206,11 +206,46 @@
       "subexposure_pooling_selected": false,
       "display_only": true,
       "manual_review_pending": false,
-      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
+      "display_only_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
       "subexposure_source": "Vitamin A",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "d47ebe14556358b3c1c60cad1053e1dfa3ee158ea5b76060dc49384176a9c0ab"
+      "subexposure_projection_id": "d47ebe14556358b3c1c60cad1053e1dfa3ee158ea5b76060dc49384176a9c0ab",
+      "p_value_ci_retraction": {
+        "version": "trend-p-ci-2026-09-27-v1",
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+        "removed": {
+          "Lower CI": 0.25,
+          "Upper CI": 1.0,
+          "Original Lower CI": 0.25,
+          "Original Upper CI": 1.0,
+          "SE": 0.353653019151067
+        },
+        "source_evidence": [
+          {
+            "field": "study.p_value_context.context.supporting_text",
+            "excerpt": "Among 124 esophageal adenocarcinoma cases and 449 controls, total vitamin A intake was inversely associated with risk (highest vs. lowest quartile, multivariate OR=0.5; P for trend=0.05).",
+            "matched_p_value": 0.05,
+            "basis": "trend-labelled number matches source p value"
+          },
+          {
+            "field": "context.supporting_text",
+            "excerpt": "Among 124 esophageal adenocarcinoma cases and 449 controls, total vitamin A intake was inversely associated with risk (highest vs. lowest quartile, multivariate OR=0.5; P for trend=0.05).",
+            "matched_p_value": 0.05,
+            "basis": "trend-labelled number matches source p value"
+          }
+        ],
+        "copied_from": "combined_source_extraction",
+        "source_numerical_identity": {
+          "effect_size": 0.5,
+          "ci_lower": 0.25,
+          "ci_upper": 1.0
+        }
+      },
+      "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+      "p_value_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+      "ui_display_only": true,
+      "ui_display_reason": "A p value for trend does not supply uncertainty for the selected contrast."
     },
     {
       "Record ID": "combined:f946c53e37000f2ca650",
@@ -405,5 +440,7 @@
     "table_rows": 2,
     "pooling_rows": 0
   },
-  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1",
+  "trend_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+  "trend_ci_audit": "data/trend_ci_audit/2026-09-27/source_evidence.json"
 }

@@ -8,6 +8,7 @@ primitives used by the monthly workflow and by offline exploit tests.
 from __future__ import annotations
 
 import copy
+from scripts import p_value_guard
 import hashlib
 import json
 import math
@@ -259,7 +260,31 @@ def _validate_existing_inversion(extraction: Mapping[str, Any]) -> dict[str, Any
         key: copy.deepcopy(extraction.get(key)) for key in ESTIMATE_BUNDLE_FIELDS
     }
     if current != dict(transformed):
-        raise ValueError("transformed estimate no longer matches inversion provenance")
+        # Validate an uncertainty retraction against both the saved excerpt and
+        # the original atomic inversion receipt. Never allow a changed effect,
+        # contrast or forged removed value through this narrow exception.
+        receipt = extraction.get("p_value_ci_retraction")
+        corrected = copy.deepcopy(dict(extraction))
+        corrected.update(copy.deepcopy(dict(transformed)))
+        corrected.pop("p_value_ci_retraction", None)
+        removed = receipt.get("removed") if isinstance(receipt, Mapping) else None
+        if isinstance(removed, Mapping):
+            for field, value in removed.items():
+                if field not in ESTIMATE_BUNDLE_FIELDS:
+                    if extraction.get(field) is not None:
+                        raise ValueError("retracted uncertainty field is no longer blank")
+                    # Projection aliases are not part of the atomic bundle.
+                    # The guard must independently recognize and remove each
+                    # one again below; an arbitrary field cannot pass replay.
+                    corrected[field] = copy.deepcopy(value)
+        if (
+            not isinstance(receipt, Mapping)
+            or not p_value_guard.retract_trend_ci(corrected)
+            or any(receipt.get(key) != corrected["p_value_ci_retraction"].get(key)
+                   for key in ("version", "reason", "removed"))
+            or current != {field: corrected.get(field) for field in ESTIMATE_BUNDLE_FIELDS}
+        ):
+            raise ValueError("transformed estimate no longer matches inversion provenance")
 
     # Independently replay the transformation from the recorded original.
     # Merely binding current values to a caller-supplied ``transformed`` object
@@ -268,13 +293,13 @@ def _validate_existing_inversion(extraction: Mapping[str, Any]) -> dict[str, Any
     replay_input = copy.deepcopy(dict(original))
     replay_input["needs_inversion"] = True
     replay_input["inversion_applied"] = False
-    replayed = normalize_and_apply_inversion(replay_input)
+    replayed = normalize_and_apply_inversion(replay_input, _receipt_replay=True)
     if replayed.get("inversion_provenance") != dict(provenance):
         raise ValueError("inversion provenance does not exactly replay")
     return copy.deepcopy(dict(extraction))
 
 
-def normalize_and_apply_inversion(extraction: Mapping[str, Any]) -> dict[str, Any]:
+def normalize_and_apply_inversion(extraction: Mapping[str, Any], *, _receipt_replay=False) -> dict[str, Any]:
     """Normalize one ratio estimate and apply a requested inversion exactly once.
 
     Poolable MetaGut effects are ratios.  Inversion is therefore reciprocal and
@@ -284,9 +309,15 @@ def normalize_and_apply_inversion(extraction: Mapping[str, Any]) -> dict[str, An
         raise ValueError("extraction must be an object")
     result = copy.deepcopy(dict(extraction))
     if result.get("inversion_applied") is True:
-        return _validate_existing_inversion(result)
+        result = _validate_existing_inversion(result)
+        if not _receipt_replay:
+            p_value_guard.retract_trend_ci(result)
+            result["estimate_bundle_digest"] = estimate_bundle_digest(result)
+        return result
     if result.get("inversion_applied") not in (None, False):
         raise ValueError("inversion_applied must be a JSON boolean when supplied")
+    if not _receipt_replay:
+        p_value_guard.retract_trend_ci(result)
     needs_inversion = strict_bool(result.get("needs_inversion"), "needs_inversion")
 
     identity = _normalize_identity_fields(result)

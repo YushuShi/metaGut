@@ -1500,18 +1500,18 @@
       "Displayed Exposure": "Vitamin C",
       "Effect Type": "RR",
       "Effect Size": 0.37,
-      "Lower CI": 0.17363761942638994,
-      "Upper CI": 0.7884236172567196,
+      "Lower CI": null,
+      "Upper CI": null,
       "Original Effect Size": 0.37,
-      "Original Lower CI": 0.17363761942638994,
-      "Original Upper CI": 0.7884236172567196,
+      "Original Lower CI": null,
+      "Original Upper CI": null,
       "Original Effect Type": "RR",
       "effect_inverted": false,
       "combined_direction_harmonization": null,
       "P Value": 0.010000000000000014,
       "Sample Size": 305,
       "Cases": 110.0,
-      "SE": 0.3859930749192175,
+      "SE": null,
       "Quality Score": "Fair",
       "Quality %": 20.0,
       "JBI": {
@@ -1691,11 +1691,46 @@
       "subexposure_pooling_selected": false,
       "display_only": true,
       "manual_review_pending": false,
-      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
+      "display_only_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
       "subexposure_source": "Vitamin C",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "e2b1360848185fe729055b127b544759198e744251b76bc82d3014597b562f1a"
+      "subexposure_projection_id": "e2b1360848185fe729055b127b544759198e744251b76bc82d3014597b562f1a",
+      "p_value_ci_retraction": {
+        "version": "trend-p-ci-2026-09-27-v1",
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+        "removed": {
+          "Lower CI": 0.17363761942638994,
+          "Upper CI": 0.7884236172567196,
+          "Original Lower CI": 0.17363761942638994,
+          "Original Upper CI": 0.7884236172567196,
+          "SE": 0.3859930749192175
+        },
+        "source_evidence": [
+          {
+            "field": "study.p_value_context.context.supporting_text",
+            "excerpt": "Using 110 cases and 195 controls, vitamin C relative risks for the three upper quartiles versus the lowest were 1.10, 0.30, and 0.37 (p-trend < 0.01).",
+            "matched_p_value": 0.010000000000000014,
+            "basis": "trend-labelled number matches source p value"
+          },
+          {
+            "field": "context.supporting_text",
+            "excerpt": "Using 110 cases and 195 controls, vitamin C relative risks for the three upper quartiles versus the lowest were 1.10, 0.30, and 0.37 (p-trend < 0.01).",
+            "matched_p_value": 0.010000000000000014,
+            "basis": "trend-labelled number matches source p value"
+          }
+        ],
+        "copied_from": "combined_source_extraction",
+        "source_numerical_identity": {
+          "effect_size": 0.37,
+          "ci_lower": 0.17363761942638994,
+          "ci_upper": 0.7884236172567196
+        }
+      },
+      "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+      "p_value_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+      "ui_display_only": true,
+      "ui_display_reason": "A p value for trend does not supply uncertainty for the selected contrast."
     },
     {
       "Record ID": "combined:ee44b9384628203010f2",
@@ -4286,5 +4321,7 @@
     "pooling_rows": 6
   },
   "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
-  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1",
+  "trend_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+  "trend_ci_audit": "data/trend_ci_audit/2026-09-27/source_evidence.json"
 }

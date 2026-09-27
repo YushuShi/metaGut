@@ -984,6 +984,9 @@ def perform_meta_analysis(
     """
     Performs random-effects meta-analysis on the provided DataFrame.
     """
+    from scripts.trend_ci_policy import guard_frame, AUDIT_FIELDS as TREND_AUDIT_FIELDS
+    df_all = guard_frame(df_clean if df_all is None else df_all)
+    df_clean = guard_frame(df_clean)
     if df_all is None:
         df_all = df_clean
 
@@ -1529,6 +1532,7 @@ def perform_meta_analysis(
         
         provenance_fields = ['include_subexposures', 'subexposure_source', 'subexposure_inherited', 'subexposure_projection_id', 'subexposure_pooling_selected', 'subexposure_pooling_reason', 'ui_display_only', 'ui_projection_version', 'ui_display_reason', 'screening_status', 'context_id', 'hierarchy_inherited', 'effect_record_id', 'direct_exposure', 'inherited_exposure_memberships', 'comparison_direction', 'comparison_direction_imputed', 'comparison_type_imputed', 'reference_category_imputed', 'comparison_imputation_method', 'ci_level_imputed', 'effect_size_imputed', 'effect_adjusted', 'poolability_policy_version', 'policy_derivations', 'Estimated Cases Method']
         provenance_fields.extend(dietary.AUDIT_FIELDS)
+        provenance_fields.extend(field for field in TREND_AUDIT_FIELDS if field in df_all)
         if is_nonmalignant_disease(disease):
             provenance_fields.extend(field for field in (
                 'final_status', 'final_classification', 'final_decision_source', 'display',

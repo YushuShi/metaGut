@@ -1411,9 +1411,11 @@ def full_text_source_manifest(
     return texts, manifest
 
 
-def normalize_effective_extraction(extraction: Any) -> dict[str, Any]:
+def normalize_effective_extraction(extraction: Any, context=None) -> dict[str, Any]:
     """Complete an effective copy without changing the sealed source bundle."""
+    from scripts.p_value_guard import attach_context
     raw = dict(extraction or {})
+    attach_context(raw, context)
     if raw.get("inversion_applied") is True:
         # Validate the recorded inversion before completing any new uncertainty.
         if not raw.get("poolability_policy_version"):
@@ -6076,7 +6078,7 @@ def second_screen(output_dir: Path, batch_size: int = 8, force: bool = False) ->
                         invalid_reasons[cid] = str(exc)
                         continue
                     try:
-                        extraction = normalize_effective_extraction(extraction)
+                        extraction = normalize_effective_extraction(extraction, item)
                     except ValueError as exc:
                         quantitative_bundle_discarded = True
                         quantitative_bundle_validation_error = str(exc)
@@ -7675,7 +7677,7 @@ def full_text_review(output_dir: Path, force: bool = False) -> dict[str, Any]:
                         )
                         extraction, estimate_source = merge_r3_estimate_bundle(
                             expected[cid].get("extraction") or {},
-                            item.get("extraction") if reaffirmed else poolability_policy.normalize(item.get("extraction")),
+                            item.get("extraction") if reaffirmed else normalize_effective_extraction(item.get("extraction"), item),
                             reaffirms_r2_estimate=reaffirmed,
                             claimed_r2_identity_digest=item.get(
                                 "r2_estimate_identity_digest"
@@ -7683,7 +7685,7 @@ def full_text_review(output_dir: Path, force: bool = False) -> dict[str, Any]:
                         )
                     except ValueError:
                         continue
-                    extraction = normalize_effective_extraction(extraction)
+                    extraction = normalize_effective_extraction(extraction, item)
                     jbi = normalise_jbi(item.get("jbi"))
                     wald_item = {"extraction": extraction}
                     add_wald_confidence_interval(wald_item)
@@ -7936,6 +7938,9 @@ def _wald_p_value_input(value: Any) -> float | None:
 
 def _verified_target_p_value(extraction: dict[str, Any]) -> bool:
     """Require explicit Sol provenance for the exact target two-sided p value."""
+    from scripts.p_value_guard import trend_evidence
+    if trend_evidence(extraction):
+        return False
     provenance = extraction.get("p_value_provenance")
     if not isinstance(provenance, dict):
         return False
@@ -8037,6 +8042,9 @@ def add_wald_confidence_interval(item: dict[str, Any]) -> bool:
     extraction = item.get("extraction")
     if not isinstance(extraction, dict):
         return False
+    from scripts.p_value_guard import attach_context, retract_trend_ci
+    attach_context(extraction, item)
+    retract_trend_ci(extraction, item)
     if extraction.get("ci_lower") is not None or extraction.get("ci_upper") is not None:
         return False
     if not _verified_target_p_value(extraction):

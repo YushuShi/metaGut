@@ -52143,18 +52143,18 @@
       "Displayed Exposure": "Alcohol",
       "Effect Type": "RR",
       "Effect Size": 1.17,
-      "Lower CI": 1.0382521284433754,
-      "Upper CI": 1.3184658740380875,
+      "Lower CI": null,
+      "Upper CI": null,
       "Original Effect Size": 1.17,
-      "Original Lower CI": 1.0382521284433754,
-      "Original Upper CI": 1.3184658740380875,
+      "Original Lower CI": null,
+      "Original Upper CI": null,
       "Original Effect Type": "RR",
       "effect_inverted": false,
       "combined_direction_harmonization": null,
       "P Value": 0.01,
       "Sample Size": 27109,
       "Cases": 140.0,
-      "SE": 0.060952699231020334,
+      "SE": null,
       "Quality Score": "Fair",
       "Quality %": 36.4,
       "JBI": {
@@ -52319,11 +52319,46 @@
       "subexposure_pooling_selected": false,
       "display_only": true,
       "manual_review_pending": false,
-      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
+      "display_only_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
       "subexposure_source": "Alcohol",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "4698742b8838c2999da8938826f4f91a9f40251fef1603a83221b6910face052"
+      "subexposure_projection_id": "4698742b8838c2999da8938826f4f91a9f40251fef1603a83221b6910face052",
+      "p_value_ci_retraction": {
+        "version": "trend-p-ci-2026-09-27-v1",
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+        "removed": {
+          "Lower CI": 1.0382521284433754,
+          "Upper CI": 1.3184658740380875,
+          "Original Lower CI": 1.0382521284433754,
+          "Original Upper CI": 1.3184658740380875,
+          "SE": 0.060952699231020334
+        },
+        "source_evidence": [
+          {
+            "field": "study.p_value_context.context.supporting_text",
+            "excerpt": "Among 27,109 men, 87 colon and 53 rectal cancers were diagnosed during follow-up; colorectal cancer risk increased by 17 percent for each drink consumed among drinkers (P trend = 0.01).",
+            "matched_p_value": 0.01,
+            "basis": "trend-labelled number matches source p value"
+          },
+          {
+            "field": "context.supporting_text",
+            "excerpt": "Among 27,109 men, 87 colon and 53 rectal cancers were diagnosed during follow-up; colorectal cancer risk increased by 17 percent for each drink consumed among drinkers (P trend = 0.01).",
+            "matched_p_value": 0.01,
+            "basis": "trend-labelled number matches source p value"
+          }
+        ],
+        "copied_from": "combined_source_extraction",
+        "source_numerical_identity": {
+          "effect_size": 1.17,
+          "ci_lower": 1.0382521284433754,
+          "ci_upper": 1.3184658740380875
+        }
+      },
+      "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+      "p_value_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+      "ui_display_only": true,
+      "ui_display_reason": "A p value for trend does not supply uncertainty for the selected contrast."
     },
     {
       "Record ID": "combined:58d87ec5ca5ca4bb9075",
@@ -54315,5 +54350,7 @@
     "original_screening_tracks_unchanged": true
   },
   "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
-  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1",
+  "trend_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+  "trend_ci_audit": "data/trend_ci_audit/2026-09-27/source_evidence.json"
 }

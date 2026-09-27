@@ -8,6 +8,7 @@ import copy
 import math
 import re
 from statistics import NormalDist
+from scripts import p_value_guard
 
 VERSION = 'relaxed-poolability-2026-09-05-v2'
 Z95 = NormalDist().inv_cdf(.975)
@@ -78,6 +79,7 @@ def prefer_adjusted(records):
 def complete(extraction, *, direction=True):
     if not isinstance(extraction,dict): return extraction
     e=extraction
+    p_value_guard.retract_trend_ci(e)
     e['poolability_policy_version']=VERSION
     raw=e.get('effect_type'); typ=canonical_ratio(raw)
     if typ:
@@ -112,6 +114,7 @@ def complete(extraction, *, direction=True):
     pe=((e.get('evidence') or {}).get('p_value') or {})
     ptext=' '.join(str(v or '') for v in (e.get('p_value'),e.get('p_value_relation'),e.get('p_value_reported_as'),pe.get('excerpt')))
     exact=bool(p is not None and 0<p<1 and not re.search(r'[<>≤≥]|\b(?:trend|interaction|heterogeneity|global|one[- ](?:sided|tailed))\b',ptext,re.I) and e.get('p_value_is_exact') is not False and e.get('p_value_targets_selected_estimate') is not False and e.get('wald_inputs_same_estimate') is not False)
+    exact = exact and not p_value_guard.trend_evidence(e)
     coherent=e.get('wald_inputs_same_estimate') is not False and e.get('ci_targets_selected_estimate') is not False
     if not frozen and not valid_ci and e.get('ci_lower') is None and e.get('ci_upper') is None and effect is not None and effect>0 and effect!=1 and exact:
         z=-NormalDist().inv_cdf(p/2)

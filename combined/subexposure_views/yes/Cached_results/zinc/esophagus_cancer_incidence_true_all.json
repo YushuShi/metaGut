@@ -82,18 +82,18 @@
       "Displayed Exposure": "Zinc",
       "Effect Type": "OR",
       "Effect Size": 0.5,
-      "Lower CI": 0.25,
-      "Upper CI": 1.0,
+      "Lower CI": null,
+      "Upper CI": null,
       "Original Effect Size": 0.5,
-      "Original Lower CI": 0.25,
-      "Original Upper CI": 1.0,
+      "Original Lower CI": null,
+      "Original Upper CI": null,
       "Original Effect Type": "OR",
       "effect_inverted": false,
       "combined_direction_harmonization": null,
       "P Value": 0.05,
       "Sample Size": 573,
       "Cases": 124.0,
-      "SE": 0.353653019151067,
+      "SE": null,
       "Quality Score": "Fair",
       "Quality %": 30.0,
       "JBI": {
@@ -264,11 +264,46 @@
       "subexposure_pooling_selected": false,
       "display_only": true,
       "manual_review_pending": false,
-      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
+      "display_only_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
       "subexposure_source": "Zinc",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "f347131fd4c663c051b12ed96b940f8850f3ca84d69a038766074ae2d14bd0f5"
+      "subexposure_projection_id": "f347131fd4c663c051b12ed96b940f8850f3ca84d69a038766074ae2d14bd0f5",
+      "p_value_ci_retraction": {
+        "version": "trend-p-ci-2026-09-27-v1",
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+        "removed": {
+          "Lower CI": 0.25,
+          "Upper CI": 1.0,
+          "Original Lower CI": 0.25,
+          "Original Upper CI": 1.0,
+          "SE": 0.353653019151067
+        },
+        "source_evidence": [
+          {
+            "field": "study.p_value_context.context.supporting_text",
+            "excerpt": "Among 124 esophageal adenocarcinoma cases and 449 controls, dietary zinc intake was inversely associated with risk for the highest versus lowest quartile (multivariate OR = 0.5, P for trend = 0.05).",
+            "matched_p_value": 0.05,
+            "basis": "trend-labelled number matches source p value"
+          },
+          {
+            "field": "context.supporting_text",
+            "excerpt": "Among 124 esophageal adenocarcinoma cases and 449 controls, dietary zinc intake was inversely associated with risk for the highest versus lowest quartile (multivariate OR = 0.5, P for trend = 0.05).",
+            "matched_p_value": 0.05,
+            "basis": "trend-labelled number matches source p value"
+          }
+        ],
+        "copied_from": "combined_source_extraction",
+        "source_numerical_identity": {
+          "effect_size": 0.5,
+          "ci_lower": 0.25,
+          "ci_upper": 1.0
+        }
+      },
+      "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+      "p_value_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+      "ui_display_only": true,
+      "ui_display_reason": "A p value for trend does not supply uncertainty for the selected contrast."
     },
     {
       "Record ID": "combined:12e72de5449f7131443d",
@@ -3406,5 +3441,7 @@
     "pooling_rows": 5
   },
   "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
-  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1",
+  "trend_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+  "trend_ci_audit": "data/trend_ci_audit/2026-09-27/source_evidence.json"
 }

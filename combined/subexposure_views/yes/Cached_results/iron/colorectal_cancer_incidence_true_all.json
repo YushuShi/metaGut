@@ -1595,18 +1595,18 @@
       "Displayed Exposure": "Iron",
       "Effect Type": "RR",
       "Effect Size": 1.29,
-      "Lower CI": 0.9523880614521518,
-      "Upper CI": 1.7472919572959231,
+      "Lower CI": null,
+      "Upper CI": null,
       "Original Effect Size": 1.29,
-      "Original Lower CI": 0.9523880614521518,
-      "Original Upper CI": 1.7472919572959231,
+      "Original Lower CI": null,
+      "Original Upper CI": null,
       "Original Effect Type": "RR",
       "effect_inverted": false,
       "combined_direction_harmonization": null,
       "P Value": 0.1,
       "Sample Size": 120852,
       "Cases": 1535,
-      "SE": 0.15481147635338705,
+      "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 54.5,
       "JBI": {
@@ -1712,7 +1712,7 @@
       "stratum": null,
       "inherited_exposure_memberships": [],
       "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
+      "display_only_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
       "direction_imputed": true,
       "comparison_direction_imputed": true,
       "Estimated Cases": null,
@@ -1720,7 +1720,43 @@
       "subexposure_inherited": false,
       "include_subexposures": "yes",
       "subexposure_projection_id": "3bcff0c4278f70315de6c5d074e1a49fbae484e050cc93fc8137e40d8c1d1b13",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "p_value_ci_retraction": {
+        "version": "trend-p-ci-2026-09-27-v1",
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+        "removed": {
+          "Lower CI": 0.9523880614521518,
+          "Upper CI": 1.7472919572959231,
+          "Original Lower CI": 0.9523880614521518,
+          "Original Upper CI": 1.7472919572959231,
+          "SE": 0.15481147635338705
+        },
+        "source_evidence": [
+          {
+            "field": "study.p_value_context.context.supporting_text",
+            "excerpt": "After 9.3 years of follow-up, 1,535 incident colorectal cancer cases were available; the multivariate rate ratio for the highest versus lowest quintile of heme iron intake and colon cancer among men was 1.29 (P for trend=0.10).",
+            "matched_p_value": 0.1,
+            "basis": "trend-labelled number matches source p value"
+          },
+          {
+            "field": "context.supporting_text",
+            "excerpt": "After 9.3 years of follow-up, 1,535 incident colorectal cancer cases were available; the multivariate rate ratio for the highest versus lowest quintile of heme iron intake and colon cancer among men was 1.29 (P for trend=0.10).",
+            "matched_p_value": 0.1,
+            "basis": "trend-labelled number matches source p value"
+          }
+        ],
+        "copied_from": "combined_source_extraction",
+        "source_numerical_identity": {
+          "effect_size": 1.29,
+          "ci_lower": 0.9523880614521518,
+          "ci_upper": 1.7472919572959231
+        }
+      },
+      "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+      "p_value_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+      "display_only": true,
+      "ui_display_only": true,
+      "ui_display_reason": "A p value for trend does not supply uncertainty for the selected contrast."
     },
     {
       "Record ID": "combined:48843b471de1fec1761a",
@@ -11404,5 +11440,7 @@
     "pooling_rows": 12
   },
   "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
-  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1",
+  "trend_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+  "trend_ci_audit": "data/trend_ci_audit/2026-09-27/source_evidence.json"
 }

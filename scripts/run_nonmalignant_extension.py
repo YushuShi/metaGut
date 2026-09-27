@@ -82,6 +82,9 @@ def scoped_prompt(text, notes):
     text = re.sub(r"S2-CANCER-MISMATCH:.*?(?=\nS2-)",
                   "S2-CANCER-MISMATCH: incidence results for the explicitly requested disease "
                   "are absent or inseparable (legacy code retained).\n", text, flags=re.S)
+    text = text.replace(
+        "Multiple\ncancers are eligible only when the requested primary site/subtype is separable.",
+        "Multiple disease outcomes are eligible when incidence of the explicitly requested disease is separable.")
     for old, new in [
         ("primary digestive system cancers", "requested nonmalignant digestive diseases"),
         ("primary digestive cancer", "requested nonmalignant digestive disease"),

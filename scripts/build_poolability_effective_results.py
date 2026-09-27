@@ -64,7 +64,7 @@ def effective(selected, r2, stage, source_path, unresolved=None):
         row["exclusion_code"] = "S2-GENETIC-FOCUS"
     else:
         try:
-            ext = monthly.normalize_effective_extraction(row.get("extraction"))
+            ext = monthly.normalize_effective_extraction(row.get("extraction"), row)
             n = ext.get("total_n")
             risk = meta_analysis.baseline_risk_for_disease(row.get("cancer"))
             if ext.get("cases") is None and n and n > 0 and risk is not None:
