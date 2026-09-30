@@ -92,7 +92,7 @@ def test_page_and_home_navigation():
     html = response.get_data(as_text=True)
     assert 'Disease scope' in html and 'Exposure' in html
     assert 'prisma-figure' in html and 'SHA-256' in html
-    assert 'unique publications identified by PMID' in html
+    assert 'Records screened' in html
     assert 'data-study-selection-link href="/study-selection?' in client.get('/').get_data(as_text=True)
     assert client.get('/static/study-selection.css').status_code == 200
     assert client.get('/static/study-selection.js').status_code == 200

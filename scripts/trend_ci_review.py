@@ -15,7 +15,9 @@ def synchronize_decision(decision, row=None):
     corrected = copy.deepcopy(extraction)
     changed = retract_projection(corrected)
     if not changed and isinstance(row, dict):
-        receipt = row.get('p_value_ci_retraction') or {}
+        receipt = row.get('p_value_ci_retraction')
+        if not isinstance(receipt, dict):
+            return False
         identity = receipt.get('source_numerical_identity') or {}
         removed = receipt.get('removed') or {}
         source = {

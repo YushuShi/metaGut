@@ -1,12 +1,12 @@
 {
   "version": "provisional-human-review-2026-09-07-v2",
   "repository": "metaGut",
-  "pending_rows": 407,
-  "frozen_pending_rows": 407,
+  "pending_rows": 404,
+  "frozen_pending_rows": 404,
   "supplemental_pending_rows": 0,
   "reason_counts": {
     "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.": 228,
-    "Use ChatGPT by default while both complete pipeline estimates await human review.": 167,
+    "Use ChatGPT by default while both complete pipeline estimates await human review.": 164,
     "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.": 3,
     "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates.": 2,
     "A p value for trend does not supply uncertainty for the selected contrast.": 6,
@@ -16,7 +16,7 @@
   "protected_source_hashes": {
     "data/poolability_policy/2026-09-05/chatgpt_effective_results.json": "fa3dcdce5ae3bd86740810c167aa4ae38c847771495a6a53b07327372f900083",
     "data/poolability_policy/2026-09-05/claude_gemini_effective_results.json": "3ba832ce52e2926fb3d91802b959fe671d02b417c9293f486d296346bfe2cc5b",
-    "combined/effective_results.json": "38af0ddfe74aeed574cc6e338e039aeede4e80291e24ee49745629daa2c5d00c",
+    "combined/effective_results.json": "4313807fe69b300331a2cd1dc19cb44c93a311b192ed2aa6b9c2da0d3fb7fada",
     "combined/astra_fulltext/current_decisions.json": "ca468e377b85554db06c84d6f9cdf55aed9c95b9858db7a68b8b89455b9f33ca",
     "combined/astra_fulltext/review_dispositions.json": "cbe6746d38188da3d6b53c41fd270cb9f5e729dbc7776a69fe97b3d8e4c6c78b",
     "combined/human_added_evidence/current_records.json": "c080b8fa4926ca16558ed079089ab7673120228280c9059fe207623c8573d275",
@@ -28,26 +28,48 @@
     "data/manual_evidence/15998891_dietary_2026-09-16/user_instruction.txt": "98318c8a053fecf6c3b304155c91fb207212dada815e91d39f21ef8dc25358b9",
     "combined/human_endpoint_decisions.json": "aa4ec3278719112a9bb45968626d986fe2225b803106b6f87aaa626f8a77642d",
     "data/manual_evidence/incidence_endpoint_2026-09-19_user_instruction.txt": "9963b0936e782884b4347183eb44ac4133465f7e2609dc66e36dfdf14c4c9589",
-    "data/manual_evidence/incidence_endpoint_2026-09-19_source_appraisal.md": "d085afbbb416b12eaa3dcec715200a3a07c64137397ae8919828964404035e9c"
+    "data/manual_evidence/incidence_endpoint_2026-09-19_source_appraisal.md": "d085afbbb416b12eaa3dcec715200a3a07c64137397ae8919828964404035e9c",
+    "combined/multicancer_review/current_records.json": "83f9d14260e77a30dffe2a8711c4c727f9997cbaa10fe4f211c71444c77d6a11",
+    "data/manual_evidence/multicancer_2026-09-29/PMC10009757.xml": "fa2c86a6bef25761846dabc2660e0712d5950c15495b02444ca8b964cf563c95",
+    "data/manual_evidence/multicancer_2026-09-29/PMC5811844.xml": "ada5c59aff3986390b8bf152e430dab685cecb573e76db0d55c6230d6a5ade77",
+    "data/manual_evidence/multicancer_2026-09-29/PMC9985039.xml": "7dcfd98b59274a16ffdb8f0cb60dfda7b25b694566d52cb698933da42f0ad167",
+    "data/manual_evidence/multicancer_2026-09-29/README.md": "636198c4a8bef4a1c826396260f82ba9addff05bb63562dbe1364427cc7c6a93",
+    "data/manual_evidence/multicancer_2026-09-29/appraisals.json": "1dc3e49d6ccb4fabda1853258d2e532b1a45eb29d450df15a9383d8d1a6734e6",
+    "data/manual_evidence/multicancer_2026-09-29/candidate_inventory.json": "52f0e2af5bc35793ac49bab47bbd86fb5d6cb97bb66874b0a90f1677b223bceb",
+    "data/manual_evidence/multicancer_2026-09-29/epic_appendix_cdn.pdf": "8b81ff89665dc35d078d6cdbddfea997c9d1f919727b1953e2b637ee8a0351c2",
+    "data/manual_evidence/multicancer_2026-09-29/group_a.json": "9f1211eec880f3023f1130554ed69794d62eb5a625720675518a0355fe685095",
+    "data/manual_evidence/multicancer_2026-09-29/group_a.md": "6be81bcb2cd2cc18d8de4e9894433df377bb5b8d8f2b4ac0f8d3e440aa16d47d",
+    "data/manual_evidence/multicancer_2026-09-29/group_b.json": "b2c0ab8218a9f32e4f6203008b5954f65de2de02848c777d6bd4612cd16adc1d",
+    "data/manual_evidence/multicancer_2026-09-29/group_b.md": "c2b4fa800d9843969d48b06ef462b47f6c37cfd258e8606898e5f41be0154dc5",
+    "data/manual_evidence/multicancer_2026-09-29/group_c.json": "c124b7da7cdd2e5f3893addd63d43664cf5990e6df2c6a1407d1938d7373f7ab",
+    "data/manual_evidence/multicancer_2026-09-29/group_c.md": "c8399f8255e70b8e3cd3c35bd39a718bc19dbd04d37c478a15363ec29b09ab9b",
+    "data/manual_evidence/multicancer_2026-09-29/nutrinet_supp_fiot040538.ww1.pdf": "eb40abaf27682a8c992b067f12dde734ee98cd33013d6b01fb28eee7ec7a2672",
+    "data/manual_evidence/multicancer_2026-09-29/pmid23011480.pdf": "126a3ac0e1bf53cd61b6e8de4c013c1c308c1da117140b91352166863957a4d2",
+    "data/manual_evidence/multicancer_2026-09-29/pmid29463332.pdf": "67bd661e1bdf6e1ca7c1a7295ff1ca1ef9c29ee07893ba1c7a7beb87af5de76c",
+    "data/manual_evidence/multicancer_2026-09-29/prior_effective_records.json": "89d3169986a5d4bcf40be3baf3a0672dea20072a77fa12bb0484aa8d657620e2",
+    "data/manual_evidence/multicancer_2026-09-29/ukb_appendix_cdn.pdf": "d7ef61cbeb2f57de2f447860d31c7ccf3ffbc29b9e7b530f4bea14c3c03f70ad",
+    "data/manual_evidence/multicancer_2026-09-29/PMID19237724_full_text.txt": "9fcb63da93c2f28a4beb05aaabefc6bf597ac8d8bca3ecd69d64ea8b6fe0f2d1",
+    "data/manual_evidence/multicancer_2026-09-29/PMID19237724_full_text.xml": "eda4fac64b1aa5b5ee6742ba1d3a36b8fa730c470a7c819f06c39f5e4f1c9af3",
+    "data/manual_evidence/multicancer_2026-09-29/PMID19237724_source_receipt.json": "bea315a8a2a21d92cce4ef5e26d5847f5d1f59a4b66961f944f9165c74d19af2"
   },
   "model_calls": 0,
   "human_review_rows_resolved": 0,
   "materialization": {
-    "cache_files": 1558,
-    "displayed_rows": 5475,
-    "pooling_rows": 1916,
+    "cache_files": 1562,
+    "displayed_rows": 5533,
+    "pooling_rows": 1940,
     "errors": []
   },
   "subexposure_modes": {
     "yes": {
-      "contexts": 794,
-      "visible_rows": 5764,
-      "pooling_rows": 2016
+      "contexts": 796,
+      "visible_rows": 5822,
+      "pooling_rows": 2040
     },
     "no": {
-      "contexts": 794,
-      "visible_rows": 5475,
-      "pooling_rows": 1916
+      "contexts": 796,
+      "visible_rows": 5533,
+      "pooling_rows": 1940
     }
   },
   "summary_modes": {
@@ -62,7 +84,7 @@
   },
   "canonical_track": "combined",
   "complete": true,
-  "pending_manifest_sha256": "d72ac5fc8579e4c5d5f1e190e9715a7bc0dfb5491f146a5cea98c8a86f5240e2",
+  "pending_manifest_sha256": "701e6409e740dd976800c004eab0255c43f40619962b47046bc1a3c1f1a24025",
   "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
   "automatic_nonpoolable_review_rows_resolved": 636,
   "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1",
@@ -79,5 +101,7 @@
     "version": "trend-ci-review-2026-09-29-v1",
     "audit": "data/trend_ci_audit/2026-09-29/review_snapshot_refresh.json",
     "pooling_changed": false
-  }
+  },
+  "multicancer_revision_version": "multicancer-fulltext-2026-09-29-v1",
+  "multicancer_reviewed_contexts": 37
 }

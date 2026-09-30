@@ -76,6 +76,9 @@ def candidate_receipt(item):
 
 def candidates_for_record(record,tracks):
     """Recover each saved estimate's provenance without rebuilding its numbers."""
+    from scripts import multicancer_revision
+    if multicancer_revision.is_revision(record):
+        return multicancer_revision.candidates_for_record(record)
     from scripts import human_evidence_additions as additions
     if additions.is_addition(record):
         return additions.candidates_for_record(record)

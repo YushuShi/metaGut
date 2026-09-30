@@ -358,6 +358,8 @@ vitamin_b7	维生素B7	Vitamina B7	Vitamine B7
 # Additional labels present in the reviewed nonmalignant Summary caches.
 GUT_EXPOSURE_LABELS.update(_parse_table("""
 key	zh-CN	es	fr
+cesium	铯	Cesio	Césium
+red_yeast_rice	红曲米	Arroz de levadura roja	Riz rouge fermenté
 ceramides	神经酰胺	Ceramidas	Céramides
 curcumin	姜黄素	Curcumina	Curcumine
 dihomo_gamma_linolenic_acid	二高-γ-亚麻酸	Ácido dihomo-gamma-linolénico	Acide dihomo-gamma-linolénique

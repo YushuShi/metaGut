@@ -1,0 +1,840 @@
+{
+  "review_date": "2026-09-28",
+  "purpose": "Primary-source enrichment assessment only; no repository mutation or new quality appraisal.",
+  "numeric_convention": "Arrays [estimate,lower95CI,upper95CI] contain published values. Null means unavailable, not null association.",
+  "global_rules": [
+    "Match exposure and cancer site before inclusion. Never distribute all-cancer or anatomical-system effects into single-organ pools.",
+    "Select one independent cohort estimate per exposure/outcome/contrast; shared controls and overlapping subgroups are not independent studies.",
+    "Keep dietary and supplemental exposures distinguishable; trend p-values cannot supply pairwise confidence intervals.",
+    "Existing Fair-quality nonpoolable gates remain unchanged pending a separate justified appraisal."
+  ],
+  "papers": [
+    {
+      "pmid": "19237724",
+      "title": "Dairy food, calcium, and risk of cancer in the NIH-AARP Diet and Health Study",
+      "year": 2009,
+      "doi": "10.1001/archinternmed.2008.578",
+      "design": "Prospective NIH-AARP cohort; 1995–1996 baseline; follow-up through 2003",
+      "population": {
+        "men": 293907,
+        "women": 198903,
+        "male_cancers": 36965,
+        "female_cancers": 16605,
+        "ovarian_denominator_derived": 155367,
+        "endometrial_denominator_derived": 117878,
+        "derivation": "Women minus baseline oophorectomy43,536 or hysterectomy81,025, respectively."
+      },
+      "source_urls": {
+        "pubmed": "https://pubmed.ncbi.nlm.nih.gov/19237724/",
+        "publisher": "https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/414816",
+        "author_manuscript": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2796799/"
+      },
+      "access": "Full publisher HTML Tables2–3 retrieved; PMC search index corroborates methods/footnotes. No supplement necessary for listed estimates.",
+      "exposures": [
+        "Dairy foods excluding butter",
+        "Dietary calcium",
+        "Supplemental calcium including calcium-containing multivitamins/antacids",
+        "Total calcium (diet+supplements)"
+      ],
+      "contrast": "Sex-specific Q5 vs Q1, except supplemental calcium >=1000mg/day vs0. Dairy is energy-density servings/1000kcal; calcium mg/day.",
+      "measure": "Multivariable Cox RR (hazard ratio interpretation)",
+      "table_columns": [
+        "outcome",
+        "sex",
+        "cases",
+        "dairy_RR_CI",
+        "dietary_calcium_RR_CI",
+        "supplemental_calcium_RR_CI",
+        "total_calcium_RR_CI"
+      ],
+      "selected_site_estimates": [
+        [
+          "thyroid",
+          "men",
+          170,
+          [
+            0.78,
+            0.45,
+            1.37
+          ],
+          [
+            1.19,
+            0.67,
+            2.12
+          ],
+          [
+            0.7,
+            0.26,
+            1.91
+          ],
+          [
+            0.79,
+            0.46,
+            1.34
+          ]
+        ],
+        [
+          "thyroid",
+          "women",
+          199,
+          [
+            1.04,
+            0.67,
+            1.62
+          ],
+          [
+            1.01,
+            0.64,
+            1.58
+          ],
+          [
+            1.07,
+            0.68,
+            1.68
+          ],
+          [
+            1.04,
+            0.65,
+            1.65
+          ]
+        ],
+        [
+          "breast",
+          "women",
+          5856,
+          [
+            0.96,
+            0.88,
+            1.04
+          ],
+          [
+            0.94,
+            0.86,
+            1.03
+          ],
+          [
+            0.98,
+            0.91,
+            1.06
+          ],
+          [
+            0.98,
+            0.9,
+            1.07
+          ]
+        ],
+        [
+          "ovarian",
+          "women",
+          515,
+          [
+            1.03,
+            0.77,
+            1.37
+          ],
+          [
+            1.02,
+            0.75,
+            1.37
+          ],
+          [
+            0.97,
+            0.74,
+            1.27
+          ],
+          [
+            1.14,
+            0.85,
+            1.52
+          ]
+        ],
+        [
+          "endometrial",
+          "women",
+          1171,
+          [
+            1.17,
+            0.97,
+            1.42
+          ],
+          [
+            1.2,
+            0.99,
+            1.46
+          ],
+          [
+            0.92,
+            0.77,
+            1.11
+          ],
+          [
+            0.99,
+            0.81,
+            1.2
+          ]
+        ],
+        [
+          "colorectal",
+          "men",
+          3463,
+          [
+            0.85,
+            0.76,
+            0.94
+          ],
+          [
+            0.84,
+            0.75,
+            0.94
+          ],
+          [
+            0.74,
+            0.58,
+            0.94
+          ],
+          [
+            0.79,
+            0.7,
+            0.89
+          ]
+        ],
+        [
+          "colorectal",
+          "women",
+          1635,
+          [
+            0.72,
+            0.61,
+            0.84
+          ],
+          [
+            0.7,
+            0.59,
+            0.82
+          ],
+          [
+            0.86,
+            0.72,
+            1.02
+          ],
+          [
+            0.72,
+            0.61,
+            0.86
+          ]
+        ],
+        [
+          "lung",
+          "men",
+          4287,
+          [
+            1.05,
+            0.95,
+            1.16
+          ],
+          [
+            1.0,
+            0.91,
+            1.11
+          ],
+          [
+            1.04,
+            0.86,
+            1.27
+          ],
+          [
+            1.03,
+            0.93,
+            1.13
+          ]
+        ],
+        [
+          "lung",
+          "women",
+          2457,
+          [
+            0.92,
+            0.81,
+            1.04
+          ],
+          [
+            0.93,
+            0.81,
+            1.05
+          ],
+          [
+            1.04,
+            0.92,
+            1.19
+          ],
+          [
+            1.0,
+            0.88,
+            1.14
+          ]
+        ],
+        [
+          "prostate",
+          "men",
+          17189,
+          [
+            1.06,
+            1.01,
+            1.12
+          ],
+          [
+            1.04,
+            0.98,
+            1.09
+          ],
+          [
+            0.96,
+            0.88,
+            1.05
+          ],
+          [
+            1.03,
+            0.98,
+            1.08
+          ]
+        ],
+        [
+          "bladder",
+          "men",
+          1417,
+          [
+            0.86,
+            0.72,
+            1.02
+          ],
+          [
+            0.94,
+            0.78,
+            1.12
+          ],
+          [
+            0.84,
+            0.59,
+            1.18
+          ],
+          [
+            0.87,
+            0.73,
+            1.03
+          ]
+        ],
+        [
+          "bladder",
+          "women",
+          264,
+          [
+            1.45,
+            0.97,
+            2.18
+          ],
+          [
+            1.23,
+            0.82,
+            1.84
+          ],
+          [
+            1.03,
+            0.69,
+            1.53
+          ],
+          [
+            0.97,
+            0.65,
+            1.46
+          ]
+        ],
+        [
+          "kidney",
+          "men",
+          991,
+          [
+            1.08,
+            0.87,
+            1.35
+          ],
+          [
+            0.98,
+            0.78,
+            1.24
+          ],
+          [
+            0.9,
+            0.61,
+            1.34
+          ],
+          [
+            0.8,
+            0.64,
+            1.01
+          ]
+        ],
+        [
+          "kidney",
+          "women",
+          367,
+          [
+            1.13,
+            0.79,
+            1.63
+          ],
+          [
+            1.02,
+            0.7,
+            1.48
+          ],
+          [
+            0.79,
+            0.57,
+            1.12
+          ],
+          [
+            0.79,
+            0.55,
+            1.13
+          ]
+        ]
+      ],
+      "additional_site_estimates_available": "Tables2–3 also report head/neck, esophageal, stomach, liver, pancreatic, brain, NHL, leukemia, myeloma. These additional rows were not transcribed here.",
+      "candidate_repositories": {
+        "metaGut": [
+          "colorectal",
+          "esophageal",
+          "stomach",
+          "liver",
+          "pancreatic"
+        ],
+        "metaFemina": [
+          "breast",
+          "ovarian",
+          "endometrial"
+        ],
+        "metaBreath": [
+          "lung"
+        ],
+        "metaThyroid": [
+          "thyroid"
+        ],
+        "MetaVir": [
+          "prostate"
+        ],
+        "metaPee": [
+          "bladder",
+          "kidney"
+        ],
+        "metaUro": [
+          "propagate compatible source-repository urologic records, without duplicate cohort ingestion"
+        ]
+      },
+      "not_current_scope": [
+        "No heart or skin/hair disease estimates located. Brain cancer does not map to current neurodegenerative/sleep outcomes. Head/neck requires explicit supported scope."
+      ],
+      "overlap": [
+        {
+          "pmid": "39960668",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/39960668/",
+          "assessment": "The 2025 NIH-AARP calcium/CRC report extends follow-up to 2018 (10,618 CRC cases). Both reports are present in the current cache, but actual joint selection into the final pool was not tested. Review overlap and report priority; do not count overlapping cohort reports as independent studies.",
+          "current_coverage_from_parent_audit": "PMID 39960668 is already present alongside PMID 19237724 in metaGut/provisional_ui/calcium/colorectal_cancer_incidence_true_all.json. Actual joint selection into the final pool was not tested. Cache co-presence requires an overlap review."
+        },
+        "Other NIH-AARP site-specific reports may overlap. Men/women are disjoint, but sex-combined estimates cannot be added alongside both."
+      ],
+      "existing_coverage_from_parent_audit": {
+        "metaGut_Calcium_CRC": {
+          "estimate": [
+            0.79,
+            0.7,
+            0.89
+          ],
+          "interpretation": "men,totalcalcium",
+          "N": 293907,
+          "cases": 3463,
+          "quality": "Good",
+          "poolable": true
+        },
+        "metaGut_Dairy_CRC": {
+          "estimate": [
+            0.72,
+            0.61,
+            0.84
+          ],
+          "interpretation": "women,dairy",
+          "N": 198903,
+          "cases": 1635,
+          "quality": "Good",
+          "poolable": true
+        }
+      },
+      "recommendation": "Strong source for missing site/exposure/sex entries, subject to cohort overlap and ordinary quality review. Explicit thyroid rows are usable; endocrine-composite Figure2 is not thyroid-specific."
+    },
+    {
+      "pmid": "19640186",
+      "title": "Meat consumption and cancer risk: a case-control study in Uruguay",
+      "year": 2009,
+      "doi": null,
+      "citation": "Asian Pac J Cancer Prev10(3):429–436",
+      "design": "Hospital case-control, four major public hospitals in Montevideo,1996–2004;64-item FFQ for prior-year diet",
+      "population": {
+        "cases_all_sites": 3539,
+        "controls_shared": 2032,
+        "CRC_cases": 361,
+        "CRC_N_derived": 2393,
+        "male_controls_from_table2_category_sums": 1346,
+        "female_controls_from_table2_category_sums": 686,
+        "sex_specific_N_status": "Table2 implies breast461+686=1147, prostate345+1346=1691; sex-control counts conflict with Table1 male percentage64.8%, so retain derivation and flag for extraction review."
+      },
+      "source_urls": {
+        "pubmed": "https://pubmed.ncbi.nlm.nih.gov/19640186/",
+        "publisher_pdf": "https://journal.waocp.org/article_24940_fdc21f9ea72e2cd3d0e1106cf564e346.pdf"
+      },
+      "access": "Full8-page publisher PDF retrieved; main quantitative source Table2,p431 (PDFpage3).",
+      "exposures": [
+        "Total meat",
+        "Fresh red meat (beef+lamb)",
+        "Beef",
+        "Lamb",
+        "Processed meat"
+      ],
+      "contrasts": {
+        "red_meat": "250–600 vs0–<150g/day",
+        "processed_meat": ">40–258.8 vs0–10g/day",
+        "total_meat": "250–686.8 vs0–<150g/day",
+        "beef": "250–524.8 vs0–<150g/day generally; breast women150–524.8 vs0–<90",
+        "lamb": "100–524.8g/day vs0 generally; breast women50–524.8 vs0"
+      },
+      "measure": "Adjusted unconditional logistic OR",
+      "table_columns": [
+        "outcome",
+        "cases",
+        "red_meat_OR_CI",
+        "processed_meat_OR_CI"
+      ],
+      "selected_site_estimates": [
+        [
+          "oral_pharyngeal",
+          283,
+          [
+            3.65,
+            2.21,
+            6.01
+          ],
+          [
+            1.31,
+            0.86,
+            1.98
+          ]
+        ],
+        [
+          "esophageal",
+          234,
+          [
+            3.36,
+            1.97,
+            5.72
+          ],
+          [
+            1.63,
+            1.08,
+            2.47
+          ]
+        ],
+        [
+          "laryngeal",
+          281,
+          [
+            2.91,
+            1.8,
+            4.68
+          ],
+          [
+            1.84,
+            1.21,
+            2.78
+          ]
+        ],
+        [
+          "stomach",
+          275,
+          [
+            2.19,
+            1.31,
+            3.65
+          ],
+          [
+            1.62,
+            1.07,
+            2.44
+          ]
+        ],
+        [
+          "colon",
+          176,
+          [
+            3.26,
+            1.63,
+            6.53
+          ],
+          [
+            2.52,
+            1.53,
+            4.16
+          ]
+        ],
+        [
+          "rectal",
+          185,
+          [
+            3.9,
+            2.13,
+            7.15
+          ],
+          [
+            1.87,
+            1.15,
+            3.04
+          ]
+        ],
+        [
+          "colorectal",
+          361,
+          [
+            3.83,
+            2.37,
+            6.2
+          ],
+          [
+            2.15,
+            1.49,
+            3.11
+          ]
+        ],
+        [
+          "lung",
+          931,
+          [
+            2.17,
+            1.52,
+            3.1
+          ],
+          [
+            1.7,
+            1.28,
+            2.25
+          ]
+        ],
+        [
+          "breast",
+          461,
+          [
+            1.97,
+            1.04,
+            3.75
+          ],
+          [
+            1.53,
+            1.01,
+            2.3
+          ]
+        ],
+        [
+          "prostate",
+          345,
+          [
+            1.87,
+            1.08,
+            3.21
+          ],
+          [
+            0.95,
+            0.66,
+            1.38
+          ]
+        ],
+        [
+          "bladder",
+          254,
+          [
+            2.11,
+            1.2,
+            3.72
+          ],
+          [
+            1.43,
+            0.93,
+            2.2
+          ]
+        ],
+        [
+          "kidney",
+          114,
+          [
+            2.72,
+            1.22,
+            6.07
+          ],
+          [
+            1.23,
+            0.68,
+            2.22
+          ]
+        ]
+      ],
+      "additional_estimates_available": "Table2 also provides total meat,beef,lamb and intermediate categories; UADT combines oral/pharynx,esophagus,larynx.",
+      "candidate_repositories": {
+        "metaGut": [
+          "esophageal",
+          "stomach",
+          "colorectal (or separate colon/rectum, never overlapping rows in one pool)"
+        ],
+        "metaFemina": [
+          "breast"
+        ],
+        "metaBreath": [
+          "lung",
+          "laryngeal"
+        ],
+        "MetaVir": [
+          "prostate"
+        ],
+        "metaPee": [
+          "bladder",
+          "kidney"
+        ],
+        "metaUro": [
+          "source-repository propagation"
+        ]
+      },
+      "conditional_scopes": [
+        "The oral/pharyngeal composite is unsupported by the active scopes. Laryngeal cancer is an explicit active metaBreath outcome and is a candidate with reported ORs/CIs; preserve existing quality and cohort-overlap holds. No thyroid, brain, skin, or heart outcomes."
+      ],
+      "overlap": [
+        {
+          "pmid": "23011480",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3493769/",
+          "assessment": "2012 Uruguay processed-meat report uses same1996–2004 hospitals/FFQ framework; likely substantial overlap despite different case/control totals. Choose site-specific report/model priority."
+        },
+        "Do not confuse with similarly titled Aune2009 older1988–2000 multisite series."
+      ],
+      "data_issues": [
+        "Methods lists stomach274/bladder255; model Tables1–2 give275/254. Use model counts with discrepancy flag.",
+        "Table2 model controls vary by sex; do not attach all-cancer N5571 to each organ.",
+        "Published trend tests do not replace pairwise CIs. FFQ was reproducibility-tested but not validated."
+      ],
+      "existing_coverage_from_parent_audit": {
+        "metaGut_red_meat_CRC": [
+          3.83,
+          2.37,
+          6.2
+        ],
+        "metaGut_processed_meat_CRC": [
+          2.15,
+          1.49,
+          3.11
+        ],
+        "cached_N": 5571,
+        "correction_candidate_N": 2393,
+        "quality": "Fair",
+        "status": "ELIGIBLE_NOT_POOLABLE; preserve pending justified reassessment"
+      },
+      "recommendation": "Rich site-specific source, but neither new completeness nor correct CIs automatically override existing Fair-quality pooling exclusion."
+    },
+    {
+      "pmid": "10760833",
+      "title": "Red meat intake and cancer risk: a study in Italy",
+      "year": 2000,
+      "doi": "10.1002/(SICI)1097-0215(20000501)86:3<425::AID-IJC19>3.0.CO;2-S",
+      "design": "Integrated hospital case-control series,northern Italy1983–1996;incident histologically confirmed cancers",
+      "source_urls": {
+        "pubmed": "https://pubmed.ncbi.nlm.nih.gov/10760833/",
+        "institutional_repository": "https://air.unimi.it/handle/2434/520442"
+      },
+      "access": "Primary abstract retrieved. Wiley full text not retrieved; institutional publisher PDF explicitly restricted access. No supplement retrieved.",
+      "exposure": "Red meat",
+      "contrast": "Highest tertile>=7times/week vs lowest<=3times/week",
+      "measure": "Multivariable OR",
+      "cases_by_site": {
+        "oral_pharyngeal_esophageal_combined": 497,
+        "stomach": 745,
+        "colon": 828,
+        "rectal": 498,
+        "liver": 428,
+        "gallbladder": 60,
+        "pancreatic": 362,
+        "laryngeal": 242,
+        "breast": 3412,
+        "endometrial": 750,
+        "ovarian": 971,
+        "prostate": 127,
+        "bladder": 431,
+        "kidney": 190,
+        "thyroid": 208,
+        "hodgkin_lymphoma": 80,
+        "non_hodgkin_lymphoma": 200,
+        "multiple_myeloma": 120
+      },
+      "controls_overall": 7990,
+      "control_N_warning": "7990 is overall control series, not confirmed site-/sex-specific model denominator.",
+      "abstract_ORs_without_CI": {
+        "stomach": 1.6,
+        "colon": 1.9,
+        "rectal": 1.7,
+        "pancreatic": 1.6,
+        "bladder": 1.6,
+        "breast": 1.2,
+        "endometrial": 1.5,
+        "ovarian": 1.3
+      },
+      "CIs_available": false,
+      "remaining_sites": "Abstract gives no exact OR/CI for other sites; nonsignificant findings must not be treated as ineligible.",
+      "candidate_repositories": {
+        "metaGut": [
+          "stomach",
+          "colon",
+          "rectum",
+          "pancreatic",
+          "liver",
+          "gallbladder"
+        ],
+        "metaFemina": [
+          "breast",
+          "endometrial",
+          "ovarian"
+        ],
+        "metaThyroid": [
+          "thyroid"
+        ],
+        "MetaVir": [
+          "prostate"
+        ],
+        "metaPee": [
+          "bladder",
+          "kidney"
+        ],
+        "metaUro": [
+          "source-repository propagation"
+        ],
+        "metaBreath": [
+          "laryngeal"
+        ]
+      },
+      "conditional_scopes": [
+        "Combined oral/pharynx/esophagus cannot populate esophageal-only outcomes and the oral/pharyngeal composite is unsupported. Laryngeal cancer is an explicit active metaBreath outcome and is a candidate, but its exact OR and CI are unavailable in the retrieved abstract; retain the full-text/numerical hold. No lung outcome reported."
+      ],
+      "overlap": "Potential overlap with organ-specific LaVecchia/Tavani/Negri hospital series. Compare hospitals,enrollment dates,controls before pooling.",
+      "existing_coverage_from_parent_audit": {
+        "metaFemina_red_meat_ovarian": {
+          "OR": 1.3,
+          "CI": null,
+          "cached_N": 8961,
+          "status": "ELIGIBLE_NOT_POOLABLE",
+          "quality": "Moderate"
+        },
+        "N_warning": "8961=971ovarian cases+7990overall controls; source does not confirm that all controls entered ovarian model."
+      },
+      "recommendation": "Retain as eligible-but-not-poolable pending full-text site-specific CIs,adjustment details,and model denominators; ovarian entry already retained, not a missed study."
+    }
+  ]
+}

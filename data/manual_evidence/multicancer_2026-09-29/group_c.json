@@ -1,0 +1,1014 @@
+{
+  "review_date": "2026-09-28",
+  "review_type": "primary_source_assessment",
+  "repository_writes": false,
+  "coverage_status": "Root agent owns current-repository coverage scan; mappings below require exact active disease scope.",
+  "global_rules": [
+    "Do not assign total/composite cancer estimates to individual sites.",
+    "Do not mix incidence/case-control risk with cancer mortality or postdiagnosis prognosis.",
+    "Publication, cohort, sex, exposure and outcome scope must remain explicit; select overlapping reports before numerical inclusion.",
+    "Do not use trend p-values as selected-contrast p-values.",
+    "metaHeart/metaNeuro have no applicable cancer outcomes; metaMeta is downstream only."
+  ],
+  "papers": [
+    {
+      "pmid": "23011480",
+      "title": "Processed meat consumption and risk of cancer: a multisite case-control study in Uruguay",
+      "year": 2012,
+      "first_author": "E De Stefani",
+      "journal": "British Journal of Cancer",
+      "doi": "10.1038/bjc.2012.433",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3493769/",
+        "https://pubmed.ncbi.nlm.nih.gov/23011480/",
+        "https://www.nature.com/articles/bjc2012433.pdf"
+      ],
+      "access": {
+        "full_text": "PMC HTML and publisher PDF obtained",
+        "tables_visually_verified": [
+          "Table3",
+          "Table4"
+        ],
+        "supplements": "None linked in inspected full article.",
+        "publisher_update": "Change history only describes Creative Commons license change, not a numerical correction."
+      },
+      "design": "Hospital-based case-control; newly diagnosed microscopically confirmed cancers; not mortality/prognosis",
+      "cohort": "Montevideo four major public hospitals, Uruguay, 1996-2004",
+      "restrictions": [
+        "Low socioeconomic status hospital patients",
+        "Controls admitted contemporaneously for conditions unrelated to smoking or drinking",
+        "Kidney outcome explicitly renal cell carcinoma only"
+      ],
+      "sample": {
+        "cases": 3528,
+        "controls": 2532,
+        "total": 6060,
+        "male_cases": 2648,
+        "female_cases": 880,
+        "male_controls": 1640,
+        "female_controls": 892,
+        "not_site_specific_N": true
+      },
+      "exposure": {
+        "name": "Total processed meat",
+        "assessment": "64-item FFQ; components energy adjusted by residual method",
+        "canonical_candidate": "Processed meat intake",
+        "contrast": "Tertile3 >=28.3 g/day versus Tertile1 <=11.4 g/day"
+      },
+      "model": "Table3 multivariable logistic: age, residence, BMI, smoking, alcohol, mate, energy, vegetables/fruits, white/red meat; methods additionally mention education.",
+      "estimates_source": "Table3 effect/CI; Table1 sex-specific case/control counts. Pooled tertile counts in Table3 are NOT sex-specific denominators.",
+      "estimates": [
+        {
+          "outcome": "oral/pharynx",
+          "sex": "male",
+          "effect": 1.42,
+          "ci95": [
+            0.95,
+            2.13
+          ],
+          "measure": "OR",
+          "cases_from_Table1": 274,
+          "controls_by_sex_from_Table1": 1640,
+          "n_derived_not_printed": 1914,
+          "cases_derived": false,
+          "flags": [
+            "overlap_selection_required"
+          ]
+        },
+        {
+          "outcome": "esophagus",
+          "sex": "male",
+          "effect": 1.67,
+          "ci95": [
+            1.08,
+            2.6
+          ],
+          "measure": "OR",
+          "cases_from_Table1": 184,
+          "controls_by_sex_from_Table1": 1640,
+          "n_derived_not_printed": 1824,
+          "cases_derived": false,
+          "flags": [
+            "overlap_selection_required"
+          ]
+        },
+        {
+          "outcome": "esophagus",
+          "sex": "female",
+          "effect": 3.02,
+          "ci95": [
+            1.4,
+            6.52
+          ],
+          "measure": "OR",
+          "cases_from_Table1": 50,
+          "controls_by_sex_from_Table1": 892,
+          "n_derived_not_printed": 942,
+          "cases_derived": false,
+          "flags": [
+            "overlap_selection_required"
+          ]
+        },
+        {
+          "outcome": "stomach",
+          "sex": "male",
+          "effect": 1.93,
+          "ci95": [
+            1.25,
+            2.98
+          ],
+          "measure": "OR",
+          "cases_from_Table1": 190,
+          "controls_by_sex_from_Table1": 1640,
+          "n_derived_not_printed": 1830,
+          "cases_derived": false,
+          "flags": [
+            "overlap_selection_required"
+          ]
+        },
+        {
+          "outcome": "stomach",
+          "sex": "female",
+          "effect": 4.51,
+          "ci95": [
+            2.34,
+            8.7
+          ],
+          "measure": "OR",
+          "cases_from_Table1": 84,
+          "controls_by_sex_from_Table1": 892,
+          "n_derived_not_printed": 976,
+          "cases_derived": false,
+          "flags": [
+            "overlap_selection_required"
+          ]
+        },
+        {
+          "outcome": "colon",
+          "sex": "male",
+          "effect": 2.01,
+          "ci95": [
+            1.07,
+            3.76
+          ],
+          "measure": "OR",
+          "cases_from_Table1": 87,
+          "controls_by_sex_from_Table1": 1640,
+          "n_derived_not_printed": 1727,
+          "cases_derived": false,
+          "flags": [
+            "overlap_selection_required"
+          ]
+        },
+        {
+          "outcome": "colon",
+          "sex": "female",
+          "effect": 3.53,
+          "ci95": [
+            1.93,
+            6.46
+          ],
+          "measure": "OR",
+          "cases_from_Table1": 89,
+          "controls_by_sex_from_Table1": 892,
+          "n_derived_not_printed": 981,
+          "cases_derived": false,
+          "flags": [
+            "overlap_selection_required"
+          ]
+        },
+        {
+          "outcome": "rectum",
+          "sex": "male",
+          "effect": 1.76,
+          "ci95": [
+            1.03,
+            3.01
+          ],
+          "measure": "OR",
+          "cases_from_Table1": 127,
+          "controls_by_sex_from_Table1": 1640,
+          "n_derived_not_printed": 1767,
+          "cases_derived": false,
+          "flags": [
+            "overlap_selection_required"
+          ]
+        },
+        {
+          "outcome": "rectum",
+          "sex": "female",
+          "effect": 3.18,
+          "ci95": [
+            1.54,
+            6.57
+          ],
+          "measure": "OR",
+          "cases_from_Table1": 58,
+          "controls_by_sex_from_Table1": 892,
+          "n_derived_not_printed": 950,
+          "cases_derived": false,
+          "flags": [
+            "overlap_selection_required"
+          ]
+        },
+        {
+          "outcome": "colorectal",
+          "sex": "male",
+          "effect": 1.88,
+          "ci95": [
+            1.23,
+            2.86
+          ],
+          "measure": "OR",
+          "cases_from_Table1": 214,
+          "controls_by_sex_from_Table1": 1640,
+          "n_derived_not_printed": 1854,
+          "cases_derived": true,
+          "flags": [
+            "overlap_selection_required"
+          ]
+        },
+        {
+          "outcome": "colorectal",
+          "sex": "female",
+          "effect": 3.36,
+          "ci95": [
+            2.08,
+            5.43
+          ],
+          "measure": "OR",
+          "cases_from_Table1": 147,
+          "controls_by_sex_from_Table1": 892,
+          "n_derived_not_printed": 1039,
+          "cases_derived": true,
+          "flags": [
+            "overlap_selection_required"
+          ]
+        },
+        {
+          "outcome": "larynx",
+          "sex": "male",
+          "effect": 2.58,
+          "ci95": [
+            1.71,
+            3.89
+          ],
+          "measure": "OR",
+          "cases_from_Table1": 274,
+          "controls_by_sex_from_Table1": 1640,
+          "n_derived_not_printed": 1914,
+          "cases_derived": false,
+          "flags": [
+            "overlap_selection_required",
+            "case_count_discrepancy_hold_sample_size"
+          ]
+        },
+        {
+          "outcome": "lung",
+          "sex": "male",
+          "effect": 1.82,
+          "ci95": [
+            1.42,
+            2.33
+          ],
+          "measure": "OR",
+          "cases_from_Table1": 865,
+          "controls_by_sex_from_Table1": 1640,
+          "n_derived_not_printed": 2505,
+          "cases_derived": false,
+          "flags": [
+            "overlap_selection_required"
+          ]
+        },
+        {
+          "outcome": "lung",
+          "sex": "female",
+          "effect": 2.54,
+          "ci95": [
+            1.12,
+            5.79
+          ],
+          "measure": "OR",
+          "cases_from_Table1": 55,
+          "controls_by_sex_from_Table1": 892,
+          "n_derived_not_printed": 947,
+          "cases_derived": false,
+          "flags": [
+            "overlap_selection_required"
+          ]
+        },
+        {
+          "outcome": "breast",
+          "sex": "female",
+          "effect": 1.79,
+          "ci95": [
+            1.83,
+            2.4
+          ],
+          "measure": "OR",
+          "cases_from_Table1": 461,
+          "controls_by_sex_from_Table1": 892,
+          "n_derived_not_printed": 1353,
+          "cases_derived": false,
+          "flags": [
+            "overlap_selection_required",
+            "invalid_published_ci_hold"
+          ]
+        },
+        {
+          "outcome": "prostate",
+          "sex": "male",
+          "effect": 1.71,
+          "ci95": [
+            1.23,
+            2.39
+          ],
+          "measure": "OR",
+          "cases_from_Table1": 345,
+          "controls_by_sex_from_Table1": 1640,
+          "n_derived_not_printed": 1985,
+          "cases_derived": false,
+          "flags": [
+            "overlap_selection_required"
+          ]
+        },
+        {
+          "outcome": "bladder",
+          "sex": "male",
+          "effect": 1.71,
+          "ci95": [
+            1.14,
+            2.54
+          ],
+          "measure": "OR",
+          "cases_from_Table1": 225,
+          "controls_by_sex_from_Table1": 1640,
+          "n_derived_not_printed": 1865,
+          "cases_derived": false,
+          "flags": [
+            "overlap_selection_required"
+          ]
+        },
+        {
+          "outcome": "bladder",
+          "sex": "female",
+          "effect": 1.97,
+          "ci95": [
+            0.77,
+            5.03
+          ],
+          "measure": "OR",
+          "cases_from_Table1": 30,
+          "controls_by_sex_from_Table1": 892,
+          "n_derived_not_printed": 922,
+          "cases_derived": false,
+          "flags": [
+            "overlap_selection_required"
+          ]
+        },
+        {
+          "outcome": "renal cell carcinoma",
+          "sex": "male",
+          "effect": 1.21,
+          "ci95": [
+            0.65,
+            2.25
+          ],
+          "measure": "OR",
+          "cases_from_Table1": 77,
+          "controls_by_sex_from_Table1": 1640,
+          "n_derived_not_printed": 1717,
+          "cases_derived": false,
+          "flags": [
+            "overlap_selection_required",
+            "Table1_pooled_total_typo_144_vs114"
+          ]
+        },
+        {
+          "outcome": "renal cell carcinoma",
+          "sex": "female",
+          "effect": 2.15,
+          "ci95": [
+            0.9,
+            5.13
+          ],
+          "measure": "OR",
+          "cases_from_Table1": 37,
+          "controls_by_sex_from_Table1": 892,
+          "n_derived_not_printed": 929,
+          "cases_derived": false,
+          "flags": [
+            "overlap_selection_required",
+            "Table1_pooled_total_typo_144_vs114"
+          ]
+        }
+      ],
+      "not_independent_site_rows": [
+        "Upper aerodigestive tract aggregate",
+        "Urinary tract aggregate",
+        "All cancer sites",
+        "Colorectal aggregate overlaps colon and rectum"
+      ],
+      "source_problems": [
+        "Breast highest-tertile OR1.79 lies below printed lower CI1.83; present in publisher PDF and PMC, hold rather than infer correction.",
+        "Kidney Table1 total144 differs from men77+women37=114 and Table3 cases29+38+47=114.",
+        "Larynx Table1 total281 differs from Table3 tertile cases47+85+140=272.",
+        "Narrative pooled-looking estimates differ from sex-specific tables; no pooling of both representations.",
+        "Table4 has further invalid intervals and does not specify an exact component contrast/unit."
+      ],
+      "existing_row_audit": {
+        "requested_by_root": true,
+        "value": [
+          0.51,
+          0.24,
+          1.1
+        ],
+        "actual_identity": "Table4 kidney, WOMEN, BACON",
+        "actual_cases_from_Table1": 37,
+        "female_controls": 892,
+        "N_derived": 929,
+        "root_reported_existing_identity": "metaPee processed meat / RCC, cases77,N2417, poolable",
+        "recommendation": "Hold misclassified component row; do not add it to the two total-processed-meat sex estimates; Table4 unit unresolved."
+      },
+      "overlap": {
+        "related_pmid": "19640186",
+        "assessment": "Strong shared-participant overlap; exact fraction unknown",
+        "evidence": "Aune2009: same 1996-2004 four-hospital Montevideo network and64-item FFQ (independent GroupB primary-source review); processed-meat contrast differs.",
+        "action": "One report per eligible exposure/site/sex participant group, or explicit disjoint stratification; never both studies as independent."
+      },
+      "candidate_repositories": {
+        "metaGut": [
+          "esophagus",
+          "stomach",
+          "colon",
+          "rectum/colorectal"
+        ],
+        "metaBreath": [
+          "lung",
+          "larynx: case-count discrepancy remains flagged"
+        ],
+        "metaFemina": [
+          "breast: held invalid highest-lowest CI"
+        ],
+        "MetaVir": [
+          "prostate"
+        ],
+        "metaPee": [
+          "renal cell carcinoma",
+          "bladder"
+        ],
+        "metaUro": [
+          "prostate, bladder, and renal cell carcinoma as derivative combination of MetaVir/metaPee; no independent primary-source pool"
+        ],
+        "unsupported_outcomes": [
+          "oral/pharynx combined",
+          "upper aerodigestive tract aggregate",
+          "all cancer sites"
+        ],
+        "none_direct": [
+          "metaHeart",
+          "metaNeuro",
+          "metaThyroid",
+          "MetaCutis_et_ Capillus"
+        ]
+      },
+      "decision": "Can enrich missing sites after cohort deduplication and source gates; not a blanket new independent study. Breast highest-lowest and ambiguous component rows held."
+    },
+    {
+      "pmid": "31029049",
+      "title": "Dietary inflammatory index and cancer risk in the elderly: A pooled-analysis of Italian case-control studies",
+      "year": 2019,
+      "first_author": "Giulia Accardi",
+      "journal": "Nutrition",
+      "doi": "10.1016/j.nut.2019.02.008",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/31029049/",
+        "https://www.sciencedirect.com/science/article/abs/pii/S0899900718311699",
+        "https://iris.unipa.it/handle/10447/359320",
+        "https://air.unimi.it/handle/2434/640971"
+      ],
+      "access": {
+        "full_text": "Not obtained. PubMed abstract and publisher partial text accessible.",
+        "repositories": "Milan record lists restricted publisher PDF; Palermo repository record found but web fetch failed and direct HTTP403.",
+        "supplements": "Not retrieved; no accessible primary tables."
+      },
+      "design": "Pooled original hospital case-control network, not a literature meta-analysis; cancer diagnosis risk, not mortality/prognosis",
+      "cohort": "Italian multicenter case-control studies1991-2014",
+      "restrictions": [
+        "Examines age strata; not an established elderly-only sample. Do not infer elderly-only eligibility from the title.",
+        "Exact age cutpoints, endpoint histology and site-specific control subsets require full text"
+      ],
+      "sample": {
+        "site_cases": {
+          "oral cavity": 509,
+          "pharynx": 436,
+          "nasopharynx": 198,
+          "larynx": 459,
+          "esophagus": 304,
+          "stomach": 230,
+          "colon": 1225,
+          "rectum": 728,
+          "liver": 184,
+          "pancreas": 326,
+          "breast": 2569,
+          "endometrium": 454,
+          "ovary": 1031,
+          "prostate": 1294,
+          "kidney": 767,
+          "bladder": 690
+        },
+        "controls_all_network": 13563,
+        "site_specific_control_counts": null
+      },
+      "exposure": {
+        "name": "Dietary inflammatory index",
+        "assessment": "31 food parameters from validated FFQ",
+        "direction": "Higher DII means more proinflammatory diet",
+        "canonical_candidate": "Anti-inflammatory diet only with explicit direction and contrast harmonization",
+        "harmonization_gate": "Verify whether effect is per increase in DII or highest-vs-lowest; a low-inflammatory direction requires documented reciprocal effect and reversed reciprocal CI, never a silent label change."
+      },
+      "estimates": [],
+      "numerical_eligibility": "Held: primary OR/CI, contrast/unit, age strata and exact model not extracted; abstract association direction is insufficient.",
+      "overlap": {
+        "risk": "High, prior cancer-specific publications from same network",
+        "primary_example": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4470878/",
+        "example": "Shivappa2015 pancreatic DII paper uses326 cases/652 controls, Italy1991-2008; same pancreatic case count and nested era indicate likely reused sample, exact linkage needs full text.",
+        "action": "Match site/cohort/recruitment windows before treating publication as any new independent contribution.",
+        "existing_repository_candidates": [
+          {
+            "pmid": "27262447",
+            "site": "ovary",
+            "cases": 1031,
+            "controls": 2411,
+            "years": "1992-1999",
+            "source": "https://pubmed.ncbi.nlm.nih.gov/27262447/",
+            "match": "Identical site case count, nested Italian recruitment interval, shared investigators/DII; likely same series, not proved individual-level identity."
+          },
+          {
+            "pmid": "26507451",
+            "site": "endometrium",
+            "cases": 454,
+            "controls": 908,
+            "years": "1992-2006",
+            "source": "https://www.cambridge.org/core/journals/british-journal-of-nutrition/article/dietary-inflammatory-index-and-endometrial-cancer-risk-in-an-italian-casecontrol-study/5DAD813FF82213BFA8882554473D2BA4",
+            "match": "Identical site case count, nested Italian recruitment interval, shared investigators/DII; likely same series."
+          },
+          {
+            "pmid": "27636679",
+            "site": "stomach",
+            "cases": 230,
+            "controls": 547,
+            "years": "1997-2007",
+            "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5154551/",
+            "source_type": "PMC primary author manuscript",
+            "match": "Identical site case count, nested Italian recruitment interval, Greater Milan; likely same series."
+          }
+        ]
+      },
+      "candidate_repositories": {
+        "metaGut": [
+          "esophagus",
+          "stomach",
+          "colon",
+          "rectum",
+          "liver: numerical inclusion requires explicit supported estimate and exact histology",
+          "pancreas"
+        ],
+        "metaFemina": [
+          "breast",
+          "endometrium",
+          "ovary"
+        ],
+        "metaBreath": [
+          "larynx: full-text numerical extraction required; no lung result"
+        ],
+        "MetaVir": [
+          "prostate: full-text numerical extraction required"
+        ],
+        "metaPee": [
+          "kidney: exact histology requires full text",
+          "bladder"
+        ],
+        "metaUro": [
+          "prostate, kidney, and bladder as derivative combination of MetaVir/metaPee; no independent primary-source pool"
+        ],
+        "unsupported_outcomes": [
+          "oral cavity",
+          "pharynx",
+          "nasopharynx: do not equate with nasal cancer"
+        ],
+        "none_direct": [
+          "metaHeart",
+          "metaNeuro",
+          "metaThyroid",
+          "MetaCutis_et_ Capillus"
+        ]
+      },
+      "decision": "Eligible discovery/full-text retrieval candidate, not currently numerically ready. Null liver/endometrium findings must not be omitted if tables later extracted."
+    },
+    {
+      "pmid": "29463332",
+      "title": "Consumption of sugar-sweetened and artificially sweetened soft drinks and risk of obesity-related cancers",
+      "year": 2018,
+      "first_author": "Allison M Hodge",
+      "journal": "Public Health Nutrition",
+      "doi": "10.1017/S1368980017002555",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/29463332/",
+        "https://www.cambridge.org/core/journals/public-health-nutrition/article/consumption-of-sugarsweetened-and-artificially-sweetened-soft-drinks-and-risk-of-obesityrelated-cancers/14DB5E8634853560209984B07CED68B1",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10261409/"
+      ],
+      "access": {
+        "full_text": "Cambridge HTML and publisher PDF obtained",
+        "tables_visually_verified": [
+          "Table4",
+          "Table5"
+        ],
+        "supplements": "No article-specific supplementary material found; sensitivity estimates described as data not shown."
+      },
+      "design": "Prospective cohort; registry-ascertained first invasive/metastatic primary cancer; not mortality/prognosis",
+      "cohort": "Melbourne Collaborative Cohort Study (MCCS), Australia; baseline1990-1994; follow-up to2013-06-30",
+      "sample": {
+        "original_cohort": 41514,
+        "analysis_N": 35593,
+        "all_obesity_related_cases": 3283,
+        "wave2_change_analysis_N": 14548,
+        "wave2_cases": 718,
+        "site_specific_denominators": "Not separately supplied in Table4; do not assign both-sex overall N to female/male-only risk sets."
+      },
+      "restrictions": [
+        "Baseline cancer, extreme energy intake, prior angina/heart attack/diabetes, unknown prostate aggressiveness, missing exposure/confounders excluded",
+        "Prostate outcome aggressive/advanced only; operational aggressiveness criterion not located in article",
+        "Breast outcome postmenopausal only",
+        "Stomach outcome gastric cardia only",
+        "Esophagus adenocarcinoma only, but no separate HR reported",
+        "Kidney labeled kidney cancer; RCC-only histology not confirmed"
+      ],
+      "exposure": {
+        "assessment": "121-item FFQ, separate regular/diet soft drink frequency",
+        "canonical_SSB": "Sugar-sweetened beverage intake",
+        "ASB": "Requires separate artificially sweetened beverage exposure; never label SSB or total ultra-processed food",
+        "site_specific_contrast": ">=1 time/day versus never or <1/month",
+        "case_category_order": [
+          "<1/month",
+          "1-3/month",
+          "1-6/week",
+          ">=1/day"
+        ]
+      },
+      "models": {
+        "Table4*": "Cox using age timescale; SEIFA, country of birth, alcohol, smoking, physical activity, Mediterranean diet score; sex for kidney/colorectal/gastric cardia",
+        "Table4dagger": "Table4* plus waist circumference and SSB frequency"
+      },
+      "estimates_source": "Table4, publisher p1624, highest frequency category",
+      "estimates": [
+        {
+          "outcome": "aggressive prostate",
+          "exposure": "Sugar-sweetened soft drinks",
+          "measure": "HR",
+          "effect": 1.08,
+          "ci95": [
+            0.78,
+            1.5
+          ],
+          "total_site_cases": 433,
+          "cases_by_category": [
+            189,
+            77,
+            122,
+            45
+          ],
+          "model": "Table4*",
+          "site_specific_denominator": null
+        },
+        {
+          "outcome": "aggressive prostate",
+          "exposure": "Artificially sweetened soft drinks",
+          "measure": "HR",
+          "effect": 0.81,
+          "ci95": [
+            0.49,
+            1.33
+          ],
+          "total_site_cases": 433,
+          "cases_by_category": [
+            333,
+            33,
+            50,
+            17
+          ],
+          "model": "Table4dagger",
+          "site_specific_denominator": null
+        },
+        {
+          "outcome": "ovary",
+          "exposure": "Sugar-sweetened soft drinks",
+          "measure": "HR",
+          "effect": 1.35,
+          "ci95": [
+            0.71,
+            2.56
+          ],
+          "total_site_cases": 130,
+          "cases_by_category": [
+            75,
+            20,
+            24,
+            11
+          ],
+          "model": "Table4*",
+          "site_specific_denominator": null
+        },
+        {
+          "outcome": "ovary",
+          "exposure": "Artificially sweetened soft drinks",
+          "measure": "HR",
+          "effect": 1.37,
+          "ci95": [
+            0.72,
+            2.61
+          ],
+          "total_site_cases": 130,
+          "cases_by_category": [
+            75,
+            20,
+            24,
+            11
+          ],
+          "model": "Table4dagger",
+          "site_specific_denominator": null
+        },
+        {
+          "outcome": "kidney",
+          "exposure": "Sugar-sweetened soft drinks",
+          "measure": "HR",
+          "effect": 1.48,
+          "ci95": [
+            0.87,
+            2.53
+          ],
+          "total_site_cases": 146,
+          "cases_by_category": [
+            64,
+            31,
+            33,
+            18
+          ],
+          "model": "Table4*",
+          "site_specific_denominator": null
+        },
+        {
+          "outcome": "kidney",
+          "exposure": "Artificially sweetened soft drinks",
+          "measure": "HR",
+          "effect": 0.92,
+          "ci95": [
+            0.46,
+            1.84
+          ],
+          "total_site_cases": 146,
+          "cases_by_category": [
+            114,
+            11,
+            12,
+            9
+          ],
+          "model": "Table4dagger",
+          "site_specific_denominator": null
+        },
+        {
+          "outcome": "colorectal",
+          "exposure": "Sugar-sweetened soft drinks",
+          "measure": "HR",
+          "effect": 1.28,
+          "ci95": [
+            1.04,
+            1.57
+          ],
+          "total_site_cases": 1055,
+          "cases_by_category": [
+            536,
+            194,
+            213,
+            112
+          ],
+          "model": "Table4*",
+          "site_specific_denominator": null
+        },
+        {
+          "outcome": "colorectal",
+          "exposure": "Artificially sweetened soft drinks",
+          "measure": "HR",
+          "effect": 0.79,
+          "ci95": [
+            0.6,
+            1.06
+          ],
+          "total_site_cases": 1055,
+          "cases_by_category": [
+            802,
+            77,
+            125,
+            51
+          ],
+          "model": "Table4dagger",
+          "site_specific_denominator": null
+        },
+        {
+          "outcome": "postmenopausal breast",
+          "exposure": "Sugar-sweetened soft drinks",
+          "measure": "HR",
+          "effect": 1.11,
+          "ci95": [
+            0.85,
+            1.45
+          ],
+          "total_site_cases": 946,
+          "cases_by_category": [
+            547,
+            138,
+            198,
+            63
+          ],
+          "model": "Table4*",
+          "site_specific_denominator": null
+        },
+        {
+          "outcome": "postmenopausal breast",
+          "exposure": "Artificially sweetened soft drinks",
+          "measure": "HR",
+          "effect": 0.95,
+          "ci95": [
+            0.73,
+            1.25
+          ],
+          "total_site_cases": 946,
+          "cases_by_category": [
+            716,
+            69,
+            101,
+            60
+          ],
+          "model": "Table4dagger",
+          "site_specific_denominator": null
+        },
+        {
+          "outcome": "endometrium",
+          "exposure": "Sugar-sweetened soft drinks",
+          "measure": "HR",
+          "effect": 1.02,
+          "ci95": [
+            0.54,
+            1.91
+          ],
+          "total_site_cases": 167,
+          "cases_by_category": [
+            94,
+            30,
+            32,
+            11
+          ],
+          "model": "Table4*",
+          "site_specific_denominator": null
+        },
+        {
+          "outcome": "endometrium",
+          "exposure": "Artificially sweetened soft drinks",
+          "measure": "HR",
+          "effect": 0.81,
+          "ci95": [
+            0.42,
+            1.55
+          ],
+          "total_site_cases": 167,
+          "cases_by_category": [
+            125,
+            9,
+            23,
+            10
+          ],
+          "model": "Table4dagger",
+          "site_specific_denominator": null
+        },
+        {
+          "outcome": "gastric cardia",
+          "exposure": "Sugar-sweetened soft drinks",
+          "measure": "HR",
+          "effect": 1.17,
+          "ci95": [
+            0.73,
+            1.89
+          ],
+          "total_site_cases": 165,
+          "cases_by_category": [
+            96,
+            14,
+            33,
+            22
+          ],
+          "model": "Table4*",
+          "site_specific_denominator": null
+        },
+        {
+          "outcome": "gastric cardia",
+          "exposure": "Artificially sweetened soft drinks",
+          "measure": "HR",
+          "effect": 1.03,
+          "ci95": [
+            0.53,
+            1.98
+          ],
+          "total_site_cases": 165,
+          "cases_by_category": [
+            123,
+            9,
+            23,
+            10
+          ],
+          "model": "Table4dagger",
+          "site_specific_denominator": null
+        }
+      ],
+      "counts_without_site_estimates": {
+        "liver": 52,
+        "gallbladder": 31,
+        "esophageal adenocarcinoma": 60,
+        "pancreas": 98
+      },
+      "composite_not_site_specific": {
+        "SSB": {
+          "contrast": ">1/day vs <1/month",
+          "HR": 1.18,
+          "ci95": [
+            0.97,
+            1.45
+          ]
+        },
+        "ASB": {
+          "contrast": ">1/day vs <1/month",
+          "HR": 1.0,
+          "ci95": [
+            0.79,
+            1.27
+          ]
+        },
+        "rule": "These Table3 composite HRs cannot populate individual sites."
+      },
+      "source_problems": [
+        "Methods prose once prints35393; abstract, Figure1, Table1, results and41514-5921 agree35593.",
+        "Table4 prints identical ovarian case-category counts for SSB and ASB; retain as printed and verify before dose-response use, not proof of error.",
+        "Postmenopausal breast1.21(1.03-1.43) is1-6/week, not highest category; highest category is1.11(.85-1.45)."
+      ],
+      "overlap": {
+        "cohort_id": "MCCS",
+        "action": "Deduplicate subsequent/prior MCCS beverage analyses; wave2 change analysis is a subset, not independent baseline evidence; other exposure studies may share people without duplicating this exposure comparison."
+      },
+      "candidate_repositories": {
+        "metaGut": [
+          "colorectal",
+          "gastric cardia only"
+        ],
+        "metaFemina": [
+          "postmenopausal breast",
+          "ovary",
+          "endometrium"
+        ],
+        "MetaVir": [
+          "aggressive prostate cancer only"
+        ],
+        "metaPee": [
+          "kidney cancer: do not relabel RCC without histology confirmation"
+        ],
+        "metaUro": [
+          "aggressive prostate cancer and eligible kidney cancer as derivative combination of MetaVir/metaPee; no independent primary-source pool"
+        ],
+        "counts_only_not_numerical_candidates": {
+          "metaGut": [
+            "liver",
+            "gallbladder",
+            "esophageal adenocarcinoma",
+            "pancreas"
+          ]
+        },
+        "none_direct": [
+          "metaHeart",
+          "metaNeuro",
+          "metaThyroid",
+          "MetaCutis_et_ Capillus",
+          "metaBreath"
+        ]
+      },
+      "decision": "Numerically ready site-specific SSB candidates after current-scope and cohort checks; ASB requires distinct exposure scope. No site-specific quantitative addition for four low-count sites."
+    }
+  ],
+  "local_primary_pdfs": [
+    {
+      "path": "/tmp/pmid23011480.pdf",
+      "sha256": "126a3ac0e1bf53cd61b6e8de4c013c1c308c1da117140b91352166863957a4d2"
+    },
+    {
+      "path": "/tmp/pmid29463332.pdf",
+      "sha256": "67bd661e1bdf6e1ca7c1a7295ff1ca1ef9c29ee07893ba1c7a7beb87af5de76c"
+    }
+  ]
+}

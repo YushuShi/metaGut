@@ -266,7 +266,8 @@ def app_row(item):
         row['comparison_direction_imputed']=True
     if e.get('effect_adjusted') or e.get('effect_is_adjusted'):row['effect_is_adjusted']=True
     from scripts.human_evidence_additions import decorate_row
-    return dietary.apply_row(decorate_row(row, record),exposure)
+    from scripts import multicancer_revision
+    return dietary.apply_row(multicancer_revision.decorate_row(decorate_row(row, record), record),exposure)
 
 
 
@@ -390,6 +391,16 @@ def main():
         for key in list(groups):
             groups[key] = [item for item in groups[key]
                            if (item.get('source_record') or {}).get('context_id') not in excluded_contexts]
+    from scripts import multicancer_revision
+    merged, revision_audit = multicancer_revision.apply_records(merged, COMBINED)
+    revised_ids = {row['context_id'] for row in revision_audit}
+    for key in list(groups):
+        groups[key] = [item for item in groups[key]
+                       if item['source_record']['context_id'] not in revised_ids]
+    for cid in sorted(revised_ids):
+        row = merged[cid]
+        groups[scope(row)].extend(multicancer_revision.candidates_for_record(row))
+    write(AUDIT/'multicancer_revision_application.json', revision_audit)
     records = list(merged.values())
     write(AUDIT/'human_added_evidence_application.json', addition_audit)
     write(AUDIT/'human_endpoint_decision_application.json', endpoint_audit)

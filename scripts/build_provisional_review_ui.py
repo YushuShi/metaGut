@@ -186,6 +186,11 @@ def build(output, apply=False, summary=True):
     tracks = {track: {row['context_id']: row for row in read(path)['results']}
               for track, path in source_paths.items()}
     packet = read(ROOT / 'combined/effective_results.json')
+    from scripts import multicancer_revision
+    revised, revision_audit = multicancer_revision.apply_records(
+        {row['context_id']: row for row in packet['results']}, ROOT / 'combined')
+    packet = {**packet, 'results': list(revised.values())}
+    revised_ids = {row['context_id'] for row in revision_audit}
     mapped, endpoint_audit = endpoint_decisions.apply_records(
         {row['context_id']: row for row in packet['results']}, ROOT / 'combined')
     packet = {**packet, 'results': list(mapped.values()),
@@ -198,6 +203,8 @@ def build(output, apply=False, summary=True):
     if supplemental.exists():
         entries += [entry for entry in (read(supplemental).get('rows') or [])
                     if (entry.get('source_row') or {}).get('Context ID') not in excluded_contexts]
+    entries = [entry for entry in entries
+               if (entry.get('source_row') or {}).get('Context ID') not in revised_ids]
     if not entries:
         raise ValueError('No pending review manifest was found.')
     ids = [entry['id'] for entry in entries]

@@ -1,0 +1,3005 @@
+{
+  "review_date": "2026-09-28",
+  "review_type": "read-only primary-source assessment; no repository or pooled-result mutation",
+  "source_receipts": [
+    {
+      "path": "/tmp/multicancer_sources_group_a/PMC5811844.xml",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5811844/fullTextXML",
+      "sha256": "ada5c59aff3986390b8bf152e430dab685cecb573e76db0d55c6230d6a5ade77",
+      "bytes": 163201
+    },
+    {
+      "path": "/tmp/multicancer_sources_group_a/PMC10009757.xml",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10009757/fullTextXML",
+      "sha256": "fa2c86a6bef25761846dabc2660e0712d5950c15495b02444ca8b964cf563c95",
+      "bytes": 181641
+    },
+    {
+      "path": "/tmp/multicancer_sources_group_a/PMC9985039.xml",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9985039/fullTextXML",
+      "sha256": "7dcfd98b59274a16ffdb8f0cb60dfda7b25b694566d52cb698933da42f0ad167",
+      "bytes": 147978
+    },
+    {
+      "path": "/tmp/multicancer_sources_group_a/nutrinet_supp_fiot040538.ww1.pdf",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5811844/supplementaryFiles",
+      "sha256": "eb40abaf27682a8c992b067f12dde734ee98cd33013d6b01fb28eee7ec7a2672",
+      "bytes": 404740
+    },
+    {
+      "path": "/tmp/multicancer_sources_group_a/epic_appendix_cdn.pdf",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S2542519623000219-mmc1.pdf",
+      "sha256": "8b81ff89665dc35d078d6cdbddfea997c9d1f919727b1953e2b637ee8a0351c2",
+      "bytes": 1272180
+    },
+    {
+      "path": "/tmp/multicancer_sources_group_a/ukb_appendix_cdn.pdf",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S2589537023000172-mmc1.pdf",
+      "sha256": "d7ef61cbeb2f57de2f447860d31c7ccf3ffbc29b9e7b530f4bea14c3c03f70ad",
+      "bytes": 606718
+    },
+    {
+      "path": "/tmp/multicancer_sources_group_a/epic_main.pdf",
+      "url": "https://spiral.imperial.ac.uk/server/api/core/bitstreams/a01a38e9-887b-4372-9f94-42a064dd91c2/content",
+      "sha256": "64ed373bb3b5c3cbb7933fe8ab968b1a1f9751e4b543fe34fb2dc5276eda5ea3",
+      "bytes": 844718
+    }
+  ],
+  "shared_rules": [
+    "All three papers are prospective observational dietary cohorts with measured NOVA food consumption, not MR, biomarker studies or supplement trials.",
+    "Direct CIs exist; do not reconstruct from quartile-trend p values.",
+    "Different contrasts/models/sex-strata/parent-subtypes from one cohort are not independent studies.",
+    "metaUro is a composite of MetaVir/metaPee: derived propagation is not an additional independent cohort.",
+    "No active Heart/Neuro cancer scope; do not map brain/glioma to cognitive, Parkinson or sleep outcomes.",
+    "No oral/pharyngeal/head-neck composite scope in current metaBreath/metaGut; lung is supported. Cervical cancer is outside current Femina breast/ovary/uterine-corpus scope; anal cancer is outside current Gut scope.",
+    "No nonmelanoma skin/BCC/SCC effect extraction from papers that excluded or did not model those outcomes."
+  ],
+  "papers": [
+    {
+      "pmid": "29444771",
+      "pmcid": "PMC5811844",
+      "title": "Consumption of ultra-processed foods and cancer risk: results from NutriNet-Santé prospective cohort",
+      "year": 2018,
+      "doi": "10.1136/bmj.k322",
+      "primary_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811844/",
+      "cohort": "NutriNet-Santé, France",
+      "n": 104980,
+      "women": 82159,
+      "men": 22821,
+      "total_cases": 2228,
+      "followup": "2009–2017; median5years",
+      "diet_measurement": "At least2 repeated24h dietary records; NOVA4 proportion by mass, g/day",
+      "model_notes": {
+        "model1": "Main lifestyle/demographic/BMI/alcohol adjustment, plus reproductive covariates for breast",
+        "model4": "Model1 plus lipids/sodium/carbohydrates and Western dietary pattern; selection depends on prespecified protocol"
+      },
+      "site_estimates": [
+        {
+          "site": "Breast",
+          "cases": 739,
+          "n": 82159,
+          "candidate_repositories": [
+            "metaFemina"
+          ],
+          "model1_per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.11,
+            "lower_95_ci": 1.02,
+            "upper_95_ci": 1.22,
+            "ci_source": "directly reported"
+          },
+          "model1_q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.14,
+            "lower_95_ci": 0.91,
+            "upper_95_ci": 1.44,
+            "ci_source": "directly reported"
+          },
+          "model4_per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.11,
+            "lower_95_ci": 1.01,
+            "upper_95_ci": 1.21,
+            "ci_source": "directly reported"
+          },
+          "model4_q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.13,
+            "lower_95_ci": 0.89,
+            "upper_95_ci": 1.42,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2",
+          "ci_source": "directly reported"
+        },
+        {
+          "site": "Prostate",
+          "cases": 281,
+          "n": 22821,
+          "candidate_repositories": [
+            "MetaVir",
+            "metaUro (derived MetaVir source)"
+          ],
+          "model1_per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 0.98,
+            "lower_95_ci": 0.83,
+            "upper_95_ci": 1.16,
+            "ci_source": "directly reported"
+          },
+          "model1_q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 0.93,
+            "lower_95_ci": 0.61,
+            "upper_95_ci": 1.4,
+            "ci_source": "directly reported"
+          },
+          "model4_per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 0.98,
+            "lower_95_ci": 0.83,
+            "upper_95_ci": 1.16,
+            "ci_source": "directly reported"
+          },
+          "model4_q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 0.93,
+            "lower_95_ci": 0.61,
+            "upper_95_ci": 1.4,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2",
+          "ci_source": "directly reported"
+        },
+        {
+          "site": "Colorectal",
+          "cases": 153,
+          "n": 104980,
+          "candidate_repositories": [
+            "metaGut"
+          ],
+          "model1_per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.13,
+            "lower_95_ci": 0.92,
+            "upper_95_ci": 1.38,
+            "ci_source": "directly reported"
+          },
+          "model1_q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.49,
+            "lower_95_ci": 0.92,
+            "upper_95_ci": 2.43,
+            "ci_source": "directly reported"
+          },
+          "model4_per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.16,
+            "lower_95_ci": 0.95,
+            "upper_95_ci": 1.42,
+            "ci_source": "directly reported"
+          },
+          "model4_q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.23,
+            "lower_95_ci": 1.08,
+            "upper_95_ci": 1.4,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2",
+          "ci_source": "directly reported",
+          "source_review_hold": "Printed Model4 Q4/Q1 1.23(1.08–1.40) conflicts with narrative stating no significant association and duplicates overall Q4 value. This is not proof of a typo: trend P tests another hypothesis. Do not infer/correct CI from trend P; seek source clarification or apply prespecified alternative-model/contrast policy."
+        },
+        {
+          "site": "Premenopausal breast",
+          "cases": 264,
+          "n": 57415,
+          "candidate_repositories": [
+            "metaFemina"
+          ],
+          "model1_per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.09,
+            "lower_95_ci": 0.95,
+            "upper_95_ci": 1.25,
+            "ci_source": "directly reported"
+          },
+          "model1_q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.3,
+            "lower_95_ci": 0.9,
+            "upper_95_ci": 1.86,
+            "ci_source": "directly reported"
+          },
+          "model4_per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.08,
+            "lower_95_ci": 0.94,
+            "upper_95_ci": 1.24,
+            "ci_source": "directly reported"
+          },
+          "model4_q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.27,
+            "lower_95_ci": 0.88,
+            "upper_95_ci": 1.83,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2",
+          "ci_source": "directly reported",
+          "n_note": "Derived from Table2 cases+noncases; menopause risk sets overlap in follow-up and must not be summed."
+        },
+        {
+          "site": "Postmenopausal breast",
+          "cases": 475,
+          "n": 29666,
+          "candidate_repositories": [
+            "metaFemina"
+          ],
+          "model1_per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.13,
+            "lower_95_ci": 1.01,
+            "upper_95_ci": 1.27,
+            "ci_source": "directly reported"
+          },
+          "model1_q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.39,
+            "lower_95_ci": 1.07,
+            "upper_95_ci": 1.82,
+            "ci_source": "directly reported"
+          },
+          "model4_per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.13,
+            "lower_95_ci": 1.0,
+            "upper_95_ci": 1.27,
+            "ci_source": "directly reported"
+          },
+          "model4_q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.38,
+            "lower_95_ci": 1.05,
+            "upper_95_ci": 1.81,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2",
+          "ci_source": "directly reported",
+          "n_note": "Derived from Table2 cases+noncases; menopause risk sets overlap in follow-up and must not be summed."
+        }
+      ],
+      "subexposure_candidates": [
+        {
+          "exposure": "Ultra-processed Starchy foods",
+          "site": "Breast",
+          "cases": 739,
+          "n": 82159,
+          "increment": "10g/day of the named ultra-processed food subgroup",
+          "measure": "HR",
+          "estimate": 1,
+          "lower_95_ci": 0.98,
+          "upper_95_ci": 1.03,
+          "ci_source": "directly reported",
+          "source_location": "Supplement Appendix6, printed/PDFp10",
+          "mapping_status": "Candidate subexposure only; keep UPF qualifier, do not equate composite food groups to individual nutrients or foods"
+        },
+        {
+          "exposure": "Ultra-processed Fruits and vegetables",
+          "site": "Breast",
+          "cases": 739,
+          "n": 82159,
+          "increment": "10g/day of the named ultra-processed food subgroup",
+          "measure": "HR",
+          "estimate": 1.01,
+          "lower_95_ci": 0.99,
+          "upper_95_ci": 1.02,
+          "ci_source": "directly reported",
+          "source_location": "Supplement Appendix6, printed/PDFp10",
+          "mapping_status": "Candidate subexposure only; keep UPF qualifier, do not equate composite food groups to individual nutrients or foods"
+        },
+        {
+          "exposure": "Ultra-processed Dairy products",
+          "site": "Breast",
+          "cases": 739,
+          "n": 82159,
+          "increment": "10g/day of the named ultra-processed food subgroup",
+          "measure": "HR",
+          "estimate": 1.01,
+          "lower_95_ci": 0.99,
+          "upper_95_ci": 1.02,
+          "ci_source": "directly reported",
+          "source_location": "Supplement Appendix6, printed/PDFp10",
+          "mapping_status": "Candidate subexposure only; keep UPF qualifier, do not equate composite food groups to individual nutrients or foods"
+        },
+        {
+          "exposure": "Ultra-processed Fats",
+          "site": "Breast",
+          "cases": 739,
+          "n": 82159,
+          "increment": "10g/day of the named ultra-processed food subgroup",
+          "measure": "HR",
+          "estimate": 1.06,
+          "lower_95_ci": 0.97,
+          "upper_95_ci": 1.14,
+          "ci_source": "directly reported",
+          "source_location": "Supplement Appendix6, printed/PDFp10",
+          "mapping_status": "Candidate subexposure only; keep UPF qualifier, do not equate composite food groups to individual nutrients or foods"
+        },
+        {
+          "exposure": "Ultra-processed Salty snacks",
+          "site": "Breast",
+          "cases": 739,
+          "n": 82159,
+          "increment": "10g/day of the named ultra-processed food subgroup",
+          "measure": "HR",
+          "estimate": 1.02,
+          "lower_95_ci": 0.95,
+          "upper_95_ci": 1.1,
+          "ci_source": "directly reported",
+          "source_location": "Supplement Appendix6, printed/PDFp10",
+          "mapping_status": "Candidate subexposure only; keep UPF qualifier, do not equate composite food groups to individual nutrients or foods"
+        },
+        {
+          "exposure": "Ultra-processed Meat, fish, eggs",
+          "site": "Breast",
+          "cases": 739,
+          "n": 82159,
+          "increment": "10g/day of the named ultra-processed food subgroup",
+          "measure": "HR",
+          "estimate": 1.01,
+          "lower_95_ci": 0.97,
+          "upper_95_ci": 1.04,
+          "ci_source": "directly reported",
+          "source_location": "Supplement Appendix6, printed/PDFp10",
+          "mapping_status": "Candidate subexposure only; keep UPF qualifier, do not equate composite food groups to individual nutrients or foods"
+        },
+        {
+          "exposure": "Ultra-processed Processed meat",
+          "site": "Breast",
+          "cases": 739,
+          "n": 82159,
+          "increment": "10g/day of the named ultra-processed food subgroup",
+          "measure": "HR",
+          "estimate": 0.98,
+          "lower_95_ci": 0.94,
+          "upper_95_ci": 1.02,
+          "ci_source": "directly reported",
+          "source_location": "Supplement Appendix6, printed/PDFp10",
+          "mapping_status": "Candidate subexposure only; keep UPF qualifier, do not equate composite food groups to individual nutrients or foods"
+        },
+        {
+          "exposure": "Ultra-processed Sugary products",
+          "site": "Breast",
+          "cases": 739,
+          "n": 82159,
+          "increment": "10g/day of the named ultra-processed food subgroup",
+          "measure": "HR",
+          "estimate": 1.02,
+          "lower_95_ci": 1.01,
+          "upper_95_ci": 1.03,
+          "ci_source": "directly reported",
+          "source_location": "Supplement Appendix6, printed/PDFp10",
+          "mapping_status": "Candidate subexposure only; keep UPF qualifier, do not equate composite food groups to individual nutrients or foods"
+        },
+        {
+          "exposure": "Ultra-processed Beverages",
+          "site": "Breast",
+          "cases": 739,
+          "n": 82159,
+          "increment": "10g/day of the named ultra-processed food subgroup",
+          "measure": "HR",
+          "estimate": 1,
+          "lower_95_ci": 0.99,
+          "upper_95_ci": 1.01,
+          "ci_source": "directly reported",
+          "source_location": "Supplement Appendix6, printed/PDFp10",
+          "mapping_status": "Candidate subexposure only; keep UPF qualifier, do not equate composite food groups to individual nutrients or foods"
+        }
+      ],
+      "existing_coverage": [
+        {
+          "repository": "metaFemina",
+          "site": "Breast",
+          "saved_estimate": [
+            1.11,
+            1.02,
+            1.22
+          ],
+          "saved_n": 104980,
+          "finding": "Estimate is Model1 per10pp; effect-matched female N82159, not fullcohort104980."
+        },
+        {
+          "repository": "metaGut",
+          "site": "Colorectal",
+          "saved_estimate": [
+            1.23,
+            1.08,
+            1.4
+          ],
+          "finding": "Printed Model4 Q4/Q1; source-review hold described above, not mathematically invalidated by trend P."
+        }
+      ],
+      "missing_candidates": [
+        "MetaVir prostate (metaUro derived source); phenotype-specific breast/subexposure estimates only where policy permits and without duplicate counting"
+      ],
+      "corrections": [
+        {
+          "date": "2026-07-16",
+          "pmid": "42463237",
+          "url": "https://www.bmj.com/content/394/bmj-2026-100298",
+          "finding": "Minimally/unprocessed-food breast Model1 per10pp HR0.92[0.85,0.99],739cases/81420noncases. Does not change UPF breast or resolve CRC."
+        }
+      ]
+    },
+    {
+      "pmid": "36889863",
+      "pmcid": "PMC10009757",
+      "title": "Food processing and cancer risk in Europe: results from the prospective EPIC cohort study",
+      "year": 2023,
+      "doi": "10.1016/S2542-5196(23)00021-9",
+      "primary_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10009757/",
+      "cohort": "EPIC; nine European countries analyzed, Greece excluded",
+      "n": 450111,
+      "women": 318686,
+      "men": 131425,
+      "total_cases": 47573,
+      "followup": "Recruitment1991–2001; mean14.1years; registry censor2009–2013",
+      "diet_measurement": "Baseline country-specific dietary questionnaires; NOVA groups as percentage dietary mass; middle-bound classification",
+      "model_notes": "Model2 adds BMI, Mediterranean diet, alcohol, energy, fat/sodium/carbohydrates to Model1; CRC fiber/calcium, RCC hypertension, female reproductive covariates. TableS5 Q4/Q1 is explicit high-v-low.",
+      "site_estimates": [
+        {
+          "site": "All",
+          "cases": 47573,
+          "candidate_repositories": [],
+          "denominator": {
+            "n": 450111,
+            "basis": "full eligible cohort"
+          },
+          "continuous_table3_model2": {
+            "measure": "HR",
+            "estimate": 1.01,
+            "lower_95_ci": 0.99,
+            "upper_95_ci": 1.02,
+            "ci_source": "directly reported",
+            "increment": "Not explicitly stated in main Table3 caption; do not label per10pp. Methods reference SD for sensitivity analyses. Use verified Q4/Q1 for high-v-low extraction.",
+            "source_location": "Main Table3, Model2, NOVA4"
+          },
+          "q4_vs_q1_tableS5_model2": {
+            "estimate": 1.02,
+            "lower_95_ci": 0.99,
+            "upper_95_ci": 1.06,
+            "measure": "HR",
+            "ci_source": "directly reported",
+            "source_location": "Supplementary Table 5, printed pp10–12 / PDF pp11–13, NOVA4, quartile4"
+          },
+          "scope_note": "No matching current active scope; do not map head/neck to lung/larynx or brain/glioma to neurodegenerative disease."
+        },
+        {
+          "site": "Head and neck",
+          "cases": 821,
+          "candidate_repositories": [],
+          "denominator": {
+            "n": 450111,
+            "basis": "full eligible cohort"
+          },
+          "continuous_table3_model2": {
+            "measure": "HR",
+            "estimate": 1.25,
+            "lower_95_ci": 1.15,
+            "upper_95_ci": 1.35,
+            "ci_source": "directly reported",
+            "increment": "Not explicitly stated in main Table3 caption; do not label per10pp. Methods reference SD for sensitivity analyses. Use verified Q4/Q1 for high-v-low extraction.",
+            "source_location": "Main Table3, Model2, NOVA4"
+          },
+          "q4_vs_q1_tableS5_model2": {
+            "estimate": 1.44,
+            "lower_95_ci": 1.13,
+            "upper_95_ci": 1.83,
+            "measure": "HR",
+            "ci_source": "directly reported",
+            "source_location": "Supplementary Table 5, printed pp10–12 / PDF pp11–13, NOVA4, quartile4"
+          },
+          "scope_note": "No matching current active scope; do not map head/neck to lung/larynx or brain/glioma to neurodegenerative disease."
+        },
+        {
+          "site": "Oesophageal adenocarcinoma",
+          "cases": 223,
+          "candidate_repositories": [
+            "metaGut"
+          ],
+          "denominator": {
+            "n": 450111,
+            "basis": "full eligible cohort"
+          },
+          "continuous_table3_model2": {
+            "measure": "HR",
+            "estimate": 1.2,
+            "lower_95_ci": 1.03,
+            "upper_95_ci": 1.41,
+            "ci_source": "directly reported",
+            "increment": "Not explicitly stated in main Table3 caption; do not label per10pp. Methods reference SD for sensitivity analyses. Use verified Q4/Q1 for high-v-low extraction.",
+            "source_location": "Main Table3, Model2, NOVA4",
+            "superseded_uncorrected_value": {
+              "estimate": 0.79,
+              "lower_95_ci": 0.64,
+              "upper_95_ci": 0.96
+            },
+            "correction_pmid": "37164511",
+            "correction_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10186176/"
+          },
+          "q4_vs_q1_tableS5_model2": {
+            "estimate": 1.72,
+            "lower_95_ci": 1.01,
+            "upper_95_ci": 2.91,
+            "measure": "HR",
+            "ci_source": "directly reported",
+            "source_location": "Supplementary Table 5, printed pp10–12 / PDF pp11–13, NOVA4, quartile4"
+          }
+        },
+        {
+          "site": "Oesophageal squamous cell carcinoma",
+          "cases": 194,
+          "candidate_repositories": [
+            "metaGut"
+          ],
+          "denominator": {
+            "n": 450111,
+            "basis": "full eligible cohort"
+          },
+          "continuous_table3_model2": {
+            "measure": "HR",
+            "estimate": 0.9,
+            "lower_95_ci": 0.72,
+            "upper_95_ci": 1.11,
+            "ci_source": "directly reported",
+            "increment": "Not explicitly stated in main Table3 caption; do not label per10pp. Methods reference SD for sensitivity analyses. Use verified Q4/Q1 for high-v-low extraction.",
+            "source_location": "Main Table3, Model2, NOVA4"
+          },
+          "q4_vs_q1_tableS5_model2": {
+            "estimate": 0.84,
+            "lower_95_ci": 0.48,
+            "upper_95_ci": 1.44,
+            "measure": "HR",
+            "ci_source": "directly reported",
+            "source_location": "Supplementary Table 5, printed pp10–12 / PDF pp11–13, NOVA4, quartile4"
+          }
+        },
+        {
+          "site": "Gastric cardia",
+          "cases": 239,
+          "candidate_repositories": [
+            "metaGut"
+          ],
+          "denominator": {
+            "n": 450111,
+            "basis": "full eligible cohort"
+          },
+          "continuous_table3_model2": {
+            "measure": "HR",
+            "estimate": 1.0,
+            "lower_95_ci": 0.85,
+            "upper_95_ci": 1.19,
+            "ci_source": "directly reported",
+            "increment": "Not explicitly stated in main Table3 caption; do not label per10pp. Methods reference SD for sensitivity analyses. Use verified Q4/Q1 for high-v-low extraction.",
+            "source_location": "Main Table3, Model2, NOVA4"
+          },
+          "q4_vs_q1_tableS5_model2": {
+            "estimate": 0.95,
+            "lower_95_ci": 0.61,
+            "upper_95_ci": 1.5,
+            "measure": "HR",
+            "ci_source": "directly reported",
+            "source_location": "Supplementary Table 5, printed pp10–12 / PDF pp11–13, NOVA4, quartile4"
+          },
+          "mapping_note": "Restricted gastric phenotype may be considered in stomach-parent policy; do not equate cardia with GEJ adenocarcinoma."
+        },
+        {
+          "site": "Gastric non-cardia",
+          "cases": 379,
+          "candidate_repositories": [
+            "metaGut"
+          ],
+          "denominator": {
+            "n": 450111,
+            "basis": "full eligible cohort"
+          },
+          "continuous_table3_model2": {
+            "measure": "HR",
+            "estimate": 1.07,
+            "lower_95_ci": 0.95,
+            "upper_95_ci": 1.22,
+            "ci_source": "directly reported",
+            "increment": "Not explicitly stated in main Table3 caption; do not label per10pp. Methods reference SD for sensitivity analyses. Use verified Q4/Q1 for high-v-low extraction.",
+            "source_location": "Main Table3, Model2, NOVA4"
+          },
+          "q4_vs_q1_tableS5_model2": {
+            "estimate": 1.4,
+            "lower_95_ci": 0.98,
+            "upper_95_ci": 2.0,
+            "measure": "HR",
+            "ci_source": "directly reported",
+            "source_location": "Supplementary Table 5, printed pp10–12 / PDF pp11–13, NOVA4, quartile4"
+          },
+          "mapping_note": "Restricted gastric phenotype may be considered in stomach-parent policy; do not equate cardia with GEJ adenocarcinoma."
+        },
+        {
+          "site": "Colon",
+          "cases": 3993,
+          "candidate_repositories": [
+            "metaGut"
+          ],
+          "denominator": {
+            "n": 450111,
+            "basis": "full eligible cohort"
+          },
+          "continuous_table3_model2": {
+            "measure": "HR",
+            "estimate": 1.03,
+            "lower_95_ci": 0.98,
+            "upper_95_ci": 1.08,
+            "ci_source": "directly reported",
+            "increment": "Not explicitly stated in main Table3 caption; do not label per10pp. Methods reference SD for sensitivity analyses. Use verified Q4/Q1 for high-v-low extraction.",
+            "source_location": "Main Table3, Model2, NOVA4"
+          },
+          "q4_vs_q1_tableS5_model2": {
+            "estimate": 1.07,
+            "lower_95_ci": 0.95,
+            "upper_95_ci": 1.21,
+            "measure": "HR",
+            "ci_source": "directly reported",
+            "source_location": "Supplementary Table 5, printed pp10–12 / PDF pp11–13, NOVA4, quartile4"
+          },
+          "histology_note": "HOLD exact subtype mapping: active colon/rectal subtypes are adenocarcinoma-only; article reports site, not histology. Colon-only is not parent combinedCRC."
+        },
+        {
+          "site": "Rectal",
+          "cases": 2162,
+          "candidate_repositories": [
+            "metaGut"
+          ],
+          "denominator": {
+            "n": 450111,
+            "basis": "full eligible cohort"
+          },
+          "continuous_table3_model2": {
+            "measure": "HR",
+            "estimate": 0.98,
+            "lower_95_ci": 0.93,
+            "upper_95_ci": 1.04,
+            "ci_source": "directly reported",
+            "increment": "Not explicitly stated in main Table3 caption; do not label per10pp. Methods reference SD for sensitivity analyses. Use verified Q4/Q1 for high-v-low extraction.",
+            "source_location": "Main Table3, Model2, NOVA4"
+          },
+          "q4_vs_q1_tableS5_model2": {
+            "estimate": 0.97,
+            "lower_95_ci": 0.83,
+            "upper_95_ci": 1.15,
+            "measure": "HR",
+            "ci_source": "directly reported",
+            "source_location": "Supplementary Table 5, printed pp10–12 / PDF pp11–13, NOVA4, quartile4"
+          },
+          "histology_note": "HOLD exact subtype mapping: active colon/rectal subtypes are adenocarcinoma-only; article reports site, not histology. Colon-only is not parent combinedCRC."
+        },
+        {
+          "site": "Hepatocellular carcinoma",
+          "cases": 215,
+          "candidate_repositories": [
+            "metaGut"
+          ],
+          "denominator": {
+            "n": 450111,
+            "basis": "full eligible cohort"
+          },
+          "continuous_table3_model2": {
+            "measure": "HR",
+            "estimate": 1.14,
+            "lower_95_ci": 0.97,
+            "upper_95_ci": 1.34,
+            "ci_source": "directly reported",
+            "increment": "Not explicitly stated in main Table3 caption; do not label per10pp. Methods reference SD for sensitivity analyses. Use verified Q4/Q1 for high-v-low extraction.",
+            "source_location": "Main Table3, Model2, NOVA4"
+          },
+          "q4_vs_q1_tableS5_model2": {
+            "estimate": 0.99,
+            "lower_95_ci": 0.63,
+            "upper_95_ci": 1.55,
+            "measure": "HR",
+            "ci_source": "directly reported",
+            "source_location": "Supplementary Table 5, printed pp10–12 / PDF pp11–13, NOVA4, quartile4"
+          }
+        },
+        {
+          "site": "Gallbladder",
+          "cases": 335,
+          "candidate_repositories": [
+            "metaGut"
+          ],
+          "denominator": {
+            "n": 450111,
+            "basis": "full eligible cohort"
+          },
+          "continuous_table3_model2": {
+            "measure": "HR",
+            "estimate": 0.93,
+            "lower_95_ci": 0.8,
+            "upper_95_ci": 1.09,
+            "ci_source": "directly reported",
+            "increment": "Not explicitly stated in main Table3 caption; do not label per10pp. Methods reference SD for sensitivity analyses. Use verified Q4/Q1 for high-v-low extraction.",
+            "source_location": "Main Table3, Model2, NOVA4"
+          },
+          "q4_vs_q1_tableS5_model2": {
+            "estimate": 0.92,
+            "lower_95_ci": 0.61,
+            "upper_95_ci": 1.36,
+            "measure": "HR",
+            "ci_source": "directly reported",
+            "source_location": "Supplementary Table 5, printed pp10–12 / PDF pp11–13, NOVA4, quartile4"
+          },
+          "histology_note": "HOLD exact subtype mapping: active gallbladder subtype is adenocarcinoma-only; article reports site, not histology."
+        },
+        {
+          "site": "Pancreatic",
+          "cases": 1236,
+          "candidate_repositories": [
+            "metaGut"
+          ],
+          "denominator": {
+            "n": 450111,
+            "basis": "full eligible cohort"
+          },
+          "continuous_table3_model2": {
+            "measure": "HR",
+            "estimate": 1.01,
+            "lower_95_ci": 0.94,
+            "upper_95_ci": 1.1,
+            "ci_source": "directly reported",
+            "increment": "Not explicitly stated in main Table3 caption; do not label per10pp. Methods reference SD for sensitivity analyses. Use verified Q4/Q1 for high-v-low extraction.",
+            "source_location": "Main Table3, Model2, NOVA4"
+          },
+          "q4_vs_q1_tableS5_model2": {
+            "estimate": 0.94,
+            "lower_95_ci": 0.76,
+            "upper_95_ci": 1.16,
+            "measure": "HR",
+            "ci_source": "directly reported",
+            "source_location": "Supplementary Table 5, printed pp10–12 / PDF pp11–13, NOVA4, quartile4"
+          }
+        },
+        {
+          "site": "Lung",
+          "cases": 3783,
+          "candidate_repositories": [
+            "metaBreath"
+          ],
+          "denominator": {
+            "n": 450111,
+            "basis": "full eligible cohort"
+          },
+          "continuous_table3_model2": {
+            "measure": "HR",
+            "estimate": 0.96,
+            "lower_95_ci": 0.91,
+            "upper_95_ci": 1.0,
+            "ci_source": "directly reported",
+            "increment": "Not explicitly stated in main Table3 caption; do not label per10pp. Methods reference SD for sensitivity analyses. Use verified Q4/Q1 for high-v-low extraction.",
+            "source_location": "Main Table3, Model2, NOVA4"
+          },
+          "q4_vs_q1_tableS5_model2": {
+            "estimate": 0.85,
+            "lower_95_ci": 0.76,
+            "upper_95_ci": 0.96,
+            "measure": "HR",
+            "ci_source": "directly reported",
+            "source_location": "Supplementary Table 5, printed pp10–12 / PDF pp11–13, NOVA4, quartile4"
+          }
+        },
+        {
+          "site": "Renal cell carcinoma",
+          "cases": 464,
+          "candidate_repositories": [
+            "metaPee",
+            "metaUro (derived metaPee source)"
+          ],
+          "denominator": {
+            "n": 450111,
+            "basis": "full eligible cohort"
+          },
+          "continuous_table3_model2": {
+            "measure": "HR",
+            "estimate": 1.09,
+            "lower_95_ci": 0.96,
+            "upper_95_ci": 1.24,
+            "ci_source": "directly reported",
+            "increment": "Not explicitly stated in main Table3 caption; do not label per10pp. Methods reference SD for sensitivity analyses. Use verified Q4/Q1 for high-v-low extraction.",
+            "source_location": "Main Table3, Model2, NOVA4"
+          },
+          "q4_vs_q1_tableS5_model2": {
+            "estimate": 1.36,
+            "lower_95_ci": 0.97,
+            "upper_95_ci": 1.91,
+            "measure": "HR",
+            "ci_source": "directly reported",
+            "source_location": "Supplementary Table 5, printed pp10–12 / PDF pp11–13, NOVA4, quartile4"
+          }
+        },
+        {
+          "site": "Bladder",
+          "cases": 1586,
+          "candidate_repositories": [
+            "metaPee",
+            "metaUro (derived metaPee source)"
+          ],
+          "denominator": {
+            "n": 450111,
+            "basis": "full eligible cohort"
+          },
+          "continuous_table3_model2": {
+            "measure": "HR",
+            "estimate": 1.0,
+            "lower_95_ci": 0.93,
+            "upper_95_ci": 1.06,
+            "ci_source": "directly reported",
+            "increment": "Not explicitly stated in main Table3 caption; do not label per10pp. Methods reference SD for sensitivity analyses. Use verified Q4/Q1 for high-v-low extraction.",
+            "source_location": "Main Table3, Model2, NOVA4"
+          },
+          "q4_vs_q1_tableS5_model2": {
+            "estimate": 1.05,
+            "lower_95_ci": 0.88,
+            "upper_95_ci": 1.25,
+            "measure": "HR",
+            "ci_source": "directly reported",
+            "source_location": "Supplementary Table 5, printed pp10–12 / PDF pp11–13, NOVA4, quartile4"
+          }
+        },
+        {
+          "site": "Glioma",
+          "cases": 653,
+          "candidate_repositories": [],
+          "denominator": {
+            "n": 450111,
+            "basis": "full eligible cohort"
+          },
+          "continuous_table3_model2": {
+            "measure": "HR",
+            "estimate": 0.96,
+            "lower_95_ci": 0.86,
+            "upper_95_ci": 1.06,
+            "ci_source": "directly reported",
+            "increment": "Not explicitly stated in main Table3 caption; do not label per10pp. Methods reference SD for sensitivity analyses. Use verified Q4/Q1 for high-v-low extraction.",
+            "source_location": "Main Table3, Model2, NOVA4"
+          },
+          "q4_vs_q1_tableS5_model2": {
+            "estimate": 0.86,
+            "lower_95_ci": 0.64,
+            "upper_95_ci": 1.14,
+            "measure": "HR",
+            "ci_source": "directly reported",
+            "source_location": "Supplementary Table 5, printed pp10–12 / PDF pp11–13, NOVA4, quartile4"
+          },
+          "scope_note": "No matching current active scope; do not map head/neck to lung/larynx or brain/glioma to neurodegenerative disease."
+        },
+        {
+          "site": "Thyroid",
+          "cases": 759,
+          "candidate_repositories": [
+            "metaThyroid"
+          ],
+          "denominator": {
+            "n": 450111,
+            "basis": "full eligible cohort"
+          },
+          "continuous_table3_model2": {
+            "measure": "HR",
+            "estimate": 1.06,
+            "lower_95_ci": 0.96,
+            "upper_95_ci": 1.18,
+            "ci_source": "directly reported",
+            "increment": "Not explicitly stated in main Table3 caption; do not label per10pp. Methods reference SD for sensitivity analyses. Use verified Q4/Q1 for high-v-low extraction.",
+            "source_location": "Main Table3, Model2, NOVA4"
+          },
+          "q4_vs_q1_tableS5_model2": {
+            "estimate": 1.21,
+            "lower_95_ci": 0.92,
+            "upper_95_ci": 1.58,
+            "measure": "HR",
+            "ci_source": "directly reported",
+            "source_location": "Supplementary Table 5, printed pp10–12 / PDF pp11–13, NOVA4, quartile4"
+          }
+        },
+        {
+          "site": "Multiple myeloma",
+          "cases": 588,
+          "candidate_repositories": [],
+          "denominator": {
+            "n": 450111,
+            "basis": "full eligible cohort"
+          },
+          "continuous_table3_model2": {
+            "measure": "HR",
+            "estimate": 1.01,
+            "lower_95_ci": 0.91,
+            "upper_95_ci": 1.13,
+            "ci_source": "directly reported",
+            "increment": "Not explicitly stated in main Table3 caption; do not label per10pp. Methods reference SD for sensitivity analyses. Use verified Q4/Q1 for high-v-low extraction.",
+            "source_location": "Main Table3, Model2, NOVA4"
+          },
+          "q4_vs_q1_tableS5_model2": {
+            "estimate": 1.14,
+            "lower_95_ci": 0.84,
+            "upper_95_ci": 1.54,
+            "measure": "HR",
+            "ci_source": "directly reported",
+            "source_location": "Supplementary Table 5, printed pp10–12 / PDF pp11–13, NOVA4, quartile4"
+          },
+          "scope_note": "No matching current active scope; do not map head/neck to lung/larynx or brain/glioma to neurodegenerative disease."
+        },
+        {
+          "site": "Non-Hodgkin lymphoma",
+          "cases": 2356,
+          "candidate_repositories": [],
+          "denominator": {
+            "n": 450111,
+            "basis": "full eligible cohort"
+          },
+          "continuous_table3_model2": {
+            "measure": "HR",
+            "estimate": 0.98,
+            "lower_95_ci": 0.93,
+            "upper_95_ci": 1.04,
+            "ci_source": "directly reported",
+            "increment": "Not explicitly stated in main Table3 caption; do not label per10pp. Methods reference SD for sensitivity analyses. Use verified Q4/Q1 for high-v-low extraction.",
+            "source_location": "Main Table3, Model2, NOVA4"
+          },
+          "q4_vs_q1_tableS5_model2": {
+            "estimate": 1.02,
+            "lower_95_ci": 0.88,
+            "upper_95_ci": 1.19,
+            "measure": "HR",
+            "ci_source": "directly reported",
+            "source_location": "Supplementary Table 5, printed pp10–12 / PDF pp11–13, NOVA4, quartile4"
+          },
+          "scope_note": "No matching current active scope; do not map head/neck to lung/larynx or brain/glioma to neurodegenerative disease."
+        },
+        {
+          "site": "Leukaemia",
+          "cases": 503,
+          "candidate_repositories": [],
+          "denominator": {
+            "n": 450111,
+            "basis": "full eligible cohort"
+          },
+          "continuous_table3_model2": {
+            "measure": "HR",
+            "estimate": 1.05,
+            "lower_95_ci": 0.94,
+            "upper_95_ci": 1.17,
+            "ci_source": "directly reported",
+            "increment": "Not explicitly stated in main Table3 caption; do not label per10pp. Methods reference SD for sensitivity analyses. Use verified Q4/Q1 for high-v-low extraction.",
+            "source_location": "Main Table3, Model2, NOVA4"
+          },
+          "q4_vs_q1_tableS5_model2": {
+            "estimate": 1.17,
+            "lower_95_ci": 0.85,
+            "upper_95_ci": 1.63,
+            "measure": "HR",
+            "ci_source": "directly reported",
+            "source_location": "Supplementary Table 5, printed pp10–12 / PDF pp11–13, NOVA4, quartile4"
+          },
+          "scope_note": "No matching current active scope; do not map head/neck to lung/larynx or brain/glioma to neurodegenerative disease."
+        },
+        {
+          "site": "Melanoma",
+          "cases": 2312,
+          "candidate_repositories": [
+            "MetaCutis_et_ Capillus"
+          ],
+          "denominator": {
+            "n": 450111,
+            "basis": "full eligible cohort"
+          },
+          "continuous_table3_model2": {
+            "measure": "HR",
+            "estimate": 1.03,
+            "lower_95_ci": 0.97,
+            "upper_95_ci": 1.09,
+            "ci_source": "directly reported",
+            "increment": "Not explicitly stated in main Table3 caption; do not label per10pp. Methods reference SD for sensitivity analyses. Use verified Q4/Q1 for high-v-low extraction.",
+            "source_location": "Main Table3, Model2, NOVA4"
+          },
+          "q4_vs_q1_tableS5_model2": {
+            "estimate": 1.15,
+            "lower_95_ci": 0.98,
+            "upper_95_ci": 1.35,
+            "measure": "HR",
+            "ci_source": "directly reported",
+            "source_location": "Supplementary Table 5, printed pp10–12 / PDF pp11–13, NOVA4, quartile4"
+          }
+        },
+        {
+          "site": "Premenopausal breast",
+          "cases": 2223,
+          "candidate_repositories": [
+            "metaFemina"
+          ],
+          "denominator": {
+            "n": null,
+            "female_cohort_n": 318686,
+            "basis": "menopausal-stratum risk-set denominator not separately established; do not use whole-cohort N"
+          },
+          "continuous_table3_model2": {
+            "measure": "HR",
+            "estimate": 0.96,
+            "lower_95_ci": 0.9,
+            "upper_95_ci": 1.02,
+            "ci_source": "directly reported",
+            "increment": "Not explicitly stated in main Table3 caption; do not label per10pp. Methods reference SD for sensitivity analyses. Use verified Q4/Q1 for high-v-low extraction.",
+            "source_location": "Main Table3, Model2, NOVA4"
+          },
+          "q4_vs_q1_tableS5_model2": {
+            "estimate": 1.0,
+            "lower_95_ci": 0.82,
+            "upper_95_ci": 1.22,
+            "measure": "HR",
+            "ci_source": "directly reported",
+            "source_location": "Supplementary Table 5, printed pp10–12 / PDF pp11–13, NOVA4, quartile4"
+          }
+        },
+        {
+          "site": "Postmenopausal breast",
+          "cases": 7724,
+          "candidate_repositories": [
+            "metaFemina"
+          ],
+          "denominator": {
+            "n": null,
+            "female_cohort_n": 318686,
+            "basis": "menopausal-stratum risk-set denominator not separately established; do not use whole-cohort N"
+          },
+          "continuous_table3_model2": {
+            "measure": "HR",
+            "estimate": 1.0,
+            "lower_95_ci": 0.96,
+            "upper_95_ci": 1.04,
+            "ci_source": "directly reported",
+            "increment": "Not explicitly stated in main Table3 caption; do not label per10pp. Methods reference SD for sensitivity analyses. Use verified Q4/Q1 for high-v-low extraction.",
+            "source_location": "Main Table3, Model2, NOVA4"
+          },
+          "q4_vs_q1_tableS5_model2": {
+            "estimate": 1.05,
+            "lower_95_ci": 0.95,
+            "upper_95_ci": 1.16,
+            "measure": "HR",
+            "ci_source": "directly reported",
+            "source_location": "Supplementary Table 5, printed pp10–12 / PDF pp11–13, NOVA4, quartile4"
+          }
+        },
+        {
+          "site": "Cervical",
+          "cases": 354,
+          "candidate_repositories": [],
+          "denominator": {
+            "n": 318686,
+            "basis": "female cohort; verify any outcome-specific exclusions before pooling"
+          },
+          "continuous_table3_model2": {
+            "measure": "HR",
+            "estimate": 1.03,
+            "lower_95_ci": 0.89,
+            "upper_95_ci": 1.19,
+            "ci_source": "directly reported",
+            "increment": "Not explicitly stated in main Table3 caption; do not label per10pp. Methods reference SD for sensitivity analyses. Use verified Q4/Q1 for high-v-low extraction.",
+            "source_location": "Main Table3, Model2, NOVA4"
+          },
+          "q4_vs_q1_tableS5_model2": {
+            "estimate": 1.13,
+            "lower_95_ci": 0.7,
+            "upper_95_ci": 1.81,
+            "measure": "HR",
+            "ci_source": "directly reported",
+            "source_location": "Supplementary Table 5, printed pp10–12 / PDF pp11–13, NOVA4, quartile4"
+          },
+          "scope_note": "No matching current active scope; do not map head/neck to lung/larynx or brain/glioma to neurodegenerative disease."
+        },
+        {
+          "site": "Endometrial",
+          "cases": 1932,
+          "candidate_repositories": [
+            "metaFemina"
+          ],
+          "denominator": {
+            "n": 318686,
+            "basis": "female cohort; verify any outcome-specific exclusions before pooling"
+          },
+          "continuous_table3_model2": {
+            "measure": "HR",
+            "estimate": 0.97,
+            "lower_95_ci": 0.9,
+            "upper_95_ci": 1.05,
+            "ci_source": "directly reported",
+            "increment": "Not explicitly stated in main Table3 caption; do not label per10pp. Methods reference SD for sensitivity analyses. Use verified Q4/Q1 for high-v-low extraction.",
+            "source_location": "Main Table3, Model2, NOVA4"
+          },
+          "q4_vs_q1_tableS5_model2": {
+            "estimate": 1.03,
+            "lower_95_ci": 0.86,
+            "upper_95_ci": 1.25,
+            "measure": "HR",
+            "ci_source": "directly reported",
+            "source_location": "Supplementary Table 5, printed pp10–12 / PDF pp11–13, NOVA4, quartile4"
+          }
+        },
+        {
+          "site": "Ovarian",
+          "cases": 1415,
+          "candidate_repositories": [
+            "metaFemina"
+          ],
+          "denominator": {
+            "n": 318686,
+            "basis": "female cohort; verify any outcome-specific exclusions before pooling"
+          },
+          "continuous_table3_model2": {
+            "measure": "HR",
+            "estimate": 1.03,
+            "lower_95_ci": 0.95,
+            "upper_95_ci": 1.11,
+            "ci_source": "directly reported",
+            "increment": "Not explicitly stated in main Table3 caption; do not label per10pp. Methods reference SD for sensitivity analyses. Use verified Q4/Q1 for high-v-low extraction.",
+            "source_location": "Main Table3, Model2, NOVA4"
+          },
+          "q4_vs_q1_tableS5_model2": {
+            "estimate": 0.95,
+            "lower_95_ci": 0.75,
+            "upper_95_ci": 1.18,
+            "measure": "HR",
+            "ci_source": "directly reported",
+            "source_location": "Supplementary Table 5, printed pp10–12 / PDF pp11–13, NOVA4, quartile4"
+          }
+        },
+        {
+          "site": "Prostate",
+          "cases": 6926,
+          "candidate_repositories": [
+            "MetaVir",
+            "metaUro (derived MetaVir source)"
+          ],
+          "denominator": {
+            "n": 131425,
+            "basis": "male cohort"
+          },
+          "continuous_table3_model2": {
+            "measure": "HR",
+            "estimate": 0.99,
+            "lower_95_ci": 0.96,
+            "upper_95_ci": 1.02,
+            "ci_source": "directly reported",
+            "increment": "Not explicitly stated in main Table3 caption; do not label per10pp. Methods reference SD for sensitivity analyses. Use verified Q4/Q1 for high-v-low extraction.",
+            "source_location": "Main Table3, Model2, NOVA4"
+          },
+          "q4_vs_q1_tableS5_model2": {
+            "estimate": 1.01,
+            "lower_95_ci": 0.93,
+            "upper_95_ci": 1.1,
+            "measure": "HR",
+            "ci_source": "directly reported",
+            "source_location": "Supplementary Table 5, printed pp10–12 / PDF pp11–13, NOVA4, quartile4"
+          }
+        }
+      ],
+      "existing_coverage_issues": [
+        {
+          "repository": "metaFemina",
+          "site": "Breast",
+          "finding": "Exclude reason claiming only processed-food breast results misses directly reported NOVA4 null results for pre/postmenopausal breast; reconsider full-text eligibility, then deduplicate later EPIC breast publication."
+        },
+        {
+          "repository": "metaGut",
+          "site": "Colorectal",
+          "saved_estimate": [
+            1.0752688,
+            1.0309278,
+            1.1235955
+          ],
+          "finding": "Reciprocal of Table4 substitution HR0.93[0.89,0.97] for COLON, replacing10%UPF with minimallyprocessed food. Not direct UPF increase, not combinedCRC."
+        },
+        {
+          "repository": "metaGut",
+          "site": "Liver parent",
+          "saved_estimate": [
+            1.369863,
+            1.16279,
+            1.612903
+          ],
+          "finding": "Reciprocal of Table4 substitution HR0.73[0.62,0.86] for HCC. Distinct replacement estimand; shares HCC cohort with existing directHCC1.14[0.97,1.34]."
+        },
+        {
+          "repository": "metaGut",
+          "site": "Oesophageal SCC and HCC",
+          "finding": "Existing direct1.00-scaleTable3 values0.90[0.72,1.11] and1.14[0.97,1.34] are printed; increment needs clarification before dose harmonization."
+        }
+      ],
+      "corrections": [
+        {
+          "pmid": "37164511",
+          "date": "2023-05-08",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10186176/",
+          "finding": "Table3NOVA4Model2oesophagealadenocarcinoma corrected to1.20[1.03,1.41]; uncorrectedPMCXML remains0.79[0.64,0.96]."
+        }
+      ],
+      "overlap_holds": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11468235/",
+          "finding": "Later2024EPIC breast report uses same318686women,14933breast cases. Select one compatible cohort/site/model, not both independent."
+        },
+        {
+          "url": "https://doi.org/10.1002/ijc.35361",
+          "finding": "LaterEPIC CRC report2025 has6155CRCcases, matching3993colon+2162rectal here; check overlap and select one per site/estimand."
+        }
+      ]
+    },
+    {
+      "pmid": "36880051",
+      "pmcid": "PMC9985039",
+      "title": "Ultra-processed food consumption, cancer risk and cancer mortality: a large-scale prospective analysis within the UK Biobank",
+      "year": 2023,
+      "doi": "10.1016/j.eclinm.2023.101840",
+      "primary_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9985039/",
+      "cohort": "UK Biobank",
+      "n": 197426,
+      "women": 107919,
+      "men": 89507,
+      "total_cases": 15921,
+      "total_cancer_deaths": 4009,
+      "followup": "Median9.8years; incidence England/Wales July31,2019 and Scotland October31,2015; mortality January31,2021",
+      "diet_measurement": "24hrecalls2009–2012; NOVA4mass%g/day; per10percentagepoints and Q4/Q1",
+      "site_estimates": [
+        {
+          "site": "All cancers",
+          "cases": 15921,
+          "candidate_repositories": [],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.02,
+            "lower_95_ci": 1.01,
+            "upper_95_ci": 1.04,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.07,
+            "lower_95_ci": 1.02,
+            "upper_95_ci": 1.14,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "scope_note": "No matching current active scope; aggregate/head-neck/brain/haematologic outcome cannot substitute for an active site."
+        },
+        {
+          "site": "Head and Neck",
+          "cases": 342,
+          "candidate_repositories": [],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 0.89,
+            "lower_95_ci": 0.8,
+            "upper_95_ci": 1.0,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 0.59,
+            "lower_95_ci": 0.41,
+            "upper_95_ci": 0.85,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "scope_note": "No matching current active scope; aggregate/head-neck/brain/haematologic outcome cannot substitute for an active site."
+        },
+        {
+          "site": "Oral cavity",
+          "cases": 106,
+          "candidate_repositories": [],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 0.91,
+            "lower_95_ci": 0.76,
+            "upper_95_ci": 1.08,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 0.58,
+            "lower_95_ci": 0.3,
+            "upper_95_ci": 1.13,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "scope_note": "No matching current active scope; aggregate/head-neck/brain/haematologic outcome cannot substitute for an active site."
+        },
+        {
+          "site": "Oropharynx",
+          "cases": 86,
+          "candidate_repositories": [],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 0.89,
+            "lower_95_ci": 0.71,
+            "upper_95_ci": 1.11,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 0.53,
+            "lower_95_ci": 0.25,
+            "upper_95_ci": 1.13,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "scope_note": "No matching current active scope; aggregate/head-neck/brain/haematologic outcome cannot substitute for an active site."
+        },
+        {
+          "site": "Gastrointestinal",
+          "cases": 2937,
+          "candidate_repositories": [],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.03,
+            "lower_95_ci": 1.0,
+            "upper_95_ci": 1.07,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.07,
+            "lower_95_ci": 0.94,
+            "upper_95_ci": 1.21,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "scope_note": "No matching current active scope; aggregate/head-neck/brain/haematologic outcome cannot substitute for an active site."
+        },
+        {
+          "site": "Oesophagus",
+          "cases": 283,
+          "candidate_repositories": [
+            "metaGut"
+          ],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.08,
+            "lower_95_ci": 0.97,
+            "upper_95_ci": 1.21,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.21,
+            "lower_95_ci": 0.8,
+            "upper_95_ci": 1.81,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "overlap_note": "Parent/subtype estimates share participants; alternatives in corresponding scopes, not independent rows in one pool."
+        },
+        {
+          "site": "Oesophageal adenocarcinoma",
+          "cases": 186,
+          "candidate_repositories": [
+            "metaGut"
+          ],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.05,
+            "lower_95_ci": 0.91,
+            "upper_95_ci": 1.2,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.09,
+            "lower_95_ci": 0.65,
+            "upper_95_ci": 1.81,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "overlap_note": "Parent/subtype estimates share participants; alternatives in corresponding scopes, not independent rows in one pool."
+        },
+        {
+          "site": "Oesophageal squamous cell carcinoma",
+          "cases": 67,
+          "candidate_repositories": [
+            "metaGut"
+          ],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 0.96,
+            "lower_95_ci": 0.74,
+            "upper_95_ci": 1.24,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 0.77,
+            "lower_95_ci": 0.31,
+            "upper_95_ci": 1.87,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "overlap_note": "Parent/subtype estimates share participants; alternatives in corresponding scopes, not independent rows in one pool."
+        },
+        {
+          "site": "Stomach",
+          "cases": 189,
+          "candidate_repositories": [
+            "metaGut"
+          ],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.08,
+            "lower_95_ci": 0.95,
+            "upper_95_ci": 1.22,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.14,
+            "lower_95_ci": 0.69,
+            "upper_95_ci": 1.87,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "overlap_note": "Parent/subtype estimates share participants; alternatives in corresponding scopes, not independent rows in one pool."
+        },
+        {
+          "site": "Stomach cardia",
+          "cases": 75,
+          "candidate_repositories": [
+            "metaGut"
+          ],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 0.98,
+            "lower_95_ci": 0.79,
+            "upper_95_ci": 1.23,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 0.8,
+            "lower_95_ci": 0.36,
+            "upper_95_ci": 1.77,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "mapping_note": "Restricted gastric phenotype may be considered in stomach-parent policy; do not equate cardia with GEJ adenocarcinoma.",
+          "overlap_note": "Parent/subtype estimates share participants; alternatives in corresponding scopes, not independent rows in one pool."
+        },
+        {
+          "site": "Stomach non-cardia",
+          "cases": 48,
+          "candidate_repositories": [
+            "metaGut"
+          ],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.17,
+            "lower_95_ci": 0.9,
+            "upper_95_ci": 1.54,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.71,
+            "lower_95_ci": 0.56,
+            "upper_95_ci": 5.2,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "mapping_note": "Restricted gastric phenotype may be considered in stomach-parent policy; do not equate cardia with GEJ adenocarcinoma.",
+          "overlap_note": "Parent/subtype estimates share participants; alternatives in corresponding scopes, not independent rows in one pool."
+        },
+        {
+          "site": "Small intestine",
+          "cases": 77,
+          "candidate_repositories": [
+            "metaGut"
+          ],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.2,
+            "lower_95_ci": 0.98,
+            "upper_95_ci": 1.48,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.63,
+            "lower_95_ci": 0.71,
+            "upper_95_ci": 3.75,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          }
+        },
+        {
+          "site": "Colorectal",
+          "cases": 1670,
+          "candidate_repositories": [
+            "metaGut"
+          ],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.02,
+            "lower_95_ci": 0.97,
+            "upper_95_ci": 1.06,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.05,
+            "lower_95_ci": 0.89,
+            "upper_95_ci": 1.24,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "histology_note": "CombinedCRC parent estimate available; adenocarcinoma-only subtype not established.",
+          "overlap_note": "Parent/subtype estimates share participants; alternatives in corresponding scopes, not independent rows in one pool."
+        },
+        {
+          "site": "Colon",
+          "cases": 1091,
+          "candidate_repositories": [
+            "metaGut"
+          ],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.04,
+            "lower_95_ci": 0.99,
+            "upper_95_ci": 1.1,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.15,
+            "lower_95_ci": 0.93,
+            "upper_95_ci": 1.41,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "histology_note": "HOLD exact subtype mapping: active colon/rectal subtypes are adenocarcinoma-only; article reports site, not histology. Do not relabel colon-only or rectum-only as combinedCRC.",
+          "overlap_note": "Parent/subtype estimates share participants; alternatives in corresponding scopes, not independent rows in one pool."
+        },
+        {
+          "site": "Rectum",
+          "cases": 579,
+          "candidate_repositories": [
+            "metaGut"
+          ],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 0.97,
+            "lower_95_ci": 0.89,
+            "upper_95_ci": 1.05,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 0.89,
+            "lower_95_ci": 0.67,
+            "upper_95_ci": 1.18,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "histology_note": "HOLD exact subtype mapping: active colon/rectal subtypes are adenocarcinoma-only; article reports site, not histology. Do not relabel colon-only or rectum-only as combinedCRC.",
+          "overlap_note": "Parent/subtype estimates share participants; alternatives in corresponding scopes, not independent rows in one pool."
+        },
+        {
+          "site": "Anal",
+          "cases": 60,
+          "candidate_repositories": [],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 0.98,
+            "lower_95_ci": 0.77,
+            "upper_95_ci": 1.25,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.09,
+            "lower_95_ci": 0.5,
+            "upper_95_ci": 2.4,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "scope_note": "No matching current active scope; aggregate/head-neck/brain/haematologic outcome cannot substitute for an active site."
+        },
+        {
+          "site": "Hepatobiliary tract",
+          "cases": 243,
+          "candidate_repositories": [
+            "metaGut"
+          ],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.03,
+            "lower_95_ci": 0.92,
+            "upper_95_ci": 1.16,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 0.94,
+            "lower_95_ci": 0.6,
+            "upper_95_ci": 1.47,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "mapping_note": "Keep reported anatomic phenotype. Intrahepatic bile duct ICD-C22.1 is not explicit histologic cholangiocarcinoma; hepatobiliary composite is not liver-only. Requires exact-scope review.",
+          "overlap_note": "Parent/subtype estimates share participants; alternatives in corresponding scopes, not independent rows in one pool."
+        },
+        {
+          "site": "Liver",
+          "cases": 157,
+          "candidate_repositories": [
+            "metaGut"
+          ],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.03,
+            "lower_95_ci": 0.89,
+            "upper_95_ci": 1.2,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.0,
+            "lower_95_ci": 0.58,
+            "upper_95_ci": 1.72,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "mapping_note": "Keep reported anatomic phenotype. Intrahepatic bile duct ICD-C22.1 is not explicit histologic cholangiocarcinoma; hepatobiliary composite is not liver-only. Requires exact-scope review.",
+          "overlap_note": "Parent/subtype estimates share participants; alternatives in corresponding scopes, not independent rows in one pool."
+        },
+        {
+          "site": "Hepatocellular carcinoma",
+          "cases": 74,
+          "candidate_repositories": [
+            "metaGut"
+          ],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.11,
+            "lower_95_ci": 0.9,
+            "upper_95_ci": 1.37,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.31,
+            "lower_95_ci": 0.57,
+            "upper_95_ci": 3.02,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          }
+        },
+        {
+          "site": "Intrahepatic bile duct",
+          "cases": 67,
+          "candidate_repositories": [
+            "metaGut"
+          ],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 0.99,
+            "lower_95_ci": 0.77,
+            "upper_95_ci": 1.27,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 0.84,
+            "lower_95_ci": 0.36,
+            "upper_95_ci": 1.97,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "mapping_note": "Keep reported anatomic phenotype. Intrahepatic bile duct ICD-C22.1 is not explicit histologic cholangiocarcinoma; hepatobiliary composite is not liver-only. Requires exact-scope review."
+        },
+        {
+          "site": "Pancreas",
+          "cases": 386,
+          "candidate_repositories": [
+            "metaGut"
+          ],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.0,
+            "lower_95_ci": 0.91,
+            "upper_95_ci": 1.1,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.02,
+            "lower_95_ci": 0.73,
+            "upper_95_ci": 1.43,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          }
+        },
+        {
+          "site": "Lung",
+          "cases": 935,
+          "candidate_repositories": [
+            "metaBreath"
+          ],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.05,
+            "lower_95_ci": 0.99,
+            "upper_95_ci": 1.11,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.25,
+            "lower_95_ci": 1.0,
+            "upper_95_ci": 1.57,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          }
+        },
+        {
+          "site": "Melanoma skin",
+          "cases": 974,
+          "candidate_repositories": [
+            "MetaCutis_et_ Capillus"
+          ],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.0,
+            "lower_95_ci": 0.94,
+            "upper_95_ci": 1.06,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 0.98,
+            "lower_95_ci": 0.79,
+            "upper_95_ci": 1.21,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          }
+        },
+        {
+          "site": "Kidney",
+          "cases": 451,
+          "candidate_repositories": [
+            "metaPee",
+            "metaUro (derived metaPee source)"
+          ],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.05,
+            "lower_95_ci": 0.97,
+            "upper_95_ci": 1.14,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.25,
+            "lower_95_ci": 0.9,
+            "upper_95_ci": 1.72,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "overlap_note": "Parent/subtype estimates share participants; alternatives in corresponding scopes, not independent rows in one pool."
+        },
+        {
+          "site": "Kidney, except renal pelvis",
+          "cases": 413,
+          "candidate_repositories": [
+            "metaPee",
+            "metaUro (derived metaPee source)"
+          ],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.06,
+            "lower_95_ci": 0.97,
+            "upper_95_ci": 1.15,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.26,
+            "lower_95_ci": 0.9,
+            "upper_95_ci": 1.76,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "overlap_note": "Parent/subtype estimates share participants; alternatives in corresponding scopes, not independent rows in one pool."
+        },
+        {
+          "site": "Renal cell carcinoma",
+          "cases": 130,
+          "candidate_repositories": [
+            "metaPee",
+            "metaUro (derived metaPee source)"
+          ],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.08,
+            "lower_95_ci": 0.94,
+            "upper_95_ci": 1.24,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.43,
+            "lower_95_ci": 0.76,
+            "upper_95_ci": 2.7,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "overlap_note": "Parent/subtype estimates share participants; alternatives in corresponding scopes, not independent rows in one pool."
+        },
+        {
+          "site": "Bladder",
+          "cases": 320,
+          "candidate_repositories": [
+            "metaPee",
+            "metaUro (derived metaPee source)"
+          ],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.01,
+            "lower_95_ci": 0.91,
+            "upper_95_ci": 1.13,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.18,
+            "lower_95_ci": 0.79,
+            "upper_95_ci": 1.77,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          }
+        },
+        {
+          "site": "Brain and central nervous system",
+          "cases": 284,
+          "candidate_repositories": [],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.08,
+            "lower_95_ci": 0.97,
+            "upper_95_ci": 1.2,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.5,
+            "lower_95_ci": 1.03,
+            "upper_95_ci": 2.18,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "scope_note": "No matching current active scope; aggregate/head-neck/brain/haematologic outcome cannot substitute for an active site."
+        },
+        {
+          "site": "Brain",
+          "cases": 277,
+          "candidate_repositories": [],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.09,
+            "lower_95_ci": 0.98,
+            "upper_95_ci": 1.21,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.52,
+            "lower_95_ci": 1.04,
+            "upper_95_ci": 2.23,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "scope_note": "No matching current active scope; aggregate/head-neck/brain/haematologic outcome cannot substitute for an active site."
+        },
+        {
+          "site": "Glioma",
+          "cases": 242,
+          "candidate_repositories": [],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.06,
+            "lower_95_ci": 0.94,
+            "upper_95_ci": 1.19,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.34,
+            "lower_95_ci": 0.88,
+            "upper_95_ci": 2.01,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "scope_note": "No matching current active scope; aggregate/head-neck/brain/haematologic outcome cannot substitute for an active site."
+        },
+        {
+          "site": "Thyroid",
+          "cases": 126,
+          "candidate_repositories": [
+            "metaThyroid"
+          ],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.11,
+            "lower_95_ci": 0.95,
+            "upper_95_ci": 1.29,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.59,
+            "lower_95_ci": 0.85,
+            "upper_95_ci": 3.0,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          }
+        },
+        {
+          "site": "Lymphatic and haematopoietic tissue",
+          "cases": 1429,
+          "candidate_repositories": [],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.01,
+            "lower_95_ci": 0.96,
+            "upper_95_ci": 1.06,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.06,
+            "lower_95_ci": 0.88,
+            "upper_95_ci": 1.27,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "scope_note": "No matching current active scope; aggregate/head-neck/brain/haematologic outcome cannot substitute for an active site."
+        },
+        {
+          "site": "Non-Hodgkin lymphoma",
+          "cases": 1091,
+          "candidate_repositories": [],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 0.99,
+            "lower_95_ci": 0.94,
+            "upper_95_ci": 1.05,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.0,
+            "lower_95_ci": 0.82,
+            "upper_95_ci": 1.23,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "scope_note": "No matching current active scope; aggregate/head-neck/brain/haematologic outcome cannot substitute for an active site."
+        },
+        {
+          "site": "Diffuse large B-cell lymphoma",
+          "cases": 210,
+          "candidate_repositories": [],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.04,
+            "lower_95_ci": 0.92,
+            "upper_95_ci": 1.17,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.63,
+            "lower_95_ci": 1.0,
+            "upper_95_ci": 2.66,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "scope_note": "No matching current active scope; aggregate/head-neck/brain/haematologic outcome cannot substitute for an active site."
+        },
+        {
+          "site": "Follicular lymphoma",
+          "cases": 154,
+          "candidate_repositories": [],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 0.89,
+            "lower_95_ci": 0.75,
+            "upper_95_ci": 1.05,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 0.66,
+            "lower_95_ci": 0.37,
+            "upper_95_ci": 1.16,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "scope_note": "No matching current active scope; aggregate/head-neck/brain/haematologic outcome cannot substitute for an active site."
+        },
+        {
+          "site": "CLL/SLL",
+          "cases": 226,
+          "candidate_repositories": [],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.03,
+            "lower_95_ci": 0.91,
+            "upper_95_ci": 1.16,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.06,
+            "lower_95_ci": 0.68,
+            "upper_95_ci": 1.67,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "scope_note": "No matching current active scope; aggregate/head-neck/brain/haematologic outcome cannot substitute for an active site."
+        },
+        {
+          "site": "Multiple myeloma",
+          "cases": 286,
+          "candidate_repositories": [],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 0.98,
+            "lower_95_ci": 0.88,
+            "upper_95_ci": 1.1,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 0.93,
+            "lower_95_ci": 0.61,
+            "upper_95_ci": 1.4,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "scope_note": "No matching current active scope; aggregate/head-neck/brain/haematologic outcome cannot substitute for an active site."
+        },
+        {
+          "site": "Leukaemia",
+          "cases": 400,
+          "candidate_repositories": [],
+          "denominator": {
+            "n": 197426,
+            "basis": "full eligible cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.01,
+            "lower_95_ci": 0.92,
+            "upper_95_ci": 1.11,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.07,
+            "lower_95_ci": 0.76,
+            "upper_95_ci": 1.51,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "scope_note": "No matching current active scope; aggregate/head-neck/brain/haematologic outcome cannot substitute for an active site."
+        },
+        {
+          "site": "Breast",
+          "cases": 3030,
+          "candidate_repositories": [
+            "metaFemina"
+          ],
+          "denominator": {
+            "n": 107919,
+            "basis": "female cohort; verify any outcome-specific exclusions before pooling"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.0,
+            "lower_95_ci": 0.97,
+            "upper_95_ci": 1.03,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.03,
+            "lower_95_ci": 0.91,
+            "upper_95_ci": 1.16,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "cases_note": "Use effect-matched women-only Table2 count3030; supplemental TableS1 all-sex count3053 is different."
+        },
+        {
+          "site": "Pre-menopausal breast",
+          "cases": 717,
+          "candidate_repositories": [
+            "metaFemina"
+          ],
+          "denominator": {
+            "n": null,
+            "female_cohort_n": 107919,
+            "basis": "menopausal-stratum risk-set denominator not separately established; do not use whole-cohort N"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.0,
+            "lower_95_ci": 0.94,
+            "upper_95_ci": 1.07,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.11,
+            "lower_95_ci": 0.86,
+            "upper_95_ci": 1.44,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          }
+        },
+        {
+          "site": "Post-menopausal breast",
+          "cases": 1856,
+          "candidate_repositories": [
+            "metaFemina"
+          ],
+          "denominator": {
+            "n": null,
+            "female_cohort_n": 107919,
+            "basis": "menopausal-stratum risk-set denominator not separately established; do not use whole-cohort N"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.0,
+            "lower_95_ci": 0.95,
+            "upper_95_ci": 1.04,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.01,
+            "lower_95_ci": 0.87,
+            "upper_95_ci": 1.18,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          }
+        },
+        {
+          "site": "Uterus",
+          "cases": 439,
+          "candidate_repositories": [
+            "metaFemina"
+          ],
+          "denominator": {
+            "n": 107919,
+            "basis": "female cohort; verify any outcome-specific exclusions before pooling"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.02,
+            "lower_95_ci": 0.94,
+            "upper_95_ci": 1.11,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.04,
+            "lower_95_ci": 0.76,
+            "upper_95_ci": 1.41,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "overlap_note": "Parent/subtype estimates share participants; alternatives in corresponding scopes, not independent rows in one pool."
+        },
+        {
+          "site": "Endometrium",
+          "cases": 429,
+          "candidate_repositories": [
+            "metaFemina"
+          ],
+          "denominator": {
+            "n": 107919,
+            "basis": "female cohort; verify any outcome-specific exclusions before pooling"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.03,
+            "lower_95_ci": 0.95,
+            "upper_95_ci": 1.12,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.06,
+            "lower_95_ci": 0.77,
+            "upper_95_ci": 1.45,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          },
+          "overlap_note": "Parent/subtype estimates share participants; alternatives in corresponding scopes, not independent rows in one pool."
+        },
+        {
+          "site": "Ovary",
+          "cases": 291,
+          "candidate_repositories": [
+            "metaFemina"
+          ],
+          "denominator": {
+            "n": 107919,
+            "basis": "female cohort; verify any outcome-specific exclusions before pooling"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 1.19,
+            "lower_95_ci": 1.08,
+            "upper_95_ci": 1.3,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.45,
+            "lower_95_ci": 0.98,
+            "upper_95_ci": 2.15,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          }
+        },
+        {
+          "site": "Prostate",
+          "cases": 3621,
+          "candidate_repositories": [
+            "MetaVir",
+            "metaUro (derived MetaVir source)"
+          ],
+          "denominator": {
+            "n": 89507,
+            "basis": "male cohort"
+          },
+          "per10_percentage_points": {
+            "measure": "HR",
+            "estimate": 0.99,
+            "lower_95_ci": 0.96,
+            "upper_95_ci": 1.02,
+            "ci_source": "directly reported"
+          },
+          "q4_vs_q1": {
+            "measure": "HR",
+            "estimate": 1.05,
+            "lower_95_ci": 0.93,
+            "upper_95_ci": 1.17,
+            "ci_source": "directly reported"
+          },
+          "source_location": "Main Table2, fully adjusted model; supplement TableS1 defines ICD codes",
+          "endpoint": "incident cancer",
+          "exposure": "NOVA4 percentage by mass (g/day)",
+          "quartiles": {
+            "Q1_range_percent": [
+              0,
+              13.4
+            ],
+            "Q4_range_percent": [
+              29.5,
+              100
+            ]
+          }
+        }
+      ],
+      "model_notes": "Fully adjusted mainTable2: age timescale, ethnicity, smoking, activity, income, education, alcohol, BMI, energy; stratified sex/height/familyhistory/deprivation/region; female reproductive covariates.",
+      "existing_coverage": [
+        {
+          "repository": "metaFemina",
+          "site": "Ovary",
+          "saved_estimate": [
+            1.19,
+            1.08,
+            1.3
+          ],
+          "saved_n": 107919,
+          "finding": "Matches per10pp incidence estimate; not a new independent addition. Q4/Q1 alternative1.45[0.98,2.15] is not another study."
+        }
+      ],
+      "missing_candidates": [
+        "Other supported incidence sites shown in site_estimates, including breast/endometrium, GI sites, lung, melanoma, thyroid, prostate, kidney/bladder; repository coverage must be reconciled with root audit before adding."
+      ],
+      "mortality_note": "MainTable3 has cancer-specific mortality from baseline general cohort, not postdiagnosis survival; separate endpoint only if repository scope permits. Breast per10pp1.16[1.02,1.32],176deaths; ovary1.30[1.13,1.50],143deaths. LungQ4Table3CI1.04–1.82 differs from prose1.04–3.82; verify if used.",
+      "overlap_note": "Any later UKB analysis of same site/UPF likely overlapping. All45 table rows are alternatives across scopes, not independent cohorts; subtype/parent estimates overlap."
+    }
+  ]
+}
