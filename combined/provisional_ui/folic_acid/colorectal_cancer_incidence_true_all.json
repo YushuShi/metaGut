@@ -5693,8 +5693,8 @@
         "extraction": {
           "effect_size": 3.04,
           "effect_type": "RR",
-          "ci_lower": 1.1136683557386542,
-          "ci_upper": 8.298341200392997,
+          "ci_lower": null,
+          "ci_upper": null,
           "p_value": 0.03,
           "total_n": 120852,
           "cases": 648.0,
@@ -5705,8 +5705,8 @@
           "exposure_measurement_type": "dietary_intake",
           "needs_inversion": false,
           "supporting_text": "Within the Netherlands Cohort Study on diet and cancer (n = 120852), 648 cases and 4059 subcohort members were analyzed; among men, folate was positively associated with BRAF-mutated tumors (RR = 3.04 for the highest versus lowest tertile, P trend = 0.03).",
-          "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
-          "ci_source_p_value": 0.03,
+          "ci_method": null,
+          "ci_source_p_value": null,
           "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
           "exposure_unit": null,
           "exposure_scale": null,
@@ -5742,11 +5742,31 @@
           "standard_error": null,
           "inversion_applied": false,
           "estimate_identity_digest": "991d932a6c0ead4f1b524dd381f6ee708df58f5979c3aac0336c14f271a14223",
-          "estimate_bundle_digest": "536c6b3138febf42b0b35d3a4eee293d22fb712931b523e62daa6c7cd3361d79",
+          "estimate_bundle_digest": "dc10c288a4db16326db7bbb623c19f4c485dfd44f1c14ff4034e125003a062c4",
           "ci_confidence_level": 95.0,
           "reported_effect_type": "RR",
           "direction_imputed": false,
-          "astra_fulltext_quantitative_complete": true
+          "astra_fulltext_quantitative_complete": true,
+          "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+          "p_value_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+          "p_value_ci_retraction": {
+            "version": "trend-p-ci-2026-09-27-v1",
+            "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+            "removed": {
+              "ci_lower": 1.1136683557386542,
+              "ci_upper": 8.298341200392997,
+              "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
+              "ci_source_p_value": 0.03
+            },
+            "source_evidence": [
+              {
+                "field": "study.supporting_text",
+                "excerpt": "Within the Netherlands Cohort Study on diet and cancer (n = 120852), 648 cases and 4059 subcohort members were analyzed; among men, folate was positively associated with BRAF-mutated tumors (RR = 3.04 for the highest versus lowest tertile, P trend = 0.03).",
+                "matched_p_value": 0.03,
+                "basis": "trend-labelled number matches source p value"
+              }
+            ]
+          }
         },
         "higher_jbi": {
           "checklist_type": "cohort",
@@ -5771,11 +5791,20 @@
           "metaGut-0510"
         ],
         "source_fingerprint": "016fb794fd913ac65db3833116e7cb69298dd58c13afb68d14199f26204bbac6",
-        "selection_poolable_candidate": true,
+        "selection_poolable_candidate": false,
         "protect_adjudicated_quantities": false,
-        "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.",
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
         "metadata_fills": [],
-        "overrides_pending_astra_partial": false
+        "overrides_pending_astra_partial": false,
+        "trend_ci_review_correction": {
+          "version": "trend-ci-review-2026-09-29-v1",
+          "previous": {
+            "selection_poolable_candidate": true,
+            "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete."
+          },
+          "reason": "A p value for trend does not supply uncertainty for the selected contrast."
+        },
+        "display_only": true
       },
       "comparison_direction_imputed": true,
       "Estimated Cases": null,

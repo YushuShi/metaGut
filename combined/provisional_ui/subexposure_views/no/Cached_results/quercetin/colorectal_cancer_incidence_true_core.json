@@ -365,8 +365,8 @@
         "extraction": {
           "effect_size": 0.68,
           "effect_type": "OR",
-          "ci_lower": 0.5404366511539949,
-          "ci_upper": 0.8556044432083518,
+          "ci_lower": null,
+          "ci_upper": null,
           "p_value": 0.001,
           "total_n": 2912,
           "cases": 1456.0,
@@ -377,8 +377,8 @@
           "exposure_measurement_type": "dietary_intake",
           "needs_inversion": false,
           "supporting_text": "Among 1,456 incident cases and 1,456 controls in Scotland, the highest versus lowest quartile of quercetin intake was associated with OR 0.68 and P for trend 0.001.",
-          "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
-          "ci_source_p_value": 0.001,
+          "ci_method": null,
+          "ci_source_p_value": null,
           "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
           "exposure_unit": null,
           "exposure_scale": null,
@@ -414,11 +414,31 @@
           "standard_error": null,
           "inversion_applied": false,
           "estimate_identity_digest": "c01c3d32daa1c4942425c159c2a44f697f56ebe270aca208f1264fb5ba403a91",
-          "estimate_bundle_digest": "2d9a0edd122aa21cfa03218587ff936fc25cd016d14581614f0737da9e18f4ac",
+          "estimate_bundle_digest": "9128c6f10a4b50dde57006597c9a37bd4d4288d7cfdc865bc6bf140cd5fa2708",
           "ci_confidence_level": 95.0,
           "reported_effect_type": "OR",
           "direction_imputed": false,
-          "astra_fulltext_quantitative_complete": true
+          "astra_fulltext_quantitative_complete": true,
+          "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+          "p_value_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+          "p_value_ci_retraction": {
+            "version": "trend-p-ci-2026-09-27-v1",
+            "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+            "removed": {
+              "ci_lower": 0.5404366511539949,
+              "ci_upper": 0.8556044432083518,
+              "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
+              "ci_source_p_value": 0.001
+            },
+            "source_evidence": [
+              {
+                "field": "study.supporting_text",
+                "excerpt": "Among 1,456 incident cases and 1,456 controls in Scotland, the highest versus lowest quartile of quercetin intake was associated with OR 0.68 and P for trend 0.001.",
+                "matched_p_value": 0.001,
+                "basis": "trend-labelled number matches source p value"
+              }
+            ]
+          }
         },
         "higher_jbi": {
           "checklist_type": "case_control",
@@ -442,11 +462,20 @@
           "metaGut-0460"
         ],
         "source_fingerprint": "414fe9ec85f7fd6d7d57fb80dd524acc7d83489eb1aab371822981384c059c6d",
-        "selection_poolable_candidate": true,
+        "selection_poolable_candidate": false,
         "protect_adjudicated_quantities": false,
-        "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.",
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
         "metadata_fills": [],
-        "overrides_pending_astra_partial": false
+        "overrides_pending_astra_partial": false,
+        "trend_ci_review_correction": {
+          "version": "trend-ci-review-2026-09-29-v1",
+          "previous": {
+            "selection_poolable_candidate": true,
+            "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete."
+          },
+          "reason": "A p value for trend does not supply uncertainty for the selected contrast."
+        },
+        "display_only": true
       },
       "comparison_direction_imputed": true,
       "Estimated Cases": null,

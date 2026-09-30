@@ -1675,8 +1675,8 @@
         "extraction": {
           "effect_size": 1.29,
           "effect_type": "RR",
-          "ci_lower": 0.9523880614521518,
-          "ci_upper": 1.7472919572959231,
+          "ci_lower": null,
+          "ci_upper": null,
           "p_value": 0.1,
           "total_n": 120852,
           "cases": 1535.0,
@@ -1687,8 +1687,8 @@
           "exposure_measurement_type": "dietary_intake",
           "needs_inversion": false,
           "supporting_text": "After 9.3 years of follow-up, 1,535 incident colorectal cancer cases were available; the multivariate rate ratio for the highest versus lowest quintile of heme iron intake and colon cancer among men was 1.29 (P for trend=0.10).",
-          "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
-          "ci_source_p_value": 0.1,
+          "ci_method": null,
+          "ci_source_p_value": null,
           "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
           "exposure_unit": null,
           "exposure_scale": null,
@@ -1724,12 +1724,32 @@
           "standard_error": null,
           "inversion_applied": false,
           "estimate_identity_digest": "a1bad656298ab00ed9f37531cade04ca63424be71a6a86b6f0b7770d229c2b45",
-          "estimate_bundle_digest": "aa72ad12327f114c81c77d2ac85e77cd0d6de128f006e5bd04891a97154245a4",
+          "estimate_bundle_digest": "d32a42b9a92e69a7688699e0904a3dbe0d0995b53834efd470a1a46971c1a693",
           "ci_confidence_level": 95.0,
           "reported_effect_type": "RR",
           "direction_imputed": false,
           "astra_fulltext_quantitative_complete": true,
-          "exposure_classification_ambiguous": true
+          "exposure_classification_ambiguous": true,
+          "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+          "p_value_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+          "p_value_ci_retraction": {
+            "version": "trend-p-ci-2026-09-27-v1",
+            "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+            "removed": {
+              "ci_lower": 0.9523880614521518,
+              "ci_upper": 1.7472919572959231,
+              "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
+              "ci_source_p_value": 0.1
+            },
+            "source_evidence": [
+              {
+                "field": "study.supporting_text",
+                "excerpt": "After 9.3 years of follow-up, 1,535 incident colorectal cancer cases were available; the multivariate rate ratio for the highest versus lowest quintile of heme iron intake and colon cancer among men was 1.29 (P for trend=0.10).",
+                "matched_p_value": 0.1,
+                "basis": "trend-labelled number matches source p value"
+              }
+            ]
+          }
         },
         "higher_jbi": {
           "checklist_type": "cohort",
@@ -1754,11 +1774,20 @@
           "metaGut-0411"
         ],
         "source_fingerprint": "477ae5043704f8f24d6f8847000fc1e6ccef5167ec647be3368eea2334e8d226",
-        "selection_poolable_candidate": true,
+        "selection_poolable_candidate": false,
         "protect_adjudicated_quantities": false,
-        "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.",
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
         "metadata_fills": [],
-        "overrides_pending_astra_partial": false
+        "overrides_pending_astra_partial": false,
+        "trend_ci_review_correction": {
+          "version": "trend-ci-review-2026-09-29-v1",
+          "previous": {
+            "selection_poolable_candidate": true,
+            "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete."
+          },
+          "reason": "A p value for trend does not supply uncertainty for the selected contrast."
+        },
+        "display_only": true
       },
       "comparison_direction_imputed": true,
       "Estimated Cases": null,

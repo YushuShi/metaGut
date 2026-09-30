@@ -5736,8 +5736,8 @@
         "extraction": {
           "effect_size": 0.6,
           "effect_type": "RR",
-          "ci_lower": 0.3862708480568925,
-          "ci_upper": 0.9319885303562355,
+          "ci_lower": null,
+          "ci_upper": null,
           "p_value": 0.023,
           "total_n": 73314,
           "cases": 283.0,
@@ -5748,8 +5748,8 @@
           "exposure_measurement_type": "dietary_intake",
           "needs_inversion": false,
           "supporting_text": "Among 73,314 women, 283 incident colorectal cancers occurred; after excluding the first two years, the adjusted RR for the highest versus lowest calcium quintile was 0.6 (P for trend=0.023).",
-          "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
-          "ci_source_p_value": 0.023,
+          "ci_method": null,
+          "ci_source_p_value": null,
           "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
           "exposure_unit": null,
           "exposure_scale": null,
@@ -5785,11 +5785,31 @@
           "standard_error": null,
           "inversion_applied": false,
           "estimate_identity_digest": "5658b957b895547455e84d2e5cac1bb3f25abf102a319566cde0d6edfbe97ee6",
-          "estimate_bundle_digest": "ef1b5280c78e3e0574aa7eb4b232e15a6b7e6fb2d3c3b00a3fbce72a11c7a6b0",
+          "estimate_bundle_digest": "7cef524d285d75e48c6ff9aec31d3d82b0b937e51fcb198ac2a74e246c23efcd",
           "ci_confidence_level": 95.0,
           "reported_effect_type": "RR",
           "direction_imputed": false,
-          "astra_fulltext_quantitative_complete": true
+          "astra_fulltext_quantitative_complete": true,
+          "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+          "p_value_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+          "p_value_ci_retraction": {
+            "version": "trend-p-ci-2026-09-27-v1",
+            "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+            "removed": {
+              "ci_lower": 0.3862708480568925,
+              "ci_upper": 0.9319885303562355,
+              "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
+              "ci_source_p_value": 0.023
+            },
+            "source_evidence": [
+              {
+                "field": "study.supporting_text",
+                "excerpt": "Among 73,314 women, 283 incident colorectal cancers occurred; after excluding the first two years, the adjusted RR for the highest versus lowest calcium quintile was 0.6 (P for trend=0.023).",
+                "matched_p_value": 0.023,
+                "basis": "trend-labelled number matches source p value"
+              }
+            ]
+          }
         },
         "higher_jbi": {
           "checklist_type": "cohort",
@@ -5814,11 +5834,20 @@
           "metaGut-0431"
         ],
         "source_fingerprint": "21f2a0c17f85e14d74a610edcd84613bc8369ee1be87b80ceaeb8d01322de626",
-        "selection_poolable_candidate": true,
+        "selection_poolable_candidate": false,
         "protect_adjudicated_quantities": false,
-        "reason": "Use ChatGPT by default while both complete pipeline estimates await human review.",
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
         "metadata_fills": [],
-        "overrides_pending_astra_partial": false
+        "overrides_pending_astra_partial": false,
+        "trend_ci_review_correction": {
+          "version": "trend-ci-review-2026-09-29-v1",
+          "previous": {
+            "selection_poolable_candidate": true,
+            "reason": "Use ChatGPT by default while both complete pipeline estimates await human review."
+          },
+          "reason": "A p value for trend does not supply uncertainty for the selected contrast."
+        },
+        "display_only": true
       },
       "comparison_direction_imputed": true,
       "Estimated Cases": null,

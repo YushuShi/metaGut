@@ -1461,8 +1461,8 @@
         "extraction": {
           "effect_size": 3.23,
           "effect_type": "RR",
-          "ci_lower": 1.12022502118804,
-          "ci_upper": 9.313218150524365,
+          "ci_lower": null,
+          "ci_upper": null,
           "p_value": 0.03,
           "total_n": null,
           "cases": 367.0,
@@ -1492,7 +1492,7 @@
           "exposure_measurement_type": "dietary_intake",
           "needs_inversion": false,
           "supporting_text": "Among men, the highest versus lowest tertile of vitamin B6 intake was associated with MLH1-hypermethylated colorectal tumors (RR 3.23; P for trend=0.03); no confidence interval was given.",
-          "standard_error": 0.5402918465265062,
+          "standard_error": null,
           "inversion_applied": false,
           "estimate_identity_digest": "587854d4acb27945e5071dce1e6f70115e6b4cb57d93c031012c501537d2b29d",
           "estimate_bundle_digest": "78da9639bbb4baeb0e87e15a3aca4ad27aebe3010265431b95ac009e6685a234",
@@ -1506,12 +1506,52 @@
           "reported_effect_type": "RR",
           "effect_is_adjusted": true,
           "ci_confidence_level": 95.0,
-          "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
-          "ci_source_p_value": 0.03,
-          "ci_source_p_value_role": "exact_two_sided_target_effect",
-          "ci_imputed": true,
+          "ci_method": null,
+          "ci_source_p_value": null,
+          "ci_source_p_value_role": null,
+          "ci_imputed": false,
           "direction_imputed": false,
-          "astra_fulltext_quantitative_complete": false
+          "astra_fulltext_quantitative_complete": false,
+          "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+          "p_value_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+          "p_value_ci_retraction": {
+            "version": "trend-p-ci-2026-09-27-v1",
+            "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+            "removed": {
+              "ci_lower": 1.12022502118804,
+              "ci_upper": 9.313218150524365,
+              "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
+              "ci_source_p_value": 0.03,
+              "ci_source_p_value_role": "exact_two_sided_target_effect",
+              "standard_error": 0.5402918465265062
+            },
+            "source_evidence": [
+              {
+                "field": "study.p_value_provenance.kind",
+                "excerpt": "trend",
+                "matched_p_value": 0.03,
+                "basis": "explicit trend-test label"
+              },
+              {
+                "field": "study.p_value_provenance.supporting_text",
+                "excerpt": "Among men, vitamin B6 and tumors showing MLH1 hypermethylation had RR=3.23 for the highest versus lowest tertile and P(trend)=0.03.",
+                "matched_p_value": 0.03,
+                "basis": "trend-labelled number matches source p value"
+              },
+              {
+                "field": "study.p_value_provenance.test",
+                "excerpt": "P for trend",
+                "matched_p_value": 0.03,
+                "basis": "explicit trend-test label"
+              },
+              {
+                "field": "study.supporting_text",
+                "excerpt": "Among men, the highest versus lowest tertile of vitamin B6 intake was associated with MLH1-hypermethylated colorectal tumors (RR 3.23; P for trend=0.03); no confidence interval was given.",
+                "matched_p_value": 0.03,
+                "basis": "trend-labelled number matches source p value"
+              }
+            ]
+          }
         },
         "higher_jbi": {
           "checklist_type": "cohort",
@@ -1538,9 +1578,18 @@
         "source_fingerprint": "d844398700d3f3ef84afabf8f469b410647c39196ece09689b036574321dd4ae",
         "selection_poolable_candidate": false,
         "protect_adjudicated_quantities": false,
-        "reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.",
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
         "metadata_fills": [],
-        "overrides_pending_astra_partial": false
+        "overrides_pending_astra_partial": false,
+        "trend_ci_review_correction": {
+          "version": "trend-ci-review-2026-09-29-v1",
+          "previous": {
+            "selection_poolable_candidate": false,
+            "reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete."
+          },
+          "reason": "A p value for trend does not supply uncertainty for the selected contrast."
+        },
+        "display_only": true
       },
       "manual_poolable": false,
       "display_only_reason": "A p value for trend does not supply uncertainty for the selected contrast.",

@@ -7706,8 +7706,8 @@
       "extraction": {
         "effect_size": 1.5,
         "effect_type": "RR",
-        "ci_lower": 1.1017989715085834,
-        "ci_upper": 2.0421148123956763,
+        "ci_lower": null,
+        "ci_upper": null,
         "p_value": 0.010000000000000026,
         "total_n": 190545,
         "cases": 482.0,
@@ -7718,8 +7718,8 @@
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
         "supporting_text": "During 7 years of follow-up, 482 incident pancreatic cancers occurred in 190,545 cohort members. Intakes of pork and of total red meat were both associated with 50% increases in risk, comparing the highest with the lowest quintiles (both Ptrend < .01).",
-        "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
-        "ci_source_p_value": "<0.01",
+        "ci_method": null,
+        "ci_source_p_value": null,
         "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -7768,7 +7768,7 @@
         "standard_error": null,
         "inversion_applied": false,
         "estimate_identity_digest": "af99e48d52f37b911d3754b64d6d02a2a5da8983af075f81c7209ab8193f6cf2",
-        "estimate_bundle_digest": "9c5e867be7b8d292b8dcc64fd2a55f2cd1731de9503c58e8defb141bfcdea9c4",
+        "estimate_bundle_digest": "9d072d6b1f5c6b921e15a04ced8291f62199d32d0ab00d846ddbaf1d45653f54",
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -7785,7 +7785,27 @@
         "ci_confidence_level": 95.0,
         "reported_effect_type": "RR",
         "direction_imputed": false,
-        "astra_fulltext_quantitative_complete": true
+        "astra_fulltext_quantitative_complete": true,
+        "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+        "p_value_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+        "p_value_ci_retraction": {
+          "version": "trend-p-ci-2026-09-27-v1",
+          "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+          "removed": {
+            "ci_lower": 1.1017989715085834,
+            "ci_upper": 2.0421148123956763,
+            "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
+            "ci_source_p_value": "<0.01"
+          },
+          "source_evidence": [
+            {
+              "field": "study.supporting_text",
+              "excerpt": "During 7 years of follow-up, 482 incident pancreatic cancers occurred in 190,545 cohort members. Intakes of pork and of total red meat were both associated with 50% increases in risk, comparing the highest with the lowest quintiles (both Ptrend < .01).",
+              "matched_p_value": 0.010000000000000026,
+              "basis": "trend-labelled number matches source p value"
+            }
+          ]
+        }
       },
       "higher_jbi": {
         "checklist_type": "cohort",
@@ -7810,34 +7830,25 @@
         "metaGut-0388"
       ],
       "source_fingerprint": "4bab81a1fd2f429522fbdd07105ad729cfc49bc2928cc6ac69b56d9f4d0fd53a",
-      "selection_poolable_candidate": true,
+      "selection_poolable_candidate": false,
       "protect_adjudicated_quantities": false,
-      "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.",
+      "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
       "metadata_fills": [],
-      "overrides_pending_astra_partial": false
-    },
-    "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.",
-    "display_candidates": 1,
-    "pooling_candidates": 1,
-    "ui_outcomes": [
-      {
-        "mode": "yes",
-        "visible": true,
-        "displayed_exposure": "Red meat",
-        "direct_exposure": "Red meat",
-        "disease": "Pancreatic cancer",
-        "record_id": "combined:bf7a418581d2b9ea28c9",
-        "source": "chatgpt",
-        "jbi_grade": "Good",
-        "sample_size": 190545,
-        "effect_type": "RR",
-        "effect_size": 1.5,
-        "ci_lower": 1.1017989715085834,
-        "ci_upper": 2.0421148123956763,
-        "policy_poolable": true,
-        "pooling_selected": true,
-        "manual_review_pending": true
+      "overrides_pending_astra_partial": false,
+      "trend_ci_review_correction": {
+        "version": "trend-ci-review-2026-09-29-v1",
+        "previous": {
+          "selection_poolable_candidate": true,
+          "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete."
+        },
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast."
       },
+      "display_only": true
+    },
+    "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+    "display_candidates": 1,
+    "pooling_candidates": 0,
+    "ui_outcomes": [
       {
         "mode": "no",
         "visible": true,
@@ -7850,13 +7861,77 @@
         "sample_size": 190545,
         "effect_type": "RR",
         "effect_size": 1.5,
-        "ci_lower": 1.1017989715085834,
-        "ci_upper": 2.0421148123956763,
-        "policy_poolable": true,
-        "pooling_selected": true,
+        "ci_lower": null,
+        "ci_upper": null,
+        "policy_poolable": false,
+        "pooling_selected": false,
+        "manual_review_pending": true
+      },
+      {
+        "mode": "yes",
+        "visible": true,
+        "displayed_exposure": "Red meat",
+        "direct_exposure": "Red meat",
+        "disease": "Pancreatic cancer",
+        "record_id": "combined:bf7a418581d2b9ea28c9",
+        "source": "chatgpt",
+        "jbi_grade": "Good",
+        "sample_size": 190545,
+        "effect_type": "RR",
+        "effect_size": 1.5,
+        "ci_lower": null,
+        "ci_upper": null,
+        "policy_poolable": false,
+        "pooling_selected": false,
         "manual_review_pending": true
       }
-    ]
+    ],
+    "trend_ci_review_correction": {
+      "version": "trend-ci-review-2026-09-29-v1",
+      "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+      "previous": {
+        "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.",
+        "pooling_candidates": 1,
+        "ui_outcomes": [
+          {
+            "mode": "yes",
+            "visible": true,
+            "displayed_exposure": "Red meat",
+            "direct_exposure": "Red meat",
+            "disease": "Pancreatic cancer",
+            "record_id": "combined:bf7a418581d2b9ea28c9",
+            "source": "chatgpt",
+            "jbi_grade": "Good",
+            "sample_size": 190545,
+            "effect_type": "RR",
+            "effect_size": 1.5,
+            "ci_lower": 1.1017989715085834,
+            "ci_upper": 2.0421148123956763,
+            "policy_poolable": true,
+            "pooling_selected": true,
+            "manual_review_pending": true
+          },
+          {
+            "mode": "no",
+            "visible": true,
+            "displayed_exposure": "Red meat",
+            "direct_exposure": "Red meat",
+            "disease": "Pancreatic cancer",
+            "record_id": "combined:bf7a418581d2b9ea28c9",
+            "source": "chatgpt",
+            "jbi_grade": "Good",
+            "sample_size": 190545,
+            "effect_type": "RR",
+            "effect_size": 1.5,
+            "ci_lower": 1.1017989715085834,
+            "ci_upper": 2.0421148123956763,
+            "policy_poolable": true,
+            "pooling_selected": true,
+            "manual_review_pending": true
+          }
+        ]
+      }
+    }
   },
   {
     "id": "metaGut-0392",
@@ -8614,8 +8689,8 @@
       "extraction": {
         "effect_size": 1.29,
         "effect_type": "RR",
-        "ci_lower": 0.9523880614521518,
-        "ci_upper": 1.7472919572959231,
+        "ci_lower": null,
+        "ci_upper": null,
         "p_value": 0.1,
         "total_n": 120852,
         "cases": 1535.0,
@@ -8626,8 +8701,8 @@
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
         "supporting_text": "After 9.3 years of follow-up, 1,535 incident colorectal cancer cases were available; the multivariate rate ratio for the highest versus lowest quintile of heme iron intake and colon cancer among men was 1.29 (P for trend=0.10).",
-        "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
-        "ci_source_p_value": 0.1,
+        "ci_method": null,
+        "ci_source_p_value": null,
         "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -8663,12 +8738,32 @@
         "standard_error": null,
         "inversion_applied": false,
         "estimate_identity_digest": "a1bad656298ab00ed9f37531cade04ca63424be71a6a86b6f0b7770d229c2b45",
-        "estimate_bundle_digest": "aa72ad12327f114c81c77d2ac85e77cd0d6de128f006e5bd04891a97154245a4",
+        "estimate_bundle_digest": "d32a42b9a92e69a7688699e0904a3dbe0d0995b53834efd470a1a46971c1a693",
         "ci_confidence_level": 95.0,
         "reported_effect_type": "RR",
         "direction_imputed": false,
         "astra_fulltext_quantitative_complete": true,
-        "exposure_classification_ambiguous": true
+        "exposure_classification_ambiguous": true,
+        "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+        "p_value_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+        "p_value_ci_retraction": {
+          "version": "trend-p-ci-2026-09-27-v1",
+          "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+          "removed": {
+            "ci_lower": 0.9523880614521518,
+            "ci_upper": 1.7472919572959231,
+            "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
+            "ci_source_p_value": 0.1
+          },
+          "source_evidence": [
+            {
+              "field": "study.supporting_text",
+              "excerpt": "After 9.3 years of follow-up, 1,535 incident colorectal cancer cases were available; the multivariate rate ratio for the highest versus lowest quintile of heme iron intake and colon cancer among men was 1.29 (P for trend=0.10).",
+              "matched_p_value": 0.1,
+              "basis": "trend-labelled number matches source p value"
+            }
+          ]
+        }
       },
       "higher_jbi": {
         "checklist_type": "cohort",
@@ -8693,34 +8788,25 @@
         "metaGut-0411"
       ],
       "source_fingerprint": "477ae5043704f8f24d6f8847000fc1e6ccef5167ec647be3368eea2334e8d226",
-      "selection_poolable_candidate": true,
+      "selection_poolable_candidate": false,
       "protect_adjudicated_quantities": false,
-      "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.",
+      "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
       "metadata_fills": [],
-      "overrides_pending_astra_partial": false
+      "overrides_pending_astra_partial": false,
+      "trend_ci_review_correction": {
+        "version": "trend-ci-review-2026-09-29-v1",
+        "previous": {
+          "selection_poolable_candidate": true,
+          "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete."
+        },
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast."
+      },
+      "display_only": true
     },
-    "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.",
+    "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
     "display_candidates": 1,
     "pooling_candidates": 0,
     "ui_outcomes": [
-      {
-        "mode": "yes",
-        "visible": true,
-        "displayed_exposure": "Iron",
-        "direct_exposure": "Iron",
-        "disease": "Colorectal cancer",
-        "record_id": "combined:a84deedd2b78cc740f88",
-        "source": "chatgpt",
-        "jbi_grade": "Good",
-        "sample_size": 120852,
-        "effect_type": "RR",
-        "effect_size": 1.29,
-        "ci_lower": 0.9523880614521518,
-        "ci_upper": 1.7472919572959231,
-        "policy_poolable": false,
-        "pooling_selected": false,
-        "manual_review_pending": true
-      },
       {
         "mode": "no",
         "visible": true,
@@ -8733,13 +8819,77 @@
         "sample_size": 120852,
         "effect_type": "RR",
         "effect_size": 1.29,
-        "ci_lower": 0.9523880614521518,
-        "ci_upper": 1.7472919572959231,
+        "ci_lower": null,
+        "ci_upper": null,
+        "policy_poolable": false,
+        "pooling_selected": false,
+        "manual_review_pending": true
+      },
+      {
+        "mode": "yes",
+        "visible": true,
+        "displayed_exposure": "Iron",
+        "direct_exposure": "Iron",
+        "disease": "Colorectal cancer",
+        "record_id": "combined:a84deedd2b78cc740f88",
+        "source": "chatgpt",
+        "jbi_grade": "Good",
+        "sample_size": 120852,
+        "effect_type": "RR",
+        "effect_size": 1.29,
+        "ci_lower": null,
+        "ci_upper": null,
         "policy_poolable": false,
         "pooling_selected": false,
         "manual_review_pending": true
       }
-    ]
+    ],
+    "trend_ci_review_correction": {
+      "version": "trend-ci-review-2026-09-29-v1",
+      "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+      "previous": {
+        "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.",
+        "pooling_candidates": 0,
+        "ui_outcomes": [
+          {
+            "mode": "yes",
+            "visible": true,
+            "displayed_exposure": "Iron",
+            "direct_exposure": "Iron",
+            "disease": "Colorectal cancer",
+            "record_id": "combined:a84deedd2b78cc740f88",
+            "source": "chatgpt",
+            "jbi_grade": "Good",
+            "sample_size": 120852,
+            "effect_type": "RR",
+            "effect_size": 1.29,
+            "ci_lower": 0.9523880614521518,
+            "ci_upper": 1.7472919572959231,
+            "policy_poolable": false,
+            "pooling_selected": false,
+            "manual_review_pending": true
+          },
+          {
+            "mode": "no",
+            "visible": true,
+            "displayed_exposure": "Iron",
+            "direct_exposure": "Iron",
+            "disease": "Colorectal cancer",
+            "record_id": "combined:a84deedd2b78cc740f88",
+            "source": "chatgpt",
+            "jbi_grade": "Good",
+            "sample_size": 120852,
+            "effect_type": "RR",
+            "effect_size": 1.29,
+            "ci_lower": 0.9523880614521518,
+            "ci_upper": 1.7472919572959231,
+            "policy_poolable": false,
+            "pooling_selected": false,
+            "manual_review_pending": true
+          }
+        ]
+      }
+    }
   },
   {
     "id": "metaGut-0414",
@@ -9133,8 +9283,8 @@
       "extraction": {
         "effect_size": 0.6,
         "effect_type": "RR",
-        "ci_lower": 0.3862708480568925,
-        "ci_upper": 0.9319885303562355,
+        "ci_lower": null,
+        "ci_upper": null,
         "p_value": 0.023,
         "total_n": 73314,
         "cases": 283.0,
@@ -9145,8 +9295,8 @@
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
         "supporting_text": "Among 73,314 women, 283 incident colorectal cancers occurred; after excluding the first two years, the adjusted RR for the highest versus lowest calcium quintile was 0.6 (P for trend=0.023).",
-        "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
-        "ci_source_p_value": 0.023,
+        "ci_method": null,
+        "ci_source_p_value": null,
         "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -9182,11 +9332,31 @@
         "standard_error": null,
         "inversion_applied": false,
         "estimate_identity_digest": "5658b957b895547455e84d2e5cac1bb3f25abf102a319566cde0d6edfbe97ee6",
-        "estimate_bundle_digest": "ef1b5280c78e3e0574aa7eb4b232e15a6b7e6fb2d3c3b00a3fbce72a11c7a6b0",
+        "estimate_bundle_digest": "7cef524d285d75e48c6ff9aec31d3d82b0b937e51fcb198ac2a74e246c23efcd",
         "ci_confidence_level": 95.0,
         "reported_effect_type": "RR",
         "direction_imputed": false,
-        "astra_fulltext_quantitative_complete": true
+        "astra_fulltext_quantitative_complete": true,
+        "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+        "p_value_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+        "p_value_ci_retraction": {
+          "version": "trend-p-ci-2026-09-27-v1",
+          "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+          "removed": {
+            "ci_lower": 0.3862708480568925,
+            "ci_upper": 0.9319885303562355,
+            "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
+            "ci_source_p_value": 0.023
+          },
+          "source_evidence": [
+            {
+              "field": "study.supporting_text",
+              "excerpt": "Among 73,314 women, 283 incident colorectal cancers occurred; after excluding the first two years, the adjusted RR for the highest versus lowest calcium quintile was 0.6 (P for trend=0.023).",
+              "matched_p_value": 0.023,
+              "basis": "trend-labelled number matches source p value"
+            }
+          ]
+        }
       },
       "higher_jbi": {
         "checklist_type": "cohort",
@@ -9211,34 +9381,25 @@
         "metaGut-0431"
       ],
       "source_fingerprint": "21f2a0c17f85e14d74a610edcd84613bc8369ee1be87b80ceaeb8d01322de626",
-      "selection_poolable_candidate": true,
+      "selection_poolable_candidate": false,
       "protect_adjudicated_quantities": false,
-      "reason": "Use ChatGPT by default while both complete pipeline estimates await human review.",
+      "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
       "metadata_fills": [],
-      "overrides_pending_astra_partial": false
-    },
-    "reason": "Use ChatGPT by default while both complete pipeline estimates await human review.",
-    "display_candidates": 1,
-    "pooling_candidates": 1,
-    "ui_outcomes": [
-      {
-        "mode": "yes",
-        "visible": true,
-        "displayed_exposure": "Calcium",
-        "direct_exposure": "Calcium",
-        "disease": "Colorectal cancer",
-        "record_id": "combined:e039970273bdec073faf",
-        "source": "chatgpt",
-        "jbi_grade": "Good",
-        "sample_size": 73314,
-        "effect_type": "RR",
-        "effect_size": 0.6,
-        "ci_lower": 0.3862708480568925,
-        "ci_upper": 0.9319885303562355,
-        "policy_poolable": true,
-        "pooling_selected": true,
-        "manual_review_pending": true
+      "overrides_pending_astra_partial": false,
+      "trend_ci_review_correction": {
+        "version": "trend-ci-review-2026-09-29-v1",
+        "previous": {
+          "selection_poolable_candidate": true,
+          "reason": "Use ChatGPT by default while both complete pipeline estimates await human review."
+        },
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast."
       },
+      "display_only": true
+    },
+    "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+    "display_candidates": 1,
+    "pooling_candidates": 0,
+    "ui_outcomes": [
       {
         "mode": "no",
         "visible": true,
@@ -9251,13 +9412,77 @@
         "sample_size": 73314,
         "effect_type": "RR",
         "effect_size": 0.6,
-        "ci_lower": 0.3862708480568925,
-        "ci_upper": 0.9319885303562355,
-        "policy_poolable": true,
-        "pooling_selected": true,
+        "ci_lower": null,
+        "ci_upper": null,
+        "policy_poolable": false,
+        "pooling_selected": false,
+        "manual_review_pending": true
+      },
+      {
+        "mode": "yes",
+        "visible": true,
+        "displayed_exposure": "Calcium",
+        "direct_exposure": "Calcium",
+        "disease": "Colorectal cancer",
+        "record_id": "combined:e039970273bdec073faf",
+        "source": "chatgpt",
+        "jbi_grade": "Good",
+        "sample_size": 73314,
+        "effect_type": "RR",
+        "effect_size": 0.6,
+        "ci_lower": null,
+        "ci_upper": null,
+        "policy_poolable": false,
+        "pooling_selected": false,
         "manual_review_pending": true
       }
-    ]
+    ],
+    "trend_ci_review_correction": {
+      "version": "trend-ci-review-2026-09-29-v1",
+      "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+      "previous": {
+        "reason": "Use ChatGPT by default while both complete pipeline estimates await human review.",
+        "pooling_candidates": 1,
+        "ui_outcomes": [
+          {
+            "mode": "yes",
+            "visible": true,
+            "displayed_exposure": "Calcium",
+            "direct_exposure": "Calcium",
+            "disease": "Colorectal cancer",
+            "record_id": "combined:e039970273bdec073faf",
+            "source": "chatgpt",
+            "jbi_grade": "Good",
+            "sample_size": 73314,
+            "effect_type": "RR",
+            "effect_size": 0.6,
+            "ci_lower": 0.3862708480568925,
+            "ci_upper": 0.9319885303562355,
+            "policy_poolable": true,
+            "pooling_selected": true,
+            "manual_review_pending": true
+          },
+          {
+            "mode": "no",
+            "visible": true,
+            "displayed_exposure": "Calcium",
+            "direct_exposure": "Calcium",
+            "disease": "Colorectal cancer",
+            "record_id": "combined:e039970273bdec073faf",
+            "source": "chatgpt",
+            "jbi_grade": "Good",
+            "sample_size": 73314,
+            "effect_type": "RR",
+            "effect_size": 0.6,
+            "ci_lower": 0.3862708480568925,
+            "ci_upper": 0.9319885303562355,
+            "policy_poolable": true,
+            "pooling_selected": true,
+            "manual_review_pending": true
+          }
+        ]
+      }
+    }
   },
   {
     "id": "metaGut-0441",
@@ -10331,8 +10556,8 @@
       "extraction": {
         "effect_size": 0.68,
         "effect_type": "OR",
-        "ci_lower": 0.5404366511539949,
-        "ci_upper": 0.8556044432083518,
+        "ci_lower": null,
+        "ci_upper": null,
         "p_value": 0.001,
         "total_n": 2912,
         "cases": 1456.0,
@@ -10343,8 +10568,8 @@
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
         "supporting_text": "Among 1,456 incident cases and 1,456 controls in Scotland, the highest versus lowest quartile of quercetin intake was associated with OR 0.68 and P for trend 0.001.",
-        "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
-        "ci_source_p_value": 0.001,
+        "ci_method": null,
+        "ci_source_p_value": null,
         "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -10380,11 +10605,31 @@
         "standard_error": null,
         "inversion_applied": false,
         "estimate_identity_digest": "c01c3d32daa1c4942425c159c2a44f697f56ebe270aca208f1264fb5ba403a91",
-        "estimate_bundle_digest": "2d9a0edd122aa21cfa03218587ff936fc25cd016d14581614f0737da9e18f4ac",
+        "estimate_bundle_digest": "9128c6f10a4b50dde57006597c9a37bd4d4288d7cfdc865bc6bf140cd5fa2708",
         "ci_confidence_level": 95.0,
         "reported_effect_type": "OR",
         "direction_imputed": false,
-        "astra_fulltext_quantitative_complete": true
+        "astra_fulltext_quantitative_complete": true,
+        "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+        "p_value_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+        "p_value_ci_retraction": {
+          "version": "trend-p-ci-2026-09-27-v1",
+          "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+          "removed": {
+            "ci_lower": 0.5404366511539949,
+            "ci_upper": 0.8556044432083518,
+            "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
+            "ci_source_p_value": 0.001
+          },
+          "source_evidence": [
+            {
+              "field": "study.supporting_text",
+              "excerpt": "Among 1,456 incident cases and 1,456 controls in Scotland, the highest versus lowest quartile of quercetin intake was associated with OR 0.68 and P for trend 0.001.",
+              "matched_p_value": 0.001,
+              "basis": "trend-labelled number matches source p value"
+            }
+          ]
+        }
       },
       "higher_jbi": {
         "checklist_type": "case_control",
@@ -10408,34 +10653,25 @@
         "metaGut-0460"
       ],
       "source_fingerprint": "414fe9ec85f7fd6d7d57fb80dd524acc7d83489eb1aab371822981384c059c6d",
-      "selection_poolable_candidate": true,
+      "selection_poolable_candidate": false,
       "protect_adjudicated_quantities": false,
-      "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.",
+      "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
       "metadata_fills": [],
-      "overrides_pending_astra_partial": false
-    },
-    "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.",
-    "display_candidates": 1,
-    "pooling_candidates": 1,
-    "ui_outcomes": [
-      {
-        "mode": "yes",
-        "visible": true,
-        "displayed_exposure": "Quercetin",
-        "direct_exposure": "Quercetin",
-        "disease": "Colorectal cancer",
-        "record_id": "combined:ff1bca5ee6af6eefaf5f",
-        "source": "chatgpt",
-        "jbi_grade": "Good",
-        "sample_size": 2912,
-        "effect_type": "OR",
-        "effect_size": 0.68,
-        "ci_lower": 0.5404366511539949,
-        "ci_upper": 0.8556044432083518,
-        "policy_poolable": true,
-        "pooling_selected": true,
-        "manual_review_pending": true
+      "overrides_pending_astra_partial": false,
+      "trend_ci_review_correction": {
+        "version": "trend-ci-review-2026-09-29-v1",
+        "previous": {
+          "selection_poolable_candidate": true,
+          "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete."
+        },
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast."
       },
+      "display_only": true
+    },
+    "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+    "display_candidates": 1,
+    "pooling_candidates": 0,
+    "ui_outcomes": [
       {
         "mode": "no",
         "visible": true,
@@ -10448,13 +10684,77 @@
         "sample_size": 2912,
         "effect_type": "OR",
         "effect_size": 0.68,
-        "ci_lower": 0.5404366511539949,
-        "ci_upper": 0.8556044432083518,
-        "policy_poolable": true,
-        "pooling_selected": true,
+        "ci_lower": null,
+        "ci_upper": null,
+        "policy_poolable": false,
+        "pooling_selected": false,
+        "manual_review_pending": true
+      },
+      {
+        "mode": "yes",
+        "visible": true,
+        "displayed_exposure": "Quercetin",
+        "direct_exposure": "Quercetin",
+        "disease": "Colorectal cancer",
+        "record_id": "combined:ff1bca5ee6af6eefaf5f",
+        "source": "chatgpt",
+        "jbi_grade": "Good",
+        "sample_size": 2912,
+        "effect_type": "OR",
+        "effect_size": 0.68,
+        "ci_lower": null,
+        "ci_upper": null,
+        "policy_poolable": false,
+        "pooling_selected": false,
         "manual_review_pending": true
       }
-    ]
+    ],
+    "trend_ci_review_correction": {
+      "version": "trend-ci-review-2026-09-29-v1",
+      "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+      "previous": {
+        "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.",
+        "pooling_candidates": 1,
+        "ui_outcomes": [
+          {
+            "mode": "yes",
+            "visible": true,
+            "displayed_exposure": "Quercetin",
+            "direct_exposure": "Quercetin",
+            "disease": "Colorectal cancer",
+            "record_id": "combined:ff1bca5ee6af6eefaf5f",
+            "source": "chatgpt",
+            "jbi_grade": "Good",
+            "sample_size": 2912,
+            "effect_type": "OR",
+            "effect_size": 0.68,
+            "ci_lower": 0.5404366511539949,
+            "ci_upper": 0.8556044432083518,
+            "policy_poolable": true,
+            "pooling_selected": true,
+            "manual_review_pending": true
+          },
+          {
+            "mode": "no",
+            "visible": true,
+            "displayed_exposure": "Quercetin",
+            "direct_exposure": "Quercetin",
+            "disease": "Colorectal cancer",
+            "record_id": "combined:ff1bca5ee6af6eefaf5f",
+            "source": "chatgpt",
+            "jbi_grade": "Good",
+            "sample_size": 2912,
+            "effect_type": "OR",
+            "effect_size": 0.68,
+            "ci_lower": 0.5404366511539949,
+            "ci_upper": 0.8556044432083518,
+            "policy_poolable": true,
+            "pooling_selected": true,
+            "manual_review_pending": true
+          }
+        ]
+      }
+    }
   },
   {
     "id": "metaGut-0471",
@@ -59960,8 +60260,8 @@
       "extraction": {
         "effect_size": 0.37,
         "effect_type": "RR",
-        "ci_lower": 0.13128867763604418,
-        "ci_upper": 1.0427403372856827,
+        "ci_lower": null,
+        "ci_upper": null,
         "p_value": 0.06,
         "total_n": 438,
         "cases": 146.0,
@@ -59972,8 +60272,8 @@
         "exposure_measurement_type": "human_biospecimen",
         "needs_inversion": false,
         "supporting_text": "For rectal cancer, the RRs across increasing serum 25-OH D quartiles were 1.00, 0.93, 0.77, and 0.37, with trend P=0.06; confidence intervals were not reported.",
-        "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
-        "ci_source_p_value": 0.06,
+        "ci_method": null,
+        "ci_source_p_value": null,
         "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -60009,11 +60309,31 @@
         "standard_error": null,
         "inversion_applied": false,
         "estimate_identity_digest": "d65fa6249747ebbf4da80fafccd9c6d2c2455a09f7569fc537cd59519488e283",
-        "estimate_bundle_digest": "a7ac261fb14d223e14f79f304e6d7e55bc86d0d6059c6c891ad11bc6c795912a",
+        "estimate_bundle_digest": "65c1f4a6f260a79cfacbc89d1bd28b29b7b476961bd54a275235de6a9a76ba5b",
         "ci_confidence_level": 95.0,
         "reported_effect_type": "RR",
         "direction_imputed": false,
-        "astra_fulltext_quantitative_complete": true
+        "astra_fulltext_quantitative_complete": true,
+        "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+        "p_value_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+        "p_value_ci_retraction": {
+          "version": "trend-p-ci-2026-09-27-v1",
+          "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+          "removed": {
+            "ci_lower": 0.13128867763604418,
+            "ci_upper": 1.0427403372856827,
+            "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
+            "ci_source_p_value": 0.06
+          },
+          "source_evidence": [
+            {
+              "field": "study.supporting_text",
+              "excerpt": "For rectal cancer, the RRs across increasing serum 25-OH D quartiles were 1.00, 0.93, 0.77, and 0.37, with trend P=0.06; confidence intervals were not reported.",
+              "matched_p_value": 0.06,
+              "basis": "trend-labelled number matches source p value"
+            }
+          ]
+        }
       },
       "higher_jbi": {
         "checklist_type": "case_control",
@@ -60037,34 +60357,25 @@
         "metaGut-2298"
       ],
       "source_fingerprint": "903db7c62c5703f78d5c0ded89fe488a65163666652693684f3937da94929852",
-      "selection_poolable_candidate": true,
+      "selection_poolable_candidate": false,
       "protect_adjudicated_quantities": false,
-      "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.",
+      "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
       "metadata_fills": [],
-      "overrides_pending_astra_partial": false
-    },
-    "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.",
-    "display_candidates": 1,
-    "pooling_candidates": 1,
-    "ui_outcomes": [
-      {
-        "mode": "yes",
-        "visible": true,
-        "displayed_exposure": "Vitamin D",
-        "direct_exposure": "Vitamin D",
-        "disease": "Colorectal cancer",
-        "record_id": "combined:cbf7c78cc03c432cf616",
-        "source": "chatgpt",
-        "jbi_grade": "Good",
-        "sample_size": 438,
-        "effect_type": "RR",
-        "effect_size": 0.37,
-        "ci_lower": 0.13128867763604418,
-        "ci_upper": 1.0427403372856827,
-        "policy_poolable": true,
-        "pooling_selected": true,
-        "manual_review_pending": true
+      "overrides_pending_astra_partial": false,
+      "trend_ci_review_correction": {
+        "version": "trend-ci-review-2026-09-29-v1",
+        "previous": {
+          "selection_poolable_candidate": true,
+          "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete."
+        },
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast."
       },
+      "display_only": true
+    },
+    "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+    "display_candidates": 1,
+    "pooling_candidates": 0,
+    "ui_outcomes": [
       {
         "mode": "no",
         "visible": true,
@@ -60077,13 +60388,77 @@
         "sample_size": 438,
         "effect_type": "RR",
         "effect_size": 0.37,
-        "ci_lower": 0.13128867763604418,
-        "ci_upper": 1.0427403372856827,
-        "policy_poolable": true,
-        "pooling_selected": true,
+        "ci_lower": null,
+        "ci_upper": null,
+        "policy_poolable": false,
+        "pooling_selected": false,
+        "manual_review_pending": true
+      },
+      {
+        "mode": "yes",
+        "visible": true,
+        "displayed_exposure": "Vitamin D",
+        "direct_exposure": "Vitamin D",
+        "disease": "Colorectal cancer",
+        "record_id": "combined:cbf7c78cc03c432cf616",
+        "source": "chatgpt",
+        "jbi_grade": "Good",
+        "sample_size": 438,
+        "effect_type": "RR",
+        "effect_size": 0.37,
+        "ci_lower": null,
+        "ci_upper": null,
+        "policy_poolable": false,
+        "pooling_selected": false,
         "manual_review_pending": true
       }
-    ]
+    ],
+    "trend_ci_review_correction": {
+      "version": "trend-ci-review-2026-09-29-v1",
+      "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+      "previous": {
+        "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.",
+        "pooling_candidates": 1,
+        "ui_outcomes": [
+          {
+            "mode": "yes",
+            "visible": true,
+            "displayed_exposure": "Vitamin D",
+            "direct_exposure": "Vitamin D",
+            "disease": "Colorectal cancer",
+            "record_id": "combined:cbf7c78cc03c432cf616",
+            "source": "chatgpt",
+            "jbi_grade": "Good",
+            "sample_size": 438,
+            "effect_type": "RR",
+            "effect_size": 0.37,
+            "ci_lower": 0.13128867763604418,
+            "ci_upper": 1.0427403372856827,
+            "policy_poolable": true,
+            "pooling_selected": true,
+            "manual_review_pending": true
+          },
+          {
+            "mode": "no",
+            "visible": true,
+            "displayed_exposure": "Vitamin D",
+            "direct_exposure": "Vitamin D",
+            "disease": "Colorectal cancer",
+            "record_id": "combined:cbf7c78cc03c432cf616",
+            "source": "chatgpt",
+            "jbi_grade": "Good",
+            "sample_size": 438,
+            "effect_type": "RR",
+            "effect_size": 0.37,
+            "ci_lower": 0.13128867763604418,
+            "ci_upper": 1.0427403372856827,
+            "policy_poolable": true,
+            "pooling_selected": true,
+            "manual_review_pending": true
+          }
+        ]
+      }
+    }
   },
   {
     "id": "metaGut-2299",
@@ -60379,8 +60754,8 @@
       "extraction": {
         "effect_size": 0.76,
         "effect_type": "RR",
-        "ci_lower": 0.49949795153629867,
-        "ci_upper": 1.1563610986260984,
+        "ci_lower": null,
+        "ci_upper": null,
         "p_value": 0.2,
         "total_n": 34702,
         "cases": 144.0,
@@ -60391,8 +60766,8 @@
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
         "supporting_text": "Among 34,702 women, 144 incident rectal cancers occurred; adjusted vitamin D RRs across increasing tertiles were 1.00, 0.71, and 0.76, with trend P=0.20.",
-        "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
-        "ci_source_p_value": 0.2,
+        "ci_method": null,
+        "ci_source_p_value": null,
         "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -60428,11 +60803,31 @@
         "standard_error": null,
         "inversion_applied": false,
         "estimate_identity_digest": "2b1312e2282e219f9619b44f08196bad45060e213887b5745186622963c10dd9",
-        "estimate_bundle_digest": "f08a4e886b4bdf55bbb400a1bd6385f9ae2774a0e005e1f6f03d161f780f6a7a",
+        "estimate_bundle_digest": "3c74518dee02ce95f98aefc28c742e6755caf324ac66074fa54390b9ff500ea7",
         "ci_confidence_level": 95.0,
         "reported_effect_type": "RR",
         "direction_imputed": false,
-        "astra_fulltext_quantitative_complete": true
+        "astra_fulltext_quantitative_complete": true,
+        "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+        "p_value_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+        "p_value_ci_retraction": {
+          "version": "trend-p-ci-2026-09-27-v1",
+          "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+          "removed": {
+            "ci_lower": 0.49949795153629867,
+            "ci_upper": 1.1563610986260984,
+            "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
+            "ci_source_p_value": 0.2
+          },
+          "source_evidence": [
+            {
+              "field": "study.supporting_text",
+              "excerpt": "Among 34,702 women, 144 incident rectal cancers occurred; adjusted vitamin D RRs across increasing tertiles were 1.00, 0.71, and 0.76, with trend P=0.20.",
+              "matched_p_value": 0.2,
+              "basis": "trend-labelled number matches source p value"
+            }
+          ]
+        }
       },
       "higher_jbi": {
         "checklist_type": "cohort",
@@ -60457,34 +60852,25 @@
         "metaGut-2320"
       ],
       "source_fingerprint": "9ca3144def8ade9aefad11f53d68f0fd942c30b9508761858612a7a18005144c",
-      "selection_poolable_candidate": true,
+      "selection_poolable_candidate": false,
       "protect_adjudicated_quantities": false,
-      "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.",
+      "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
       "metadata_fills": [],
-      "overrides_pending_astra_partial": false
-    },
-    "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.",
-    "display_candidates": 1,
-    "pooling_candidates": 1,
-    "ui_outcomes": [
-      {
-        "mode": "yes",
-        "visible": true,
-        "displayed_exposure": "Vitamin D",
-        "direct_exposure": "Vitamin D",
-        "disease": "Colorectal cancer",
-        "record_id": "combined:8cf55e879357cc0813a6",
-        "source": "chatgpt",
-        "jbi_grade": "Good",
-        "sample_size": 34702,
-        "effect_type": "RR",
-        "effect_size": 0.76,
-        "ci_lower": 0.49949795153629867,
-        "ci_upper": 1.1563610986260984,
-        "policy_poolable": true,
-        "pooling_selected": true,
-        "manual_review_pending": true
+      "overrides_pending_astra_partial": false,
+      "trend_ci_review_correction": {
+        "version": "trend-ci-review-2026-09-29-v1",
+        "previous": {
+          "selection_poolable_candidate": true,
+          "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete."
+        },
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast."
       },
+      "display_only": true
+    },
+    "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+    "display_candidates": 1,
+    "pooling_candidates": 0,
+    "ui_outcomes": [
       {
         "mode": "no",
         "visible": true,
@@ -60497,13 +60883,77 @@
         "sample_size": 34702,
         "effect_type": "RR",
         "effect_size": 0.76,
-        "ci_lower": 0.49949795153629867,
-        "ci_upper": 1.1563610986260984,
-        "policy_poolable": true,
-        "pooling_selected": true,
+        "ci_lower": null,
+        "ci_upper": null,
+        "policy_poolable": false,
+        "pooling_selected": false,
+        "manual_review_pending": true
+      },
+      {
+        "mode": "yes",
+        "visible": true,
+        "displayed_exposure": "Vitamin D",
+        "direct_exposure": "Vitamin D",
+        "disease": "Colorectal cancer",
+        "record_id": "combined:8cf55e879357cc0813a6",
+        "source": "chatgpt",
+        "jbi_grade": "Good",
+        "sample_size": 34702,
+        "effect_type": "RR",
+        "effect_size": 0.76,
+        "ci_lower": null,
+        "ci_upper": null,
+        "policy_poolable": false,
+        "pooling_selected": false,
         "manual_review_pending": true
       }
-    ]
+    ],
+    "trend_ci_review_correction": {
+      "version": "trend-ci-review-2026-09-29-v1",
+      "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+      "previous": {
+        "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.",
+        "pooling_candidates": 1,
+        "ui_outcomes": [
+          {
+            "mode": "yes",
+            "visible": true,
+            "displayed_exposure": "Vitamin D",
+            "direct_exposure": "Vitamin D",
+            "disease": "Colorectal cancer",
+            "record_id": "combined:8cf55e879357cc0813a6",
+            "source": "chatgpt",
+            "jbi_grade": "Good",
+            "sample_size": 34702,
+            "effect_type": "RR",
+            "effect_size": 0.76,
+            "ci_lower": 0.49949795153629867,
+            "ci_upper": 1.1563610986260984,
+            "policy_poolable": true,
+            "pooling_selected": true,
+            "manual_review_pending": true
+          },
+          {
+            "mode": "no",
+            "visible": true,
+            "displayed_exposure": "Vitamin D",
+            "direct_exposure": "Vitamin D",
+            "disease": "Colorectal cancer",
+            "record_id": "combined:8cf55e879357cc0813a6",
+            "source": "chatgpt",
+            "jbi_grade": "Good",
+            "sample_size": 34702,
+            "effect_type": "RR",
+            "effect_size": 0.76,
+            "ci_lower": 0.49949795153629867,
+            "ci_upper": 1.1563610986260984,
+            "policy_poolable": true,
+            "pooling_selected": true,
+            "manual_review_pending": true
+          }
+        ]
+      }
+    }
   },
   {
     "id": "metaGut-2330",

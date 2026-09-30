@@ -730,8 +730,8 @@
         "extraction": {
           "effect_size": 1.5,
           "effect_type": "RR",
-          "ci_lower": 1.1017989715085834,
-          "ci_upper": 2.0421148123956763,
+          "ci_lower": null,
+          "ci_upper": null,
           "p_value": 0.010000000000000026,
           "total_n": 190545,
           "cases": 482.0,
@@ -742,8 +742,8 @@
           "exposure_measurement_type": "dietary_intake",
           "needs_inversion": false,
           "supporting_text": "During 7 years of follow-up, 482 incident pancreatic cancers occurred in 190,545 cohort members. Intakes of pork and of total red meat were both associated with 50% increases in risk, comparing the highest with the lowest quintiles (both Ptrend < .01).",
-          "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
-          "ci_source_p_value": "<0.01",
+          "ci_method": null,
+          "ci_source_p_value": null,
           "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
           "exposure_unit": null,
           "exposure_scale": null,
@@ -792,7 +792,7 @@
           "standard_error": null,
           "inversion_applied": false,
           "estimate_identity_digest": "af99e48d52f37b911d3754b64d6d02a2a5da8983af075f81c7209ab8193f6cf2",
-          "estimate_bundle_digest": "9c5e867be7b8d292b8dcc64fd2a55f2cd1731de9503c58e8defb141bfcdea9c4",
+          "estimate_bundle_digest": "9d072d6b1f5c6b921e15a04ced8291f62199d32d0ab00d846ddbaf1d45653f54",
           "exposure_measurement_original_fields": {
             "exposure_measurement_type": "dietary_intake"
           },
@@ -809,7 +809,27 @@
           "ci_confidence_level": 95.0,
           "reported_effect_type": "RR",
           "direction_imputed": false,
-          "astra_fulltext_quantitative_complete": true
+          "astra_fulltext_quantitative_complete": true,
+          "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+          "p_value_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+          "p_value_ci_retraction": {
+            "version": "trend-p-ci-2026-09-27-v1",
+            "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+            "removed": {
+              "ci_lower": 1.1017989715085834,
+              "ci_upper": 2.0421148123956763,
+              "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
+              "ci_source_p_value": "<0.01"
+            },
+            "source_evidence": [
+              {
+                "field": "study.supporting_text",
+                "excerpt": "During 7 years of follow-up, 482 incident pancreatic cancers occurred in 190,545 cohort members. Intakes of pork and of total red meat were both associated with 50% increases in risk, comparing the highest with the lowest quintiles (both Ptrend < .01).",
+                "matched_p_value": 0.010000000000000026,
+                "basis": "trend-labelled number matches source p value"
+              }
+            ]
+          }
         },
         "higher_jbi": {
           "checklist_type": "cohort",
@@ -834,11 +854,20 @@
           "metaGut-0388"
         ],
         "source_fingerprint": "4bab81a1fd2f429522fbdd07105ad729cfc49bc2928cc6ac69b56d9f4d0fd53a",
-        "selection_poolable_candidate": true,
+        "selection_poolable_candidate": false,
         "protect_adjudicated_quantities": false,
-        "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.",
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
         "metadata_fills": [],
-        "overrides_pending_astra_partial": false
+        "overrides_pending_astra_partial": false,
+        "trend_ci_review_correction": {
+          "version": "trend-ci-review-2026-09-29-v1",
+          "previous": {
+            "selection_poolable_candidate": true,
+            "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete."
+          },
+          "reason": "A p value for trend does not supply uncertainty for the selected contrast."
+        },
+        "display_only": true
       },
       "comparison_direction_imputed": true,
       "Estimated Cases": null,
