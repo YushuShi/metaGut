@@ -5,8 +5,8 @@
       "Study": "Theodoratou E et al. (2007) [PMID: 17416758]",
       "PMID": "17416758",
       "Effect Size": 0.68,
-      "Lower CI": 0.5404366511539949,
-      "Upper CI": 0.8556044432083518,
+      "Lower CI": null,
+      "Upper CI": null,
       "Population": "Human study population described in the cited article",
       "Reference": "Dietary flavonoids and the risk of colorectal cancer.",
       "Authors": "Theodoratou E, Kyle J, Cetnarskyj R, Farrington SM, Tenesa A, Barnetson R, Porteous M, Dunlop M, Campbell H",
@@ -14,7 +14,7 @@
       "Year": "2007",
       "Link": "https://pubmed.ncbi.nlm.nih.gov/17416758/",
       "Effect Type": "OR",
-      "SE": 0.1172038741156572,
+      "SE": null,
       "Sample Size": 2912.0,
       "Cases": 1456,
       "Estimated Cases": null,
@@ -76,7 +76,31 @@
       "hierarchy_inherited": false,
       "hierarchy_projection_unpooled": false,
       "included_in_parent_meta_analysis": true,
-      "inherited_exposure_memberships": []
+      "inherited_exposure_memberships": [],
+      "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+      "p_value_ci_guard_version": "trend-p-ci-2026-09-30-v2",
+      "p_value_ci_retraction": {
+        "version": "trend-p-ci-2026-09-30-v2",
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+        "removed": {
+          "Lower CI": 0.5404366511539949,
+          "Upper CI": 0.8556044432083518,
+          "SE": 0.1172038741156572
+        },
+        "source_evidence": [
+          {
+            "field": "study.extraction_supporting_text.effect_size",
+            "excerpt": "Among 1,456 incident cases and 1,456 controls in Scotland, the highest versus lowest quartile of quercetin intake was associated with OR 0.68 and P for trend 0.001.",
+            "matched_p_value": 0.001,
+            "basis": "trend-labelled number matches source p value"
+          }
+        ]
+      },
+      "display_only": true,
+      "ui_display_only": true,
+      "policy_poolable": false,
+      "display_only_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+      "ui_display_reason": "A p value for trend does not supply uncertainty for the selected contrast."
     },
     {
       "Study": "Djuric Z et al. (2012) [PMID: 22429001]",
@@ -413,20 +437,21 @@
       "pool_in_parent_meta_analysis": false
     }
   ],
-  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Effect</th>\n      <th>SD Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Djuric Z et al. (2012) [PMID: 22429001]</th>\n      <td>-0.4169</td>\n      <td>0.1613</td>\n      <td>-0.7331</td>\n      <td>-0.1006</td>\n      <td>483.0</td>\n      <td>2664.0</td>\n    </tr>\n    <tr>\n      <th>Theodoratou E et al. (2007) [PMID: 17416758]</th>\n      <td>-0.3729</td>\n      <td>0.1140</td>\n      <td>-0.5964</td>\n      <td>-0.1495</td>\n      <td>1456.0</td>\n      <td>2912.0</td>\n    </tr>\n  </tbody>\n</table>",
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n      <th>Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Pooled Result (Single Study)</th>\n      <td>483</td>\n      <td>2664.0</td>\n      <td>0.659112</td>\n      <td>0.48005</td>\n      <td>0.903569</td>\n    </tr>\n  </tbody>\n</table>",
   "headline": {
-    "pooled_es": 0.68,
-    "ci_low": 0.57,
-    "ci_upp": 0.81,
-    "pi_low": null,
-    "pi_upp": null,
-    "interpretation": "Statistically significant (decreased risk/odds)",
-    "i2": 0.0,
-    "tau2": 0.0,
-    "eggers_p": null,
-    "funnel_interpretation": "Egger’s test is generally not recommended when fewer than 10 studies are available.",
-    "loo_results": [],
-    "results_interpretation": "The pooled analysis of 2 studies yielded an overall effect size of 0.68 (95% CI: 0.57–0.81), suggesting that quercetin is associated with a lower risk of colorectal cancer. These findings were supported by low between-study heterogeneity (I² = 0.00%), indicating consistent findings across the included studies."
+    "canonical_rr": {
+      "pooled_es": 0.6591122265318021,
+      "ci_low": 0.48004984347310947,
+      "ci_upp": 0.9035690979368506,
+      "pi_low": null,
+      "pi_upp": null
+    },
+    "pooled_es": 0.66,
+    "ci_low": 0.48,
+    "ci_upp": 0.9,
+    "interpretation": "statistically significant (decreased risk/odds)",
+    "n_studies": 1,
+    "total_n": 2664
   },
   "screening_stats": null,
   "effect_size_conversion": {
@@ -440,8 +465,8 @@
     "irr_treatment": "IRR is treated as RR"
   },
   "plot_locale": "en",
-  "plot_url": "static/quercetin/forest_colorectal_cancer_incidence_primary_en.png?t=5566",
-  "funnel_plot_url": "static/quercetin/funnel_colorectal_cancer_incidence_primary_en.png?t=1003",
+  "plot_url": "static/trend_ci_2026_09_30/4d1a3bc5a95337fd646d/quercetin/forest_colorectal_cancer_incidence_primary_en.png?t=9424",
+  "funnel_plot_url": "static/trend_ci_2026_09_30/4d1a3bc5a95337fd646d/quercetin/funnel_colorectal_cancer_incidence_primary_en.png?t=7973",
   "baujat_plot_url": null,
   "exposure": "Quercetin",
   "cancer": "Colorectal cancer",
@@ -456,5 +481,7 @@
     "source_results_digest": "55cbc59e994c60bb9e312a88c4159d9bc536fb27a40ea2032da48284448e198e",
     "source_path": "data/poolability_policy/2026-09-05/chatgpt_effective_results.json"
   },
-  "pooled_study_count": 2
+  "pooled_study_count": 1,
+  "trend_ci_guard_version": "trend-p-ci-2026-09-30-v2",
+  "trend_ci_audit": "data/trend_ci_audit/2026-09-30/refresh.json"
 }

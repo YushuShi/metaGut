@@ -5,8 +5,8 @@
       "Study": "Risch HA et al. (1985) [PMID: 2998182]",
       "PMID": "2998182",
       "Effect Size": 1.8,
-      "Lower CI": 1.3386709583914989,
-      "Upper CI": 2.4203109656558723,
+      "Lower CI": null,
+      "Upper CI": null,
       "Population": "Human study population described in the cited article",
       "Reference": "Dietary factors and the incidence of cancer of the stomach.",
       "Authors": "Risch HA, Jain M, Choi NW, Fodor JG, Pfeiffer CJ, Howe GR, Harrison LW, Craib KJ, Miller AB",
@@ -14,7 +14,7 @@
       "Year": "1985",
       "Link": "https://pubmed.ncbi.nlm.nih.gov/2998182/",
       "Effect Type": "OR",
-      "SE": 0.1510789828547196,
+      "SE": null,
       "Sample Size": 492.0,
       "Cases": 246,
       "Estimated Cases": null,
@@ -99,7 +99,31 @@
         "exposure": "Chocolate",
         "label": "Dietary intake only",
         "reason": "User-approved classification for this exposure; original source classification is retained."
-      }
+      },
+      "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+      "p_value_ci_guard_version": "trend-p-ci-2026-09-30-v2",
+      "p_value_ci_retraction": {
+        "version": "trend-p-ci-2026-09-30-v2",
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+        "removed": {
+          "Lower CI": 1.3386709583914989,
+          "Upper CI": 2.4203109656558723,
+          "SE": 0.1510789828547196
+        },
+        "source_evidence": [
+          {
+            "field": "study.extraction_supporting_text.effect_size",
+            "excerpt": "Two hundred forty-six histologically verified cases were matched to 246 population controls; chocolate consumption showed an increasing risk trend with an odds ratio of 1.8 per 10 g average daily intake (p less than 10(-4)).",
+            "matched_p_value": 9.999999999998943e-05,
+            "basis": "trend-labelled number matches source p value"
+          }
+        ]
+      },
+      "display_only": true,
+      "ui_display_only": true,
+      "policy_poolable": false,
+      "display_only_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+      "ui_display_reason": "A p value for trend does not supply uncertainty for the selected contrast."
     },
     {
       "Study": "Terry P et al. (2000) [PMID: 11525596]",
@@ -195,13 +219,8 @@
       }
     }
   ],
-  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n      <th>Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Pooled Result (Single Study)</th>\n      <td>246</td>\n      <td>492.0</td>\n      <td>1.788553</td>\n      <td>1.335054</td>\n      <td>2.393119</td>\n    </tr>\n  </tbody>\n</table>",
-  "headline": {
-    "pooled_es": 1.79,
-    "ci_low": 1.34,
-    "ci_upp": 2.39,
-    "interpretation": "statistically significant (increased risk/odds)"
-  },
+  "summary_html": "<p>Eligible studies are shown below; none meets the pooling criteria.</p>",
+  "headline": null,
   "screening_stats": null,
   "effect_size_conversion": {
     "target_measure": "RR",
@@ -214,8 +233,8 @@
     "irr_treatment": "IRR is treated as RR"
   },
   "plot_locale": "en",
-  "plot_url": "static/chocolate/forest_stomach_cancer_incidence_primary_en.png?t=286",
-  "funnel_plot_url": "static/chocolate/funnel_stomach_cancer_incidence_primary_en.png?t=9018",
+  "plot_url": null,
+  "funnel_plot_url": null,
   "baujat_plot_url": null,
   "exposure": "Chocolate",
   "cancer": "Stomach cancer",
@@ -230,10 +249,12 @@
     "source_results_digest": "55cbc59e994c60bb9e312a88c4159d9bc536fb27a40ea2032da48284448e198e",
     "source_path": "data/poolability_policy/2026-09-05/chatgpt_effective_results.json"
   },
-  "pooled_study_count": 1,
+  "pooled_study_count": 0,
   "dietary_only_policy": {
     "id": "dietary-only-exposures-2026-09-05",
     "version": 1,
     "source_records_preserved": true
-  }
+  },
+  "trend_ci_guard_version": "trend-p-ci-2026-09-30-v2",
+  "trend_ci_audit": "data/trend_ci_audit/2026-09-30/refresh.json"
 }

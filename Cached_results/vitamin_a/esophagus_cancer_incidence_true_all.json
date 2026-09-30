@@ -13,8 +13,8 @@
       "Study": "Chen H et al. (2002) [PMID: 12235648]",
       "PMID": "12235648",
       "Effect Size": 0.5,
-      "Lower CI": 0.25,
-      "Upper CI": 1.0,
+      "Lower CI": null,
+      "Upper CI": null,
       "Population": "Human study population described in the cited article",
       "Reference": "Nutrient intakes and adenocarcinoma of the esophagus and distal stomach.",
       "Authors": "Chen H, Tucker KL, Graubard BI, Heineman EF, Markin RS, Potischman NA, Russell RM, Weisenburger DD, Ward MH",
@@ -22,7 +22,7 @@
       "Year": "2002",
       "Link": "https://pubmed.ncbi.nlm.nih.gov/12235648/",
       "Effect Type": "OR",
-      "SE": 0.3536530191510671,
+      "SE": null,
       "Sample Size": 573.0,
       "Cases": 124,
       "Estimated Cases": null,
@@ -89,10 +89,32 @@
       "ui_display_only": true,
       "ui_projection_version": "eligible-fair-ui-2026-09-05-v1",
       "screening_status": "ELIGIBLE_NOT_POOLABLE",
-      "ui_display_reason": "Eligible; JBI Fair — shown for review, not pooled",
+      "ui_display_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
       "included_in_meta_analysis": false,
       "Pool in Parent Meta-Analysis": false,
-      "pool_in_parent_meta_analysis": false
+      "pool_in_parent_meta_analysis": false,
+      "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+      "p_value_ci_guard_version": "trend-p-ci-2026-09-30-v2",
+      "p_value_ci_retraction": {
+        "version": "trend-p-ci-2026-09-30-v2",
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+        "removed": {
+          "Lower CI": 0.25,
+          "Upper CI": 1.0,
+          "SE": 0.3536530191510671
+        },
+        "source_evidence": [
+          {
+            "field": "study.extraction_supporting_text.effect_size",
+            "excerpt": "Among 124 esophageal adenocarcinoma cases and 449 controls, total vitamin A intake was inversely associated with risk (highest vs. lowest quartile, multivariate OR=0.5; P for trend=0.05).",
+            "matched_p_value": 0.05,
+            "basis": "trend-labelled number matches source p value"
+          }
+        ]
+      },
+      "display_only": true,
+      "policy_poolable": false,
+      "display_only_reason": "A p value for trend does not supply uncertainty for the selected contrast."
     },
     {
       "Study": "Abnet CC et al. (2003) [PMID: 14575362]",
@@ -747,5 +769,7 @@
     "source_results_digest": "55cbc59e994c60bb9e312a88c4159d9bc536fb27a40ea2032da48284448e198e",
     "source_path": "data/poolability_policy/2026-09-05/chatgpt_effective_results.json"
   },
-  "pooled_study_count": 0
+  "pooled_study_count": 0,
+  "trend_ci_guard_version": "trend-p-ci-2026-09-30-v2",
+  "trend_ci_audit": "data/trend_ci_audit/2026-09-30/refresh.json"
 }

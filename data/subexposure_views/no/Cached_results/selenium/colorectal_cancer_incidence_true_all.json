@@ -1506,8 +1506,8 @@
       "Study": "van den Brandt PA et al. (1993) [PMID: 8423627]",
       "PMID": "8423627",
       "Effect Size": 1.07,
-      "Lower CI": 0.8599443015263847,
-      "Upper CI": 1.331365296528885,
+      "Lower CI": null,
+      "Upper CI": null,
       "Population": "Human study population described in the cited article",
       "Reference": "A prospective cohort study on toenail selenium levels and risk of gastrointestinal cancer.",
       "Authors": "van den Brandt PA, Goldbohm RA, van 't Veer P, Bode P, Dorant E, Hermus RJ, Sturmans F",
@@ -1515,7 +1515,7 @@
       "Year": "1993",
       "Link": "https://pubmed.ncbi.nlm.nih.gov/8423627/",
       "Effect Type": "RR",
-      "SE": 0.1115052662684849,
+      "SE": null,
       "Sample Size": 120852.0,
       "Cases": 313,
       "Estimated Cases": null,
@@ -1583,7 +1583,7 @@
       "ui_display_only": true,
       "ui_projection_version": "eligible-fair-ui-2026-09-05-v1",
       "screening_status": "ELIGIBLE_NOT_POOLABLE",
-      "ui_display_reason": "Eligible; JBI Fair — shown for review, not pooled",
+      "ui_display_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
       "included_in_meta_analysis": false,
       "Pool in Parent Meta-Analysis": false,
       "pool_in_parent_meta_analysis": false,
@@ -1594,7 +1594,29 @@
       "include_subexposures": "no",
       "subexposure_projection_id": "4b59379c0cd0c7dc8cc957e59e89f6a3e93dfa0894c4be3af6f62431e8f14c11",
       "subexposure_pooling_selected": false,
-      "source_exposure": "Selenium"
+      "source_exposure": "Selenium",
+      "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+      "p_value_ci_guard_version": "trend-p-ci-2026-09-30-v2",
+      "p_value_ci_retraction": {
+        "version": "trend-p-ci-2026-09-30-v2",
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+        "removed": {
+          "Lower CI": 0.8599443015263847,
+          "Upper CI": 1.331365296528885,
+          "SE": 0.1115052662684849
+        },
+        "source_evidence": [
+          {
+            "field": "study.extraction_supporting_text.effect_size",
+            "excerpt": "After exclusion of cases diagnosed in the 1st year of follow-up, the RRs of colon cancer for increasing quintiles of toenail selenium were 1.00, 1.27, 1.17, 0.75, and 1.07 (trend, P = .544); 313 incident colon cancer cases were detected.",
+            "matched_p_value": 0.544,
+            "basis": "trend-labelled number matches source p value"
+          }
+        ]
+      },
+      "display_only": true,
+      "policy_poolable": false,
+      "display_only_reason": "A p value for trend does not supply uncertainty for the selected contrast."
     },
     {
       "Study": "Combs GF et al. (1997) [PMID: 9315315]",
@@ -1879,5 +1901,7 @@
     "Selenium"
   ],
   "subexposure_pooling_policy": "Prefer a coherent parent-direct estimate; otherwise one adjusted child estimate per population. Independent populations require explicit evidence.",
-  "source_screening_unchanged": true
+  "source_screening_unchanged": true,
+  "trend_ci_guard_version": "trend-p-ci-2026-09-30-v2",
+  "trend_ci_audit": "data/trend_ci_audit/2026-09-30/refresh.json"
 }

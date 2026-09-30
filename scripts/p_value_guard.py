@@ -11,14 +11,15 @@ import math
 import re
 import unicodedata
 
-VERSION = "trend-p-ci-2026-09-27-v1"
+VERSION = "trend-p-ci-2026-09-30-v2"
 REASON = "A p value for trend does not supply uncertainty for the selected contrast."
 _NUMBER = r"(?:\d+(?:\.\d*)?|\.\d+)(?:e[+\-]?\d+)?"
 _P = r"p\s*(?:[-_ ]*\s*value)?"
-_TREND_LABEL = rf"(?:{_P}\s*[-_:( ]*\s*(?:for\s+)?(?:linear\s+)?trend\s*\)?|(?:linear\s+)?trend\s*(?:test\s*)?(?:[-_:( ]*{_P}\s*\)?)?)"
+_TREND_LABEL = rf"(?:{_P}\s*[-_:( ]*\s*(?:for\s+)?(?:linear\s+)?trend\s*\)?|(?:linear\s+)?trend(?:[-\s]*test\s*)?(?:[-_:(, ]*{_P}\s*\)?)?)"
 _TREND_VALUE = re.compile(rf"{_TREND_LABEL}\s*(?:was\s*|of\s*)?(?:[=:<>]+\s*)?(?P<value>{_NUMBER})", re.I)
 _VALUE_TREND = re.compile(rf"{_P}\s*[=:<>]*\s*(?P<value>{_NUMBER})\s*(?:\(\s*)?for\s+(?:linear\s+)?trend", re.I)
 _NARRATIVE_TREND = re.compile(rf"\blinear trend\b[^.;]{{0,180}}?\b{_P}\s*[=:<>]+\s*(?P<value>{_NUMBER})", re.I)
+_NARRATIVE_POWER_TREND = re.compile(rf"\btrend\b(?:(?:\d*\.\d+)|[^.;]){{0,180}}?\b{_P}\s*(?:less\s+than|<)\s*(?P<value>10\(\s*-\s*\d+\s*\))", re.I)
 _DERIVED = re.compile(r"(?:deriv|comput|imput|reconstruct|calculat|wald)", re.I)
 _PVALUE = re.compile(r"\bp\b(?:\s*[-_ ]?\s*value\b)?", re.I)
 _CI_DERIVATION = re.compile(
@@ -79,6 +80,13 @@ def trend_evidence(study, context=None):
     also accepted. Unlabelled/ambiguous prose is left for human review.
     """
     selected = next((_number(study.get(key)) for key in ("ci_source_p_value", "reported_p_value", "p_value", "P Value") if _number(study.get(key)) is not None), None)
+    if selected is None:
+        for key in ("extraction_supporting_text", "supporting_text"):
+            value = study.get(key)
+            if isinstance(value, dict):
+                selected = _number(value.get("p_value"))
+                if selected is not None:
+                    break
     matches = []
     for path, original in source_excerpts(study, context):
         value = _text(original)
@@ -87,6 +95,7 @@ def trend_evidence(study, context=None):
         explicit_kind = path.endswith((".kind", ".test", ".p_value_type", ".p_value_kind", ".p_value_test")) and "p_value" in path
         numeric = [float(match.group("value")) for match in _VALUE_TREND.finditer(value)]
         numeric += [float(match.group("value")) for match in _NARRATIVE_TREND.finditer(value)]
+        numeric += [10 ** (-int(re.search(r"-\s*(\d+)", match.group("value")).group(1))) for match in _NARRATIVE_POWER_TREND.finditer(value)]
         for match in _TREND_VALUE.finditer(value):
             numeric.append(float(match.group("value")))
             # A labelled list may give separate models/strata, e.g. "P for

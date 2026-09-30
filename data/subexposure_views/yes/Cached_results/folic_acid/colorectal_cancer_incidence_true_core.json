@@ -3724,8 +3724,8 @@
       "Study": "de Vogel S et al. (2008) [PMID: 18339680]",
       "PMID": "18339680",
       "Effect Size": 3.04,
-      "Lower CI": 1.1136683557386542,
-      "Upper CI": 8.298341200392997,
+      "Lower CI": null,
+      "Upper CI": null,
       "Population": "Human study population described in the cited article",
       "Reference": "Associations of dietary methyl donor intake with MLH1 promoter hypermethylation and related molecular phenotypes in sporadic colorectal cancer.",
       "Authors": "de Vogel S, Bongaerts BW, Wouters KA, Kester AD, Schouten LJ, de Goeij AF, de Bruïne AP, Goldbohm RA, van den Brandt PA, van Engeland M, Weijenberg MP",
@@ -3733,7 +3733,7 @@
       "Year": "2008",
       "Link": "https://pubmed.ncbi.nlm.nih.gov/18339680/",
       "Effect Type": "RR",
-      "SE": 0.5123553963018324,
+      "SE": null,
       "Sample Size": 120852.0,
       "Cases": 648,
       "Estimated Cases": null,
@@ -3801,7 +3801,7 @@
       "ui_display_only": true,
       "ui_projection_version": "eligible-fair-ui-2026-09-05-v1",
       "screening_status": "ELIGIBLE_NOT_POOLABLE",
-      "ui_display_reason": "Eligible; JBI Fair — shown for review, not pooled",
+      "ui_display_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
       "included_in_meta_analysis": false,
       "Pool in Parent Meta-Analysis": false,
       "pool_in_parent_meta_analysis": false,
@@ -3812,7 +3812,29 @@
       "include_subexposures": "yes",
       "subexposure_projection_id": "01047fc5e38e585e43408f3a2c5e733d4f94025db6393ba934d3d5b4616b471b",
       "subexposure_pooling_selected": false,
-      "source_exposure": "Folic acid"
+      "source_exposure": "Folic acid",
+      "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+      "p_value_ci_guard_version": "trend-p-ci-2026-09-30-v2",
+      "p_value_ci_retraction": {
+        "version": "trend-p-ci-2026-09-30-v2",
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+        "removed": {
+          "Lower CI": 1.1136683557386542,
+          "Upper CI": 8.298341200392997,
+          "SE": 0.5123553963018324
+        },
+        "source_evidence": [
+          {
+            "field": "study.extraction_supporting_text.effect_size",
+            "excerpt": "Within the Netherlands Cohort Study on diet and cancer (n = 120852), 648 cases and 4059 subcohort members were analyzed; among men, folate was positively associated with BRAF-mutated tumors (RR = 3.04 for the highest versus lowest tertile, P trend = 0.03).",
+            "matched_p_value": 0.03,
+            "basis": "trend-labelled number matches source p value"
+          }
+        ]
+      },
+      "display_only": true,
+      "policy_poolable": false,
+      "display_only_reason": "A p value for trend does not supply uncertainty for the selected contrast."
     },
     {
       "Study": "de Vogel S et al. (2008) [PMID: 19022960]",
@@ -6106,5 +6128,7 @@
     "Folic acid"
   ],
   "subexposure_pooling_policy": "Prefer a coherent parent-direct estimate; otherwise one adjusted child estimate per population. Independent populations require explicit evidence.",
-  "source_screening_unchanged": true
+  "source_screening_unchanged": true,
+  "trend_ci_guard_version": "trend-p-ci-2026-09-30-v2",
+  "trend_ci_audit": "data/trend_ci_audit/2026-09-30/refresh.json"
 }

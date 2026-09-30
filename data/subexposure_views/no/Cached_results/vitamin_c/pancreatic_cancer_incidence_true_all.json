@@ -900,8 +900,8 @@
       "Study": "Zatonski W et al. (1991) [PMID: 2040534]",
       "PMID": "2040534",
       "Effect Size": 0.37,
-      "Lower CI": 0.17363761942638994,
-      "Upper CI": 0.7884236172567196,
+      "Lower CI": null,
+      "Upper CI": null,
       "Population": "Human study population described in the cited article",
       "Reference": "Nutritional factors and pancreatic cancer: a case-control study from south-west Poland.",
       "Authors": "Zatonski W, Przewozniak K, Howe GR, Maisonneuve P, Walker AM, Boyle P",
@@ -909,7 +909,7 @@
       "Year": "1991",
       "Link": "https://pubmed.ncbi.nlm.nih.gov/2040534/",
       "Effect Type": "RR",
-      "SE": 0.3859930749192176,
+      "SE": null,
       "Sample Size": 305.0,
       "Cases": 110,
       "Estimated Cases": null,
@@ -986,7 +986,7 @@
       "ui_display_only": true,
       "ui_projection_version": "eligible-fair-ui-2026-09-05-v1",
       "screening_status": "ELIGIBLE_NOT_POOLABLE",
-      "ui_display_reason": "Eligible; JBI Fair — shown for review, not pooled",
+      "ui_display_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
       "included_in_meta_analysis": false,
       "Pool in Parent Meta-Analysis": false,
       "pool_in_parent_meta_analysis": false,
@@ -997,7 +997,29 @@
       "include_subexposures": "no",
       "subexposure_projection_id": "99f37ddadd28c0829afbe75b8d230136d72bc878d081155f8b9b952a7723e7cf",
       "subexposure_pooling_selected": false,
-      "source_exposure": "Vitamin C"
+      "source_exposure": "Vitamin C",
+      "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+      "p_value_ci_guard_version": "trend-p-ci-2026-09-30-v2",
+      "p_value_ci_retraction": {
+        "version": "trend-p-ci-2026-09-30-v2",
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+        "removed": {
+          "Lower CI": 0.17363761942638994,
+          "Upper CI": 0.7884236172567196,
+          "SE": 0.3859930749192176
+        },
+        "source_evidence": [
+          {
+            "field": "study.extraction_supporting_text.effect_size",
+            "excerpt": "Using 110 cases and 195 controls, vitamin C relative risks for the three upper quartiles versus the lowest were 1.10, 0.30, and 0.37 (p-trend < 0.01).",
+            "matched_p_value": 0.010000000000000014,
+            "basis": "trend-labelled number matches source p value"
+          }
+        ]
+      },
+      "display_only": true,
+      "policy_poolable": false,
+      "display_only_reason": "A p value for trend does not supply uncertainty for the selected contrast."
     },
     {
       "Study": "Bravi F et al. (2011) [PMID: 20530201]",
@@ -1275,5 +1297,7 @@
     "Vitamin C"
   ],
   "subexposure_pooling_policy": "Prefer a coherent parent-direct estimate; otherwise one adjusted child estimate per population. Independent populations require explicit evidence.",
-  "source_screening_unchanged": true
+  "source_screening_unchanged": true,
+  "trend_ci_guard_version": "trend-p-ci-2026-09-30-v2",
+  "trend_ci_audit": "data/trend_ci_audit/2026-09-30/refresh.json"
 }

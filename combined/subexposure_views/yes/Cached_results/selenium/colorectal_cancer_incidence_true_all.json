@@ -5625,18 +5625,18 @@
       "Displayed Exposure": "Selenium",
       "Effect Type": "RR",
       "Effect Size": 1.07,
-      "Lower CI": 0.8599443015263847,
-      "Upper CI": 1.331365296528885,
+      "Lower CI": null,
+      "Upper CI": null,
       "Original Effect Size": 1.07,
-      "Original Lower CI": 0.8599443015263847,
-      "Original Upper CI": 1.331365296528885,
+      "Original Lower CI": null,
+      "Original Upper CI": null,
       "Original Effect Type": "RR",
       "effect_inverted": false,
       "combined_direction_harmonization": null,
       "P Value": 0.544,
       "Sample Size": 120852,
       "Cases": 313.0,
-      "SE": 0.1115052662684849,
+      "SE": null,
       "Quality Score": "Fair",
       "Quality %": 45.5,
       "JBI": {
@@ -5807,11 +5807,46 @@
       "subexposure_pooling_selected": false,
       "display_only": true,
       "manual_review_pending": false,
-      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
+      "display_only_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
       "subexposure_source": "Selenium",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "99a0bec09fbdfa01465a4cce7409d3306cabdc338400e31417640dbbf1853685"
+      "subexposure_projection_id": "99a0bec09fbdfa01465a4cce7409d3306cabdc338400e31417640dbbf1853685",
+      "p_value_ci_retraction": {
+        "version": "trend-p-ci-2026-09-30-v2",
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+        "removed": {
+          "Lower CI": 0.8599443015263847,
+          "Upper CI": 1.331365296528885,
+          "Original Lower CI": 0.8599443015263847,
+          "Original Upper CI": 1.331365296528885,
+          "SE": 0.1115052662684849
+        },
+        "source_evidence": [
+          {
+            "field": "study.p_value_context.context.supporting_text",
+            "excerpt": "After exclusion of cases diagnosed in the 1st year of follow-up, the RRs of colon cancer for increasing quintiles of toenail selenium were 1.00, 1.27, 1.17, 0.75, and 1.07 (trend, P = .544); 313 incident colon cancer cases were detected.",
+            "matched_p_value": 0.544,
+            "basis": "trend-labelled number matches source p value"
+          },
+          {
+            "field": "context.supporting_text",
+            "excerpt": "After exclusion of cases diagnosed in the 1st year of follow-up, the RRs of colon cancer for increasing quintiles of toenail selenium were 1.00, 1.27, 1.17, 0.75, and 1.07 (trend, P = .544); 313 incident colon cancer cases were detected.",
+            "matched_p_value": 0.544,
+            "basis": "trend-labelled number matches source p value"
+          }
+        ],
+        "copied_from": "combined_source_extraction",
+        "source_numerical_identity": {
+          "effect_size": 1.07,
+          "ci_lower": 0.8599443015263847,
+          "ci_upper": 1.331365296528885
+        }
+      },
+      "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+      "p_value_ci_guard_version": "trend-p-ci-2026-09-30-v2",
+      "ui_display_only": true,
+      "ui_display_reason": "A p value for trend does not supply uncertainty for the selected contrast."
     },
     {
       "Record ID": "combined:8bd03caec7b90808fcc7",
@@ -6193,5 +6228,7 @@
     "pooling_rows": 7
   },
   "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
-  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1",
+  "trend_ci_guard_version": "trend-p-ci-2026-09-30-v2",
+  "trend_ci_audit": "data/trend_ci_audit/2026-09-30/refresh.json"
 }

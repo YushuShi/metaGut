@@ -106,3 +106,36 @@ def test_carried_context_is_stable_through_replay_and_keeps_explicit_p_label():
         p_value_guard.attach_context(row, row)
     assert row == before
     assert p_value_guard.trend_evidence(row)
+
+
+def test_trend_test_comma_p_retracts_source_ci():
+    row = extracted(effect_size=.59, ci_lower=.3782624796721628, ci_upper=.9202604506312536,
+                    p_value=.02, supporting_text='RRs were 1.00, 0.90, and 0.59 (trend test, P = 0.02).')
+    assert p_value_guard.retract_trend_ci(row)
+    assert row['ci_lower'] is None and row['ci_upper'] is None
+
+
+def test_trend_threshold_power_notation_retracts_source_ci():
+    row = extracted(effect_size=1.8, ci_lower=1.3386709583914989, ci_upper=2.4203109656558723,
+                    p_value=0.0001, ci_source_p_value='<0.0001',
+                    supporting_text='Chocolate consumption showed an increasing risk trend with an odds ratio of 1.8 per 10 g average daily intake (p less than 10(-4)).')
+    assert p_value_guard.retract_trend_ci(row)
+    assert row['ci_lower'] is None and row['ci_upper'] is None
+
+
+def test_trend_threshold_different_p_preserves_ci():
+    row = extracted(effect_size=1.8, ci_lower=1.33, ci_upper=2.42, p_value=.03,
+                    supporting_text='An increasing risk trend was seen (p less than 10(-4)).')
+    assert not p_value_guard.retract_trend_ci(row)
+    assert row['ci_lower'] == 1.33
+
+
+def test_serialized_cache_with_only_source_p_text_is_retracted():
+    row = {'PMID': '9521437', 'Effect Size': .59,
+           'Lower CI': .3782624796721628, 'Upper CI': .9202604506312536,
+           'extraction_supporting_text': {
+               'effect_size': 'RRs were 1.00, 0.90, and 0.59 (trend test, P = 0.02).',
+               'p_value': '0.02',
+               'confidence_interval': 'Computed from the reported ratio effect and two-sided p value using a 95% Wald interval on the log scale.'}}
+    updated = guard_row(row)
+    assert updated['Lower CI'] is None and updated['Upper CI'] is None

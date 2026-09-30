@@ -224,18 +224,18 @@
       "Displayed Exposure": "Chocolate",
       "Effect Type": "OR",
       "Effect Size": 1.8,
-      "Lower CI": 1.3386709583914989,
-      "Upper CI": 2.4203109656558723,
+      "Lower CI": null,
+      "Upper CI": null,
       "Original Effect Size": 1.8,
-      "Original Lower CI": 1.3386709583914989,
-      "Original Upper CI": 2.4203109656558723,
+      "Original Lower CI": null,
+      "Original Upper CI": null,
       "Original Effect Type": "OR",
       "effect_inverted": false,
       "combined_direction_harmonization": null,
       "P Value": 9.999999999998943e-05,
       "Sample Size": 492,
       "Cases": 246,
-      "SE": 0.15107898285471957,
+      "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 80.0,
       "JBI": {
@@ -381,7 +381,7 @@
       "stratum": null,
       "inherited_exposure_memberships": [],
       "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
+      "display_only_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
       "Estimated Cases": null,
       "subexposure_source": "Chocolate",
       "subexposure_inherited": false,
@@ -389,7 +389,43 @@
       "subexposure_projection_id": "4c4154f3772998d17121b0d786fc91d479fe65cd3a5361fe0a25661999ef15a5",
       "subexposure_pooling_selected": false,
       "direction_imputed": true,
-      "comparison_direction_imputed": true
+      "comparison_direction_imputed": true,
+      "p_value_ci_retraction": {
+        "version": "trend-p-ci-2026-09-30-v2",
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+        "removed": {
+          "Lower CI": 1.3386709583914989,
+          "Upper CI": 2.4203109656558723,
+          "Original Lower CI": 1.3386709583914989,
+          "Original Upper CI": 2.4203109656558723,
+          "SE": 0.15107898285471957
+        },
+        "source_evidence": [
+          {
+            "field": "study.p_value_context.context.supporting_text",
+            "excerpt": "Two hundred forty-six histologically verified cases were matched to 246 population controls; chocolate consumption showed an increasing risk trend with an odds ratio of 1.8 per 10 g average daily intake (p less than 10(-4)).",
+            "matched_p_value": 9.999999999998943e-05,
+            "basis": "trend-labelled number matches source p value"
+          },
+          {
+            "field": "context.supporting_text",
+            "excerpt": "Two hundred forty-six histologically verified cases were matched to 246 population controls; chocolate consumption showed an increasing risk trend with an odds ratio of 1.8 per 10 g average daily intake (p less than 10(-4)).",
+            "matched_p_value": 9.999999999998943e-05,
+            "basis": "trend-labelled number matches source p value"
+          }
+        ],
+        "copied_from": "combined_source_extraction",
+        "source_numerical_identity": {
+          "effect_size": 1.8,
+          "ci_lower": 1.3386709583914989,
+          "ci_upper": 2.4203109656558723
+        }
+      },
+      "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+      "p_value_ci_guard_version": "trend-p-ci-2026-09-30-v2",
+      "display_only": true,
+      "ui_display_only": true,
+      "ui_display_reason": "A p value for trend does not supply uncertainty for the selected contrast."
     },
     {
       "Record ID": "combined:b3341664739b6bfcc511",
@@ -778,5 +814,7 @@
     "source": "outputs/track_comparison_2026-09-07/discrepancies.json",
     "original_screening_tracks_unchanged": true
   },
-  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1",
+  "trend_ci_guard_version": "trend-p-ci-2026-09-30-v2",
+  "trend_ci_audit": "data/trend_ci_audit/2026-09-30/refresh.json"
 }

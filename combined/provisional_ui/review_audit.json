@@ -33261,8 +33261,8 @@
       "extraction": {
         "effect_size": 1.8,
         "effect_type": "OR",
-        "ci_lower": 1.3386709583914989,
-        "ci_upper": 2.4203109656558723,
+        "ci_lower": null,
+        "ci_upper": null,
         "p_value": 9.999999999998943e-05,
         "total_n": 492,
         "cases": 246.0,
@@ -33273,8 +33273,8 @@
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
         "supporting_text": "Two hundred forty-six histologically verified cases were matched to 246 population controls; chocolate consumption showed an increasing risk trend with an odds ratio of 1.8 per 10 g average daily intake (p less than 10(-4)).",
-        "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
-        "ci_source_p_value": "<0.0001",
+        "ci_method": null,
+        "ci_source_p_value": null,
         "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -33323,7 +33323,7 @@
         "standard_error": null,
         "inversion_applied": false,
         "estimate_identity_digest": "b61b1366a84e220c40d55012955dd972e8268111142c16b4f57af34012b2da5e",
-        "estimate_bundle_digest": "bfe03462690fe6c66a141539457574424907aa7fd42553141f33601974199500",
+        "estimate_bundle_digest": "3aa7ebd4d9c5e992a7e5a4c27ebbb57592705332d64d629fcdbf5ce95250eda6",
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -33340,7 +33340,27 @@
         "ci_confidence_level": 95.0,
         "reported_effect_type": "OR",
         "direction_imputed": false,
-        "astra_fulltext_quantitative_complete": true
+        "astra_fulltext_quantitative_complete": true,
+        "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+        "p_value_ci_guard_version": "trend-p-ci-2026-09-30-v2",
+        "p_value_ci_retraction": {
+          "version": "trend-p-ci-2026-09-30-v2",
+          "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+          "removed": {
+            "ci_lower": 1.3386709583914989,
+            "ci_upper": 2.4203109656558723,
+            "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
+            "ci_source_p_value": "<0.0001"
+          },
+          "source_evidence": [
+            {
+              "field": "study.supporting_text",
+              "excerpt": "Two hundred forty-six histologically verified cases were matched to 246 population controls; chocolate consumption showed an increasing risk trend with an odds ratio of 1.8 per 10 g average daily intake (p less than 10(-4)).",
+              "matched_p_value": 9.999999999998943e-05,
+              "basis": "trend-labelled number matches source p value"
+            }
+          ]
+        }
       },
       "higher_jbi": {
         "checklist_type": "case_control",
@@ -33364,34 +33384,25 @@
         "metaGut-1338"
       ],
       "source_fingerprint": "b0b8b47d61775959e07ef91d492bcea8541ab384440ef927b2efc7b73f0b2008",
-      "selection_poolable_candidate": true,
+      "selection_poolable_candidate": false,
       "protect_adjudicated_quantities": false,
-      "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.",
+      "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
       "metadata_fills": [],
-      "overrides_pending_astra_partial": false
-    },
-    "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.",
-    "display_candidates": 1,
-    "pooling_candidates": 1,
-    "ui_outcomes": [
-      {
-        "mode": "yes",
-        "visible": true,
-        "displayed_exposure": "Chocolate",
-        "direct_exposure": "Chocolate",
-        "disease": "Stomach cancer",
-        "record_id": "combined:154915a333f388af5fdf",
-        "source": "chatgpt",
-        "jbi_grade": "Good",
-        "sample_size": 492,
-        "effect_type": "OR",
-        "effect_size": 1.8,
-        "ci_lower": 1.3386709583914989,
-        "ci_upper": 2.4203109656558723,
-        "policy_poolable": true,
-        "pooling_selected": true,
-        "manual_review_pending": true
+      "overrides_pending_astra_partial": false,
+      "trend_ci_review_correction": {
+        "version": "trend-ci-review-2026-09-30-v2",
+        "previous": {
+          "selection_poolable_candidate": true,
+          "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete."
+        },
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast."
       },
+      "display_only": true
+    },
+    "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+    "display_candidates": 1,
+    "pooling_candidates": 0,
+    "ui_outcomes": [
       {
         "mode": "no",
         "visible": true,
@@ -33404,13 +33415,77 @@
         "sample_size": 492,
         "effect_type": "OR",
         "effect_size": 1.8,
-        "ci_lower": 1.3386709583914989,
-        "ci_upper": 2.4203109656558723,
-        "policy_poolable": true,
-        "pooling_selected": true,
+        "ci_lower": null,
+        "ci_upper": null,
+        "policy_poolable": false,
+        "pooling_selected": false,
+        "manual_review_pending": true
+      },
+      {
+        "mode": "yes",
+        "visible": true,
+        "displayed_exposure": "Chocolate",
+        "direct_exposure": "Chocolate",
+        "disease": "Stomach cancer",
+        "record_id": "combined:154915a333f388af5fdf",
+        "source": "chatgpt",
+        "jbi_grade": "Good",
+        "sample_size": 492,
+        "effect_type": "OR",
+        "effect_size": 1.8,
+        "ci_lower": null,
+        "ci_upper": null,
+        "policy_poolable": false,
+        "pooling_selected": false,
         "manual_review_pending": true
       }
-    ]
+    ],
+    "trend_ci_review_correction": {
+      "version": "trend-ci-review-2026-09-30-v2",
+      "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+      "previous": {
+        "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.",
+        "pooling_candidates": 1,
+        "ui_outcomes": [
+          {
+            "mode": "yes",
+            "visible": true,
+            "displayed_exposure": "Chocolate",
+            "direct_exposure": "Chocolate",
+            "disease": "Stomach cancer",
+            "record_id": "combined:154915a333f388af5fdf",
+            "source": "chatgpt",
+            "jbi_grade": "Good",
+            "sample_size": 492,
+            "effect_type": "OR",
+            "effect_size": 1.8,
+            "ci_lower": 1.3386709583914989,
+            "ci_upper": 2.4203109656558723,
+            "policy_poolable": true,
+            "pooling_selected": true,
+            "manual_review_pending": true
+          },
+          {
+            "mode": "no",
+            "visible": true,
+            "displayed_exposure": "Chocolate",
+            "direct_exposure": "Chocolate",
+            "disease": "Stomach cancer",
+            "record_id": "combined:154915a333f388af5fdf",
+            "source": "chatgpt",
+            "jbi_grade": "Good",
+            "sample_size": 492,
+            "effect_type": "OR",
+            "effect_size": 1.8,
+            "ci_lower": 1.3386709583914989,
+            "ci_upper": 2.4203109656558723,
+            "policy_poolable": true,
+            "pooling_selected": true,
+            "manual_review_pending": true
+          }
+        ]
+      }
+    }
   },
   {
     "id": "metaGut-1350",
@@ -59997,8 +60072,8 @@
       "extraction": {
         "effect_size": 0.59,
         "effect_type": "RR",
-        "ci_lower": 0.3782624796721628,
-        "ci_upper": 0.9202604506312536,
+        "ci_lower": null,
+        "ci_upper": null,
         "p_value": 0.02,
         "total_n": 34702,
         "cases": 144.0,
@@ -60009,8 +60084,8 @@
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
         "supporting_text": "After 9 years of follow-up, 144 incident rectal cancer cases were ascertained among the 34,702 women at risk; adjusted RRs were 1.00, 0.90, and 0.59 (trend test, P = 0.02) from the lowest to the highest calcium intake tertiles.",
-        "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
-        "ci_source_p_value": 0.02,
+        "ci_method": null,
+        "ci_source_p_value": null,
         "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -60046,11 +60121,31 @@
         "standard_error": null,
         "inversion_applied": false,
         "estimate_identity_digest": "18725f5ec65af342d126e6c4ce0098605ab1a3a0aaedb820e44d5394a8dcfb42",
-        "estimate_bundle_digest": "133732aa63477a279c2de6f7c100f4bf9400da160e3e1cb1e2a4391e4a621af9",
+        "estimate_bundle_digest": "19fd6a3ae6c68b00eb79f88e8738e564ec4abcddc99cb507dbbb9446beda2e4f",
         "ci_confidence_level": 95.0,
         "reported_effect_type": "RR",
         "direction_imputed": false,
-        "astra_fulltext_quantitative_complete": true
+        "astra_fulltext_quantitative_complete": true,
+        "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+        "p_value_ci_guard_version": "trend-p-ci-2026-09-30-v2",
+        "p_value_ci_retraction": {
+          "version": "trend-p-ci-2026-09-30-v2",
+          "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+          "removed": {
+            "ci_lower": 0.3782624796721628,
+            "ci_upper": 0.9202604506312536,
+            "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
+            "ci_source_p_value": 0.02
+          },
+          "source_evidence": [
+            {
+              "field": "study.supporting_text",
+              "excerpt": "After 9 years of follow-up, 144 incident rectal cancer cases were ascertained among the 34,702 women at risk; adjusted RRs were 1.00, 0.90, and 0.59 (trend test, P = 0.02) from the lowest to the highest calcium intake tertiles.",
+              "matched_p_value": 0.02,
+              "basis": "trend-labelled number matches source p value"
+            }
+          ]
+        }
       },
       "higher_jbi": {
         "checklist_type": "cohort",
@@ -60075,34 +60170,25 @@
         "metaGut-2319"
       ],
       "source_fingerprint": "da364ab0db2ee34b04531b2f5ae45a2856c55a186f56bf0741efca2316c1ece3",
-      "selection_poolable_candidate": true,
+      "selection_poolable_candidate": false,
       "protect_adjudicated_quantities": false,
-      "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.",
+      "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
       "metadata_fills": [],
-      "overrides_pending_astra_partial": false
-    },
-    "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.",
-    "display_candidates": 1,
-    "pooling_candidates": 1,
-    "ui_outcomes": [
-      {
-        "mode": "yes",
-        "visible": true,
-        "displayed_exposure": "Calcium",
-        "direct_exposure": "Calcium",
-        "disease": "Colorectal cancer",
-        "record_id": "combined:07415c82aecd7c9784ab",
-        "source": "chatgpt",
-        "jbi_grade": "Good",
-        "sample_size": 34702,
-        "effect_type": "RR",
-        "effect_size": 0.59,
-        "ci_lower": 0.3782624796721628,
-        "ci_upper": 0.9202604506312536,
-        "policy_poolable": true,
-        "pooling_selected": true,
-        "manual_review_pending": true
+      "overrides_pending_astra_partial": false,
+      "trend_ci_review_correction": {
+        "version": "trend-ci-review-2026-09-30-v2",
+        "previous": {
+          "selection_poolable_candidate": true,
+          "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete."
+        },
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast."
       },
+      "display_only": true
+    },
+    "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+    "display_candidates": 1,
+    "pooling_candidates": 0,
+    "ui_outcomes": [
       {
         "mode": "no",
         "visible": true,
@@ -60115,13 +60201,77 @@
         "sample_size": 34702,
         "effect_type": "RR",
         "effect_size": 0.59,
-        "ci_lower": 0.3782624796721628,
-        "ci_upper": 0.9202604506312536,
-        "policy_poolable": true,
-        "pooling_selected": true,
+        "ci_lower": null,
+        "ci_upper": null,
+        "policy_poolable": false,
+        "pooling_selected": false,
+        "manual_review_pending": true
+      },
+      {
+        "mode": "yes",
+        "visible": true,
+        "displayed_exposure": "Calcium",
+        "direct_exposure": "Calcium",
+        "disease": "Colorectal cancer",
+        "record_id": "combined:07415c82aecd7c9784ab",
+        "source": "chatgpt",
+        "jbi_grade": "Good",
+        "sample_size": 34702,
+        "effect_type": "RR",
+        "effect_size": 0.59,
+        "ci_lower": null,
+        "ci_upper": null,
+        "policy_poolable": false,
+        "pooling_selected": false,
         "manual_review_pending": true
       }
-    ]
+    ],
+    "trend_ci_review_correction": {
+      "version": "trend-ci-review-2026-09-30-v2",
+      "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+      "previous": {
+        "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.",
+        "pooling_candidates": 1,
+        "ui_outcomes": [
+          {
+            "mode": "yes",
+            "visible": true,
+            "displayed_exposure": "Calcium",
+            "direct_exposure": "Calcium",
+            "disease": "Colorectal cancer",
+            "record_id": "combined:07415c82aecd7c9784ab",
+            "source": "chatgpt",
+            "jbi_grade": "Good",
+            "sample_size": 34702,
+            "effect_type": "RR",
+            "effect_size": 0.59,
+            "ci_lower": 0.3782624796721628,
+            "ci_upper": 0.9202604506312536,
+            "policy_poolable": true,
+            "pooling_selected": true,
+            "manual_review_pending": true
+          },
+          {
+            "mode": "no",
+            "visible": true,
+            "displayed_exposure": "Calcium",
+            "direct_exposure": "Calcium",
+            "disease": "Colorectal cancer",
+            "record_id": "combined:07415c82aecd7c9784ab",
+            "source": "chatgpt",
+            "jbi_grade": "Good",
+            "sample_size": 34702,
+            "effect_type": "RR",
+            "effect_size": 0.59,
+            "ci_lower": 0.3782624796721628,
+            "ci_upper": 0.9202604506312536,
+            "policy_poolable": true,
+            "pooling_selected": true,
+            "manual_review_pending": true
+          }
+        ]
+      }
+    }
   },
   {
     "id": "metaGut-2320",

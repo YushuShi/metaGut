@@ -14701,8 +14701,8 @@
       "Study": "Glynn SA et al. (1996) [PMID: 8740734]",
       "PMID": "8740734",
       "Effect Size": 1.17,
-      "Lower CI": 1.0382521284433754,
-      "Upper CI": 1.3184658740380875,
+      "Lower CI": null,
+      "Upper CI": null,
       "Population": "Human study population described in the cited article",
       "Reference": "Alcohol consumption and risk of colorectal cancer in a cohort of Finnish men.",
       "Authors": "Glynn SA, Albanes D, Pietinen P, Brown CC, Rautalahti M, Tangrea JA, Taylor PR, Virtamo J",
@@ -14710,7 +14710,7 @@
       "Year": "1996",
       "Link": "https://pubmed.ncbi.nlm.nih.gov/8740734/",
       "Effect Type": "RR",
-      "SE": 0.0609526992310204,
+      "SE": null,
       "Sample Size": 27109.0,
       "Cases": 140,
       "Estimated Cases": null,
@@ -14778,7 +14778,7 @@
       "ui_display_only": true,
       "ui_projection_version": "eligible-fair-ui-2026-09-05-v1",
       "screening_status": "ELIGIBLE_NOT_POOLABLE",
-      "ui_display_reason": "Eligible; JBI Fair — shown for review, not pooled",
+      "ui_display_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
       "included_in_meta_analysis": false,
       "Pool in Parent Meta-Analysis": false,
       "pool_in_parent_meta_analysis": false,
@@ -14789,7 +14789,29 @@
       "include_subexposures": "no",
       "subexposure_projection_id": "d341d0e24495155aef64f4735df2669440792b7923dd96e03b1736a426c79026",
       "subexposure_pooling_selected": false,
-      "source_exposure": "Alcohol"
+      "source_exposure": "Alcohol",
+      "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+      "p_value_ci_guard_version": "trend-p-ci-2026-09-30-v2",
+      "p_value_ci_retraction": {
+        "version": "trend-p-ci-2026-09-30-v2",
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+        "removed": {
+          "Lower CI": 1.0382521284433754,
+          "Upper CI": 1.3184658740380875,
+          "SE": 0.0609526992310204
+        },
+        "source_evidence": [
+          {
+            "field": "study.extraction_supporting_text.effect_size",
+            "excerpt": "Among 27,109 men, 87 colon and 53 rectal cancers were diagnosed during follow-up; colorectal cancer risk increased by 17 percent for each drink consumed among drinkers (P trend = 0.01).",
+            "matched_p_value": 0.01,
+            "basis": "trend-labelled number matches source p value"
+          }
+        ]
+      },
+      "display_only": true,
+      "policy_poolable": false,
+      "display_only_reason": "A p value for trend does not supply uncertainty for the selected contrast."
     },
     {
       "Study": "Zhao LP et al. (1996) [PMID: 8797520]",
@@ -16125,5 +16147,7 @@
     "Alcohol"
   ],
   "subexposure_pooling_policy": "Prefer a coherent parent-direct estimate; otherwise one adjusted child estimate per population. Independent populations require explicit evidence.",
-  "source_screening_unchanged": true
+  "source_screening_unchanged": true,
+  "trend_ci_guard_version": "trend-p-ci-2026-09-30-v2",
+  "trend_ci_audit": "data/trend_ci_audit/2026-09-30/refresh.json"
 }
