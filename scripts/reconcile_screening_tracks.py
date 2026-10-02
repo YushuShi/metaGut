@@ -122,7 +122,7 @@ def reconcile_context(gpt,cg):
     retained = {'chatgpt': gpt, 'claude_gemini': cg}.get((resolution or {}).get('retained_track'))
     preferred=human or retained or cg or gpt
     other=cg if preferred is gpt else gpt
-    if (resolution or {}).get('resolution_kind') == 'both_eligible_not_poolable':
+    if resolution:
         record, fills = copy.deepcopy(preferred), []
     else:
         record,fills=policy.merge_missing_fields(preferred,other or {},protected_fields=('jbi','JBI','jbi_answers','jbi_grade','jbi_quality','manual_review','manual_adjudication'))
@@ -136,9 +136,9 @@ def reconcile_context(gpt,cg):
         record.update(eligibility='INCLUDE', final_status='ELIGIBLE_NOT_POOLABLE',
                       full_text_status='ELIGIBLE_NOT_POOLABLE', scientific_pooling_eligible=False,
                       nonpoolable_status_resolution=copy.deepcopy(resolution))
-        record['poolability_reason'] = ('Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display; no manual comparison or pooling is required.' if resolution.get('resolution_kind') == 'both_eligible_not_poolable' else 'EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.')
+        record['poolability_reason'] = ('Both pipelines classify this study as eligible, not poolable. The ChatGPT extraction is retained for display; no manual comparison or pooling is required.' if resolution.get('resolution_kind') == 'both_eligible_not_poolable' else 'EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; the ChatGPT extraction is retained for display.')
         retained_extractions = policy.extracts(retained)
-        if not retained_extractions and resolution.get('resolution_kind') == 'both_eligible_not_poolable':
+        if not retained_extractions:
             retained_extractions = [policy.normalise_estimate({})]
         for index, extraction in enumerate(retained_extractions):
             accepted.append(candidate(record, extraction, resolution['retained_track'], index, source_index=index))

@@ -128,7 +128,7 @@ def replay_record(record,a,b,combined_root):
     """Restore finalized snapshot only while both source records are unchanged."""
     if record.get('nonpoolable_status_resolution') and not any(common.is_human(row) for row in (record,a,b)):
         resolution=policy.nonpoolable_status_resolution(a,b)
-        if resolution and resolution.get('resolution_kind')=='both_eligible_not_poolable' and record.get('nonpoolable_status_resolution')!=resolution:
+        if resolution and record.get('nonpoolable_status_resolution')!=resolution:
             return reconcile.reconcile_context(a,b)[0]
         return record
     path=Path(combined_root)/common.CHECKPOINT_NAME

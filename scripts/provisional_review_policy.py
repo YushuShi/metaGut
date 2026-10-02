@@ -10,7 +10,7 @@ from pathlib import Path
 from scripts import key_comparison_policy as policy
 from scripts import astra_fulltext_common as common
 
-VERSION = 'provisional-human-review-2026-09-07-v2'
+VERSION = 'provisional-human-review-2026-10-01-nonpoolable-pairs-v3'
 GRADES = {'poor': 1, 'fair': 2, 'moderate': 3, 'good': 4}
 
 
@@ -51,6 +51,21 @@ def _normalized(extraction):
     return result
 
 
+def source_pair_poolability(chatgpt_record, claude_gemini_record,
+                            chatgpt_estimate, claude_gemini_estimate):
+    """Apply the same saved study and estimate gates used by pooled cache rows."""
+    from scripts import reconcile_screening_tracks as reconcile
+    sources = {'chatgpt': (chatgpt_record, chatgpt_estimate),
+               'claude_gemini': (claude_gemini_record, claude_gemini_estimate)}
+    result = {}
+    for track, (record, estimate) in sources.items():
+        result[track] = bool(
+            isinstance(record, dict) and isinstance(estimate, dict)
+            and reconcile.app_row(reconcile.candidate(record, estimate, track, 0))['policy_poolable']
+        )
+    return result
+
+
 def select_pending_pair(chatgpt_record, claude_gemini_record, chatgpt_estimate,
                         claude_gemini_estimate, review_entries, *, baseline_estimate=None):
     """Select a display estimate and its provisional pooling candidacy.
@@ -81,9 +96,24 @@ def select_pending_pair(chatgpt_record, claude_gemini_record, chatgpt_estimate,
                       extraction=_normalized(chatgpt_estimate if selected == 'chatgpt' else claude_gemini_estimate),
                       higher_jbi=None, higher_jbi_grade=None, selection_poolable_candidate=False,
                       nonpoolable_status_resolution=copy.deepcopy(resolution),
-                      reason=('Both pipelines classify this study as eligible, not poolable. Retain the more informative single-pipeline record for display only.' if resolution.get('resolution_kind') == 'both_eligible_not_poolable' else 'The screening-status pair resolves to eligible, not poolable; no manual comparison is required.'))
+                      reason=('Both pipelines classify this study as eligible, not poolable. Retain the ChatGPT extraction for display only.' if resolution.get('resolution_kind') == 'both_eligible_not_poolable' else 'Both pipelines decline pooling; retain the ChatGPT extraction for display only.'))
         return result
     applied_partial = any((entry.get('application') or {}).get('applied') for entry in entries)
+    explicit_review = any(
+        str((entry.get('source_row') or {}).get('Manual review results') or '').strip()
+        or entry.get('independent_scientific_review') is True
+        or str(entry.get('remaining_category') or '').casefold().startswith('independent scientific')
+        for entry in entries
+    )
+    source_poolability = source_pair_poolability(
+        chatgpt_record, claude_gemini_record, chatgpt_estimate, claude_gemini_estimate)
+    if not explicit_review and not any(source_poolability.values()):
+        result.update(pending=False, selected_track='chatgpt',
+                      extraction=_normalized(chatgpt_estimate), higher_jbi=None,
+                      higher_jbi_grade=None, selection_poolable_candidate=False,
+                      source_pair_poolability=source_poolability,
+                      reason='Neither pipeline supplies a poolable estimate; retain the ChatGPT extraction for display only.')
+        return result
     source_records = [chatgpt_record, claude_gemini_record]
     normalized = [_normalized(chatgpt_estimate), _normalized(claude_gemini_estimate)]
     excluded = [policy.is_excluded(row) or not isinstance(row, dict) for row in source_records]

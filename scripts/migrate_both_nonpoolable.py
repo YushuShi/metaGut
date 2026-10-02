@@ -14,7 +14,8 @@ from scripts.migrate_nonpoolable_status_rule import read,write,sha,selected
 
 VERSION=selection.VERSION
 KIND='both_eligible_not_poolable'
-REASON='Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.'
+REASON='Both pipelines classify this study as eligible, not poolable. The ChatGPT extraction is retained for display only; no manual comparison or pooling is required.'
+MIXED_REASON='Neither pipeline supports pooling. The ChatGPT extraction is retained for display only; no manual comparison or pooling is required.'
 SNAPSHOTS={'disease_scope_original_row','disease_hierarchy_original_row','subexposure_original_row','disease_hierarchy_original_study','source_gate_snapshot'}
 ROUTING={'Displayed Exposure','Displayed Disease','Disease Evidence Source','include_subexposures',
  'subexposure_source','subexposure_inherited','disease_hierarchy_inherited','disease_hierarchy_source_key',
@@ -24,10 +25,11 @@ SELECTION_FIELDS={'subexposure_pooling_selected','subexposure_pooling_reason','d
 
 def held(row,resolution,pending=False):
  result=copy.deepcopy(row)
+ reason=REASON if resolution.get('resolution_kind')==KIND else MIXED_REASON
  result.update(final_status='ELIGIBLE_NOT_POOLABLE',scientific_pooling_eligible=False,policy_poolable=False,
   **{'Primary Estimate':False,'subexposure_pooling_selected':False,'display_only':True,
      'requires_key_review':pending,'manual_review_pending':pending,
-     'nonpoolable_status_resolution':copy.deepcopy(resolution),'display_only_reason':REASON})
+     'nonpoolable_status_resolution':copy.deepcopy(resolution),'display_only_reason':reason})
  if 'disease_hierarchy_pooling_selected' in result:result['disease_hierarchy_pooling_selected']=False
  if 'smoking_pooling_selected' in result:result['smoking_pooling_selected']=False
  return result
@@ -44,7 +46,7 @@ def display_rows(fresh,old_rows,resolution,pending):
    import disease_hierarchy
    row['disease_hierarchy_projection_id']=disease_hierarchy._identity(row,row.get('disease_hierarchy_source_key'))
    row['disease_hierarchy_pooling_selected']=False
-   row['disease_hierarchy_pooling_reason']=REASON
+   row['disease_hierarchy_pooling_reason']=row['display_only_reason']
   for key in SNAPSHOTS:
    if isinstance(template.get(key),dict):row[key]=copy.deepcopy(base)
   output.append(row)
@@ -169,10 +171,9 @@ def main(source_root,output_root,recalculate=False):
  human_contexts={r['Context ID'] for r in reviews if r['Manual review results'].strip()};resolutions={};protected=[]
  for cid in sorted(set(tracks['chatgpt'])&set(tracks['claude_gemini'])):
   pair=[tracks[t][cid] for t in tracks]
-  if any(str(row.get('final_status') or row.get('full_text_status') or '').upper()!='ELIGIBLE_NOT_POOLABLE' for row in pair):continue
-  if cid in human_contexts or any(reconcile.manual(row) for row in pair+current.get(cid,[])):protected.append(cid);continue
   resolution=policy.nonpoolable_status_resolution(*pair)
-  assert resolution and resolution.get('resolution_kind')==KIND
+  if not resolution:continue
+  if cid in human_contexts or any(reconcile.manual(row) for row in pair+current.get(cid,[])):protected.append(cid);continue
   resolutions[cid]=resolution
  central=source.parent/'screening_status_reports/provisional_human_review_2026-09-07/delivery_manifest.json'
  supplemental=set(read(central).get('supplemental_review_ids',[])) if central.exists() else set()

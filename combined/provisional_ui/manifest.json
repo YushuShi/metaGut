@@ -1,22 +1,20 @@
 {
-  "version": "provisional-human-review-2026-09-07-v2",
+  "version": "provisional-human-review-2026-10-01-nonpoolable-pairs-v3",
   "repository": "metaGut",
-  "pending_rows": 404,
-  "frozen_pending_rows": 404,
+  "pending_rows": 322,
+  "frozen_pending_rows": 322,
   "supplemental_pending_rows": 0,
   "reason_counts": {
-    "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.": 226,
-    "Use ChatGPT by default while both complete pipeline estimates await human review.": 164,
-    "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.": 3,
-    "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates.": 2,
-    "A p value for trend does not supply uncertainty for the selected contrast.": 8,
-    "Retain supported full-text correction; neither pipeline supplies a complete eligible estimate.": 1
+    "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.": 168,
+    "Neither pipeline supplies a poolable estimate; retain the ChatGPT extraction for display only.": 74,
+    "Use ChatGPT by default while both complete pipeline estimates await human review.": 154,
+    "Both pipelines classify this study as eligible, not poolable. The ChatGPT extraction is retained for display; no manual comparison or pooling is required.": 8
   },
   "changed_scopes": 381,
   "protected_source_hashes": {
-    "data/poolability_policy/2026-09-05/chatgpt_effective_results.json": "fa3dcdce5ae3bd86740810c167aa4ae38c847771495a6a53b07327372f900083",
+    "data/poolability_policy/2026-09-05/chatgpt_effective_results.json": "7dd07bd9314e32dbce998daa98ba24b0506ea8b0f0da1f9b7ce0fcf115180195",
     "data/poolability_policy/2026-09-05/claude_gemini_effective_results.json": "3ba832ce52e2926fb3d91802b959fe671d02b417c9293f486d296346bfe2cc5b",
-    "combined/effective_results.json": "4313807fe69b300331a2cd1dc19cb44c93a311b192ed2aa6b9c2da0d3fb7fada",
+    "combined/effective_results.json": "5797c5e5d6a2373ff9b4e087b911180cdf10ddc84fd9f044e234694a37611b7a",
     "combined/astra_fulltext/current_decisions.json": "ca468e377b85554db06c84d6f9cdf55aed9c95b9858db7a68b8b89455b9f33ca",
     "combined/astra_fulltext/review_dispositions.json": "cbe6746d38188da3d6b53c41fd270cb9f5e729dbc7776a69fe97b3d8e4c6c78b",
     "combined/human_added_evidence/current_records.json": "c080b8fa4926ca16558ed079089ab7673120228280c9059fe207623c8573d275",
@@ -53,7 +51,7 @@
     "data/manual_evidence/multicancer_2026-09-29/PMID19237724_source_receipt.json": "bea315a8a2a21d92cce4ef5e26d5847f5d1f59a4b66961f944f9165c74d19af2"
   },
   "model_calls": 0,
-  "human_review_rows_resolved": 0,
+  "human_review_rows_resolved": 82,
   "materialization": {
     "cache_files": 1562,
     "displayed_rows": 5533,
@@ -84,7 +82,7 @@
   },
   "canonical_track": "combined",
   "complete": true,
-  "pending_manifest_sha256": "701e6409e740dd976800c004eab0255c43f40619962b47046bc1a3c1f1a24025",
+  "pending_manifest_sha256": "997d18228e8dcb77d4e33809e7102b22354cda150c87c61ec54b5f0f1d2a1e60",
   "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
   "automatic_nonpoolable_review_rows_resolved": 636,
   "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1",
@@ -107,5 +105,7 @@
     ]
   },
   "multicancer_revision_version": "multicancer-fulltext-2026-09-29-v1",
-  "multicancer_reviewed_contexts": 37
+  "multicancer_reviewed_contexts": 37,
+  "pair_nonpoolable_review_rows_resolved": 82,
+  "pair_nonpoolable_display_policy": "provisional-human-review-2026-10-01-nonpoolable-pairs-v3"
 }

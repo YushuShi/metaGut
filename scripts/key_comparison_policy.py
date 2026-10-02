@@ -7,7 +7,7 @@ import math
 import re
 from statistics import NormalDist
 
-VERSION = 'key-comparison-2026-09-08-both-nonpoolable-v3'
+VERSION = 'key-comparison-2026-10-01-review-poolability-v4'
 KEY_FIELDS = ('total_n', 'effect_size', 'ci_lower', 'ci_upper')
 ALIASES = {
     'total_n': ('total_n', 'sample_size', 'Sample Size', 'Participants'),
@@ -19,6 +19,7 @@ ALIASES = {
 }
 MISSING = {'', '-', 'na', 'n/a', 'none', 'null', 'nan', 'unknown', 'unclear', 'not reported', 'not available', 'unspecified'}
 PROTECTED = set(KEY_FIELDS) | {alias for field in KEY_FIELDS for alias in ALIASES[field]} | {
+    *ALIASES['effect_type'],
     'confidence_interval', 'ci', 'p_value', 'P Value', 'p_value_relation',
     'context_id', 'record_id', 'pmid', 'PMID', 'exposure', 'cancer', 'disease', 'outcome',
     'eligibility', 'final_status', 'full_text_status', 'decision_authority', 'track',
@@ -112,11 +113,27 @@ def is_excluded(record):
     )
 
 
+def canonical_effect_type(value):
+    """Compare measure identities while allowing common spelling variants."""
+    if missing(value): return None
+    label = re.sub(r'\([^)]*\)', '', str(value)).casefold()
+    label = re.sub(r'[^a-z0-9]+', '', label)
+    aliases = {
+        'relativerisk': 'rr', 'riskratio': 'rr',
+        'oddsratio': 'or', 'hazardratio': 'hr',
+        'incidencerateratio': 'irr', 'rateratio': 'irr',
+        'adjustedrelativerisk': 'arr', 'adjustedriskratio': 'arr',
+        'adjustedoddsratio': 'aor', 'adjustedhazardratio': 'ahr',
+    }
+    return aliases.get(label, label)
+
+
 def key_differences(a, b):
     if a is None and b is None: return []
-    if a is None or b is None: return ['total_n', 'effect_size', 'ci']
+    if a is None or b is None: return ['total_n', 'effect_type', 'effect_size', 'ci']
     result = []
     if not numeric_equal(a.get('total_n'), b.get('total_n'), 'count'): result.append('total_n')
+    if canonical_effect_type(a.get('effect_type')) != canonical_effect_type(b.get('effect_type')): result.append('effect_type')
     if not numeric_equal(a.get('effect_size'), b.get('effect_size')): result.append('effect_size')
     if any(not numeric_equal(a.get(k), b.get(k)) for k in ('ci_lower', 'ci_upper')): result.append('ci')
     return result
@@ -241,7 +258,7 @@ def nonpoolable_status_resolution(chatgpt, claude_gemini):
         return select_display_source(chatgpt, claude_gemini)
     if set(statuses.values()) != {'EXCLUDE', 'ELIGIBLE_NOT_POOLABLE'}:
         return None
-    return {'retained_track': next(track for track, status in statuses.items() if status == 'ELIGIBLE_NOT_POOLABLE'),
+    return {'retained_track': 'chatgpt',
             'final_status': 'ELIGIBLE_NOT_POOLABLE'}
 
 
@@ -279,10 +296,20 @@ def compare_context(chatgpt, claude_gemini):
     paired_a={i for i,_ in matched};paired_b={j for _,j in matched}
     matched += [(i,None) for i in range(len(a)) if i not in paired_a]
     matched += [(None,j) for j in range(len(b)) if j not in paired_b]
+    statuses = {
+        'chatgpt': str((chatgpt or {}).get('final_status') or (chatgpt or {}).get('full_text_status') or '').upper(),
+        'claude_gemini': str((claude_gemini or {}).get('final_status') or (claude_gemini or {}).get('full_text_status') or '').upper(),
+    }
+    pooling_status_disagreement = bool(
+        chatgpt is not None and claude_gemini is not None
+        and (statuses['chatgpt'] == 'INCLUDE_META') != (statuses['claude_gemini'] == 'INCLUDE_META')
+    )
     pairs=[]
     for i,j in matched:
         left=a[i] if i is not None else None;right=b[j] if j is not None else None
         diff=key_differences(left,right)
+        if pooling_status_disagreement:
+            diff.append('poolability_status')
         pairs.append({'chatgpt':left,'claude_gemini':right,'chatgpt_index':i,'claude_gemini_index':j,
                       'differences':diff,'key_agreement':not diff,
                       'p_resolution':resolve_p_value(left,right) if not diff and left is not None and right is not None else None})

@@ -1,15 +1,14 @@
-"""Choose an intact display source by populated scientific facts, never pooling it.
+"""Keep the ChatGPT extraction for evidence both pipelines decline to pool.
 
-Each distinct populated study/effect field contributes one point. Aliases and
-identical repeated extraction bundles count once; prose length, pipeline audit
-fields, and JBI grade values do not increase a score. Equal scores use ChatGPT.
+Information profiles remain in the resolution as audit context, but do not
+change which pipeline supplies the display-only extraction.
 """
 from __future__ import annotations
 import json
 import math
 import re
 
-VERSION = 'both-nonpoolable-display-2026-09-08-v1'
+VERSION = 'both-nonpoolable-display-chatgpt-2026-10-01-v2'
 MISSING = {'', '-', 'na', 'n/a', 'none', 'null', 'nan', 'unknown', 'unclear',
            'not reported', 'not available', 'not specified', 'unspecified',
            'not applicable', 'unavailable', 'not assessed', 'not provided'}
@@ -144,9 +143,7 @@ def information_profile(record):
 def select_display_source(chatgpt, claude_gemini):
     profiles = {'chatgpt': information_profile(chatgpt),
                 'claude_gemini': information_profile(claude_gemini)}
-    track = ('claude_gemini' if profiles['claude_gemini']['score'] > profiles['chatgpt']['score']
-             else 'chatgpt')
-    return {'retained_track': track, 'final_status': 'ELIGIBLE_NOT_POOLABLE',
+    return {'retained_track': 'chatgpt', 'final_status': 'ELIGIBLE_NOT_POOLABLE',
             'resolution_kind': 'both_eligible_not_poolable',
             'display_selection_version': VERSION, 'information_profiles': profiles,
             'equal_information': profiles['chatgpt']['score'] == profiles['claude_gemini']['score']}

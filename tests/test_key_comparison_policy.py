@@ -50,7 +50,7 @@ class ComparisonPolicyTests(unittest.TestCase):
         excluded={'final_status':'EXCLUDE','extraction':self.estimate()}
         self.assertEqual(compare_context(excluded,excluded)['pairs'],[])
         r=compare_context(self.record(),excluded)
-        self.assertEqual(r['pairs'][0]['differences'],['total_n','effect_size','ci'])
+        self.assertEqual(r['pairs'][0]['differences'],['total_n','effect_type','effect_size','ci','poolability_status'])
         self.assertIsNone(r['pairs'][0]['claude_gemini'])
     def test_readonly_and_nonkey_nested_fill(self):
         preferred={'extraction':self.estimate(),'evidence':{'context':None},'design':'NA','raw_response':{'context':None}}

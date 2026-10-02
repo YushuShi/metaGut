@@ -23,7 +23,7 @@ class ProvisionalReviewTests(unittest.TestCase):
     def current(self):
         return reconcile.reconcile_context(self.a, self.b)[0]
 
-    def test_one_complete_eligible_uses_atomic_bundle_and_higher_jbi(self):
+    def test_neither_poolable_preserves_chatgpt_quality_and_stays_out_of_review(self):
         self.a['jbi'] = {'grade': 'Fair', 'answers': {'q1': 'Unclear'}}
         self.b.update(eligibility='EXCLUDE', final_status='EXCLUDE')
         self.b['jbi'] = {'grade': 'Good', 'answers': {'q1': 'Yes'}}
@@ -33,11 +33,11 @@ class ProvisionalReviewTests(unittest.TestCase):
         row = reconcile.app_row(items[0])
         self.assertEqual(row['combined_source'], 'chatgpt')
         self.assertEqual(row['Sample Size'], 1000)
-        self.assertEqual(row['Quality Score'], 'Good')
-        self.assertTrue(row['policy_poolable'])
-        self.assertTrue(row['manual_review_pending'])
+        self.assertEqual(row['Quality Score'], 'Fair')
+        self.assertFalse(row['policy_poolable'])
+        self.assertFalse(row.get('manual_review_pending'))
         self.assertEqual(self.tracks, original)
-        self.assertTrue(audit[0]['pending'])
+        self.assertFalse(audit[0]['pending'])
 
     def test_both_complete_defaults_to_chatgpt_despite_numeric_conflict(self):
         self.a['jbi']['grade'] = 'Fair'; self.b['jbi']['grade'] = 'Good'
@@ -59,22 +59,38 @@ class ProvisionalReviewTests(unittest.TestCase):
         self.assertEqual(items[0]['extraction']['total_n'], 1000)
         self.assertTrue(items[0]['provisional_ui_selection']['overrides_pending_astra_partial'])
 
-    def test_incomplete_baseline_is_preserved_when_neither_source_is_complete(self):
+    def test_automated_partial_does_not_keep_neither_poolable_pair_in_review(self):
         entry = self.entry(); entry['adjudication']['extraction']['total_n'] = None
         prior, _, _ = fulltext.apply_context(self.current(), self.tracks, [entry])
         self.a['extraction']['total_n'] = self.b['extraction']['total_n'] = None
-        _, items, _ = provisional_ui.apply_context(prior, self.tracks, [self.pending(applied=True)])
-        self.assertEqual(items[0]['extraction']['effect_size'], .8)
+        result, items, audit = provisional_ui.apply_context(prior, self.tracks, [self.pending(applied=True)])
+        self.assertEqual(items[0]['source'], 'chatgpt')
+        self.assertEqual(items[0]['extraction']['effect_size'], self.a['extraction']['effect_size'])
         self.assertIsNone(items[0]['extraction']['total_n'])
         self.assertFalse(reconcile.app_row(items[0])['policy_poolable'])
+        self.assertFalse(audit[0]['pending'])
+        self.assertEqual(result['provisional_ui_review_ids'], [])
 
     def test_independent_scientific_restriction_is_retained(self):
         self.a['exposure_classification_ambiguous'] = True
         self.b.update(eligibility='EXCLUDE', final_status='EXCLUDE')
         self.b['jbi']['grade'] = 'Good'
         _, items, _ = provisional_ui.apply_context(self.current(), self.tracks, [self.pending()])
-        self.assertTrue(items[0]['provisional_ui_selection']['selection_poolable_candidate'])
+        self.assertFalse(items[0]['provisional_ui_selection']['selection_poolable_candidate'])
         self.assertFalse(reconcile.app_row(items[0])['policy_poolable'])
+        self.assertEqual(items[0]['source'], 'chatgpt')
+        self.assertFalse(items[0]['manual_review_pending'])
+
+    def test_incomplete_chatgpt_and_scientifically_blocked_claude_display_chatgpt(self):
+        self.a['extraction'].update(effect_size=None,ci_lower=None,ci_upper=None)
+        self.b['exposure_classification_ambiguous'] = True
+        result, items, audit = provisional_ui.apply_context(self.current(), self.tracks, [self.pending()])
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]['source'], 'chatgpt')
+        self.assertIsNone(items[0]['extraction']['effect_size'])
+        self.assertFalse(reconcile.app_row(items[0])['policy_poolable'])
+        self.assertFalse(audit[0]['pending'])
+        self.assertEqual(result['provisional_ui_review_ids'], [])
 
     def test_independent_pending_scientific_review_keeps_chosen_source_jbi(self):
         for record in (self.a, self.b):

@@ -212,8 +212,8 @@
       "subexposure_projection_id": "cb6c788bce7d4b1cab57eab41154f3b685e8f189ac1278c0dc8c888eb6ffd9cf"
     },
     {
-      "Record ID": "combined:154915a333f388af5fdf",
-      "Effect ID": "combined:154915a333f388af5fdf",
+      "Record ID": "combined:13c77acb093e382fd080",
+      "Effect ID": "combined:13c77acb093e382fd080",
       "context_id": "2998182|Chocolate|Stomach cancer",
       "PMID": "2998182",
       "PMCID": "",
@@ -241,13 +241,13 @@
       "Sample Size": 492,
       "Cases": 246,
       "SE": null,
-      "Quality Score": "Good",
-      "Quality %": 90.0,
+      "Quality Score": "Moderate",
+      "Quality %": 80.0,
       "JBI": {
         "q1": "Yes",
         "q2": "Yes",
         "q3": "Yes",
-        "q4": "Yes",
+        "q4": "Unclear",
         "q5": "Yes",
         "q6": "Yes",
         "q7": "Yes",
@@ -270,7 +270,7 @@
       "extraction_supporting_text": {},
       "exposure_measurement_supporting_text": null,
       "policy_poolable": false,
-      "Primary Estimate": true,
+      "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
@@ -281,8 +281,8 @@
       "combined_source_extraction": {
         "effect_size": 1.8,
         "effect_type": "OR",
-        "ci_lower": 1.3386709583914989,
-        "ci_upper": 2.4203109656558723,
+        "ci_lower": null,
+        "ci_upper": null,
         "p_value": 9.999999999998943e-05,
         "total_n": 492.0,
         "cases": 246.0,
@@ -293,8 +293,8 @@
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
         "supporting_text": "Two hundred forty-six histologically verified cases were matched to 246 population controls; chocolate consumption showed an increasing risk trend with an odds ratio of 1.8 per 10 g average daily intake (p less than 10(-4)).",
-        "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
-        "ci_source_p_value": "<0.0001",
+        "ci_method": null,
+        "ci_source_p_value": null,
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -343,7 +343,7 @@
         "standard_error": null,
         "inversion_applied": false,
         "estimate_identity_digest": "b61b1366a84e220c40d55012955dd972e8268111142c16b4f57af34012b2da5e",
-        "estimate_bundle_digest": "bfe03462690fe6c66a141539457574424907aa7fd42553141f33601974199500",
+        "estimate_bundle_digest": "d4a85f3f221f00531e93e5a329e756d67bbf84e55fa26944d80eddbea6c93f8d",
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -357,12 +357,28 @@
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
         },
-        "ci_confidence_level": 95.0,
-        "reported_effect_type": "OR",
-        "direction_imputed": false,
-        "astra_fulltext_quantitative_complete": true
+        "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+        "p_value_ci_guard_version": "trend-p-ci-2026-09-30-v2",
+        "p_value_ci_retraction": {
+          "version": "trend-p-ci-2026-09-30-v2",
+          "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+          "removed": {
+            "ci_lower": 1.3386709583914989,
+            "ci_upper": 2.4203109656558723,
+            "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
+            "ci_source_p_value": "<0.0001"
+          },
+          "source_evidence": [
+            {
+              "field": "study.supporting_text",
+              "excerpt": "Two hundred forty-six histologically verified cases were matched to 246 population controls; chocolate consumption showed an increasing risk trend with an odds ratio of 1.8 per 10 g average daily intake (p less than 10(-4)).",
+              "matched_p_value": 9.999999999998943e-05,
+              "basis": "trend-labelled number matches source p value"
+            }
+          ]
+        }
       },
-      "final_status": "INCLUDE_META",
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
       "exposure_measurement_original_fields": {
         "exposure_measurement_type": "dietary_intake"
@@ -376,7 +392,6 @@
         "label": "Dietary intake only",
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
-      "direction_imputed": true,
       "comparison_direction": "higher_vs_lower",
       "comparison_group": "Higher/greater exposure",
       "reference_group": "Lower/smaller exposure",
@@ -385,197 +400,83 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
-      "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": "chatgpt",
-        "extraction": {
-          "effect_size": 1.8,
-          "effect_type": "OR",
-          "ci_lower": null,
-          "ci_upper": null,
-          "p_value": 9.999999999998943e-05,
-          "total_n": 492,
-          "cases": 246.0,
-          "comparison_type": "Per 10 g/day higher average chocolate consumption",
-          "design": "Individually matched population-based case-control study",
-          "timing": "Prediagnostic diet assessed retrospectively by quantitative diet history questionnaire",
-          "continent": "North America",
-          "exposure_measurement_type": "dietary_intake",
-          "needs_inversion": false,
-          "supporting_text": "Two hundred forty-six histologically verified cases were matched to 246 population controls; chocolate consumption showed an increasing risk trend with an odds ratio of 1.8 per 10 g average daily intake (p less than 10(-4)).",
-          "ci_method": null,
-          "ci_source_p_value": null,
-          "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
-          "exposure_unit": null,
-          "exposure_scale": null,
-          "unit": null,
-          "scale": null,
-          "adjusted_model": null,
-          "subgroup_or_stratum": null,
-          "subgroup": null,
-          "stratum": null,
-          "comparison_direction_imputed": true,
-          "policy_derivations": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            },
-            {
-              "field": "ci_level",
-              "method": "unreported_confidence_level_assumed_95",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            },
-            {
-              "field": "p_value",
-              "method": "two_sided_log_wald_from_ci",
-              "policy_version": "manual-poolability-2026-09-05-v1",
-              "source": {
-                "effect_size": 1.8,
-                "lower": 1.3386709583914989,
-                "upper": 2.4203109656558723
-              }
-            }
-          ],
-          "comparison_direction": "higher_vs_lower",
-          "comparison_group": "Higher/greater exposure",
-          "comparison_group_imputed": true,
-          "reference_group": "Lower/smaller exposure",
-          "reference_group_imputed": true,
-          "reference_category": "Lower/smaller exposure",
-          "reference_category_imputed": true,
-          "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-          "ci_level_imputed": true,
-          "ci_level": 95.0,
-          "reported_p_value_not_used": "<0.0001",
-          "p_value_relation": "derived_exact",
-          "p_value_method": "two-sided log-Wald p from CI (user assumption)",
-          "standard_error": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "b61b1366a84e220c40d55012955dd972e8268111142c16b4f57af34012b2da5e",
-          "estimate_bundle_digest": "3aa7ebd4d9c5e992a7e5a4c27ebbb57592705332d64d629fcdbf5ce95250eda6",
-          "exposure_measurement_original_fields": {
-            "exposure_measurement_type": "dietary_intake"
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-chatgpt-2026-10-01-v2",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
           },
-          "exposure_measurement_type_original": "dietary_intake",
-          "exposure_measurement_overridden": true,
-          "exposure_measurement_policy": {
-            "id": "dietary-only-exposures-2026-09-05",
-            "version": 1,
-            "source": "user_confirmed_project_classification",
-            "exposure": "Chocolate",
-            "label": "Dietary intake only",
-            "reason": "User-approved classification for this exposure; original source classification is retained."
-          },
-          "ci_confidence_level": 95.0,
-          "reported_effect_type": "OR",
-          "direction_imputed": false,
-          "astra_fulltext_quantitative_complete": true,
-          "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
-          "p_value_ci_guard_version": "trend-p-ci-2026-09-30-v2",
-          "p_value_ci_retraction": {
-            "version": "trend-p-ci-2026-09-30-v2",
-            "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
-            "removed": {
-              "ci_lower": 1.3386709583914989,
-              "ci_upper": 2.4203109656558723,
-              "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
-              "ci_source_p_value": "<0.0001"
-            },
-            "source_evidence": [
-              {
-                "field": "study.supporting_text",
-                "excerpt": "Two hundred forty-six histologically verified cases were matched to 246 population controls; chocolate consumption showed an increasing risk trend with an odds ratio of 1.8 per 10 g average daily intake (p less than 10(-4)).",
-                "matched_p_value": 9.999999999998943e-05,
-                "basis": "trend-labelled number matches source p value"
-              }
+          "claude_gemini": {
+            "score": 11,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
             ]
           }
         },
-        "higher_jbi": {
-          "checklist_type": "case_control",
-          "answers": {
-            "q1": "Yes",
-            "q2": "Yes",
-            "q3": "Yes",
-            "q4": "Yes",
-            "q5": "Yes",
-            "q6": "Yes",
-            "q7": "Yes",
-            "q8": "Yes",
-            "q9": "Unclear",
-            "q10": "Yes"
-          },
-          "score_percent": 90.0,
-          "grade": "Good"
-        },
-        "higher_jbi_grade": "Good",
-        "review_ids": [
-          "metaGut-1338"
-        ],
-        "source_fingerprint": "b0b8b47d61775959e07ef91d492bcea8541ab384440ef927b2efc7b73f0b2008",
-        "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": false,
-        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
-        "metadata_fills": [],
-        "overrides_pending_astra_partial": false,
-        "trend_ci_review_correction": {
-          "version": "trend-ci-review-2026-09-29-v1",
-          "previous": {
-            "selection_poolable_candidate": true,
-            "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete."
-          },
-          "reason": "A p value for trend does not supply uncertainty for the selected contrast."
-        },
-        "display_only": true
+        "equal_information": false
       },
+      "inherited_exposure_memberships": [],
+      "direction_imputed": true,
       "comparison_direction_imputed": true,
       "Estimated Cases": null,
       "subexposure_source": "Chocolate",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "4c4154f3772998d17121b0d786fc91d479fe65cd3a5361fe0a25661999ef15a5",
-      "subexposure_pooling_selected": true,
-      "p_value_ci_retraction": {
-        "version": "trend-p-ci-2026-09-30-v2",
-        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
-        "removed": {
-          "Lower CI": 1.3386709583914989,
-          "Upper CI": 2.4203109656558723,
-          "Original Lower CI": 1.3386709583914989,
-          "Original Upper CI": 2.4203109656558723,
-          "SE": 0.15107898285471957
-        },
-        "source_evidence": [
-          {
-            "field": "study.p_value_context.context.supporting_text",
-            "excerpt": "Two hundred forty-six histologically verified cases were matched to 246 population controls; chocolate consumption showed an increasing risk trend with an odds ratio of 1.8 per 10 g average daily intake (p less than 10(-4)).",
-            "matched_p_value": 9.999999999998943e-05,
-            "basis": "trend-labelled number matches source p value"
-          },
-          {
-            "field": "context.supporting_text",
-            "excerpt": "Two hundred forty-six histologically verified cases were matched to 246 population controls; chocolate consumption showed an increasing risk trend with an odds ratio of 1.8 per 10 g average daily intake (p less than 10(-4)).",
-            "matched_p_value": 9.999999999998943e-05,
-            "basis": "trend-labelled number matches source p value"
-          }
-        ],
-        "copied_from": "combined_source_extraction",
-        "source_numerical_identity": {
-          "effect_size": 1.8,
-          "ci_lower": 1.3386709583914989,
-          "ci_upper": 2.4203109656558723
-        }
-      },
-      "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
-      "p_value_ci_guard_version": "trend-p-ci-2026-09-30-v2",
+      "subexposure_projection_id": "32a090fa9b072b811035c3cd8092f91932eae139585e45ac61b1f53923b19ef1",
+      "subexposure_pooling_selected": false,
+      "manual_review_pending": false,
       "display_only": true,
-      "ui_display_only": true,
-      "display_only_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
-      "ui_display_reason": "A p value for trend does not supply uncertainty for the selected contrast."
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The ChatGPT extraction is retained for display; no manual comparison or pooling is required.",
+      "provisional_ui_selection": {
+        "version": "provisional-human-review-2026-10-01-nonpoolable-pairs-v3",
+        "pending": false,
+        "selected_track": "chatgpt",
+        "review_ids": [
+          "metaGut-1338"
+        ],
+        "selection_poolable_candidate": false,
+        "reason": "Both pipelines classify this study as eligible, not poolable. The ChatGPT extraction is retained for display; no manual comparison or pooling is required."
+      }
     },
     {
       "Record ID": "combined:93cf89f6f4d603e33792",

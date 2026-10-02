@@ -12,7 +12,7 @@ def record(extraction,grade='Good',**extra):
          'title':'A study','final_status':'ELIGIBLE_NOT_POOLABLE','eligibility':'INCLUDE','jbi':{'grade':grade},'extraction':extraction}
  result.update(extra);return result
 
-def test_selects_atomic_richer_record_and_never_pools_complete_numbers():
+def test_selects_atomic_chatgpt_record_and_never_pools_complete_numbers():
  gpt=record({'effect_size':1.4,'effect_type':'RR','ci_lower':1.1,'ci_upper':1.8,'total_n':1000,'cases':10},grade='Fair')
  cg=record({'effect_size':.8,'effect_type':'RR','country':'USA'})
  before=copy.deepcopy((gpt,cg));resolution=policy.nonpoolable_status_resolution(gpt,cg)
@@ -24,13 +24,13 @@ def test_selects_atomic_richer_record_and_never_pools_complete_numbers():
  assert all(reconcile.app_row(item)['policy_poolable'] is False for item in candidates)
  assert (gpt,cg)==before
 
-def test_equal_information_uses_chatgpt_without_jbi_or_prose_preference():
+def test_chatgpt_is_used_even_when_claude_gemini_has_more_information():
  gpt=record({'effect_size':1.4,'effect_type':'RR'},grade='Fair')
  cg=record({'effect_size':.8,'effect_type':'RR'},reason='long audit '*1000)
  resolution=policy.nonpoolable_status_resolution(gpt,cg)
  assert resolution['equal_information'] and resolution['retained_track']=='chatgpt'
  cg['extraction']['total_n']=100
- assert policy.nonpoolable_status_resolution(gpt,cg)['retained_track']=='claude_gemini'
+ assert policy.nonpoolable_status_resolution(gpt,cg)['retained_track']=='chatgpt'
 
 def test_aliases_placeholders_duplicate_extracts_do_not_inflate_information():
  row=record({'effect_size':1.2,'Effect Size':1.2,'total_n':'not reported','country':'USA','location':'USA'})
@@ -55,7 +55,7 @@ def test_human_and_prior_exclude_nonpoolable_rules_remain_unchanged():
  b=record({'effect_size':.8,'total_n':1000})
  assert policy.nonpoolable_status_resolution(a,b) is None
  a.pop('manual_review');a['final_status']='EXCLUDE';a['eligibility']='EXCLUDE'
- assert policy.nonpoolable_status_resolution(a,b)=={'retained_track':'claude_gemini','final_status':'ELIGIBLE_NOT_POOLABLE'}
+ assert policy.nonpoolable_status_resolution(a,b)=={'retained_track':'chatgpt','final_status':'ELIGIBLE_NOT_POOLABLE'}
 
 def test_normal_duplicate_election_selects_eligible_alternate_only():
  baseline={'PMID':'1','Direct Exposure':'Tea','Displayed Exposure':'Tea','Quality Score':'Good','Effect Type':'RR','Effect Size':1.4,'Lower CI':1.1,'Upper CI':1.8,'Sample Size':1000,'Primary Estimate':True,'policy_poolable':True,'final_status':'INCLUDE_META'}

@@ -547,8 +547,8 @@
       "subexposure_projection_id": "699d3eb06ba7aab2a1a1e490daa6df0cd2ca8f5a5e41955ed246cc78d8a46a4c"
     },
     {
-      "Record ID": "combined:bf7a418581d2b9ea28c9",
-      "Effect ID": "combined:bf7a418581d2b9ea28c9",
+      "Record ID": "combined:fa6082a5dbe651cb17e8",
+      "Effect ID": "combined:fa6082a5dbe651cb17e8",
       "context_id": "16204695|Red meat|Pancreatic cancer",
       "PMID": "16204695",
       "PMCID": "",
@@ -576,16 +576,16 @@
       "Sample Size": 190545,
       "Cases": 482,
       "SE": null,
-      "Quality Score": "Good",
-      "Quality %": 81.8,
+      "Quality Score": "Moderate",
+      "Quality %": 54.5,
       "JBI": {
         "q1": "Yes",
         "q2": "Yes",
-        "q3": "Yes",
+        "q3": "Unclear",
         "q4": "Yes",
         "q5": "Yes",
-        "q6": "Yes",
-        "q7": "Yes",
+        "q6": "Unclear",
+        "q7": "Unclear",
         "q8": "Yes",
         "q9": "Unclear",
         "q10": "Unclear",
@@ -606,7 +606,7 @@
       "extraction_supporting_text": {},
       "exposure_measurement_supporting_text": null,
       "policy_poolable": false,
-      "Primary Estimate": true,
+      "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
@@ -617,8 +617,8 @@
       "combined_source_extraction": {
         "effect_size": 1.5,
         "effect_type": "RR",
-        "ci_lower": 1.1017989715085834,
-        "ci_upper": 2.0421148123956763,
+        "ci_lower": null,
+        "ci_upper": null,
         "p_value": 0.010000000000000026,
         "total_n": 190545.0,
         "cases": 482.0,
@@ -629,8 +629,8 @@
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
         "supporting_text": "During 7 years of follow-up, 482 incident pancreatic cancers occurred in 190,545 cohort members. Intakes of pork and of total red meat were both associated with 50% increases in risk, comparing the highest with the lowest quintiles (both Ptrend < .01).",
-        "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
-        "ci_source_p_value": "<0.01",
+        "ci_method": null,
+        "ci_source_p_value": null,
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -679,7 +679,7 @@
         "standard_error": null,
         "inversion_applied": false,
         "estimate_identity_digest": "af99e48d52f37b911d3754b64d6d02a2a5da8983af075f81c7209ab8193f6cf2",
-        "estimate_bundle_digest": "9c5e867be7b8d292b8dcc64fd2a55f2cd1731de9503c58e8defb141bfcdea9c4",
+        "estimate_bundle_digest": "d1c0289bf4871e99b2f5ffd69bdb4e66026075d68bed216bbf5037cfe5a8594a",
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -693,12 +693,28 @@
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
         },
-        "ci_confidence_level": 95.0,
-        "reported_effect_type": "RR",
-        "direction_imputed": false,
-        "astra_fulltext_quantitative_complete": true
+        "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+        "p_value_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+        "p_value_ci_retraction": {
+          "version": "trend-p-ci-2026-09-27-v1",
+          "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+          "removed": {
+            "ci_lower": 1.1017989715085834,
+            "ci_upper": 2.0421148123956763,
+            "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
+            "ci_source_p_value": "<0.01"
+          },
+          "source_evidence": [
+            {
+              "field": "study.supporting_text",
+              "excerpt": "During 7 years of follow-up, 482 incident pancreatic cancers occurred in 190,545 cohort members. Intakes of pork and of total red meat were both associated with 50% increases in risk, comparing the highest with the lowest quintiles (both Ptrend < .01).",
+              "matched_p_value": 0.010000000000000026,
+              "basis": "trend-labelled number matches source p value"
+            }
+          ]
+        }
       },
-      "final_status": "INCLUDE_META",
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
       "exposure_measurement_original_fields": {
         "exposure_measurement_type": "dietary_intake"
@@ -712,7 +728,6 @@
         "label": "Dietary intake only",
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
-      "direction_imputed": true,
       "comparison_direction": "higher_vs_lower",
       "comparison_group": "Higher/greater exposure",
       "reference_group": "Lower/smaller exposure",
@@ -721,198 +736,83 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "inherited_exposure_memberships": [],
-      "manual_review_pending": true,
-      "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": "chatgpt",
-        "extraction": {
-          "effect_size": 1.5,
-          "effect_type": "RR",
-          "ci_lower": null,
-          "ci_upper": null,
-          "p_value": 0.010000000000000026,
-          "total_n": 190545,
-          "cases": 482.0,
-          "comparison_type": "highest versus lowest quintile of total red meat intake",
-          "design": "prospective cohort",
-          "timing": "Diet assessed at baseline with 7 years of follow-up",
-          "continent": "North America",
-          "exposure_measurement_type": "dietary_intake",
-          "needs_inversion": false,
-          "supporting_text": "During 7 years of follow-up, 482 incident pancreatic cancers occurred in 190,545 cohort members. Intakes of pork and of total red meat were both associated with 50% increases in risk, comparing the highest with the lowest quintiles (both Ptrend < .01).",
-          "ci_method": null,
-          "ci_source_p_value": null,
-          "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
-          "exposure_unit": null,
-          "exposure_scale": null,
-          "unit": null,
-          "scale": null,
-          "adjusted_model": null,
-          "subgroup_or_stratum": null,
-          "subgroup": null,
-          "stratum": null,
-          "comparison_direction_imputed": true,
-          "policy_derivations": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            },
-            {
-              "field": "ci_level",
-              "method": "unreported_confidence_level_assumed_95",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            },
-            {
-              "field": "p_value",
-              "method": "two_sided_log_wald_from_ci",
-              "policy_version": "manual-poolability-2026-09-05-v1",
-              "source": {
-                "effect_size": 1.5,
-                "lower": 1.1017989715085834,
-                "upper": 2.0421148123956763
-              }
-            }
-          ],
-          "comparison_direction": "higher_vs_lower",
-          "comparison_group": "Higher/greater exposure",
-          "comparison_group_imputed": true,
-          "reference_group": "Lower/smaller exposure",
-          "reference_group_imputed": true,
-          "reference_category": "Lower/smaller exposure",
-          "reference_category_imputed": true,
-          "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-          "ci_level_imputed": true,
-          "ci_level": 95.0,
-          "reported_p_value_not_used": "<0.01",
-          "p_value_relation": "derived_exact",
-          "p_value_method": "two-sided log-Wald p from CI (user assumption)",
-          "standard_error": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "af99e48d52f37b911d3754b64d6d02a2a5da8983af075f81c7209ab8193f6cf2",
-          "estimate_bundle_digest": "9d072d6b1f5c6b921e15a04ced8291f62199d32d0ab00d846ddbaf1d45653f54",
-          "exposure_measurement_original_fields": {
-            "exposure_measurement_type": "dietary_intake"
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-chatgpt-2026-10-01-v2",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "p_value",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
           },
-          "exposure_measurement_type_original": "dietary_intake",
-          "exposure_measurement_overridden": true,
-          "exposure_measurement_policy": {
-            "id": "dietary-only-exposures-2026-09-05",
-            "version": 1,
-            "source": "user_confirmed_project_classification",
-            "exposure": "Red meat",
-            "label": "Dietary intake only",
-            "reason": "User-approved classification for this exposure; original source classification is retained."
-          },
-          "ci_confidence_level": 95.0,
-          "reported_effect_type": "RR",
-          "direction_imputed": false,
-          "astra_fulltext_quantitative_complete": true,
-          "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
-          "p_value_ci_guard_version": "trend-p-ci-2026-09-27-v1",
-          "p_value_ci_retraction": {
-            "version": "trend-p-ci-2026-09-27-v1",
-            "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
-            "removed": {
-              "ci_lower": 1.1017989715085834,
-              "ci_upper": 2.0421148123956763,
-              "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
-              "ci_source_p_value": "<0.01"
-            },
-            "source_evidence": [
-              {
-                "field": "study.supporting_text",
-                "excerpt": "During 7 years of follow-up, 482 incident pancreatic cancers occurred in 190,545 cohort members. Intakes of pork and of total red meat were both associated with 50% increases in risk, comparing the highest with the lowest quintiles (both Ptrend < .01).",
-                "matched_p_value": 0.010000000000000026,
-                "basis": "trend-labelled number matches source p value"
-              }
+          "claude_gemini": {
+            "score": 11,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
             ]
           }
         },
-        "higher_jbi": {
-          "checklist_type": "cohort",
-          "answers": {
-            "q1": "Yes",
-            "q2": "Yes",
-            "q3": "Yes",
-            "q4": "Yes",
-            "q5": "Yes",
-            "q6": "Yes",
-            "q7": "Yes",
-            "q8": "Yes",
-            "q9": "Unclear",
-            "q10": "Unclear",
-            "q11": "Yes"
-          },
-          "score_percent": 81.8,
-          "grade": "Good"
-        },
-        "higher_jbi_grade": "Good",
-        "review_ids": [
-          "metaGut-0388"
-        ],
-        "source_fingerprint": "4bab81a1fd2f429522fbdd07105ad729cfc49bc2928cc6ac69b56d9f4d0fd53a",
-        "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": false,
-        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
-        "metadata_fills": [],
-        "overrides_pending_astra_partial": false,
-        "trend_ci_review_correction": {
-          "version": "trend-ci-review-2026-09-29-v1",
-          "previous": {
-            "selection_poolable_candidate": true,
-            "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete."
-          },
-          "reason": "A p value for trend does not supply uncertainty for the selected contrast."
-        },
-        "display_only": true
+        "equal_information": false
       },
+      "inherited_exposure_memberships": [],
+      "direction_imputed": true,
       "comparison_direction_imputed": true,
       "Estimated Cases": null,
       "subexposure_source": "Red meat",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "43117e822917a46482b74348156c241f771d36f65333d42f462aaa7fc46f4a0f",
-      "subexposure_pooling_selected": true,
-      "p_value_ci_retraction": {
-        "version": "trend-p-ci-2026-09-27-v1",
-        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
-        "removed": {
-          "Lower CI": 1.1017989715085834,
-          "Upper CI": 2.0421148123956763,
-          "Original Lower CI": 1.1017989715085834,
-          "Original Upper CI": 2.0421148123956763,
-          "SE": 0.15741148202232447
-        },
-        "source_evidence": [
-          {
-            "field": "study.p_value_context.context.supporting_text",
-            "excerpt": "During 7 years of follow-up, 482 incident pancreatic cancers occurred in 190,545 cohort members. Intakes of pork and of total red meat were both associated with 50% increases in risk, comparing the highest with the lowest quintiles (both Ptrend < .01).",
-            "matched_p_value": 0.010000000000000026,
-            "basis": "trend-labelled number matches source p value"
-          },
-          {
-            "field": "context.supporting_text",
-            "excerpt": "During 7 years of follow-up, 482 incident pancreatic cancers occurred in 190,545 cohort members. Intakes of pork and of total red meat were both associated with 50% increases in risk, comparing the highest with the lowest quintiles (both Ptrend < .01).",
-            "matched_p_value": 0.010000000000000026,
-            "basis": "trend-labelled number matches source p value"
-          }
-        ],
-        "copied_from": "combined_source_extraction",
-        "source_numerical_identity": {
-          "effect_size": 1.5,
-          "ci_lower": 1.1017989715085834,
-          "ci_upper": 2.0421148123956763
-        }
-      },
-      "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
-      "p_value_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+      "subexposure_projection_id": "957902a475571348b8be165728ecfc1556c5992acb6dc5b3163007d1586e48d6",
+      "subexposure_pooling_selected": false,
+      "manual_review_pending": false,
       "display_only": true,
-      "ui_display_only": true,
-      "display_only_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
-      "ui_display_reason": "A p value for trend does not supply uncertainty for the selected contrast."
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The ChatGPT extraction is retained for display; no manual comparison or pooling is required.",
+      "provisional_ui_selection": {
+        "version": "provisional-human-review-2026-10-01-nonpoolable-pairs-v3",
+        "pending": false,
+        "selected_track": "chatgpt",
+        "review_ids": [
+          "metaGut-0388"
+        ],
+        "selection_poolable_candidate": false,
+        "reason": "Both pipelines classify this study as eligible, not poolable. The ChatGPT extraction is retained for display; no manual comparison or pooling is required."
+      }
     },
     {
       "Record ID": "combined:0c585906e741f8a02cd2",

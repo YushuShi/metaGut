@@ -85,7 +85,7 @@ def candidates_for_record(record,tracks):
     cid=record['context_id'];gpt=tracks['chatgpt'].get(cid);cg=tracks['claude_gemini'].get(cid)
     if record.get('nonpoolable_status_resolution') and not human(record):
         resolution = policy.nonpoolable_status_resolution(gpt,cg)
-        if resolution and resolution.get('resolution_kind') == 'both_eligible_not_poolable' and record.get('nonpoolable_status_resolution') != resolution:
+        if resolution and record.get('nonpoolable_status_resolution') != resolution:
             return reconcile.reconcile_context(gpt,cg)[1]
         items = [reconcile.candidate(record, extraction,
             record['nonpoolable_status_resolution']['retained_track'], index, source_index=index)
