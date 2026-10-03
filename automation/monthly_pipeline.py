@@ -266,7 +266,15 @@ def preflight(root: Path, config: dict[str, Any], *, environ: dict[str, str] | N
     run_dir, reports_dir = run_paths(root, window)
     for commands in (config.get("ui_commands", []), config["validation_commands"]):
         for command in commands:
-            render_command(command, root, window, run_dir, reports_dir)
+            rendered = render_command(command, root, window, run_dir, reports_dir)
+            if (len(rendered) > 1 and (command[0] == "{python}" or Path(rendered[0]).name.startswith("python"))
+                    and rendered[1].endswith(".py")):
+                try:
+                    entrypoint = within_repo(root, rendered[1])
+                    if not entrypoint.is_file():
+                        problems.append(f"Missing Python command entrypoint: {rendered[1]}")
+                except PipelineError:
+                    problems.append(f"Python command entrypoint is outside repository: {rendered[1]}")
     return {"repository": config["repository"], "window": window, "ready": not missing and not problems, "missing_secret_names": missing, "problems": problems, "network_calls": 0}
 
 

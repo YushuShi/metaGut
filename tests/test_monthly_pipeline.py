@@ -86,6 +86,29 @@ class MonthlyPipelineTests(unittest.TestCase):
     def execute(self):
         return monthly.run_pipeline(self.root, self.config, runner=self.fake_runner, adjudicator=self.adjudicator, parallel_reviewer=self.parallel_reviewer, ui_refresher=self.refresher, today=self.today, check_credentials=False)
 
+    def test_preflight_checks_python_validation_and_ui_entrypoints(self):
+        environment = {name: "fixture" for name in monthly.REQUIRED_SECRETS}
+        for field in ("validation_commands", "ui_commands"):
+            with self.subTest(field=field):
+                config = copy.deepcopy(self.config)
+                config[field] = [["{python}", "scripts/validate_fixture.py"]]
+                result = monthly.preflight(self.root, config, environ=environment, today=self.today)
+                self.assertFalse(result["ready"])
+                self.assertTrue(any("Missing Python command entrypoint" in message for message in result["problems"]))
+                entry = self.root / "scripts/validate_fixture.py"
+                entry.write_text("# valid test entrypoint\n")
+                self.assertTrue(monthly.preflight(self.root, config, environ=environment, today=self.today)["ready"])
+                entry.unlink()
+        # A Python module command does not denote a repository script file.
+        self.assertTrue(monthly.preflight(self.root, self.config, environ=environment, today=self.today)["ready"])
+
+    def test_preflight_rejects_python_script_outside_repository(self):
+        config = copy.deepcopy(self.config)
+        config["validation_commands"] = [["{python}", "../outside.py"]]
+        result = monthly.preflight(self.root, config, environ={name: "fixture" for name in monthly.REQUIRED_SECRETS}, today=self.today)
+        self.assertFalse(result["ready"])
+        self.assertTrue(any("outside repository" in message for message in result["problems"]))
+
     def test_incomplete_independent_review_saves_queue_and_blocks_application(self):
         def incomplete(root, run_dir, adapter=None):
             return {"complete": False, "operational_error_type": "MissingModel"}
