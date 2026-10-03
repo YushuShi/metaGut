@@ -1303,8 +1303,10 @@ def _configured_local_entrez() -> Iterable[None]:
             == rejected_digest
         ):
             requested_key = ""
+        if monthly_evidence_update.ncbi_resilience.is_throttled(requested_key):
+            requested_key = ""
         entrez.email = email
-        entrez.api_key = requested_key or None
+        monthly_evidence_update.ncbi_resilience.configure_key(entrez, requested_key)
         entrez.tool = "MetaGut-Claude-Gemini-PMC"
         entrez.max_tries = 1
         monthly_evidence_update.NCBI_RATE_LIMITER.configure(
@@ -1313,9 +1315,10 @@ def _configured_local_entrez() -> Iterable[None]:
         try:
             yield
         finally:
-            entrez.email, entrez.api_key, entrez.tool, entrez.max_tries = previous
+            entrez.email, previous_key, entrez.tool, entrez.max_tries = previous
+            monthly_evidence_update.ncbi_resilience.configure_key(entrez, previous_key)
             monthly_evidence_update.NCBI_RATE_LIMITER.configure(
-                keyed=bool(previous[1])
+                keyed=bool(entrez.api_key)
             )
             values.clear()
 

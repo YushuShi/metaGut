@@ -49,6 +49,7 @@ from scripts.screening_usage import (
     reconcile_usage_from_ledger,
     snapshot_usage,
 )
+from scripts import ncbi_resilience
 from scripts import pdf_only_r3_policy as pdf_only_policy
 from scripts import reclassification_review
 from scripts import poolability_policy
@@ -227,15 +228,15 @@ class NcbiRateLimiter:
     def configure(self, *, keyed: bool) -> None:
         """Select keyed 10/s or public 3/s spacing without resetting history."""
         with self._lock:
-            self._minimum_interval = (
-                NCBI_KEYED_MIN_INTERVAL_SECONDS
-                if keyed
-                else NCBI_PUBLIC_MIN_INTERVAL_SECONDS
+            self._minimum_interval = ncbi_resilience.request_interval(
+                NCBI_KEYED_MIN_INTERVAL_SECONDS if keyed else NCBI_PUBLIC_MIN_INTERVAL_SECONDS,
+                keyed=keyed,
             )
 
     def wait(self) -> float:
         """Wait for and reserve the next globally rate-limited request start."""
         with self._lock:
+            ncbi_resilience.wait_for_cooldown()
             now = self._clock()
             if self._last_request_started is not None:
                 target = self._last_request_started + self._minimum_interval
@@ -244,6 +245,8 @@ class NcbiRateLimiter:
                     self._sleeper(delay)
                     now = self._clock()
                     delay = target - now
+            if ncbi_resilience.wait_for_cooldown():
+                now = self._clock()
             self._last_request_started = now
             return now
 
@@ -277,6 +280,9 @@ def reject_invalid_ncbi_api_key(
 ) -> bool:
     """Latch an HTTP-400 key rejection and select the public endpoint once."""
     global _ENTREZ_REJECTED_KEY_DIGEST
+    if ncbi_resilience.handle_throttle(error, attempted_api_key, Entrez):
+        NCBI_RATE_LIMITER.configure(keyed=False)
+        return True
     if not attempted_api_key or not _ncbi_error_is_http_400(error):
         return False
     digest = hashlib.sha256(attempted_api_key.encode("utf-8")).hexdigest()
@@ -2043,6 +2049,9 @@ def previous_month(today: date | None = None) -> tuple[str, str]:
 
 def _retryable_ncbi_request_failure(exc: BaseException) -> bool:
     """Retry transient backend failures while stopping bad requests/invariants."""
+    shared_status = ncbi_resilience.http_status(exc)
+    if shared_status is not None:
+        return shared_status in {408, 425, 429} or 500 <= shared_status <= 599
     code = getattr(exc, "code", None)
     if isinstance(code, int) and 400 <= code < 500 and code not in {408, 429}:
         return False
@@ -2090,61 +2099,40 @@ def configure_ncbi_socket_timeout() -> float:
 
 
 def configure_entrez(*, validate_api_key: bool = True) -> str:
-    global _ENTREZ_REJECTED_KEY_DIGEST, _ENTREZ_VALIDATED_KEY_DIGEST
-    # A locally edited mykey.env should take precedence over stale variables in
-    # a long-lived shell. GitHub Actions has no mykey.env, so repository secrets
-    # remain authoritative there.
+    """Configure optional NCBI credentials with bounded, paced public fallback."""
+    global _ENTREZ_VALIDATED_KEY_DIGEST
     with _ENTREZ_CONFIGURATION_LOCK:
         load_runtime_environment()
         configure_ncbi_socket_timeout()
         Entrez.email = (os.getenv("NCBI_EMAIL") or "").strip() or (os.getenv("PUBMED_EMAIL") or "").strip()
         requested_key = (os.getenv("NCBI_API_KEY") or "").strip() or (os.getenv("PUBMED_API_KEY") or "").strip() or None
-        # Biopython otherwise retries inside _open without reacquiring our shared
-        # limiter. Keep retries in the explicit loops below so every HTTP attempt is
-        # globally spaced and counted.
         Entrez.max_tries = 1
         if not Entrez.email:
             raise RuntimeError("NCBI_EMAIL (or PUBMED_EMAIL) is not configured")
-        if not requested_key:
+        if not requested_key or ncbi_resilience.is_throttled(requested_key):
             Entrez.api_key = None
             NCBI_RATE_LIMITER.configure(keyed=False)
-            return "not_configured"
+            return "throttled_http_429" if requested_key else "not_configured"
         key_digest = hashlib.sha256(requested_key.encode("utf-8")).hexdigest()
         if _ENTREZ_REJECTED_KEY_DIGEST == key_digest:
             Entrez.api_key = None
             NCBI_RATE_LIMITER.configure(keyed=False)
             return "rejected_http_400"
-        Entrez.api_key = requested_key
+        if ncbi_resilience.configure_key(Entrez, requested_key) is None:
+            return "throttled_http_429"
         NCBI_RATE_LIMITER.configure(keyed=True)
         if not validate_api_key:
+            # Included-only metadata refresh must never issue ESearch.
             return "configured_unvalidated"
         if _ENTREZ_VALIDATED_KEY_DIGEST == key_digest:
             return "working"
-
-        # Validate each distinct process-local credential at most once.
-        last_error: Exception | None = None
-        for attempt in range(4):
-            try:
-                NCBI_RATE_LIMITER.wait()
-                with Entrez.esearch(
-                    db="pubmed", term="colorectal cancer", retmax=0
-                ) as handle:
-                    Entrez.read(handle)
-                _ENTREZ_VALIDATED_KEY_DIGEST = key_digest
-                return "working"
-            except Exception as exc:
-                last_error = exc
-                if not _retryable_ncbi_request_failure(exc):
-                    break
-                if attempt < 3:
-                    time.sleep(2 ** attempt)
-        assert last_error is not None
-        if not _ncbi_error_is_http_400(last_error):
-            raise RuntimeError(
-                f"NCBI API-key validation failed after retries: {last_error}"
-            ) from last_error
-        reject_invalid_ncbi_api_key(last_error, requested_key)
-        return "rejected_http_400"
+        status = ncbi_resilience.validate_key(
+            Entrez, term="colorectal cancer", wait=NCBI_RATE_LIMITER.wait,
+            key_error=reject_invalid_ncbi_api_key, retryable=_retryable_ncbi_request_failure,
+        )
+        if status == "working":
+            _ENTREZ_VALIDATED_KEY_DIGEST = key_digest
+        return status
 
 
 def safe_context_part(value: Any) -> str:
@@ -2862,7 +2850,9 @@ def _entrez_search_page(
         try:
             NCBI_RATE_LIMITER.wait()
             request_count += 1
-            with Entrez.esearch(
+            ncbi_resilience.wait_for_cooldown()
+            attempted_api_key = ncbi_resilience.request_key(Entrez)
+            with Entrez.esearch(api_key=attempted_api_key,
                 db="pubmed",
                 term=query,
                 retstart=retstart,
@@ -3331,7 +3321,9 @@ def _entrez_fetch_batch(
         try:
             NCBI_RATE_LIMITER.wait()
             request_count += 1
-            with Entrez.efetch(
+            ncbi_resilience.wait_for_cooldown()
+            attempted_api_key = ncbi_resilience.request_key(Entrez)
+            with Entrez.efetch(api_key=attempted_api_key,
                 db="pubmed", id=",".join(pmids), retmode="xml"
             ) as handle:
                 payload = Entrez.read(handle)
@@ -6634,7 +6626,9 @@ def fetch_pmc_full_text(pmcid: str) -> tuple[bytes, int]:
         try:
             NCBI_RATE_LIMITER.wait()
             request_count += 1
-            with Entrez.efetch(db="pmc", id=pmcid, retmode="xml") as handle:
+            ncbi_resilience.wait_for_cooldown()
+            attempted_api_key = ncbi_resilience.request_key(Entrez)
+            with Entrez.efetch(api_key=attempted_api_key, db="pmc", id=pmcid, retmode="xml") as handle:
                 return handle.read(), request_count
         except Exception as exc:  # pragma: no cover - network retry path
             last_error = exc
