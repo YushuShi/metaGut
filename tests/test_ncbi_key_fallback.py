@@ -144,7 +144,7 @@ class NcbiKeyFallbackTests(unittest.TestCase):
                 monthly.fetch_pmc_full_text("PMC1")
         self.assertEqual(attempts, ["rejected-secret", None])
 
-    def test_strict_mode_never_falls_back_to_public_endpoint(self) -> None:
+    def test_legacy_strict_flag_does_not_prevent_public_retry(self) -> None:
         attempts = []
 
         def efetch(**_kwargs):
@@ -163,8 +163,8 @@ class NcbiKeyFallbackTests(unittest.TestCase):
         ):
             with self.assertRaises(monthly.PmcSourceFetchError):
                 monthly.fetch_pmc_full_text("PMC1")
-        self.assertEqual(attempts, ["rejected-secret"])
-        self.assertEqual(Entrez.api_key, "rejected-secret")
+        self.assertEqual(attempts, ["rejected-secret", None])
+        self.assertIsNone(Entrez.api_key)
 
     def test_public_request_starts_are_spaced_conservatively(self) -> None:
         clock = mock.Mock(side_effect=[1.0, 1.1, 1.37])

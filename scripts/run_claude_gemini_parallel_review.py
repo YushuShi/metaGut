@@ -124,6 +124,7 @@ GATEWAY_BASE_URL_NAMES = (
     "CORNELL_API_BASE_URL",
     "Cornell_API_Base_URL",
     "API_Base_URI",
+    "API_BASE_URI",
 )
 NCBI_EMAIL_NAMES = ("NCBI_EMAIL", "PUBMED_EMAIL")
 NCBI_KEY_NAMES = ("NCBI_API_KEY", "PUBMED_API_KEY")
@@ -1206,6 +1207,12 @@ def _allowed_credential_values(
     requested_names = frozenset(names)
     if not requested_names <= ALLOWED_CREDENTIAL_NAMES:
         raise RuntimeError("Credential loader requested a non-allowlisted name")
+    # Monthly Actions explicitly supplies repository/environment credentials;
+    # there is no local secret file on a fresh runner. Keep the standalone
+    # historical review's file-only contract outside this authorized mode.
+    if os.getenv("MONTHLY_AUTOMATION_REQUIRE_GATE", "").strip().lower() == "true":
+        return {name: str(os.environ[name]).strip() for name in requested_names
+                if str(os.environ.get(name) or "").strip()}
     credential_path = credentials_file or _authorized_credentials_file()
     open_flags = os.O_RDONLY
     if hasattr(os, "O_CLOEXEC"):
@@ -5005,7 +5012,7 @@ def _safe_gateway_identity() -> dict[str, Any]:
         if not key or not base_url:
             raise RuntimeError("MetaGut gateway identity is not configured")
         return {
-            "credential_file": "mykey.env",
+            "credential_file": ("monthly_environment" if os.getenv("MONTHLY_AUTOMATION_REQUIRE_GATE", "").strip().lower() == "true" else "mykey.env"),
             "credential_name": key_name,
             "key_sha256_prefix": hashlib.sha256(key.encode("utf-8")).hexdigest()[:16],
             "base_url": _validated_cornell_base_url(base_url),
