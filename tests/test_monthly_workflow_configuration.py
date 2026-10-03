@@ -35,3 +35,20 @@ def test_workflow_installs_fonts_before_validation_even_for_preflight():
     assert "MONTHLY_REQUIRE_VALID_NCBI_KEY: 'true'" not in workflow
     assert "secrets.CORNELL_API_BASE_URL || secrets.API_BASE_URI" in workflow
     assert "monthlyHumanReview/" in workflow
+
+
+def test_pinned_pdf_tools_are_verified_before_release_gates():
+    from automation.verify_poppler import VERSION
+    from scripts.pmc_pdf_contract import PINNED_POPPLER_VERSION
+    assert VERSION == PINNED_POPPLER_VERSION == "26.07.0"
+    workflow = (ROOT / ".github/workflows/monthly-evidence-update.yml").read_text()
+    install = workflow.index("- name: Install pinned PDF tools")
+    validation = workflow.index("- name: Validate automation and scientific release gates")
+    assert install < validation
+    assert "if:" not in workflow[install:validation]
+    assert 'bash automation/install_poppler.sh "$RUNNER_TEMP/poppler-26.07.0"' in workflow[install:validation]
+    assert "runs-on: ubuntu-24.04" in workflow
+    assert "runs-on: ubuntu-latest" not in workflow
+    assert "tests/test_poppler_runtime.py" in workflow[validation:]
+    for name in ("automation/install_poppler.sh", "automation/verify_poppler.py", "automation/POPPLER_RUNTIME.md"):
+        assert (ROOT / name).is_file()
