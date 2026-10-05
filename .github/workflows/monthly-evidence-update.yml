@@ -67,6 +67,8 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 0
+      - name: Restore saved evidence from deployment bundles
+        run: python scripts/web_lfs.py hydrate
       - name: Set up Python
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
@@ -81,7 +83,7 @@ jobs:
       - name: Install pinned PDF tools
         run: bash automation/install_poppler.sh "$RUNNER_TEMP/poppler-26.07.0"
       - name: Validate automation and scientific release gates
-        run: python -m pytest tests/test_monthly_pipeline.py tests/test_monthly_adjudication.py tests/test_monthly_ui.py tests/test_monthly_release.py tests/test_wait_until.py tests/test_monthly_workflow_configuration.py tests/test_monthly_optional_ncbi.py tests/test_ncbi_throttle.py tests/test_monthly_parallel.py tests/test_validate_monthly_artifacts.py tests/test_poppler_runtime.py -q
+        run: python -m pytest tests/test_monthly_pipeline.py tests/test_monthly_adjudication.py tests/test_monthly_ui.py tests/test_monthly_release.py tests/test_web_lfs.py tests/test_wait_until.py tests/test_monthly_workflow_configuration.py tests/test_monthly_optional_ncbi.py tests/test_ncbi_throttle.py tests/test_monthly_parallel.py tests/test_validate_monthly_artifacts.py tests/test_poppler_runtime.py -q
       - name: Check configuration and gateway availability
         run: |
           python -m automation.monthly_pipeline --repo-root . --config automation/monthly_config.json --preflight

@@ -20,6 +20,7 @@ PUBLISHED_RESULT_ROOTS = (
     'Plot', 'static', 'incidenceRate',
 )
 ALLOWED_ROOTS = PUBLISHED_RESULT_ROOTS + (
+    'data/web_deployment',
     'data/metaneuro',
     'cost.txt', 'additionalExposureCost.txt', 'ClaudeGeminiCost.txt',
     'data/monthly_updates', 'data/monthly_reports', 'data/monthly_automation', 'monthlyHumanReview',
@@ -167,6 +168,8 @@ def publish(repository,branch):
     command([os.sys.executable,'-m','automation.monthly_pipeline','--repo-root','.', '--config','automation/monthly_config.json','--finalize-state'])
     config=configuration();active=active_run(config)
     if active is None:raise RuntimeError('Cannot publish without a validated active monthly run.')
+    from scripts import web_lfs
+    web_lfs.package(ROOT)
     # Force-add this audited interval: inherited ignore rules exclude whole
     # monthly directories in some repos. Never force-add old ignored runs.
     paths=[path for path in ALLOWED_ROOTS if path not in {'data/monthly_updates','data/monthly_reports','monthlyHumanReview'} and (ROOT/path).exists()]
@@ -181,6 +184,7 @@ def publish(repository,branch):
         archived=pack_run(ROOT,config,active['run_id'])
         if 'data/monthly_automation' not in paths:paths.append('data/monthly_automation')
     command(['git','add','-f','-A','--',*paths])
+    web_lfs.verify_index(ROOT)
     # Keep hydrated canonical files locally while Git stores their immutable,
     # checksummed gzip chunks below its per-file size limit.
     if archived:command(['git','rm','--cached','--ignore-unmatch','--',*archived])

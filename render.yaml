@@ -3,7 +3,7 @@ services:
     name: meta-analysis-app
     env: python
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn app:app
+    startCommand: python scripts/web_lfs.py hydrate && gunicorn app:app
     envVars:
       - key: SMTP_HOST
         value: smtp.gmail.com

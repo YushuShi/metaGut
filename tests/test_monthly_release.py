@@ -117,6 +117,14 @@ def test_restore_rejects_path_through_symlink_outside_checkout(tmp_path,monkeypa
 def test_publish_stages_ignored_current_packets_but_not_old_ignored_history(tmp_path,monkeypatch,archived):
     monkeypatch.setattr(release,'ROOT',tmp_path);monkeypatch.chdir(tmp_path)
     subprocess.run(['git','init','-q'],check=True)
+    from scripts import web_lfs
+    for relative in web_lfs.SOURCES:
+        source = tmp_path / relative
+        source.parent.mkdir(parents=True, exist_ok=True)
+        source.write_text('{"studies": [{"prior": true}]}\n')
+    web_lfs.package(tmp_path)
+    for relative in web_lfs.SOURCES:
+        (tmp_path / relative).write_text('{"studies": []}\n')
     config=config_for(tmp_path)
     if archived:
         from automation import monthly_archives
@@ -159,6 +167,12 @@ def test_publish_stages_ignored_current_packets_but_not_old_ignored_history(tmp_
         assert candidate_relative in tracked
         assert str(report.relative_to(tmp_path)) in tracked
     assert pipeline.STATE_PATH in tracked
+    assert web_lfs.MANIFEST in tracked
+    assert all(web_lfs.bundle_path(relative) in tracked for relative in web_lfs.SOURCES)
+    web_lfs.verify_index(tmp_path)
+    bundle_manifest = web_lfs.load_manifest(tmp_path)
+    assert all(bundle_manifest['files'][relative]['sha256'] == web_lfs.identity(tmp_path / relative)['sha256']
+               for relative in web_lfs.SOURCES)
     assert str(old.relative_to(tmp_path)) not in tracked
     assert pushed==[['git','push','origin','HEAD:main']]
 

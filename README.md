@@ -105,3 +105,12 @@ The two large combined result JSON files use Git LFS. After cloning, run
 `git lfs install` and `git lfs pull` to obtain their full contents. Published UI
 caches and plots are also versioned, so browsing saved results does not require
 rerunning model screening.
+
+Web hosts that receive Git LFS pointers restore these two exact JSON files from
+the versioned gzip copies in `data/web_deployment/` before starting Gunicorn.
+`python scripts/web_lfs.py hydrate` checks each pointer's SHA-256 and byte count,
+then verifies the compressed and restored bytes before atomic replacement.
+The existing saved-view integrity gate remains mandatory. Monthly publication
+refreshes and verifies these bundles in the same commit as updated results.
+For a manual saved-result release, run `python scripts/web_lfs.py package` after
+hydrating the intended JSON files and include its manifest and both bundles.

@@ -1,0 +1,54 @@
+{
+  "source_commit": "5fc9be5201d8a7060d821e991a62571fd39683f0",
+  "cause": "Git LFS pointers in archive checkout fail existing saved-view source integrity gate",
+  "before": {
+    "ready": false,
+    "pointer_sizes": {
+      "combined/effective_results.json": 134,
+      "combined/provisional_ui/effective_results.json": 134
+    }
+  },
+  "after": {
+    "ready": true,
+    "routes": {
+      "/": {
+        "status": 200,
+        "bytes": 36953
+      },
+      "/api/config": {
+        "status": 200,
+        "bytes": 2720
+      },
+      "/study-selection?disease=Colorectal%20cancer&exposure=Vitamin%20D&outcome=Incidence": {
+        "status": 200,
+        "bytes": 39815
+      },
+      "/summary?disease=Colorectal%20cancer": {
+        "status": 200,
+        "bytes": 26308
+      }
+    },
+    "source_identities": {
+      "combined/effective_results.json": {
+        "sha256": "5797c5e5d6a2373ff9b4e087b911180cdf10ddc84fd9f044e234694a37611b7a",
+        "size": 152106908
+      },
+      "combined/provisional_ui/effective_results.json": {
+        "sha256": "1ce7ac10a6af9a2af6364bcddeffc763b693c1e2ec8381a1da251b7d82bc1633",
+        "size": 166926990
+      }
+    }
+  },
+  "scientific_payloads_changed": false,
+  "model_calls": 0,
+  "offline_rebuild_import_regression": {
+    "previous_error": "Saved evidence differs from its deployment bundle: combined/effective_results.json",
+    "after": {
+      "import_succeeded": true,
+      "ready": false,
+      "home_status": 503
+    },
+    "temporary_edit_reverted_exactly": true,
+    "scientific_gate_preserved": true
+  }
+}

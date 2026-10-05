@@ -1,4 +1,10 @@
 from flask import g, has_request_context, Flask, render_template, request, jsonify, send_from_directory
+from pathlib import Path
+from scripts import web_lfs
+
+# Hosts may invoke Gunicorn directly and override Procfile startup commands.
+web_lfs.hydrate(Path(__file__).resolve().parent)
+
 import meta_analysis
 from nonmalignant_disease_config import canonical_disease, is_nonmalignant_disease, ui_scope_records
 from scripts.ui_exposure_catalog import (
