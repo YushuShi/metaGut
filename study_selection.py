@@ -34,7 +34,7 @@ INITIAL_SCREEN_RELEASES = {
 INITIAL_SCREEN_FIELDS = ('pmid', 'context_id', 'decision', 'disease', 'cancer',
                          'exposure', 'outcome', 'endpoint')
 REASONS = {
-    'S2-REVIEW': 'Review or meta-analysis',
+    'S2-REVIEW': 'Publication is a review or meta-analysis',
     'S2-NONPRIMARY': 'Not an eligible primary study',
     'S2-ANIMAL': 'Animal or laboratory study',
     'S2-EXPOSURE-MISMATCH': 'Exposure outside the review scope',
