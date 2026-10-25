@@ -34,6 +34,8 @@ from matplotlib.transforms import Bbox  # noqa: E402
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 import meta_analysis  # noqa: E402
+from analysis_settings_backend import latest_cohort_pooling  # noqa: E402
+from cohort_summary_support import bind_cohort_manifest, cohort_summary_audit  # noqa: E402
 from scripts.plot_localization import (  # noqa: E402
     category_label,
     disease_label,
@@ -174,7 +176,7 @@ def eligible_effect_type(value: Any) -> bool:
     return str(normalized or "").upper() in {"OR", "RR", "IRR", "HR"}
 
 
-def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool) -> dict[str, Any] | None:
+def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool, keep_latest_cohort: bool = False) -> dict[str, Any] | None:
     payload = json.loads(path.read_text(encoding="utf-8"))
     frame = pd.DataFrame(payload.get("studies", []))
     if frame.empty:
@@ -209,7 +211,7 @@ def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool) -> d
     if valid.empty:
         return None
 
-    with warnings.catch_warnings(), redirect_stdout(io.StringIO()):
+    with latest_cohort_pooling(keep_latest_cohort) as cohort_context, warnings.catch_warnings(), redirect_stdout(io.StringIO()):
         warnings.simplefilter("ignore")
         result = meta_analysis.perform_meta_analysis(
             valid,
@@ -232,6 +234,7 @@ def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool) -> d
     case_counts = analysis_cases(pooled, disease).fillna(0)
     return {
         "Exposure": exposure,
+        "cohort_selection": cohort_context.get('audit', {'enabled':False}),
         "number studies": int(len(pooled)),
         "Pooled RR": float(precise["pooled_es"]),
         "lower CI RR": float(precise["ci_low"]),
@@ -260,6 +263,10 @@ def workbook(path: Path, rows: list[dict[str, Any]], coverage_note: str = "") ->
     export = pd.DataFrame(rows, columns=COLUMNS)
     export.to_excel(path, index=False)
     book = load_workbook(path)
+    if KEEP_LATEST_COHORT:
+        cohort_info = book.create_sheet('Cohort selection')
+        cohort_info.append(['Keep latest record from same cohort', 'Yes'])
+        cohort_info.append(['Policy', 'Latest publication when cohorts overlap within each poolable comparison; combined cohort estimates remain whole; numbered cohorts separate; unknown identity/date retained.'])
     sheet = book.active
     sheet.freeze_panes = "A2"
     sheet.auto_filter.ref = sheet.dimensions
@@ -630,6 +637,8 @@ def forest_plot(
         path.parent.mkdir(parents=True, exist_ok=True)
         if coverage_note:
             fig.text(0.02, -0.025, coverage_note, fontsize=8, color="#795500", va="top")
+        if KEEP_LATEST_COHORT:
+            fig.text(0.01, 1.015, 'Latest publication per cohort', ha='left', va='bottom', fontsize=7, color='#607D8B')
         output = io.BytesIO()
         fig.savefig(output, format="pdf", bbox_inches="tight", metadata={"CreationDate": None})
         path.write_bytes(output.getvalue())
@@ -841,6 +850,8 @@ def heterogeneity_plot(
         if coverage_note:
             fig.text(0.02, -0.025, coverage_note, fontsize=8, color="#795500", va="top")
         path.parent.mkdir(parents=True, exist_ok=True)
+        if KEEP_LATEST_COHORT:
+            fig.text(0.01, 1.015, 'Latest publication per cohort', ha='left', va='bottom', fontsize=7, color='#607D8B')
         save_diagnostic(fig, path)
         plt.close(fig)
     return len(eligible)
@@ -861,6 +872,7 @@ def screening_coverage_note(coverage: dict | None, locale: str) -> str:
     }
     return templates[locale].format(retained=coverage['retained_contexts'],
         original=coverage['original_contexts'], deferred=coverage['deferred_contexts'])
+KEEP_LATEST_COHORT = False
 
 
 def build(
@@ -869,7 +881,12 @@ def build(
     languages: tuple[str, ...] | None = None,
     strict: bool = False,
     screening_coverage: dict | None = None,
+    keep_latest_cohort: bool = False,
 ) -> dict[str, Any]:
+    global SUBEXPOSURE_MODE, KEEP_LATEST_COHORT
+    KEEP_LATEST_COHORT = bool(keep_latest_cohort)
+    mode_path = cache_root / '_subexposure_manifest.json'
+    SUBEXPOSURE_MODE = json.loads(mode_path.read_text()).get('include_subexposures') if mode_path.exists() else None
     plot_root.mkdir(parents=True, exist_ok=True)
     cache_inventory = inventory(cache_root)
     languages = tuple(languages or supported_languages(REPO_ROOT))
@@ -889,6 +906,8 @@ def build(
     )
     manifest: dict[str, Any] = {
         "schema_version": 2,
+        "keep_latest_cohort": KEEP_LATEST_COHORT,
+        "include_subexposures": SUBEXPOSURE_MODE,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "eligibility_note": "Good or Moderate JBI and an eligible ratio effect; no minimum case count. Forest summaries require at least two studies per exposure.",
         "languages": list(languages),
@@ -905,9 +924,9 @@ def build(
             rows = []
             for path, exposure in caches:
                 try:
-                    row = summarize_cache(path, disease, exposure, dietary)
+                    row = summarize_cache(path, disease, exposure, dietary, keep_latest_cohort=KEEP_LATEST_COHORT)
                 except Exception as exc:
-                    if strict:
+                    if strict or KEEP_LATEST_COHORT:
                         raise
                     print(f"Skipped {path}: {exc}", file=sys.stderr)
                     continue
@@ -980,9 +999,11 @@ def build(
         manifest["scopes"][scope_slug] = {
             "label": disease,
             "cache_count": len(caches),
+            "cohort_selection": cohort_summary_audit(datasets) if KEEP_LATEST_COHORT else None,
             "workbooks": workbook_entries,
             "plots": plots,
         }
+    bind_cohort_manifest(manifest, REPO_ROOT, KEEP_LATEST_COHORT)
     (plot_root / "summary_manifest.json").write_text(
         json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
     )
@@ -993,6 +1014,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--cache-root", type=Path, default=REPO_ROOT / "Cached_results")
     parser.add_argument("--plot-root", type=Path, default=REPO_ROOT / "Plot")
+    parser.add_argument("--keep-latest-cohort", action="store_true", help="Keep the latest publication per named cohort; writes a separate cohort_latest summary directory.")
     parser.add_argument(
         "--languages",
         nargs="+",
@@ -1002,8 +1024,9 @@ def main() -> int:
     args = parser.parse_args()
     manifest = build(
         args.cache_root,
-        args.plot_root,
+        args.plot_root / "cohort_latest" if args.keep_latest_cohort else args.plot_root,
         tuple(args.languages) if args.languages else None,
+        keep_latest_cohort=args.keep_latest_cohort,
     )
     print(json.dumps({
         "scopes": len(manifest["scopes"]),

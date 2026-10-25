@@ -17,6 +17,7 @@ import re
 from case_counts import project_cases, project_frame, filter_frame, minimum_cases
 
 _ACTIVE = ContextVar('seer_analysis_settings', default=None)
+_COHORT_CONTEXT = ContextVar('latest_cohort_pooling', default=None)
 
 
 def settings_active():
@@ -42,12 +43,54 @@ def _study_key(row):
             projection_id)
 
 
+def _cohort_record_key(row):
+    # Preserve request identity through legacy display projections that fill or
+    # convert fields used by the persisted scientific-record fingerprint.
+    identity = row.get('cohort_selection_record_id')
+    if isinstance(identity, str) and identity.strip():
+        return identity
+    from cohort_identity import record_metadata_key
+    return json.dumps([record_metadata_key(row), _study_key(row)[-1]], separators=(',', ':'))
+
+
 def capture_pooling_rows(frame):
     """Record the actual rows retained by each repository's existing policies."""
     active = _ACTIVE.get()
     if active is not None:
         active['pooled_study_keys'] = {_study_key(row) for row in frame.to_dict(orient='records')}
         active['pooled_plot_rows'] = frame.to_dict(orient='records')
+
+
+@contextmanager
+def latest_cohort_pooling(enabled=True):
+    """Offline summary selection using the same final pooling gate as the UI."""
+    context = {'enabled': bool(enabled)}
+    token = _COHORT_CONTEXT.set(context)
+    try:
+        yield context
+    finally:
+        _COHORT_CONTEXT.reset(token)
+
+
+def select_cohort_pooling_frame(frame):
+    """Select latest publications only after existing pooling eligibility checks."""
+    active, offline = _ACTIVE.get(), _COHORT_CONTEXT.get()
+    enabled = bool(active and active['settings'].get('keep_latest_cohort')) or bool(offline and offline['enabled'])
+    if not enabled:
+        if offline is not None:
+            offline['rows'] = frame.to_dict(orient='records')
+        return frame
+    from cohort_identity import filter_latest_cohort_frame
+    selected = filter_latest_cohort_frame(frame, repo_root=Path(__file__).resolve().parent, group_fields=[])
+    audit = selected.attrs.get('cohort_selection_audit', {})
+    if offline is not None:
+        offline.update(rows=selected.to_dict(orient='records'), audit=audit)
+    if active is not None:
+        active['cohort_selection_audit'] = audit
+        active['cohort_evaluated_record_keys'] = {_cohort_record_key(row) for row in frame.to_dict(orient='records')}
+        active['cohort_excluded_record_keys'] = active['cohort_evaluated_record_keys'].difference(
+            _cohort_record_key(row) for row in selected.to_dict(orient='records'))
+    return selected
 
 
 def _number(value):
@@ -73,8 +116,11 @@ def normalize_settings(values, catalog):
         'sex': defaults.get('sex', 'both'), 'race': defaults.get('race', 'all_races_ethnicities'),
         'manual_risk_percent': None, 'effect_measure': 'RR', 'forest_scale': 'both',
         'study_design': 'prospective', 'exposure_rate': 0.5, 'controls_per_case': 1.0,
+        'keep_latest_cohort': False,
     }
     result.update({k: v for k, v in values.items() if k in result})
+    if not isinstance(result['keep_latest_cohort'], bool):
+        raise ValueError('keep_latest_cohort must be true or false.')
     choices = {
         'baseline_source': {'seer', 'manual'}, 'effect_measure': {'RR', 'HR', 'OR'},
         'forest_scale': {'both', 'log', 'original'},
@@ -491,6 +537,7 @@ def _project(result, context):
     result = copy.deepcopy(result)
     settings, baseline = context['settings'], context['baseline']
     result['analysis_settings'] = settings
+    result['cohort_selection'] = context.get('cohort_selection_audit', {'enabled': False})
     result['baseline_risk'] = baseline
     result['min_cases'] = context.get('min_cases', 0)
     result['_analysis_settings_applied'] = True
@@ -513,9 +560,26 @@ def _project(result, context):
     result['studies'] = [_study_conversion(row, baseline['p0'], settings['effect_measure'],
                         context.get('normalizer'), context.get('converter')) for row in result.get('studies', [])]
     result['studies'] = [project_cases(row, {**baseline, 'p0': row['Conversion Baseline Risk']}) for row in result['studies']]
+    from cohort_identity import annotate_latest_cohort_rows, enrich_cohort_records
+    result['studies'] = enrich_cohort_records(result['studies'], repo_root=Path(__file__).resolve().parent)
+    result['studies'] = annotate_latest_cohort_rows(result['studies'], repo_root=Path(__file__).resolve().parent)
+    for row in result['studies']:
+        evaluated = not settings.get('keep_latest_cohort') or _cohort_record_key(row) in context.get('cohort_evaluated_record_keys', set())
+        excluded = _cohort_record_key(row) in context.get('cohort_excluded_record_keys', set())
+        row['cohort_selection_evaluated'] = evaluated
+        row['cohort_latest_excluded'] = excluded if evaluated else None
+        row.pop('cohort_selection_reason', None)
+        if excluded:
+            row['cohort_selection_reason'] = 'A later publication from the same cohort was retained for this poolable comparison.'
     if 'pooled_study_keys' in context:
         for row in result['studies']:
             row['Settings Pooling Selected'] = _study_key(row) in context['pooled_study_keys']
+            excluded = _cohort_record_key(row) in context.get('cohort_excluded_record_keys', set())
+            row['Cohort Pooling Selected'] = (not excluded) if row['cohort_selection_evaluated'] else None
+            if excluded:
+                row['Settings Pooling Selected'] = False
+                row['Cohort Selection Reason'] = 'A later publication from the same cohort was retained for this poolable comparison.'
+    result['all_studies'] = copy.deepcopy(result['studies'])
     result['planning_or'] = {key: rr_to_display(value, 'OR', baseline['p0']) for key, value in canonical.items()}
     result['sample_size'] = sample_size_for_rr(canonical['pooled_es'], baseline['p0'], settings['study_design'], settings['exposure_rate'], settings.get('controls_per_case', 1.0))
     result['sample_size']['effect_estimate'] = result['planning_or'] if settings['study_design'] == 'retrospective' else canonical
@@ -573,6 +637,8 @@ def configure_meta_analysis(namespace):
         active['exposure'] = exposure
         active['pooled_study_keys'] = set()
         active['pooled_plot_rows'] = []
+        active['cohort_excluded_record_keys'] = set()
+        active['cohort_evaluated_record_keys'] = set()
         active['normalizer'] = namespace.get('normalize_effect_type')
         if 'convert_ratio_to_rr' in namespace:
             active['converter'] = lambda value, kind: namespace['convert_ratio_to_rr'](value, kind, active['baseline']['p0'])
@@ -580,6 +646,11 @@ def configure_meta_analysis(namespace):
             active['converter'] = lambda value, kind: namespace['convert_effect_to_rr'](value, kind, disease)
         all_frame = kwargs.get('df_all')
         all_frame = frame.copy(deep=True) if all_frame is None else all_frame.copy(deep=True)
+        # Tag only the optional selection path; default pooling inputs are untouched.
+        if active['settings'].get('keep_latest_cohort'):
+            for current in (frame, all_frame):
+                if not current.empty:
+                    current['cohort_selection_record_id'] = current.apply(_cohort_record_key, axis=1)
         # Refresh request-local estimates before the user's optional cutoff.
         case_baseline = active['baseline']
         frame = project_frame(frame, case_baseline)

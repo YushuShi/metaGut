@@ -66,10 +66,10 @@ def perform_meta_analysis(frame, disease, exposure, **kwargs):
     (repo / "scripts/__init__.py").write_text("")
     (repo / "scripts/build_summary_plots.py").write_text('''
 import json
-def build(cache, plot):
+def build(cache, plot, keep_latest_cohort=False):
     plot.mkdir(parents=True, exist_ok=True)
     rows = sum(len(json.loads(path.read_text())["studies"]) for path in cache.glob("*/*_true_all.json"))
-    result = {"scopes": {"Cancer": {"studies": rows}}}
+    result = {"keep_latest_cohort": keep_latest_cohort, "scopes": {"Cancer": {"studies": rows}}}
     (plot / "summary_manifest.json").write_text(json.dumps(result))
     return result
 ''')
@@ -107,6 +107,8 @@ def test_public_refresh_updates_served_cache_and_summary_not_screening(tmp_path)
     assert cache["studies"][0]["policy_poolable"] is False
     assert cache["combined_projection"]["build_id"] == "saved-history"
     assert "combined/Plot/summary_manifest.json" in report["changed_paths"]
+    assert "combined/Plot/cohort_latest/summary_manifest.json" in report["changed_paths"]
+    assert json.loads((repo / "combined/Plot/cohort_latest/summary_manifest.json").read_text())["keep_latest_cohort"] is True
     assert report["status"] == "refreshed"
     assert json.loads((repo / "combined/Plot/summary_manifest.json").read_text())["scopes"]["Cancer"]["studies"] == 2
     assert (run / "final_screening.json").read_bytes() == screen_before

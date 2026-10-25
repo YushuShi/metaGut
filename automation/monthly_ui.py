@@ -377,8 +377,12 @@ def _worker(repo, run, blocked):
                 manifest = builder.build(views.view_root(cache, mode == "yes"), destination)
                 manifest["include_subexposures"] = mode
                 _write(destination / "summary_manifest.json", manifest)
+                latest = builder.build(views.view_root(cache, mode == "yes"), destination / "cohort_latest", keep_latest_cohort=True)
+                latest["include_subexposures"] = mode
+                _write(destination / "cohort_latest/summary_manifest.json", latest)
         if profile["builder"].endswith("build_subexposure_outputs"):
             manifest = builder.build_summaries(cache.parent, profile["mode"])
+            builder.build_summaries(cache.parent, profile["mode"], keep_latest_cohort=True)
         elif hasattr(builder, "build"):
             old = _read(plot / "summary_manifest.json", {})
             manifest = builder.build(cache, plot)
@@ -386,6 +390,7 @@ def _worker(repo, run, blocked):
                 if key in old:
                     manifest[key] = old[key]
             _write(plot / "summary_manifest.json", manifest)
+            builder.build(cache, plot / "cohort_latest", keep_latest_cohort=True)
         else:
             raise UIRefreshError(f"No saved-cache summary builder: {profile['builder']}")
         summary_reports.append({"cache_root": profile["cache"], "plot_root": profile["plot"]})

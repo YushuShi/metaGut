@@ -26,6 +26,9 @@ ALLOWED_ROOTS = PUBLISHED_RESULT_ROOTS + (
     'data/monthly_updates', 'data/monthly_reports', 'data/monthly_automation', 'monthlyHumanReview',
 )
 
+# Cohort identity and per-record metadata are authoritative release evidence.
+ALLOWED_ROOTS += ('data/cohort_registry.json', 'data/cohort_record_metadata.json', 'data/cohort_registry_audit')
+
 def command(args, **kwargs):
     return subprocess.run(args, check=True, text=True, **kwargs)
 

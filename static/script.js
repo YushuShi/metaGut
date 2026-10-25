@@ -122,9 +122,15 @@ document.addEventListener('DOMContentLoaded', async () => {
         pooledPi: document.getElementById('pooled-pi'),
         pooledPowerPerGroup: document.getElementById('pooled-power-per-group')
     };
-    window.addEventListener('analysissettingsready', () => updateBaselineIncidence());
+    let lastKeepLatestCohort = window.AnalysisSettings?.get().keep_latest_cohort || false;
+    window.addEventListener('analysissettingsready', () => {lastKeepLatestCohort=window.AnalysisSettings.get().keep_latest_cohort;updateBaselineIncidence();});
     window.addEventListener('analysissettingschange', () => {
         analysisSequence += 1; // Discard responses generated using earlier settings.
+        const keepLatest = window.AnalysisSettings.get().keep_latest_cohort;
+        if (keepLatest !== lastKeepLatestCohort) {
+            lastKeepLatestCohort = keepLatest;
+            if (allStudies.length || (elements.loading && !elements.loading.classList.contains('hidden'))) {runAnalysis();return;}
+        }
         updateBaselineIncidence();
         if (currentStudies.length) {
             refreshCaseSelection();
@@ -1100,6 +1106,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     function applyFilters() {
+        resetCohortSelectionForFilters();
         const timing = elements.filterTiming ? elements.filterTiming.value : 'All';
         const stage = elements.filterStage ? elements.filterStage.value : 'All';
         const measure = elements.filterMeasure ? elements.filterMeasure.value : 'All';
@@ -1523,6 +1530,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     function refreshCaseSelection() {
+        resetCohortSelectionForFilters();
         window.CaseCounts.rememberSelection(currentStudies);
         renderStudiesTable();
         window.CaseCounts.restoreSelection(currentStudies);
@@ -1535,6 +1543,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     };
 
     // Render Table
+    function resetCohortSelectionForFilters() {
+        if (!window.AnalysisSettings.get().keep_latest_cohort) return;
+        for (const row of [...allStudies, ...currentStudies]) {
+            row.cohort_latest_excluded = false;
+            delete row.cohort_selection_reason;
+        }
+    }
+
     function renderStudiesTable(selectedStudySnapshot = null) {
         if (!elements.studiesTbody) return;
         elements.studiesTbody.innerHTML = '';
@@ -1562,7 +1578,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const eligibleQuality = matchesQualitySelection(study);
             const isARR = false;
             const minCases = elements.filterMinCases ? (parseInt(elements.filterMinCases.value) || 0) : 0;
-            const eligibleByDefault = !displayOnly && eligibleQuality && passesMinimum;
+            const eligibleByDefault = study.cohort_latest_excluded !== true && !displayOnly && eligibleQuality && passesMinimum;
             const isChecked = selectedStudySnapshot instanceof Set
                 ? (eligibleByDefault && selectedStudySnapshot.has(sourceStudy) ? 'checked' : '')
                 : (eligibleByDefault ? 'checked' : '');
@@ -1570,7 +1586,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             // Build Exclusion Reason Title
             let unselectedReason = "";
             if (!isChecked) {
-                if (displayOnly) {
+                if (study.cohort_latest_excluded === true) unselectedReason = study.cohort_selection_reason;
+                else if (displayOnly) {
                     unselectedReason = study.poolability_reason || study.display_only_reason || study.subexposure_pooling_reason || study.ui_display_reason
                         || (nonpoolable ? 'Eligible but not poolable' : (nonmalignantPoolingBlock ? 'Not pooled' : 'Eligible; JBI Fair — shown for review, not pooled'));
                     unselectedReason = uiText(unselectedReason);
@@ -1612,7 +1629,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <td style="text-align: center; padding: 0.75rem; vertical-align: middle;">
                     <button class="expand-btn" data-index="${index}" style="background: none; border: none; color: var(--primary); padding: 0; cursor: pointer; font-size: 1.1rem; width: 100%; display: flex; align-items: center; justify-content: center; transition: transform 0.2s;" onclick="window.toggleStudyDetails(${index}, this)">▶</button>
                 </td>
-                <td><input type="checkbox" class="study-checkbox" data-index="${index}" ${passesMinimum ? '' : 'disabled'} ${isChecked} ${displayOnly ? 'disabled' : ''} title="${unselectedReason}"></td>
+                <td><input type="checkbox" class="study-checkbox" data-index="${index}" ${passesMinimum && study.cohort_latest_excluded !== true ? '' : 'disabled'} ${isChecked} ${displayOnly ? 'disabled' : ''} title="${unselectedReason}"></td>
                 <td>${index + 1}</td>
                 <td title="${unselectedReason}">
                     ${nonmalignantPoolingBlock ? `<small style="display:block">${uiText('Not pooled')}</small>` : nonpoolable ? '<small style="display:block">Eligible but not poolable</small>' : (displayOnly ? (String(study['Quality Score'] || '').toLowerCase() === 'fair' ? '<small style="display:block">Eligible · JBI Fair · not pooled</small>' : '<small style="display:block">Overlapping estimate · not pooled</small>') : '')}
@@ -1796,6 +1813,26 @@ document.addEventListener('DOMContentLoaded', async () => {
                 </td>
             `;
 
+            const cohortDetails = document.createElement('div');
+            cohortDetails.className = 'snippet-item cohort-details';
+            const cohortHeading = document.createElement('strong');
+            cohortHeading.textContent = 'Cohort / study name';
+            const cohortValue = document.createElement('div');
+            cohortValue.className = 'notranslate';
+            cohortValue.setAttribute('translate', 'no');
+            cohortValue.textContent = study['Cohort Name'] || 'Not reported';
+            const cohortDate = document.createElement('div');
+            cohortDate.textContent = 'Publication date: ' + (study['Cohort Publication Date'] || 'Not reported');
+            const cohortSource = document.createElement('div');
+            cohortSource.textContent = 'Name source: ' + ({saved_row:'Saved study record',registry_exact_record:'Saved cohort registry for this estimate',registry_publication:'Saved cohort registry for this publication',registry_exact_record_unresolved:'Unresolved for this estimate',unresolved:'Not reported'}[study.cohort_provenance?.identity_source] || 'Not reported');
+            cohortDetails.append(cohortHeading, cohortValue, cohortDate, cohortSource);
+            if (study.cohort_latest_excluded === true) {
+                const cohortReason = document.createElement('div');
+                cohortReason.textContent = study.cohort_selection_reason;
+                cohortDetails.appendChild(cohortReason);
+            }
+            (detailsTr.querySelector('.snippets-container') || detailsTr.querySelector('td'))?.prepend(cohortDetails);
+
             elements.studiesTbody.appendChild(tr);
             elements.studiesTbody.appendChild(detailsTr);
         });
@@ -1940,8 +1977,33 @@ document.addEventListener('DOMContentLoaded', async () => {
         elements.lastUpdated.dataset.savedTimestamp = String(ts);
         elements.lastUpdated.textContent = date.toLocaleString(window.MetaGutI18n?.getLanguage() || 'en');
     }
+    function mergeCohortSelectionUpdates(data) {
+        if (window.AnalysisSettings.get().keep_latest_cohort && Array.isArray(data.studies)) {
+            const cohortRowKey = row => row.cohort_selection_record_id || row.cohort_record_metadata_id || JSON.stringify(['PMID','Study','Effect Size','Lower CI','Upper CI'].map(key=>String(row[key] ?? '')));
+            const selection = new Map(data.studies.map(row=>[cohortRowKey(row),row]));
+            for (const row of [...allStudies, ...currentStudies]) {
+                const update = selection.get(cohortRowKey(row));
+                if (update) {
+                    for (const field of ['Cohort Name','Cohort Publication Date','cohort_provenance','cohort_ids','cohort_selection_record_id','cohort_record_metadata_id','cohort_record_metadata','cohort_record_metadata_source']) {
+                        if (field in update) row[field] = update[field];
+                    }
+                    if (update.cohort_selection_evaluated === true) {
+                        row.cohort_latest_excluded = update.cohort_latest_excluded === true;
+                        row.cohort_selection_reason = update.cohort_selection_reason;
+                        row.cohort_selection_evaluated = true;
+                    }
+                }
+            }
+            window.CaseCounts.rememberSelection(currentStudies);
+            renderStudiesTable();
+            window.CaseCounts.restoreSelection(currentStudies);
+        }
+    }
+
     function updateResultsUI(data, analysisContext = null, studyCount = null, plotLocale = null) {
         data = window.AnalysisSettings.receive(data);
+        mergeCohortSelectionUpdates(data);
+
         // A Fair-only scope must clear the previous scope's pooled result.
         lastHeadlineData = null;
         lastHeadlineStudyCount = null;

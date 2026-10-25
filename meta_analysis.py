@@ -1026,6 +1026,8 @@ def perform_meta_analysis(
     if 'hierarchy_inherited' in df_clean.columns:
         selected_child = df_clean.get('subexposure_pooling_selected', pd.Series(False, index=df_clean.index)).eq(True) & df_clean.get('include_subexposures', pd.Series('no', index=df_clean.index)).eq('yes')
         df_clean = df_clean.loc[~df_clean['hierarchy_inherited'].fillna(False).astype(bool) | selected_child].copy()
+    df_clean = select_cohort_pooling_frame(df_clean)
+
     if df_clean.empty:
         return {"error": "No conventional non-genetic evidence was identified."}
 
@@ -3564,5 +3566,5 @@ if __name__ == "__main__":
 
 
 # Live requests use explicit finite-interval settings; offline workflows retain their API.
-from analysis_settings_backend import configure_meta_analysis, capture_pooling_rows, settings_active
+from analysis_settings_backend import configure_meta_analysis, capture_pooling_rows, settings_active, select_cohort_pooling_frame
 configure_meta_analysis(globals())

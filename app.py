@@ -1485,6 +1485,55 @@ def get_synonyms():
 def serve_static(filename):
     return send_from_directory(STATIC_DIR, filename)
 
+
+
+# Latest-cohort summaries are additive views over the saved release.
+def latest_cohort_mode():
+    """An optional independent mode; absent flags preserve existing summaries."""
+    if not has_request_context():
+        return False
+    value = request.args.get('latest_cohort', request.args.get('keep_latest_cohort', 'no'))
+    normalized = str(value).strip().casefold()
+    if normalized not in {'yes', 'true', '1', 'no', 'false', '0'}:
+        raise ValueError('latest_cohort must be yes or no.')
+    return normalized in {'yes', 'true', '1'}
+
+
+@app.before_request
+def validate_latest_cohort_summary_mode():
+    try:
+        latest_cohort_mode()
+    except ValueError as exc:
+        return jsonify({'error': str(exc)}), 400
+
+@app.context_processor
+def latest_cohort_template_context():
+    return {'latest_cohort': latest_cohort_mode()}
+
+@app.url_defaults
+def latest_cohort_summary_urls(endpoint, values):
+    if has_request_context() and 'summary' in endpoint:
+        values.setdefault('latest_cohort', 'yes' if latest_cohort_mode() else 'no')
+
+def _cohort_summary_root(root):
+    return os.path.join(root, 'cohort_latest') if latest_cohort_mode() and os.path.basename(root) != 'cohort_latest' else root
+
+_all_records_current_ui_plot_root = current_ui_plot_root
+def current_ui_plot_root(*args, **kwargs):
+    return _cohort_summary_root(_all_records_current_ui_plot_root(*args, **kwargs))
+
+_all_records_summary_plot_root = summary_plot_root
+def summary_plot_root(*args, **kwargs):
+    return _cohort_summary_root(_all_records_summary_plot_root(*args, **kwargs))
+
+
+# Every summary/download validates the registry used to generate its values.
+from cohort_summary_support import validate_cohort_summary_file
+_all_records_load_json = load_json
+def load_json(filepath, default_val):
+    payload = _all_records_load_json(filepath, default_val)
+    return validate_cohort_summary_file(filepath, payload, default_val, BASE_DIR, latest_cohort_mode())
+
 # Recompute saved evidence under request-local baseline/display settings.
 from analysis_settings_backend import install_app as install_analysis_settings
 install_analysis_settings(app, meta_analysis, __file__)

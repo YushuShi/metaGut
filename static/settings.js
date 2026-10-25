@@ -3,13 +3,13 @@
     'use strict';
     if (window.AnalysisSettings) return;
     const $ = id => document.getElementById(id);
-    const defaults = {baseline_source:'seer',age:60,years:10,sex:'both',race:'all_races_ethnicities',manual_risk_percent:null,effect_measure:'RR',forest_scale:'both',study_design:'prospective',exposure_rate:0.5,controls_per_case:1};
+    const defaults = {baseline_source:'seer',age:60,years:10,sex:'both',race:'all_races_ethnicities',manual_risk_percent:null,effect_measure:'RR',forest_scale:'both',study_design:'prospective',exposure_rate:0.5,controls_per_case:1,keep_latest_cohort:false};
     let state = {...defaults}, catalog = null, loadError = '', lastResponse = null, changeTimer;
     let readyResolve;
     const ready = new Promise(resolve => {readyResolve = resolve;});
     const normalize = value => String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
     const number = value => value === null || value === undefined || String(value).trim() === '' ? NaN : Number(value);
-    const fields = {baseline_source:'settings-baseline-source',age:'settings-age',years:'settings-years',sex:'settings-sex',race:'settings-race',manual_risk_percent:'settings-manual-risk',effect_measure:'settings-effect-measure',forest_scale:'settings-forest-scale',study_design:'settings-study-design',exposure_rate:'settings-exposure-rate',controls_per_case:'power-controls-per-case'};
+    const fields = {baseline_source:'settings-baseline-source',age:'settings-age',years:'settings-years',sex:'settings-sex',race:'settings-race',manual_risk_percent:'settings-manual-risk',effect_measure:'settings-effect-measure',forest_scale:'settings-forest-scale',study_design:'settings-study-design',exposure_rate:'settings-exposure-rate',controls_per_case:'power-controls-per-case',keep_latest_cohort:'settings-keep-latest-cohort'};
 
     // Settings paragraphs are composed from exact messages. Unknown source
     // text remains coherent English instead of matching a generic UI template.
@@ -67,7 +67,7 @@
     function storageKey() {return `analysis-settings-v1:${$('analysis-settings-dialog')?.dataset.repository || catalog?.repository || location.pathname}`;}
     function save() {try {localStorage.setItem(storageKey(),JSON.stringify(state));} catch (_) { /* Settings still work when browser storage is unavailable. */ }}
     function setField(key,value) {
-        state[key] = ['age','years','manual_risk_percent','exposure_rate','controls_per_case'].includes(key) ? (value === '' ? null : Number(value)) : value;
+        state[key] = key==='keep_latest_cohort' ? (value===true || value==='true') : ['age','years','manual_risk_percent','exposure_rate','controls_per_case'].includes(key) ? (value === '' ? null : Number(value)) : value;
         if (state.age + state.years > 90) state.years = Math.max(...(catalog?.years || [5,10,15,20,25,30,35,40,45,50]).filter(y => state.age + y <= 90));
         save();sync();
         clearTimeout(changeTimer);
@@ -88,6 +88,10 @@
         for (const [key,id] of Object.entries(fields)) if ($(id)) $(id).value = key==='exposure_rate' ? (state[key]===null ? '' : state[key]*100) : state[key] ?? '';
         if ($('power-study-design')) $('power-study-design').value=state.study_design;
         if ($('power-exposure-percentage')) $('power-exposure-percentage').value=state.exposure_rate===null ? '' : state.exposure_rate*100;
+        for (const link of (document.querySelectorAll?.('a[href]') || [])) {
+            const url=new URL(link.href,location.href);
+            if(url.origin===location.origin && url.pathname==='/summary') {url.searchParams.set('latest_cohort',state.keep_latest_cohort ? 'yes' : 'no');link.href=url.pathname+url.search+url.hash;}
+        }
         const retrospective=state.study_design==='retrospective';
         for (const id of ['power-exposure-field','power-allocation-field']) if ($(id)) $(id).hidden=!retrospective;
         for (const id of ['pooled-incidence-field','power-arms-field','power-expected-cases']) if ($(id)) $(id).hidden=retrospective;

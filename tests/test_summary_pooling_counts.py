@@ -63,7 +63,7 @@ def test_strict_build_does_not_silently_publish_failed_analysis(tmp_path, monkey
     source = tmp_path / 'cache'
     source.mkdir()
     monkeypatch.setattr(summary, 'inventory', lambda _: {'Acute pancreatitis': [(source, 'coffee')]})
-    def broken(*args):
+    def broken(*args, **kwargs):
         raise ValueError('invalid source')
     monkeypatch.setattr(summary, 'summarize_cache', broken)
     with pytest.raises(ValueError, match='invalid source'):
