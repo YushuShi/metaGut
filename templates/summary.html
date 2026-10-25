@@ -16,15 +16,15 @@
 
         <section class="summary-intro" aria-labelledby="summary-title">
             <h1 id="summary-title">Summary</h1>
-            <form class="summary-cohort-form" action="{{ request.path }}" method="get">
+            <form class="summary-cohort-form summary-cohort-control" aria-label="Cohort record selection" action="{{ request.path }}" method="get">
                 {% for key, value in request.args.items() if key not in ['latest_cohort', 'keep_latest_cohort'] %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
                 <label for="summary-latest-cohort">Keep the latest record from the same cohort</label>
-                <select id="summary-latest-cohort" name="latest_cohort" onchange="this.form.submit()">
+                <select id="summary-latest-cohort" name="latest_cohort" aria-describedby="summary-cohort-help" onchange="this.form.submit()">
                     <option value="no" {% if not latest_cohort %}selected{% endif %}>No — include all eligible records</option>
                     <option value="yes" {% if latest_cohort %}selected{% endif %}>Yes — use the latest publication</option>
                 </select>
                 <noscript><button type="submit">View summary</button></noscript>
-                <p>NHS, NHS II and NHS III remain separate. All records remain saved; unknown cohorts or publication dates stay included.</p>
+                <p id="summary-cohort-help" class="cohort-control-help">NHS, NHS II and NHS III remain separate. All records remain saved; unknown cohorts or publication dates stay included.</p>
             </form>
 
 

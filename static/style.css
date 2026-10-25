@@ -1049,3 +1049,65 @@ button.tab-btn.active {
 .download-baujat-png{display:inline-flex;align-items:center;padding:.45rem .65rem;border-radius:6px;background:var(--primary,#2855b9);color:#fff!important;font-size:.75rem;font-weight:700;text-decoration:none;white-space:nowrap;cursor:pointer}
 .download-baujat-png[aria-disabled="true"]{pointer-events:none;opacity:.5}
 .loo-significance-note[hidden]{display:none!important}
+
+/* Cohort selection is a separate, shared analysis control. */
+.evidence-cohort-control,
+.summary-cohort-control {
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+    max-width: 42rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid #d8e2ee;
+    border-radius: 10px;
+    background: #f8fbff;
+    text-align: left;
+}
+.evidence-cohort-control { margin: 1rem 0 1.5rem; }
+.evidence-cohort-control label,
+.summary-cohort-control label {
+    display: block;
+    margin-bottom: .5rem;
+    font-size: .9rem;
+    font-weight: 600;
+    color: #263244;
+}
+.evidence-cohort-control select,
+.summary-cohort-control select {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: .6rem 2.2rem .6rem .7rem;
+    border: 1px solid #b9c7d7;
+    border-radius: 6px;
+    background-color: #fff;
+    color: #172033;
+    font: inherit;
+    font-size: .9rem;
+}
+.cohort-control-help,
+.summary-cohort-control .cohort-control-help {
+    margin: .65rem 0 0;
+    color: #526174;
+    font-size: .82rem;
+    line-height: 1.5;
+}
+.summary-cohort-form { margin: 1.5rem 0 2rem; }
+.summary-intro + .summary-scope-picker { margin-top: 0; }
+.summary-intro .summary-cohort-form + .summary-scope-form { margin-top: 2rem; }
+.summary-scope-form.summary-selection-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+.summary-selection-form > .input-group { min-width: 0; max-width: 42rem; }
+.summary-selection-form > .summary-cohort-control { margin: 0; }
+.summary-cohort-control legend { padding: 0 .35rem; font-size: .85rem; font-weight: 600; }
+@media (max-width: 650px) {
+    .evidence-cohort-control,
+    .summary-cohort-control { padding: .85rem; }
+    .summary-cohort-form { margin: 1.25rem 0 1.5rem; }
+}

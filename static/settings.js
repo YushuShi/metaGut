@@ -86,6 +86,7 @@
     }
     function sync() {
         for (const [key,id] of Object.entries(fields)) if ($(id)) $(id).value = key==='exposure_rate' ? (state[key]===null ? '' : state[key]*100) : state[key] ?? '';
+        if ($('evidence-keep-latest-cohort')) $('evidence-keep-latest-cohort').value=state.keep_latest_cohort ? 'true' : 'false';
         if ($('power-study-design')) $('power-study-design').value=state.study_design;
         if ($('power-exposure-percentage')) $('power-exposure-percentage').value=state.exposure_rate===null ? '' : state.exposure_rate*100;
         for (const link of (document.querySelectorAll?.('a[href]') || [])) {
@@ -282,6 +283,7 @@
         $('power-study-design')?.addEventListener('change',event=>setField('study_design',event.target.value));
         $('power-exposure-percentage')?.addEventListener('change',event=>setField('exposure_rate',event.target.value==='' ? '' : Number(event.target.value)/100));
         $('display-measure')?.addEventListener('change',event=>setField('effect_measure',event.target.value));
+        $('evidence-keep-latest-cohort')?.addEventListener('change',event=>setField('keep_latest_cohort',event.target.value));
         diseaseInput()?.addEventListener('change',()=>{sync();});
         $('settings-hierarchy-search')?.addEventListener('input',event=>{
             const term=event.target.value.trim().toLowerCase();
