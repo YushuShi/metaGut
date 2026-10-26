@@ -123,13 +123,17 @@ document.addEventListener('DOMContentLoaded', async () => {
         pooledPowerPerGroup: document.getElementById('pooled-power-per-group')
     };
     let lastKeepLatestCohort = window.AnalysisSettings?.get().keep_latest_cohort || false;
-    window.addEventListener('analysissettingsready', () => {lastKeepLatestCohort=window.AnalysisSettings.get().keep_latest_cohort;updateBaselineIncidence();});
+    let lastIncludePreprints = window.AnalysisSettings?.get().include_preprints || false;
+    window.addEventListener('analysissettingsready', () => {lastKeepLatestCohort=window.AnalysisSettings.get().keep_latest_cohort;lastIncludePreprints=window.AnalysisSettings.get().include_preprints;updateBaselineIncidence();});
     window.addEventListener('analysissettingschange', () => {
         analysisSequence += 1; // Discard responses generated using earlier settings.
         const keepLatest = window.AnalysisSettings.get().keep_latest_cohort;
-        if (keepLatest !== lastKeepLatestCohort) {
+        const includePreprints = window.AnalysisSettings.get().include_preprints;
+        const preprintSourceChanged=includePreprints!==lastIncludePreprints;
+        if (keepLatest !== lastKeepLatestCohort || includePreprints !== lastIncludePreprints) {
             lastKeepLatestCohort = keepLatest;
-            if (allStudies.length || (elements.loading && !elements.loading.classList.contains('hidden'))) {runAnalysis();return;}
+            lastIncludePreprints = includePreprints;
+            if ((preprintSourceChanged && selectedDiseaseValue() && selectedExposureValue()) || allStudies.length || (elements.loading && !elements.loading.classList.contains('hidden'))) {runAnalysis();return;}
         }
         updateBaselineIncidence();
         if (currentStudies.length) {
@@ -981,11 +985,13 @@ document.addEventListener('DOMContentLoaded', async () => {
             alert(uiText('No studies to export.'));
             return;
         }
+        const hasPreprints=currentStudies.some(study=>study.preprint_derived===true);
         const columns = [
             'Row', 'Include subexposures', 'Source Exposure', 'Selected', 'Study', 'PMID', 'PMCID', 'Effect Type', 'Effect Size',
             'Lower CI', 'Upper CI', 'Sample Size', 'Cases', 'Estimated Cases', 'Estimated Cases Method', 'Case Estimation Baseline', 'Minimum Cases',
             'Quality Score', 'VERIFY', 'Exclusion Flags', 'Article', 'Comparison',
-            'Design', 'Timing', 'Continent', 'Ethnicity', 'Exposure Measurement', 'Journal', 'Year', 'Link'
+            'Design', 'Timing', 'Continent', 'Ethnicity', 'Exposure Measurement', 'Journal', 'Year', 'Link',
+            ...(hasPreprints ? ['Preprint-derived evidence','Preprint source ID','Preprint version','Preprint posted date','Preprint source SHA-256','Journal PMID anchor','Journal publication date anchor'] : [])
         ].map(column => uiText(column));
         const rows = currentStudies.map((study, index) => {
             const checkbox = document.querySelector(`.study-checkbox[data-index="${index}"]`);
@@ -1019,7 +1025,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                 study.exposure_measurement_overridden ? uiText('Dietary intake only') : localizedStudyValue(study.exposure_measurement_type || 'unclear', 'exposure_measurement_type'),
                 study.Journal,
                 study.Year,
-                study.Link
+                study.Link,
+                ...(hasPreprints ? [study.preprint_derived===true ? 'Yes' : 'No',study.preprint_source?.id || '',study.preprint_source?.version || '',study.preprint_source?.posted_date || '',study.preprint_source?.source_sha256 || '',study.preprint_publication_anchor?.pmid || '',study.preprint_publication_anchor?.journal_publication_date || ''] : [])
             ];
         });
         const csv = [columns, ...rows].map(row => row.map(csvCell).join(',')).join('\r\n');
@@ -1813,6 +1820,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 </td>
             `;
 
+            if(study.preprint_derived===true){tr.classList.add('preprint-derived');const article=tr.querySelector('a[href]');if(article){article.append(document.createTextNode(' · Preprint'));article.title='Preprint-derived statistics; this source has not been peer reviewed.';}}
             const cohortDetails = document.createElement('div');
             cohortDetails.className = 'snippet-item cohort-details';
             const cohortHeading = document.createElement('strong');
@@ -1826,6 +1834,16 @@ document.addEventListener('DOMContentLoaded', async () => {
             const cohortSource = document.createElement('div');
             cohortSource.textContent = 'Name source: ' + ({saved_row:'Saved study record',registry_exact_record:'Saved cohort registry for this estimate',registry_publication:'Saved cohort registry for this publication',registry_exact_record_unresolved:'Unresolved for this estimate',unresolved:'Not reported'}[study.cohort_provenance?.identity_source] || 'Not reported');
             cohortDetails.append(cohortHeading, cohortValue, cohortDate, cohortSource);
+            if (study.preprint_derived === true) {
+                const sourceNotice=document.createElement('div');sourceNotice.className='preprint-evidence-details preprint-derived';
+                const sourceTitle=document.createElement('strong');sourceTitle.className='preprint-evidence-badge';sourceTitle.textContent='Preprint-derived evidence — not peer reviewed';
+                const sourceInfo=document.createElement('div');
+                sourceInfo.textContent=`${study.preprint_source?.id || ''} · version ${study.preprint_source?.version || 'not recorded'} · posted ${study.preprint_source?.posted_date || 'not recorded'}. Journal PMID and publication date remain the article anchor.`;
+                sourceNotice.append(sourceTitle,sourceInfo);
+                if(study.preprint_source?.url){const link=document.createElement('a');link.href=study.preprint_source.url;link.target='_blank';link.rel='noopener';link.textContent='Preprint source used for these statistics';sourceNotice.append(link);}
+                cohortDetails.prepend(sourceNotice);
+            }
+
             if (study.cohort_latest_excluded === true) {
                 const cohortReason = document.createElement('div');
                 cohortReason.textContent = study.cohort_selection_reason;

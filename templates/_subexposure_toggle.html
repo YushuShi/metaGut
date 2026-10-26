@@ -7,7 +7,15 @@
         <button type="button" id="close-analysis-settings" class="settings-close">Done</button>
     </div>
     <div class="settings-body">
-        <section class="settings-section">
+                <section class="settings-section">
+            <h3>Preprint evidence</h3>
+            <label class="settings-field" for="settings-include-preprints">Include recovered preprint evidence
+                <select id="settings-include-preprints"><option value="false">No</option><option value="true">Yes</option></select>
+            </label>
+            <p>Yes uses reviewed preprint recoveries linked to the published article. Preprints have not been peer reviewed. The same article is counted once; all original saved evidence is preserved.</p>
+            <p id="settings-preprint-status" role="status" aria-live="polite">Checking released recovery availability…</p>
+        </section>
+    <section class="settings-section">
             <h3>Exposure</h3>
             <label class="settings-field" for="include-subexposures">Include subexposures
                 <select id="include-subexposures" aria-label="Include subexposures">
@@ -67,3 +75,5 @@
         <div id="settings-source-citation" class="analysis-baseline-citation" aria-live="polite"></div>
     </div>
 </dialog>
+
+<script src="/static/preprint-settings.js?v=20261026" defer></script>

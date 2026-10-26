@@ -24,6 +24,7 @@
 
         <div class="summary-selector-row">
             <form class="disease-picker summary-row-disease" action="/summary" method="get">
+            <input type="hidden" name="include_preprints" value="{{ 'yes' if include_preprints else 'no' }}">
     <input type="hidden" name="lang" value="{{ request.args.get('lang', 'en') }}">
     <input type="hidden" name="latest_cohort" value="{{ 'yes' if latest_cohort else 'no' }}">
                 <input type="hidden" name="include_subexposures" value="{{ subexposure_mode if subexposure_mode is defined else include_subexposures|default('yes') }}">
@@ -42,7 +43,8 @@
                 </div>
             </form>
             <form class="summary-cohort-form summary-cohort-control summary-row-cohort" aria-label="Cohort record selection" action="{{ request.path }}" method="get">
-                {% for key, value in request.args.items() if key not in ['latest_cohort', 'keep_latest_cohort'] %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+            <input type="hidden" name="include_preprints" value="{{ 'yes' if include_preprints else 'no' }}">
+                {% for key, value in request.args.items() if key not in ['latest_cohort', 'keep_latest_cohort', 'include_preprints'] %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
                 <label for="summary-latest-cohort">Records from the same cohort</label>
                 <select id="summary-latest-cohort" name="latest_cohort" onchange="this.form.submit()">
                     <option value="no" {% if not latest_cohort %}selected{% endif %}>Include all records</option>

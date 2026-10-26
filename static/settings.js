@@ -3,13 +3,13 @@
     'use strict';
     if (window.AnalysisSettings) return;
     const $ = id => document.getElementById(id);
-    const defaults = {baseline_source:'seer',age:60,years:10,sex:'both',race:'all_races_ethnicities',manual_risk_percent:null,effect_measure:'RR',forest_scale:'both',study_design:'prospective',exposure_rate:0.5,controls_per_case:1,keep_latest_cohort:false};
+    const defaults = {baseline_source:'seer',age:60,years:10,sex:'both',race:'all_races_ethnicities',manual_risk_percent:null,effect_measure:'RR',forest_scale:'both',study_design:'prospective',exposure_rate:0.5,controls_per_case:1,keep_latest_cohort:false,include_preprints:false};
     let state = {...defaults}, catalog = null, loadError = '', lastResponse = null, changeTimer;
     let readyResolve;
     const ready = new Promise(resolve => {readyResolve = resolve;});
     const normalize = value => String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
     const number = value => value === null || value === undefined || String(value).trim() === '' ? NaN : Number(value);
-    const fields = {baseline_source:'settings-baseline-source',age:'settings-age',years:'settings-years',sex:'settings-sex',race:'settings-race',manual_risk_percent:'settings-manual-risk',effect_measure:'settings-effect-measure',forest_scale:'settings-forest-scale',study_design:'settings-study-design',exposure_rate:'settings-exposure-rate',controls_per_case:'power-controls-per-case',keep_latest_cohort:'settings-keep-latest-cohort'};
+    const fields = {baseline_source:'settings-baseline-source',age:'settings-age',years:'settings-years',sex:'settings-sex',race:'settings-race',manual_risk_percent:'settings-manual-risk',effect_measure:'settings-effect-measure',forest_scale:'settings-forest-scale',study_design:'settings-study-design',exposure_rate:'settings-exposure-rate',controls_per_case:'power-controls-per-case',keep_latest_cohort:'settings-keep-latest-cohort',include_preprints:'settings-include-preprints'};
 
     // Settings paragraphs are composed from exact messages. Unknown source
     // text remains coherent English instead of matching a generic UI template.
@@ -67,9 +67,10 @@
     function storageKey() {return `analysis-settings-v1:${$('analysis-settings-dialog')?.dataset.repository || catalog?.repository || location.pathname}`;}
     function save() {try {localStorage.setItem(storageKey(),JSON.stringify(state));} catch (_) { /* Settings still work when browser storage is unavailable. */ }}
     function setField(key,value) {
-        state[key] = key==='keep_latest_cohort' ? (value===true || value==='true') : ['age','years','manual_risk_percent','exposure_rate','controls_per_case'].includes(key) ? (value === '' ? null : Number(value)) : value;
+        state[key] = ['keep_latest_cohort','include_preprints'].includes(key) ? (value===true || value==='true') : ['age','years','manual_risk_percent','exposure_rate','controls_per_case'].includes(key) ? (value === '' ? null : Number(value)) : value;
         if (state.age + state.years > 90) state.years = Math.max(...(catalog?.years || [5,10,15,20,25,30,35,40,45,50]).filter(y => state.age + y <= 90));
         save();sync();
+        if(key==='include_preprints' && ($('summary-disease') || $('summary-scope'))) {const url=new URL(location.href);url.searchParams.set('include_preprints',state.include_preprints ? 'yes' : 'no');location.assign(url.href);return;}
         clearTimeout(changeTimer);
         changeTimer = setTimeout(() => window.dispatchEvent(new CustomEvent('analysissettingschange',{detail:get()})),180);
     }
@@ -91,7 +92,7 @@
         if ($('power-exposure-percentage')) $('power-exposure-percentage').value=state.exposure_rate===null ? '' : state.exposure_rate*100;
         for (const link of (document.querySelectorAll?.('a[href]') || [])) {
             const url=new URL(link.href,location.href);
-            if(url.origin===location.origin && url.pathname==='/summary') {url.searchParams.set('latest_cohort',state.keep_latest_cohort ? 'yes' : 'no');link.href=url.pathname+url.search+url.hash;}
+            if(url.origin===location.origin && /(?:^|\/)summary$/.test(url.pathname)) {url.searchParams.set('latest_cohort',state.keep_latest_cohort ? 'yes' : 'no');url.searchParams.set('include_preprints',state.include_preprints ? 'yes' : 'no');link.href=url.pathname+url.search+url.hash;}
         }
         const retrospective=state.study_design==='retrospective';
         for (const id of ['power-exposure-field','power-allocation-field']) if ($(id)) $(id).hidden=!retrospective;
@@ -301,6 +302,9 @@
         } else {loadError='The published SEER catalog could not be loaded. A manual reference risk can still be entered.';fillOptions(fields.age,[30,35,40,45,50,55,60,65,70,75,80]);fillOptions(fields.years,[5,10,15,20,25,30,35,40,45,50]);}
         if(results[1].status==='fulfilled')renderHierarchy(results[1].value);
         else if($('settings-exposure-hierarchy'))$('settings-exposure-hierarchy').textContent='The exposure hierarchy could not be loaded.';
+        const preprintParam=new URL(location.href).searchParams.get('include_preprints');
+        state.include_preprints=preprintParam===null ? state.include_preprints===true : ['true','yes','1'].includes(preprintParam.toLowerCase());
+        if(preprintParam===null && state.include_preprints && ($('summary-disease') || $('summary-scope'))) {const url=new URL(location.href);url.searchParams.set('include_preprints','yes');location.replace(url.href);}
         sync();readyResolve();window.dispatchEvent(new Event('analysissettingsready'));
     }
     window.addEventListener('metagut:languagechange',()=>{

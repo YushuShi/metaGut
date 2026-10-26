@@ -127,6 +127,10 @@ def install_ibd_summary_adapter(namespace):
         view=namespace['active_nonmalignant_view'](namespace['IBD_DISEASES'][0])
         return view if view and view.get('kind')=='policy' else None
     def check(path,allow_missing=False):
+        if 'preprints_included' in Path(path).parts:
+            from preprint_ui import verify_preprint_summary_asset
+            if verify_preprint_summary_asset(path,namespace['BASE_DIR']):return True
+            raise namespace['InvalidInterimView']('The preprint IBD summary source view could not be verified.')
         view=selected(path)
         if view is None:return False
         try:
