@@ -7,9 +7,12 @@ import app
 
 class Controls(HTMLParser):
     def __init__(self,html):
-        super().__init__();self.controls={};self.labels=set();self.ids=set();self.active=None;self.options={};self.feed(html)
+        super().__init__();self.controls={};self.labels=set();self.ids=set();self.active=None;self.options={};self.divs=[];self.containers={};self.feed(html)
     def handle_starttag(self,tag,items):
         attrs=dict(items)
+        if tag=='div':self.divs.append(set(attrs.get('class','').split()))
+        if tag in {'select','input','button'} and attrs.get('id'):
+            self.containers[attrs['id']]=set().union(*self.divs) if self.divs else set()
         if attrs.get('id'):self.ids.add(attrs['id'])
         if tag=='label':self.labels.add(attrs.get('for'))
         if tag=='select':
@@ -17,6 +20,7 @@ class Controls(HTMLParser):
         elif tag=='option' and self.active:self.options[self.active].append(attrs)
     def handle_endtag(self,tag):
         if tag=='select':self.active=None
+        if tag=='div' and self.divs:self.divs.pop()
 
 
 def test_extracted_evidence_control_is_inside_the_studies_section():
@@ -27,8 +31,14 @@ def test_extracted_evidence_control_is_inside_the_studies_section():
     assert key in controls.labels
     assert controls.controls[key]['aria-describedby'] in controls.ids
     assert [option['value'] for option in controls.options[key]]==['false','true']
-    assert html.index('Extracted Studies') < html.index('id="'+key+'"') < html.index('id="filter-timing"')
+    assert html.index('Extracted Studies') < html.index('id="'+key+'"') < html.index('id="studies-table"')
     assert html.count('id="'+key+'"')==1
+    assert 'evidence-filters' in controls.containers[key]
+    for control in ['filter-timing','filter-min-cases','filter-quality','filter-measure','filter-exposure-type']:
+        assert 'evidence-filters' in controls.containers[control]
+    for action in ['select-all-btn','deselect-all-btn','update-btn','export-studies-btn']:
+        assert 'evidence-filter-actions' in controls.containers[action]
+        assert 'evidence-filters' not in controls.containers[action]
 
 
 def test_summary_cohort_control_has_its_own_group_and_keeps_query_mode():
