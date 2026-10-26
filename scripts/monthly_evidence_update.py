@@ -109,6 +109,55 @@ SCREENING_MODEL_CONFIG = {
     "second": ("MONTHLY_SECOND_SCREEN_MODEL", "gpt-5.6-sol"),
     "full_text": ("MONTHLY_FULL_TEXT_MODEL", "gpt-5.6-luna"),
 }
+# Isolated campaigns opt in explicitly. The historical defaults and their
+# hashes remain unchanged when this mapping is empty.
+_SCREENING_PROFILE: dict[str, dict[str, str]] = {}
+
+
+def configure_screening_profile(*, models: Mapping[str, str], efforts: Mapping[str, str]) -> None:
+    """Install an explicit, complete model/effort contract for one campaign."""
+    stages = set(SCREENING_MODEL_CONFIG)
+    if set(models) != stages or set(efforts) != stages:
+        raise ValueError("A screening profile must specify every stage model and effort")
+    approved_models = {
+        "first": {"gpt-5.6-luna", "gpt-6-luna"},
+        "second": {"gpt-5.6-sol", "gpt-6.1-sol"},
+        "full_text": {"gpt-5.6-luna", "gpt-6-luna"},
+    }
+    approved_efforts = {"none", "low", "medium", "high", "xhigh", "max"}
+    profile = {}
+    for stage in stages:
+        model, effort = str(models[stage]), str(efforts[stage])
+        if model not in approved_models[stage] or effort not in approved_efforts:
+            raise ValueError(f"Unsupported screening profile for {stage}: {model}/{effort}")
+        if model == "gpt-6.1-sol" and effort == "none":
+            raise ValueError("GPT-6.1 Sol does not support none reasoning effort")
+        profile[stage] = {"model": model, "reasoning_effort": effort}
+    _SCREENING_PROFILE.clear()
+    _SCREENING_PROFILE.update(profile)
+
+
+def clear_screening_profile() -> None:
+    """Restore the sealed historical pipeline contract without changing files."""
+    _SCREENING_PROFILE.clear()
+
+
+def screening_request_parameters(stage: str) -> dict[str, Any]:
+    if stage not in SCREENING_MODEL_CONFIG:
+        raise ValueError(f"Unknown screening stage: {stage}")
+    profile = _SCREENING_PROFILE.get(stage)
+    return ({"reasoning_effort": profile["reasoning_effort"], "drop_params": False}
+            if profile else {})
+
+
+def empty_stage_usage(stage: str) -> dict[str, Any]:
+    usage = empty_usage(configured_screening_model(stage))
+    parameters = screening_request_parameters(stage)
+    if parameters:
+        usage["request_parameters"] = parameters
+    return usage
+
+
 RECLASSIFICATION_ROLE_INSTRUCTIONS = """
 When a context supplies reclassification_roles, those roles and its
 classification_instruction are binding. Judge the source and every approved
@@ -556,6 +605,7 @@ def configured_screening_model(
     if stage not in SCREENING_MODEL_CONFIG:
         raise ValueError(f"Unknown screening stage: {stage}")
     env_name, default_model = SCREENING_MODEL_CONFIG[stage]
+    default_model = _SCREENING_PROFILE.get(stage, {}).get("model", default_model)
     environment = os.environ if environ is None else environ
     configured = str(environment.get(env_name) or default_model)
     if configured != default_model:
@@ -637,6 +687,10 @@ def screen_packet_is_reusable(packet: dict[str, Any], stage: str) -> bool:
         and isinstance(usage, dict)
         and usage.get("model") == configured_screening_model(stage)
         and isinstance(usage.get("by_exposure"), dict)
+        and (
+            not screening_request_parameters(stage)
+            or usage.get("request_parameters") == screening_request_parameters(stage)
+        )
     )
     if stage == "second":
         reusable = bool(
@@ -669,6 +723,8 @@ def stage_input_digest(
         "protocol_version": SCREENING_PROTOCOL_VERSION,
         "inputs": dict(inputs),
     }
+    if screening_request_parameters(stage):
+        payload["request_parameters"] = screening_request_parameters(stage)
     # Preserve the completed R1 digest byte-for-byte while making the new R2
     # generation impossible to confuse with legacy Chat Completions progress.
     if stage == "second":
@@ -713,6 +769,8 @@ def prompt_contract_digest(stage: str) -> str:
         "poolable_effect_types": sorted(POOLABLE_RATIO_EFFECT_TYPES),
         "poolable_jbi_grades": sorted(POOLABLE_JBI_GRADES),
     }
+    if screening_request_parameters(stage):
+        contract["request_parameters"] = screening_request_parameters(stage)
     if stage == "second":
         contract.update(
             {
@@ -1028,11 +1086,18 @@ def validate_usage_semantics(usage: Any, model: str) -> None:
             values[field] = value
         if values["cached_input_tokens"] > values["input_tokens"]:
             raise RuntimeError("Cached input tokens exceed total input tokens")
+        writes = entry.get("cache_write_tokens", 0)
+        long_writes = entry.get("cache_write_12h_tokens", 0)
+        if (type(writes) is not int or type(long_writes) is not int
+                or not 0 <= long_writes <= writes <= values["input_tokens"] - values["cached_input_tokens"]):
+            raise RuntimeError("Screening usage cache-write token counts are invalid")
         expected_cost = calculated_cost_usd(
             model,
             values["input_tokens"],
             values["output_tokens"],
             values["cached_input_tokens"],
+            writes,
+            long_writes,
         )
         if not math.isclose(
             float(entry.get("calculated_cost_usd") or 0),
@@ -1656,6 +1721,30 @@ def second_screen_contracted_prompt(prompt: str) -> str:
     )
 
 
+class ScreeningResponseContractError(RuntimeError):
+    """A paid response cannot be accepted under the requested model contract."""
+
+
+def validate_profile_response(response: Any, *, model: str, stage: str) -> None:
+    parameters = screening_request_parameters(stage)
+    if not parameters:
+        return
+    reported = str(getattr(response, "model", "") or "")
+    if reported != model:
+        raise ScreeningResponseContractError(
+            f"Gateway reported model {reported!r}; campaign requires {model!r}"
+        )
+    reasoning = getattr(response, "reasoning", None)
+    effort = (reasoning.get("effort") if isinstance(reasoning, Mapping)
+              else getattr(reasoning, "effort", None))
+    effort = effort or getattr(response, "reasoning_effort", None)
+    if effort is not None and effort != parameters["reasoning_effort"]:
+        raise ScreeningResponseContractError(
+            f"Gateway reported reasoning effort {effort!r}; campaign requires "
+            f"{parameters['reasoning_effort']!r}"
+        )
+
+
 def cornell_json_call(
     client: OpenAI,
     model: str,
@@ -1667,6 +1756,16 @@ def cornell_json_call(
     stage: str,
 ) -> dict[str, Any]:
     profile = screening_gateway_profile(stage)
+    request_parameters = screening_request_parameters(stage)
+    if request_parameters and model != configured_screening_model(stage):
+        raise RuntimeError("Screening request model differs from the campaign profile")
+    effort = request_parameters.get("reasoning_effort")
+    reasoning_options = (
+        {"reasoning": {"effort": effort}, "extra_body": {"drop_params": False}}
+        if stage == "second" and effort else
+        {"reasoning_effort": effort, "extra_body": {"drop_params": False}}
+        if effort else {}
+    )
     api_style = SECOND_SCREEN_API_STYLE if stage == "second" else "chat_completions"
     request_prompt = (
         second_screen_contracted_prompt(prompt) if stage == "second" else prompt
@@ -1688,8 +1787,10 @@ def cornell_json_call(
                     input=request_prompt,
                     text={"format": second_screen_response_schema()},
                     store=False,
+                    **reasoning_options,
                 )
                 add_usage(usage, response, None, exposure=exposure)
+                validate_profile_response(response, model=model, stage=stage)
                 payload = json_from_model_text(response.output_text)
             else:
                 raw_response = client.chat.completions.with_raw_response.create(
@@ -1699,6 +1800,7 @@ def cornell_json_call(
                         {"role": "user", "content": request_prompt},
                     ],
                     max_completion_tokens=int(profile["max_completion_tokens"]),
+                    **reasoning_options,
                 )
                 response = raw_response.parse()
                 add_usage(
@@ -1707,6 +1809,7 @@ def cornell_json_call(
                     raw_response.headers,
                     exposure=exposure,
                 )
+                validate_profile_response(response, model=model, stage=stage)
                 payload = json_from_model_text(
                     response.choices[0].message.content
                 )
@@ -1717,6 +1820,10 @@ def cornell_json_call(
             )
             return payload
         except Exception as exc:  # pragma: no cover - API retry path
+            # The received charge is already recorded. Repeating a response
+            # from the wrong model/effort cannot repair the scientific lineage.
+            if isinstance(exc, ScreeningResponseContractError):
+                raise
             last_error = exc
             print(
                 f"Gateway {stage} error: exposure={exposure!r}; model={model}; "
@@ -4978,7 +5085,7 @@ def first_screen(
             "source_contexts": 0,
             "pass": 0,
             "fail": 0,
-            "usage": empty_usage(model_name),
+            "usage": empty_stage_usage("first"),
             "results": [],
         }
         seal_stage_packet(
@@ -5048,7 +5155,7 @@ def first_screen(
     usage = reconcile_usage_from_ledger(
         progress_packet.get("usage")
         or existing_packet.get("usage")
-        or empty_usage(model_name)
+        or empty_stage_usage("first")
     )
     progress = dict(existing_results)
     progress.update(progress_packet.get("results_by_context", {}))
@@ -5377,6 +5484,141 @@ EXCLUSION_CODES = {
     "S2-NO-TARGET-ESTIMATE",
     "S2-DUPLICATE",
 }
+
+
+def normalize_full_text_exclusion(item: Mapping[str, Any], context: Mapping[str, Any]) -> tuple[str, str, dict[str, Any]]:
+    """Normalize one exact code alias without changing the model's decision."""
+    reported = item.get("exclusion_code")
+    code = str(reported or "").strip().upper() or None
+    metadata: dict[str, Any] = {}
+    # The primary R3 prompt names the approved S2 vocabulary by reference.
+    # Accept only this observed, semantically identical label in an explicitly
+    # configured campaign. Historical generations retain their strict parser.
+    if _SCREENING_PROFILE and code == "S2-WRONG-EXPOSURE":
+        code = "S2-EXPOSURE-MISMATCH"
+        metadata = {
+            "exclusion_code_reported": reported,
+            "exclusion_code_normalization": {
+                "rule": "primary-r3-exact-exposure-code-alias-v1",
+                "reported": reported,
+                "canonical": code,
+            },
+        }
+    if code not in EXCLUSION_CODES:
+        raise ValueError(f"Invalid full-text exclusion code: {code!r}")
+    reason = context_specific_exclusion_reason(
+        item.get("reason"), context["exposure"], context["cancer"]
+    )
+    return code, reason, metadata
+
+
+def _write_immutable_full_text_audit(path: Path, packet: Mapping[str, Any]) -> Path:
+    if path.exists():
+        if load_json(path, None) != packet:
+            raise RuntimeError(f"Immutable full-text response audit changed: {path.name}")
+    else:
+        save_json(path, packet)
+    return path
+
+
+def persist_full_text_response_audit(
+    output_dir: Path, payload: Any, *, input_digest: str, model: str,
+    exposure: str, pmcid: str, usage: Mapping[str, Any], prompt: str,
+    source_manifest: Mapping[str, Any], expected_context_ids: Iterable[str],
+) -> Path | None:
+    """Preserve a parsed paid response before any scientific normalization."""
+    if not screening_request_parameters("full_text"):
+        return None
+    binding = {
+        "input_digest": input_digest, "model": model, "exposure": exposure,
+        "pmcid": pmcid, "usage_call_ordinal": usage.get("calls", 0),
+        "payload_sha256": digest_json(payload),
+    }
+    audit_id = digest_json(binding)
+    packet = {
+        "schema_version": 1, "kind": "primary_r3_parsed_response",
+        "audit_id": audit_id, **binding,
+        "request_parameters": screening_request_parameters("full_text"),
+        "prompt_contract_digest": prompt_contract_digest("full_text"),
+        "request_prompt_sha256": digest_json(prompt),
+        "system_prompt_sha256": digest_json(FULL_TEXT_SYSTEM),
+        "source_manifest_sha256": digest_json(source_manifest),
+        "pmc_source_receipt_sha256": source_manifest[pmcid]["receipt_sha256"],
+        "expected_context_ids_digest": digest_strings(expected_context_ids),
+        "payload": payload,
+    }
+    packet["receipt_digest"] = digest_json(packet)
+    return _write_immutable_full_text_audit(
+        output_dir / "full_text_response_audit" / f"{audit_id}.response.json", packet
+    )
+
+
+def persist_full_text_validation_audit(
+    response_path: Path | None, *, errors: list[dict[str, Any]],
+    normalized_context_ids: Iterable[str], group_accepted: bool,
+) -> None:
+    """Keep normalization failures separate from immutable model payloads."""
+    if response_path is None:
+        return
+    packet = {
+        "schema_version": 1, "kind": "primary_r3_response_validation",
+        "response_audit": response_path.name,
+        "response_audit_sha256": artifact_sha256(response_path),
+        "group_accepted": group_accepted,
+        "normalized_context_ids": sorted(normalized_context_ids),
+        "errors": errors,
+    }
+    packet["receipt_digest"] = digest_json(packet)
+    _write_immutable_full_text_audit(
+        response_path.with_name(response_path.name.replace(".response.json", ".validation.json")), packet
+    )
+
+
+def merge_full_text_estimate(
+    r2_extraction: Mapping[str, Any], item: Mapping[str, Any], *,
+    reaffirmed: bool, response_audit: Path | None,
+) -> tuple[dict[str, Any], str, bool, dict[str, Any]]:
+    """Keep a complete new R3 bundle when its exact-reaffirmation claim fails."""
+    raw = item.get("extraction")
+    try:
+        extraction, source = merge_r3_estimate_bundle(
+            r2_extraction,
+            raw if reaffirmed else normalize_effective_extraction(raw, item),
+            reaffirms_r2_estimate=reaffirmed,
+            claimed_r2_identity_digest=item.get("r2_estimate_identity_digest"),
+        )
+        return extraction, source, reaffirmed, {}
+    except ValueError as exc:
+        # A spoofed digest, malformed estimate, missing identity member, or any
+        # other failure retains the existing strict rejection. No R2 member is
+        # carried into the independent replacement bundle below.
+        if (not screening_request_parameters("full_text") or not reaffirmed
+                or str(exc) != "R3 changed an estimate it claimed to reaffirm"
+                or response_audit is None or not response_audit.is_file()
+                or not isinstance(raw, Mapping)
+                or not set(ESTIMATE_IDENTITY_FIELDS).union({"needs_inversion"}).issubset(raw)):
+            raise
+        independent, source = merge_r3_estimate_bundle(
+            r2_extraction, raw, reaffirms_r2_estimate=False,
+            claimed_r2_identity_digest=item.get("r2_estimate_identity_digest"),
+        )
+        if source != "r3_new_estimate":
+            raise exc
+        from scripts.screening_contract import estimate_identity
+        r2_identity = estimate_identity(r2_extraction)
+        r3_identity = estimate_identity(normalize_and_apply_inversion(raw))
+        return independent, source, False, {
+            "r3_reaffirmation_reported": True,
+            "r3_estimate_normalization": {
+                "rule": "profile-r3-complete-standalone-after-reaffirmation-mismatch-v1",
+                "reported_reaffirms_r2_estimate": True,
+                "effective_reaffirms_r2_estimate": False,
+                "identity_mismatch_fields": [field for field in ESTIMATE_IDENTITY_FIELDS
+                                             if r2_identity[field] != r3_identity[field]],
+            },
+            "r3_response_audit": response_audit.name,
+            "r3_response_audit_sha256": artifact_sha256(response_audit),
+        }
 
 JBI_TOTALS = {"cohort": 11, "case_control": 10, "cross_sectional": 8, "rct": 13}
 
@@ -5816,7 +6058,7 @@ def second_screen(output_dir: Path, batch_size: int = 8, force: bool = False) ->
             "exclude": 0,
             "needs_full_text": 0,
             "pmcid_full_text_candidates": 0,
-            "usage": empty_usage(model_name),
+            "usage": empty_stage_usage("second"),
             "results": [],
         }
         seal_stage_packet(
@@ -5892,7 +6134,7 @@ def second_screen(output_dir: Path, batch_size: int = 8, force: bool = False) ->
     usage = reconcile_usage_from_ledger(
         progress_packet.get("usage")
         or existing_packet.get("usage")
-        or empty_usage(model)
+        or empty_stage_usage("second")
     )
     progress = dict(existing_results)
     progress.update(progress_packet.get("results_by_context", {}))
@@ -7226,7 +7468,7 @@ def full_text_review(output_dir: Path, force: bool = False) -> dict[str, Any]:
             "contexts": 0,
             "results": [],
             "ncbi_requests": 0,
-            "usage": empty_usage(model_name),
+            "usage": empty_stage_usage("full_text"),
         }
         seal_stage_packet(
             packet,
@@ -7511,7 +7753,7 @@ def full_text_review(output_dir: Path, force: bool = False) -> dict[str, Any]:
             )
         progress_packet = {}
     usage = reconcile_usage_from_ledger(
-        progress_packet.get("usage") or empty_usage(model)
+        progress_packet.get("usage") or empty_stage_usage("full_text")
     )
     results_by_context = {
         context_id: item
@@ -7613,10 +7855,30 @@ def full_text_review(output_dir: Path, force: bool = False) -> dict[str, Any]:
                 exposure=exposure,
                 stage="full_text",
             )
+            response_audit = persist_full_text_response_audit(
+                output_dir, payload, input_digest=input_digest, model=model,
+                exposure=exposure, pmcid=pmcid, usage=usage, prompt=prompt,
+                source_manifest=source_manifest, expected_context_ids=expected,
+            )
+            validation_errors: list[dict[str, Any]] = []
+
+            def validation_failure(cid: str | None, gate: str, error: ValueError) -> None:
+                if response_audit is not None:
+                    validation_errors.append({
+                        "context_id": cid, "gate": gate,
+                        "error_type": type(error).__name__, "error": one_line(error),
+                    })
+                    print(f"Full-text validation rejected {cid}: {gate}: {one_line(error)}", flush=True)
+
             try:
                 raw_results = exact_model_results(payload, expected)
             except ValueError as exc:
                 validation_error = str(exc)
+                validation_failure(None, "exact_model_results", exc)
+                persist_full_text_validation_audit(
+                    response_audit, errors=validation_errors,
+                    normalized_context_ids=(), group_accepted=False,
+                )
                 continue
             attempt_returned = {}
             for item in raw_results:
@@ -7630,20 +7892,20 @@ def full_text_review(output_dir: Path, force: bool = False) -> dict[str, Any]:
                     item["exclusion_code"] = "S2-GENETIC-FOCUS"
                 if status not in {"INCLUDE_META", "ELIGIBLE_NOT_POOLABLE", "EXCLUDE"}:
                     print(f"Invalid full-text status for {cid}: {item.get('status')!r}", flush=True)
+                    validation_failure(cid, "status", ValueError(f"Invalid full-text status: {item.get('status')!r}"))
                     continue
                 exclusion_code = str(item.get("exclusion_code") or "").strip().upper() or None
-                if status == "EXCLUDE" and exclusion_code not in EXCLUSION_CODES:
-                    print(f"Invalid full-text exclusion code for {cid}: {exclusion_code!r}", flush=True)
-                    continue
+                exclusion_metadata: dict[str, Any] = {}
+                estimate_metadata: dict[str, Any] = {}
                 reason = one_line(item.get("reason"))
                 if status == "EXCLUDE":
                     try:
-                        reason = context_specific_exclusion_reason(
-                            reason,
-                            expected[cid]["exposure"],
-                            expected[cid]["cancer"],
+                        exclusion_code, reason, exclusion_metadata = normalize_full_text_exclusion(
+                            item, expected[cid]
                         )
-                    except ValueError:
+                    except ValueError as exc:
+                        print(f"Invalid full-text exclusion for {cid}: {exc}", flush=True)
+                        validation_failure(cid, "exclusion_code_or_reason", exc)
                         continue
                     extraction = None
                     jbi = None
@@ -7651,21 +7913,23 @@ def full_text_review(output_dir: Path, force: bool = False) -> dict[str, Any]:
                     estimate_source = None
                 else:
                     if not reason:
+                        validation_failure(cid, "reason", ValueError("Eligible full-text result lacks a reason"))
                         continue
                     try:
                         reaffirmed = strict_bool(
                             item.get("reaffirms_r2_estimate"),
                             "reaffirms_r2_estimate",
                         )
-                        extraction, estimate_source = merge_r3_estimate_bundle(
-                            expected[cid].get("extraction") or {},
-                            item.get("extraction") if reaffirmed else normalize_effective_extraction(item.get("extraction"), item),
-                            reaffirms_r2_estimate=reaffirmed,
-                            claimed_r2_identity_digest=item.get(
-                                "r2_estimate_identity_digest"
-                            ),
+                    except ValueError as exc:
+                        validation_failure(cid, "reaffirms_r2_estimate", exc)
+                        continue
+                    try:
+                        extraction, estimate_source, reaffirmed, estimate_metadata = merge_full_text_estimate(
+                            expected[cid].get("extraction") or {}, item,
+                            reaffirmed=reaffirmed, response_audit=response_audit,
                         )
-                    except ValueError:
+                    except ValueError as exc:
+                        validation_failure(cid, "estimate_bundle", exc)
                         continue
                     extraction = normalize_effective_extraction(extraction, item)
                     jbi = normalise_jbi(item.get("jbi"))
@@ -7700,8 +7964,14 @@ def full_text_review(output_dir: Path, force: bool = False) -> dict[str, Any]:
                     "pmc_source_receipt_sha256": source_manifest[pmcid][
                         "receipt_sha256"
                     ],
+                    **exclusion_metadata,
+                    **estimate_metadata,
                 }
             missing = set(expected) - set(attempt_returned)
+            persist_full_text_validation_audit(
+                response_audit, errors=validation_errors,
+                normalized_context_ids=attempt_returned, group_accepted=not missing,
+            )
             if not missing:
                 return list(attempt_returned.values())
             validation_error = f"normalized response omitted {sorted(missing)}"
@@ -9516,7 +9786,7 @@ def _apply_to_saved_results_nontransactional(output_dir: Path) -> dict[str, Any]
                 cache["canonical_track"] = "chatgpt"
                 cache["screening_protocol_version"] = SCREENING_PROTOCOL_VERSION
                 cache["screening_models"] = {
-                    stage: model for stage, (_, model) in SCREENING_MODEL_CONFIG.items()
+                    stage: configured_screening_model(stage) for stage in SCREENING_MODEL_CONFIG
                 }
                 other_updates = [
                     update for update in cache.get("monthly_updates", [])
@@ -9614,7 +9884,7 @@ def _apply_to_saved_results_nontransactional(output_dir: Path) -> dict[str, Any]
             cache["canonical_track"] = "chatgpt"
             cache["screening_protocol_version"] = SCREENING_PROTOCOL_VERSION
             cache["screening_models"] = {
-                stage: model for stage, (_, model) in SCREENING_MODEL_CONFIG.items()
+                stage: configured_screening_model(stage) for stage in SCREENING_MODEL_CONFIG
             }
             cache["last_run"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
             all_added = sorted(recorded_added | set(appended))
@@ -11059,8 +11329,9 @@ def write_run_cost_report(
         "MetaGut article-screening API use and cost",
         "===========================================",
         f"Window: {candidates.get('publication_date_start')} through {candidates.get('publication_date_end')}",
-        "Models: first screen gpt-5.6-luna; second screen gpt-5.6-sol; "
-        "PMCID full text gpt-5.6-luna",
+        (f"Models: first screen {configured_screening_model('first')}; "
+         f"second screen {configured_screening_model('second')}; "
+         f"PMCID full text {configured_screening_model('full_text')}"),
         "Cost rule: use each call's Cornell gateway response-cost header when "
         "present; otherwise use the published model rate fallback.",
         "Attribution: every paid call contains contexts for exactly one exposure.",
@@ -11164,7 +11435,9 @@ def write_run_cost_report(
         "MetaGut additional-exposure screening API use and cost",
         "======================================================",
         f"Window: {candidates.get('publication_date_start')} through {candidates.get('publication_date_end')}",
-        "Models: gpt-5.6-luna -> gpt-5.6-sol -> conditional PMCID gpt-5.6-luna",
+        (f"Models: {configured_screening_model('first')} -> "
+         f"{configured_screening_model('second')} -> conditional PMCID "
+         f"{configured_screening_model('full_text')}"),
         "Only exposures declared in the collision-checked data/additionalExposure.json "
         "+ data/additionalExposureV2.json union are included.",
         "",
@@ -11448,8 +11721,8 @@ def main() -> int:
             output_path=args.output_dir / "included_reclassification_review.json",
             expected_protocol=SCREENING_PROTOCOL_VERSION,
             expected_models={
-                stage: model
-                for stage, (_, model) in SCREENING_MODEL_CONFIG.items()
+                stage: configured_screening_model(stage)
+                for stage in SCREENING_MODEL_CONFIG
             },
         )
     return 0

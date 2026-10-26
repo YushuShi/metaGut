@@ -48,8 +48,9 @@ class NewDiseaseSearchTests(unittest.TestCase):
 
     def test_new_ui_scopes_are_appended_without_invented_reference_risks(self):
         scopes = web_app.load_disease_scopes()
-        self.assertEqual([row['value'] for row in scopes[-4:]], list(NEW_DISEASES))
-        for row in scopes[-4:]:
+        original_scopes = [row for row in scopes if row['value'] in NEW_DISEASES]
+        self.assertEqual([row['value'] for row in original_scopes], list(NEW_DISEASES))
+        for row in original_scopes:
             self.assertIsNone(row['incidence_percent'])
             self.assertIsNone(baseline_risk_for_disease(row['value']))
             self.assertEqual(row['children'], [])

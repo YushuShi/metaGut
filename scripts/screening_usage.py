@@ -12,6 +12,11 @@ from typing import Any
 MODEL_PRICING_USD_PER_MILLION = {
     "gpt-5.6-luna": {"input": 0.20, "cached_input": 0.02, "output": 1.20},
     "gpt-5.6-sol": {"input": 5.00, "cached_input": 0.50, "output": 30.00},
+    # New campaign rates verified 2026-10-24. The historical 5.6 fallback
+    # above stays pinned so saved/replayed historical accounting is stable.
+    "gpt-6-luna": {"input": 0.10, "cached_input": 0.01, "output": 0.50},
+    "gpt-6.1-sol": {"input": 2.00, "cached_input": 0.10, "output": 10.00},
+    "gpt-6-astra": {"input": 10.00, "cached_input": 1.00, "output": 50.00},
 }
 
 _USAGE_LOCK = threading.Lock()
@@ -34,15 +39,24 @@ def calculated_cost_usd(
     input_tokens: int,
     output_tokens: int,
     cached_input_tokens: int = 0,
+    cache_write_tokens: int = 0,
+    cache_write_12h_tokens: int = 0,
 ) -> float:
     """Calculate the published list-price fallback for one response."""
-    rates = MODEL_PRICING_USD_PER_MILLION[canonical_pricing_model(model)]
+    canonical = canonical_pricing_model(model)
+    rates = MODEL_PRICING_USD_PER_MILLION[canonical]
     cached = max(0, min(int(input_tokens), int(cached_input_tokens)))
-    uncached = max(0, int(input_tokens) - cached)
+    writes = max(0, min(int(input_tokens) - cached, int(cache_write_tokens)))
+    long_writes = max(0, min(writes, int(cache_write_12h_tokens)))
+    uncached = max(0, int(input_tokens) - cached - writes)
+    long_context = canonical.startswith("gpt-6") and int(input_tokens) > 272_000
+    input_multiplier, output_multiplier = (2, 1.5) if long_context else (1, 1)
     return (
-        uncached * rates["input"]
-        + cached * rates["cached_input"]
-        + max(0, int(output_tokens)) * rates["output"]
+        (uncached * rates["input"]
+         + cached * rates["cached_input"]
+         + (writes - long_writes) * rates["input"] * 1.25
+         + long_writes * rates["input"] * 2.5) * input_multiplier
+        + max(0, int(output_tokens)) * rates["output"] * output_multiplier
     ) / 1_000_000
 
 
@@ -97,6 +111,8 @@ def reconcile_usage_from_ledger(usage: dict[str, Any]) -> dict[str, Any]:
     rebuilt = empty_usage(model)
     if saved.get("accounting_method"):
         rebuilt["accounting_method"] = saved["accounting_method"]
+    if "request_parameters" in saved:
+        rebuilt["request_parameters"] = copy.deepcopy(saved["request_parameters"])
 
     for index, entry in enumerate(ledger, start=1):
         if not isinstance(entry, dict):
@@ -110,6 +126,8 @@ def reconcile_usage_from_ledger(usage: dict[str, Any]) -> dict[str, Any]:
                 f"Usage ledger entry {index} model {entry_model!r} "
                 f"does not match stage model {model!r}"
             )
+        if "request_parameters" in saved and entry.get("request_parameters") != saved["request_parameters"]:
+            raise ValueError(f"Usage ledger entry {index} reasoning contract differs from its stage")
         gateway_value = entry.get("gateway_reported_cost_usd")
         gateway_cost = (
             None if gateway_value is None else float(gateway_value)
@@ -146,6 +164,13 @@ def reconcile_usage_from_ledger(usage: dict[str, Any]) -> dict[str, Any]:
                 ),
             }
         )
+        if "request_parameters" in saved:
+            rebuilt["call_ledger"][-1]["request_parameters"] = copy.deepcopy(saved["request_parameters"])
+            rebuilt["call_ledger"][-1]["reasoning_effort_reported"] = entry.get("reasoning_effort_reported")
+            rebuilt["call_ledger"][-1]["model_reported"] = entry.get("model_reported")
+        for field in ("cache_write_tokens", "cache_write_12h_tokens"):
+            if field in entry:
+                rebuilt["call_ledger"][-1][field] = entry[field]
     return rebuilt
 
 
@@ -246,8 +271,13 @@ def add_usage(
     reasoning_tokens = int(
         _usage_value(output_details, "reasoning_tokens", 0) or 0
     )
+    cache_write_tokens = int(_usage_value(input_details, "cache_write_tokens", 0) or 0)
+    cache_write_12h_tokens = int(_usage_value(
+        _usage_value(input_details, "cache_write_tokens_details"), "ttl_12h_tokens", 0
+    ) or 0)
     calculated_cost = calculated_cost_usd(
-        model, input_tokens, output_tokens, cached_input_tokens
+        model, input_tokens, output_tokens, cached_input_tokens,
+        cache_write_tokens, cache_write_12h_tokens,
     )
     gateway_cost = _response_cost_header(headers)
 
@@ -282,6 +312,16 @@ def add_usage(
                 ),
             }
         )
+        if "request_parameters" in usage:
+            usage["call_ledger"][-1]["request_parameters"] = copy.deepcopy(usage["request_parameters"])
+            usage["call_ledger"][-1]["reasoning_effort_reported"] = (
+                _usage_value(_usage_value(response, "reasoning"), "effort")
+                or _usage_value(response, "reasoning_effort")
+            )
+            usage["call_ledger"][-1]["model_reported"] = _usage_value(response, "model")
+        if cache_write_tokens or cache_write_12h_tokens:
+            usage["call_ledger"][-1]["cache_write_tokens"] = cache_write_tokens
+            usage["call_ledger"][-1]["cache_write_12h_tokens"] = cache_write_12h_tokens
 
 
 def effective_cost(usage: dict[str, Any]) -> float:

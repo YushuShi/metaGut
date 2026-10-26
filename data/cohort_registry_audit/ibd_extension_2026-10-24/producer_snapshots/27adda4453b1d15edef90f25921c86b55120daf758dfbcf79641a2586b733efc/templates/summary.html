@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n-title="page.summary.title">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evidence Summary | MetaGut</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=2.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    {% include '_site_header.html' %}
+
+    <main class="summary-main">
+
+        <section class="summary-intro" aria-labelledby="summary-title">
+            <h1 id="summary-title">Summary</h1>
+            
+
+
+            
+        </section>
+
+        <div class="summary-selector-row">
+            <form class="disease-picker summary-row-disease" action="/summary" method="get">
+    <input type="hidden" name="lang" value="{{ request.args.get('lang', 'en') }}">
+    <input type="hidden" name="latest_cohort" value="{{ 'yes' if latest_cohort else 'no' }}">
+                <input type="hidden" name="include_subexposures" value="{{ subexposure_mode if subexposure_mode is defined else include_subexposures|default('yes') }}">
+                <label for="summary-disease" data-i18n="common.disease_scope">Disease Scope</label>
+                <div class="disease-picker-controls">
+                    <select id="summary-disease" name="disease" required>
+                        <option value="" disabled {% if not selected_scope %}selected{% endif %} data-i18n="summary.select_disease">Select a disease</option>
+                        {% for scope in disease_scopes %}
+                        <option data-nonmalignant="{{ 'true' if scope.nonmalignant else 'false' }}" value="{{ scope.value }}" {% if selected_scope == scope.value %}selected{% endif %}>{{ scope.label }}</option>
+                        {% for child in scope.children %}
+                        <option data-nonmalignant="{{ 'true' if child.nonmalignant else 'false' }}" value="{{ child.value }}" {% if selected_scope == child.value %}selected{% endif %}>&#160;&#160;&#160;{{ child.label }}</option>
+                        {% endfor %}
+                        {% endfor %}
+                    </select>
+                    <button type="submit" data-i18n="summary.view">View summary</button>
+                </div>
+            </form>
+            <form class="summary-cohort-form summary-cohort-control summary-row-cohort" aria-label="Cohort record selection" action="{{ request.path }}" method="get">
+                {% for key, value in request.args.items() if key not in ['latest_cohort', 'keep_latest_cohort'] %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+                <label for="summary-latest-cohort">Records from the same cohort</label>
+                <select id="summary-latest-cohort" name="latest_cohort" aria-describedby="summary-cohort-help" onchange="this.form.submit()">
+                    <option value="no" {% if not latest_cohort %}selected{% endif %}>Include all records</option>
+                    <option value="yes" {% if latest_cohort %}selected{% endif %}>Latest eligible publication only</option>
+                </select>
+                <noscript><button type="submit">View summary</button></noscript>
+                <p id="summary-cohort-help" class="cohort-control-help">NHS, NHS II and NHS III remain separate. All records remain saved; unknown cohorts or publication dates stay included.</p>
+            </form>
+        </div>
+
+        {% if selected_scope and summary_scope %}
+        <div class="summary-results" aria-live="polite">
+            <div class="summary-results-heading">
+                <div>
+                    <h2>{{ selected_scope_label }}</h2>
+                </div>
+                <div class="summary-counts">
+                    <span>{{ summary_scope.workbooks.combined.exposure_count }} combined exposure estimates</span>
+                    <span>{{ summary_scope.workbooks.dietary.exposure_count }} dietary-only estimates</span>
+                </div>
+            </div>
+
+            <section class="summary-section" aria-labelledby="combined-heading">
+                <div class="summary-section-heading">
+                    <div>
+                        <h2 id="combined-heading" data-i18n="summary.combined_heading">All eligible nutritional evidence</h2>
+                    </div>
+                    {% if summary_scope.workbooks.combined.available %}
+                    <a class="summary-download" href="{{ url_for('summary_workbook', scope_key=selected_scope_key, dataset='combined') }}" data-i18n="summary.download">Download workbook</a>
+                    {% endif %}
+                </div>
+                <div class="summary-plot-grid summary-plot-grid--forest">
+                    {% for plot_name, plot_title in [('forest-protective', 'Protective associations'), ('forest-harmful', 'Harmful associations')] %}
+                    {% set plot = summary_scope.plots[plot_name] %}
+                    <article class="summary-plot-card">
+                        <h3 data-i18n="{{ 'summary.protective' if 'protective' in plot_name else 'summary.harmful' }}">{{ plot_title }}</h3>
+                        {% if plot.available %}
+                        <object class="summary-pdf summary-pdf--forest" data-localized-plot translate="no"
+                            data-summary-plot-title="{{ plot_title }}"
+                            data-summary-plot-scope="{{ selected_scope_label }}"
+                            data-summary-plot-variant="combined"
+                            data="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name, v=plot_version) }}#view=FitH"
+                            type="application/pdf" aria-label="{{ plot_title }} for {{ selected_scope_label }}">
+                            <p><span data-summary-pdf-unavailable>PDF preview is unavailable.</span> <a data-localized-plot
+                                    data-summary-pdf-open href="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name) }}">Open the plot</a>.</p>
+                        </object>
+                        <a class="plot-open-link" data-localized-plot href="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name) }}" target="_blank" rel="noopener" data-i18n="summary.open_full">Open full-size plot ↗</a>
+                        {% else %}
+                        <p class="summary-plot-unavailable">Insufficient evidence for this plot.</p>
+                        {% endif %}
+                    </article>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section class="summary-section" aria-labelledby="dietary-heading">
+                <div class="summary-section-heading">
+                    <div>
+                        <h2 id="dietary-heading" data-i18n="summary.dietary_heading">Dietary-intake evidence</h2>
+                    </div>
+                    {% if summary_scope.workbooks.dietary.available %}
+                    <a class="summary-download" href="{{ url_for('summary_workbook', scope_key=selected_scope_key, dataset='dietary') }}" data-i18n="summary.download">Download workbook</a>
+                    {% endif %}
+                </div>
+                <div class="summary-plot-grid summary-plot-grid--forest">
+                    {% for plot_name, plot_title in [('forest-protective-dietary', 'Protective associations'), ('forest-harmful-dietary', 'Harmful associations')] %}
+                    {% set plot = summary_scope.plots[plot_name] %}
+                    <article class="summary-plot-card">
+                        <h3 data-i18n="{{ 'summary.protective' if 'protective' in plot_name else 'summary.harmful' }}">{{ plot_title }}</h3>
+                        {% if plot.available %}
+                        <object class="summary-pdf summary-pdf--forest" data-localized-plot translate="no"
+                            data-summary-plot-title="{{ plot_title }}"
+                            data-summary-plot-scope="{{ selected_scope_label }}"
+                            data-summary-plot-variant="dietary"
+                            data="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name, v=plot_version) }}#view=FitH"
+                            type="application/pdf" aria-label="Dietary {{ plot_title|lower }} for {{ selected_scope_label }}">
+                            <p><span data-summary-pdf-unavailable>PDF preview is unavailable.</span> <a data-localized-plot
+                                    data-summary-pdf-open href="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name) }}">Open the plot</a>.</p>
+                        </object>
+                        <a class="plot-open-link" data-localized-plot href="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name) }}" target="_blank" rel="noopener" data-i18n="summary.open_full">Open full-size plot ↗</a>
+                        {% else %}
+                        <p class="summary-plot-unavailable">Insufficient dietary evidence.</p>
+                        {% endif %}
+                    </article>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section class="summary-section" aria-labelledby="heterogeneity-heading">
+                <div class="summary-section-heading">
+                    <div>
+                        <h2 id="heterogeneity-heading" data-i18n="summary.heterogeneity_heading">Heterogeneity assessment</h2>
+                    </div>
+                </div>
+                <div class="summary-plot-grid">
+                    {% for plot_name, plot_title in [('effect-heterogeneity', 'Effect size vs heterogeneity'), ('egger-heterogeneity', "Egger's test vs heterogeneity")] %}
+                    {% set plot = summary_scope.plots[plot_name] %}
+                    <article class="summary-plot-card">
+                        <h3 data-i18n="{{ 'summary.effect_heterogeneity' if plot_name == 'effect-heterogeneity' else 'summary.egger_heterogeneity' }}">{{ plot_title }}</h3>
+                        {% if plot.available %}
+                        <object class="summary-pdf" data-localized-plot translate="no"
+                            data-summary-plot-title="{{ plot_title }}"
+                            data-summary-plot-scope="{{ selected_scope_label }}"
+                            data-summary-plot-variant="diagnostic"
+                            data="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name, v=plot_version) }}#view=FitH"
+                            type="application/pdf" aria-label="{{ plot_title }} for {{ selected_scope_label }}">
+                            <p><span data-summary-pdf-unavailable>PDF preview is unavailable.</span> <a data-localized-plot
+                                    data-summary-pdf-open href="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name) }}">Open the plot</a>.</p>
+                        </object>
+                        <a class="plot-open-link" data-localized-plot href="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name) }}" target="_blank" rel="noopener" data-i18n="summary.open_full">Open full-size plot ↗</a>
+                        {% else %}
+                        <p class="summary-plot-unavailable">Insufficient evidence for this plot.</p>
+                        {% endif %}
+                    </article>
+                    {% endfor %}
+                </div>
+            </section>
+
+            {% if eligibility_note %}
+            {% endif %}
+        </div>
+        {% elif selected_scope %}
+        <section class="summary-empty-state" aria-live="polite">
+            <div class="summary-empty-icon" aria-hidden="true">∅</div>
+            <h2>Summary plots are not available for this scope</h2>
+            <p>No summary is available for {{ selected_scope }}.</p>
+        </section>
+        {% else %}
+        <section class="summary-empty-state" aria-live="polite">
+            <h2>Select a digestive disease above</h2>
+            <p>Choose a disease scope.</p>
+        </section>
+        {% endif %}
+    </main>
+
+    <script src="{{ url_for('static', filename='i18n.js') }}?v=20260925-hero"></script>
+<script src="/static/subexposure-mode.js?v=1" defer></script>
+</body>
+
+</html>

@@ -245,6 +245,7 @@ def display_exposure(slug: str) -> str:
     label = slug.replace("_", " ").title()
     replacements = {
         "Plp": "PLP", "Mufa": "MUFA", "Pufa": "PUFA", "Dash Diet": "DASH Diet",
+        "Mind Diet": "MIND Diet",
         "Bcaas": "BCAAs",
         "Coenzyme Q10": "Coenzyme Q10",
         "L Tryptophan": "L-Tryptophan",
@@ -371,6 +372,17 @@ taurine	牛磺酸	Taurina	Taurine
 """))
 
 
+# Additional exposure labels in the reviewed IBD publication. Boron and MIND
+# retain the browser catalogue's translations; whey protein uses its standard
+# dietary-protein name rather than leaving an English label in translated PDFs.
+GUT_EXPOSURE_LABELS.update(_parse_table("""
+key	zh-CN	es	fr
+boron	硼	Boro	Bore
+mind_diet	MIND饮食	dieta MIND	régime MIND
+whey_protein	乳清蛋白	Proteína de suero de leche	Protéine de lactosérum
+"""))
+
+
 def exposure_label(repo_root: Path, slug: str, locale: str = "en") -> str:
     if locale == "en":
         if normalize_key(slug) == "olive_oil_intake":
@@ -415,6 +427,21 @@ DISEASE_LABELS.update({
         'zh-CN': '急性胰腺炎',
         'es': 'Pancreatitis aguda',
         'fr': 'Pancréatite aiguë',
+    },
+    'Inflammatory bowel disease (IBD)': {
+        'zh-CN': '炎症性肠病（IBD）',
+        'es': 'Enfermedad inflamatoria intestinal (IBD)',
+        'fr': 'Maladie inflammatoire chronique de l’intestin (IBD)',
+    },
+    "Crohn's disease (CD)": {
+        'zh-CN': '克罗恩病（CD）',
+        'es': 'Enfermedad de Crohn (CD)',
+        'fr': 'Maladie de Crohn (CD)',
+    },
+    'Ulcerative colitis (UC)': {
+        'zh-CN': '溃疡性结肠炎（UC）',
+        'es': 'Colitis ulcerosa (UC)',
+        'fr': 'Rectocolite hémorragique (UC)',
     },
 })
 

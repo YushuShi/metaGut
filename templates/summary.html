@@ -34,7 +34,7 @@
                         {% for scope in disease_scopes %}
                         <option data-nonmalignant="{{ 'true' if scope.nonmalignant else 'false' }}" value="{{ scope.value }}" {% if selected_scope == scope.value %}selected{% endif %}>{{ scope.label }}</option>
                         {% for child in scope.children %}
-                        <option value="{{ child.value }}" {% if selected_scope == child.value %}selected{% endif %}>&#160;&#160;&#160;{{ child.label }}</option>
+                        <option data-nonmalignant="{{ 'true' if child.nonmalignant else 'false' }}" value="{{ child.value }}" {% if selected_scope == child.value %}selected{% endif %}>&#160;&#160;&#160;{{ child.label }}</option>
                         {% endfor %}
                         {% endfor %}
                     </select>
@@ -64,6 +64,13 @@
                     <span>{{ summary_scope.workbooks.dietary.exposure_count }} dietary-only estimates</span>
                 </div>
             </div>
+
+            {% if latest_cohort and summary_scope.latest_cohort_notice %}
+            <section class="summary-cohort-notice" role="status" aria-labelledby="cohort-summary-status">
+                <h3 id="cohort-summary-status">Latest publication per cohort: no pooled comparisons available</h3>
+                <p>{{ summary_scope.latest_cohort_notice }}</p>
+            </section>
+            {% endif %}
 
             <section class="summary-section" aria-labelledby="combined-heading">
                 <div class="summary-section-heading">

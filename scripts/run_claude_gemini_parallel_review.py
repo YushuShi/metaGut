@@ -43,6 +43,7 @@ sys.path.insert(0, str(REPO_ROOT))
 
 from scripts import monthly_evidence_update  # noqa: E402
 from scripts import screening_contract  # noqa: E402
+from scripts import pdf_only_r3_policy as pdf_only_policy  # noqa: E402
 from scripts.pmc_pdf_contract import (  # noqa: E402
     POW_COOKIE_NAME,
     PmcPdfContractError,
@@ -62,6 +63,86 @@ AUTHORIZED_CREDENTIAL_FILE = REPO_ROOT / "mykey.env"
 
 CLAUDE_R2_MODEL = "claude-opus-5"
 GEMINI_R3_MODEL = "gemini-3.7-flash"
+_DEFAULT_REVIEW_MODELS = {"claude_r2": CLAUDE_R2_MODEL, "gemini_r3": GEMINI_R3_MODEL}
+_SCREENING_PROFILE: dict[str, dict[str, str]] = {}
+_PDF_ONLY_R3_POLICY_ENABLED = False
+_GEMINI_CACHE_REPLAY_ENABLED = False
+
+
+def enable_gemini_cache_replay() -> None:
+    """Enable receipt-bound offline R3 replay for an isolated campaign."""
+    global _GEMINI_CACHE_REPLAY_ENABLED
+    if not _SCREENING_PROFILE:
+        raise RuntimeError("Gemini cache replay requires an explicit screening profile")
+    _GEMINI_CACHE_REPLAY_ENABLED = True
+
+
+def enable_pdf_only_r3_policy() -> None:
+    """Opt an isolated campaign into the existing user source-format policy."""
+    global _PDF_ONLY_R3_POLICY_ENABLED
+    if not _SCREENING_PROFILE:
+        raise RuntimeError("PDF-only comparison policy requires an explicit screening profile")
+    _PDF_ONLY_R3_POLICY_ENABLED = True
+
+
+def configure_screening_profile(*, models, efforts) -> None:
+    """Opt one isolated campaign into explicit provider and reasoning choices."""
+    global CLAUDE_R2_MODEL, GEMINI_R3_MODEL, _PDF_ONLY_R3_POLICY_ENABLED, _GEMINI_CACHE_REPLAY_ENABLED
+    if set(models) != set(_DEFAULT_REVIEW_MODELS) or set(efforts) != set(models):
+        raise ValueError("A comparison profile must specify both stage models and efforts")
+    supported = {
+        "claude_r2": {"claude-opus-5", "claude-opus-5-5"},
+        "gemini_r3": {"gemini-3.7-flash", "gemini-3.8-flash", "claude-haiku-5-5"},
+    }
+    profile = {}
+    for stage in supported:
+        model, effort = str(models[stage]), str(efforts[stage])
+        levels = ({"low", "medium", "high"} if model.startswith("gemini-")
+                  else {"low", "medium", "high", "xhigh", "max"})
+        if model not in supported[stage] or effort not in levels:
+            raise ValueError(f"Unsupported comparison profile for {stage}: {model}/{effort}")
+        profile[stage] = {"model": model, "reasoning_effort": effort}
+    _SCREENING_PROFILE.clear()
+    _SCREENING_PROFILE.update(profile)
+    _PDF_ONLY_R3_POLICY_ENABLED = False
+    _GEMINI_CACHE_REPLAY_ENABLED = False
+    CLAUDE_R2_MODEL = models["claude_r2"]
+    GEMINI_R3_MODEL = models["gemini_r3"]
+
+
+def clear_screening_profile() -> None:
+    global CLAUDE_R2_MODEL, GEMINI_R3_MODEL, _PDF_ONLY_R3_POLICY_ENABLED, _GEMINI_CACHE_REPLAY_ENABLED
+    _SCREENING_PROFILE.clear()
+    _PDF_ONLY_R3_POLICY_ENABLED = False
+    _GEMINI_CACHE_REPLAY_ENABLED = False
+    CLAUDE_R2_MODEL = _DEFAULT_REVIEW_MODELS["claude_r2"]
+    GEMINI_R3_MODEL = _DEFAULT_REVIEW_MODELS["gemini_r3"]
+
+
+def screening_request_parameters(stage: str) -> dict[str, Any]:
+    if stage not in _DEFAULT_REVIEW_MODELS:
+        raise ValueError(f"Unknown comparison stage: {stage}")
+    configured = _SCREENING_PROFILE.get(stage)
+    # LiteLLM maps reasoning_effort to Gemini 3+ thinking_level and Claude
+    # adaptive thinking/output_config.effort. Never permit parameter dropping.
+    # https://docs.litellm.ai/docs/providers/gemini
+    # https://docs.litellm.ai/docs/providers/anthropic
+    # https://docs.litellm.ai/docs/completion/drop_params
+    return ({"reasoning_effort": configured["reasoning_effort"], "drop_params": False}
+            if configured else {})
+
+
+def gateway_model_matches(stage: str, requested: str, reported: str) -> bool:
+    """Accept only an exact model or the documented, profile-bound Gemini alias."""
+    if requested == reported:
+        return True
+    # Google documents that 3.7 Flash now automatically serves 3.8 Flash.
+    # Historical campaigns retain their original exact-model requirement.
+    # https://ai.google.dev/gemini-api/docs/deprecations
+    return bool(stage in _SCREENING_PROFILE and requested == "gemini-3.7-flash"
+                and reported == "gemini-3.8-flash")
+
+
 PROTOCOL_VERSION = "metagut-claude-gemini-parallel-v1"
 R3_CONTRACT_VERSION = "metagut-gemini-r3-sealed-lineage-v2"
 PUBLICATION_DATE_END = "2026-08-29"
@@ -100,6 +181,8 @@ GATEWAY_RECEIPT_FIELDS = (
     "output_sha256",
 )
 CACHE_RECEIPT_IDENTITY_FIELDS = (
+    "request_parameters",
+    "reasoning_effort_reported",
     "receipt_id",
     "stage",
     "model_requested",
@@ -1158,12 +1241,15 @@ def _r3_lineage(
         for item in routed
         if item.get("full_text_eligible")
     )
-    return {
+    lineage = {
         "r3_contract_version": R3_CONTRACT_VERSION,
         "source_claude_r2_results_digest": stable_digest(r2),
         "gated_context_ids": gated_ids,
         "gated_context_ids_digest": stable_digest(gated_ids),
     }
+    if _SCREENING_PROFILE:
+        lineage["screening_profile"] = _SCREENING_PROFILE.copy()
+    return lineage
 
 
 def _chunks(values: list[Any], size: int) -> Iterable[list[Any]]:
@@ -1174,14 +1260,15 @@ def _chunks(values: list[Any], size: int) -> Iterable[list[Any]]:
 
 
 def _work_unit_key(stage: str, context_ids: Iterable[str], source_sha256: str = "") -> str:
-    return stable_digest(
-        {
+    contract = {
             "protocol": PROTOCOL_VERSION,
             "stage": stage,
             "context_ids": sorted(context_ids),
             "source_sha256": source_sha256,
         }
-    )
+    if stage in _SCREENING_PROFILE:
+        contract["screening_profile"] = _SCREENING_PROFILE[stage].copy()
+    return stable_digest(contract)
 
 
 def _authorized_credentials_file() -> Path:
@@ -1492,7 +1579,11 @@ def _gateway_receipt_from_cache(record: dict[str, Any]) -> dict[str, Any]:
             "Model response cache cannot reconstruct its gateway receipt; missing "
             + ",".join(missing)
         )
-    return {field: record[field] for field in GATEWAY_RECEIPT_FIELDS}
+    receipt = {field: record[field] for field in GATEWAY_RECEIPT_FIELDS}
+    if "request_parameters" in record:
+        receipt["request_parameters"] = record["request_parameters"]
+        receipt["reasoning_effort_reported"] = record.get("reasoning_effort_reported")
+    return receipt
 
 
 def _assert_no_live_gateway_writer(output_dir: Path) -> None:
@@ -1745,8 +1836,7 @@ def _gateway_prompt_contract(
         "Include every required property, use null for unavailable values, and do not add prose.\n"
         + json.dumps(schema["schema"], ensure_ascii=False, separators=(",", ":"))
     )
-    input_digest = stable_digest(
-        {
+    contract = {
             "stage": stage,
             "model": model,
             "api_style": "chat_completions",
@@ -1754,7 +1844,9 @@ def _gateway_prompt_contract(
             "input": contracted_prompt,
             "schema": schema,
         }
-    )
+    if screening_request_parameters(stage):
+        contract["request_parameters"] = screening_request_parameters(stage)
+    input_digest = stable_digest(contract)
     return contracted_prompt, input_digest
 
 
@@ -1785,6 +1877,8 @@ def _cache_matches_current_request(
         ),
         "input_digest": input_digest,
     }
+    if screening_request_parameters(stage):
+        expected["request_parameters"] = screening_request_parameters(stage)
     return cache_path.name == expected_name and all(
         record.get(field) == value for field, value in expected.items()
     )
@@ -1949,7 +2043,7 @@ def audit_model_cache_acceptance(output_dir: Path) -> dict[str, Any]:
             if (
                 expected_model is None
                 or record.get("model_requested") != expected_model
-                or record.get("model_reported") != expected_model
+                or not gateway_model_matches(str(record.get("stage")), expected_model, record.get("model_reported"))
             ):
                 raise RuntimeError(
                     f"Valid model cache lacks the exact approved provider model: {path}"
@@ -2045,6 +2139,8 @@ def _record_unknown_gateway_attempt(
         "scientific_disposition_created": False,
         "error": safe_error(error),
     }
+    if screening_request_parameters(stage):
+        receipt["request_parameters"] = screening_request_parameters(stage)
     with _WRITE_LOCK:
         _append_unknown_billing_receipt(output_dir, receipt)
         _write_cost_files(output_dir)
@@ -2070,6 +2166,14 @@ def _call_gateway_json(
     ``response_format`` is intentionally omitted and the existing strict local
     validators remain authoritative.
     """
+    parameters = screening_request_parameters(stage)
+    if parameters and model != _SCREENING_PROFILE[stage]["model"]:
+        raise RuntimeError("Comparison request model differs from the campaign profile")
+    request_options = (
+        {"reasoning_effort": parameters["reasoning_effort"],
+         "extra_body": {"drop_params": False}}
+        if parameters else {}
+    )
     schema = _response_schema(stage)
     base_unit_key = _work_unit_key(stage, context_ids, source_sha256)
     dispatch_work_unit_key = _work_unit_key(stage, context_ids)
@@ -2109,7 +2213,7 @@ def _call_gateway_json(
         ):
             continue
         if cached.get("validation_status") == "valid":
-            if cached.get("model_reported") != model:
+            if not gateway_model_matches(stage, model, cached.get("model_reported")):
                 raise RuntimeError(
                     f"Accepted cache reported the wrong provider model: {path}"
                 )
@@ -2142,7 +2246,7 @@ def _call_gateway_json(
             return reproduced
         if cached.get("validation_status") == "received":
             try:
-                if cached.get("model_reported") != model:
+                if not gateway_model_matches(stage, model, cached.get("model_reported")):
                     raise ValueError(
                         f"gateway reported {cached.get('model_reported')!r}; expected {model!r}"
                     )
@@ -2208,6 +2312,7 @@ def _call_gateway_json(
                         {"role": "user", "content": contracted_prompt},
                     ],
                     max_tokens=32768 if stage == "claude_r2" else 65536,
+                    **request_options,
                 )
                 headers = _safe_headers(getattr(raw_response, "headers", None))
                 response = raw_response.parse()
@@ -2219,6 +2324,7 @@ def _call_gateway_json(
                         {"role": "user", "content": contracted_prompt},
                     ],
                     max_tokens=32768 if stage == "claude_r2" else 65536,
+                    **request_options,
                 )
         except Exception as exc:
             if _is_gateway_budget_exhausted(exc):
@@ -2305,6 +2411,9 @@ def _call_gateway_json(
             "safe_gateway_headers": headers,
             "output_sha256": hashlib.sha256(output_text.encode("utf-8")).hexdigest(),
         }
+        if parameters:
+            receipt["request_parameters"] = parameters
+            receipt["reasoning_effort_reported"] = getattr(response, "reasoning_effort", None)
         cache_path = response_dir / f"{base_unit_key}_{attempt:04d}.json"
         record = {
             **receipt,
@@ -2336,10 +2445,13 @@ def _call_gateway_json(
                 f"{stage} response receipt could not be sealed: {safe_error(exc)}"
             ) from exc
         try:
-            if receipt["model_reported"] != model:
+            if not gateway_model_matches(stage, model, receipt["model_reported"]):
                 raise ValueError(
                     f"gateway reported {receipt['model_reported']!r}; expected {model!r}"
                 )
+            if (parameters and receipt.get("reasoning_effort_reported") is not None
+                    and receipt["reasoning_effort_reported"] != parameters["reasoning_effort"]):
+                raise ValueError("Gateway reported reasoning effort differs from the campaign profile")
             payload = monthly_evidence_update.json_from_model_text(output_text)
             results = validator(payload)
         except Exception as exc:
@@ -2602,6 +2714,66 @@ def migrate_source_verification_failures(
         "migrated_unresolved_units": migrated_unresolved,
         "migrated_historical_events": migrated_events,
     }
+
+
+def _initialize_first_r3_problem_ledger(output_dir: Path, r2: dict[str, Any]) -> None:
+    """Initialize a clean first R3; never erase evidence of a lost ledger."""
+    path = output_dir / "screening_problem_ledger.json"
+    if path.exists():
+        packet = _load_required_json_object(path, "Screening problem ledger")
+        if (not isinstance(packet.get("unresolved"), list)
+                or not isinstance(packet.get("events"), list)
+                or any(not isinstance(row, dict) for row in [*packet["unresolved"], *packet["events"]])
+                or ("unresolved_count" in packet and
+                    (type(packet["unresolved_count"]) is not int
+                     or packet["unresolved_count"] != len(packet["unresolved"])))):
+            raise RuntimeError("Existing screening problem ledger is malformed; refusing initialization")
+        return
+    evidence = []
+    for name in ("gemini_r3_progress.json", "gemini_r3_results.json", "r3_source_manifest.json",
+                 "r3_poolability_route_migration.json", "screening_problem_ledger.json.tmp",
+                 "r2_restart_checkpoint.json"):
+        if (output_dir / name).exists():
+            evidence.append(name)
+    if (output_dir / "model_response_cache/gemini_r3").exists():
+        evidence.append("model_response_cache/gemini_r3")
+    for name in ("gateway_receipts.json", "unknown_billing_receipts.json"):
+        if not (output_dir / name).exists():
+            continue
+        packet = _load_required_json_object(output_dir / name, "Gateway billing history")
+        receipts = packet.get("receipts")
+        if not isinstance(receipts, list) or any(not isinstance(row, dict) for row in receipts):
+            raise RuntimeError("Billing history is malformed; cannot establish a clean first R3")
+        if any(row.get("stage") == "gemini_r3" for row in receipts) or (
+                name == "unknown_billing_receipts.json" and receipts):
+            evidence.append(name)
+    for name in ("claude_r2_errors.json", "gemini_r3_errors.json"):
+        if not (output_dir / name).exists():
+            continue
+        packet = _load_required_json_object(output_dir / name, "Screening error history")
+        if (not isinstance(packet.get("unresolved", []), list)
+                or type(packet.get("unresolved_count", 0)) is not int):
+            raise RuntimeError("Error history is malformed; cannot establish a clean first R3")
+        if packet.get("unresolved") or packet.get("unresolved_count") or packet.get("events"):
+            evidence.append(name)
+    for name in ("active_dispatch.json", "run_state.json", "gemini_r3_exclusions.json"):
+        if not (output_dir / name).exists():
+            continue
+        packet = _load_required_json_object(output_dir / name, "Parallel-review history")
+        if (packet.get("stage") == "gemini_r3" or packet.get("recovery_history")
+                or packet.get("gemini_r3_completed_contexts") or packet.get("gemini_r3_exclusions")
+                or packet.get("unresolved_operational_problems")
+                or (name == "gemini_r3_exclusions.json" and packet.get("exclusions"))):
+            evidence.append(name)
+    if evidence:
+        raise RuntimeError("Screening problem ledger is missing despite prior R3/problem evidence; "
+                           "restore its history before resuming: " + ", ".join(evidence))
+    _assert_no_live_gateway_writer(output_dir)
+    save_json(path, {"schema_version": 1, "updated_at": now(), "unresolved_count": 0,
+                     "unresolved": [], "events": [],
+                     "first_r3_initialization": {
+                         "source_claude_r2_results_digest": stable_digest(r2),
+                         "rule": "sealed_complete_r2_without_prior_r3_or_problem_evidence"}})
 
 
 def migrate_budget_exhaustion_deferrals(output_dir: Path = OUTPUT_DIR) -> dict[str, Any]:
@@ -3458,14 +3630,15 @@ def run_r2(
     candidates, metadata_repair = _r2_candidates_with_official_metadata(
         output_dir, candidates
     )
-    r2_source_input_digest = stable_digest(
-        {
+    r2_input_contract = {
             "source_first_input_digest": first_packet.get("input_digest"),
             "r2_input_candidates_digest": metadata_repair.get(
                 "r2_input_candidates_digest"
             ),
         }
-    )
+    if _SCREENING_PROFILE:
+        r2_input_contract["screening_profile"] = _SCREENING_PROFILE.copy()
+    r2_source_input_digest = stable_digest(r2_input_contract)
     expected = _expected_contexts(candidates)
     # The R2 copy may contain only sealed official metadata repairs; its exact
     # scientific context set must still equal the immutable R1 PASS packet.
@@ -3895,6 +4068,10 @@ def _canonical_source_manifest_entry(
     text: str,
     receipt: dict[str, Any],
 ) -> dict[str, Any]:
+    if receipt.get("status") == pdf_only_policy.STATUS:
+        if text:
+            raise OperationalProblem("A PDF-only policy source cannot supply reviewed article text")
+        return _policy_source_manifest_entry(pmcid, expected_pmid, receipt)
     canonical_pmcid = _normalise_pmcid(pmcid)
     canonical_pmid = _normalise_pmid(expected_pmid)
     normalized = text.rstrip() + "\n"
@@ -3931,6 +4108,44 @@ def _canonical_source_manifest_entry(
     }
 
 
+def _policy_source_manifest_entry(pmcid, expected_pmid, receipt):
+    """A source-format exclusion is neither verified full text nor a review."""
+    if not _PDF_ONLY_R3_POLICY_ENABLED:
+        raise OperationalProblem("PDF-only comparison source policy is not enabled")
+    pmcid, pmid = _normalise_pmcid(pmcid), _normalise_pmid(expected_pmid)
+    context = {"pmcid": pmcid, "pmid": pmid}
+    pdf_only_policy.validate_exclusion_result(
+        pdf_only_policy.exclusion_result(context, receipt), context, receipt)
+    if (receipt.get("source_format") not in {"pmc_pdf_only_xml_stub", "pmc_pdf_only_html_stub"}
+            or not re.fullmatch(r"[0-9a-f]{64}", str(receipt.get("source_sha256") or ""))):
+        raise OperationalProblem("PDF-only comparison source receipt is invalid")
+    return {"status": pdf_only_policy.STATUS, "pmcid": pmcid, "pmid": pmid,
+            "source_format": receipt["source_format"],
+            "source_route": "user_pdf_only_source_format_policy", "characters": 0,
+            "sha256": None, "raw_sha256": receipt["source_sha256"],
+            "receipt_digest": receipt["receipt_sha256"], "receipt": receipt}
+
+
+def _policy_r3_result(context, source):
+    result = pdf_only_policy.exclusion_result(context, source["receipt"])
+    result.update(_r3_source_binding(source), final_status="EXCLUDE",
+                  source_identifier=source["pmcid"], third_round_status="SOURCE_POLICY_EXCLUDED",
+                  third_round_model=None, source_model=None, model_calls=0, model_cost_usd=0,
+                  source_claude_r2_context_digest=stable_digest(context))
+    return result
+
+
+def _validate_policy_r3_result(result, source):
+    if not _PDF_ONLY_R3_POLICY_ENABLED:
+        raise RuntimeError("PDF-only comparison policy result is not enabled")
+    pdf_only_policy.validate_exclusion_result(result, result, source["receipt"])
+    expected = {"final_status": "EXCLUDE", "third_round_status": "SOURCE_POLICY_EXCLUDED",
+                "third_round_model": None, "source_model": None,
+                "full_text_characters_reviewed": 0, "source_identifier": source["pmcid"]}
+    if any(result.get(key) != value for key, value in expected.items()):
+        raise RuntimeError("PDF-only source policy cannot claim a Gemini review")
+
+
 def _register_r3_source(
     output_dir: Path,
     pmcid: str,
@@ -3961,7 +4176,7 @@ def _register_r3_source(
 
 def _r3_source_binding(source: dict[str, Any]) -> dict[str, Any]:
     return {
-        "pmc_source_status": "verified_full_text",
+        "pmc_source_status": source.get("status", "verified_full_text"),
         **{
             result_field: source.get(source_field)
             for result_field, source_field in R3_SOURCE_BINDING_FIELDS.items()
@@ -3979,6 +4194,13 @@ def _validate_r3_source_proofs(
     malformed_manifest: list[str] = []
     for manifest_pmcid, source in source_manifest.items():
         receipt = source.get("receipt") if isinstance(source, dict) else None
+        if isinstance(source, dict) and source.get("status") == pdf_only_policy.STATUS:
+            try:
+                if source != _policy_source_manifest_entry(manifest_pmcid, source.get("pmid"), receipt):
+                    raise ValueError("PDF-only policy source manifest changed")
+            except (ValueError, RuntimeError, KeyError, TypeError):
+                malformed_manifest.append(str(manifest_pmcid))
+            continue
         try:
             canonical_pmcid = _normalise_pmcid(manifest_pmcid)
             canonical_pmid = _normalise_pmid(source.get("pmid"))
@@ -4033,6 +4255,8 @@ def _validate_r3_source_proofs(
     stale: list[str] = []
     for row in rows:
         source = source_manifest[str(row.get("pmcid") or "")]
+        if source.get("status") == pdf_only_policy.STATUS:
+            _validate_policy_r3_result(row, source)
         mismatches = [
             field
             for field, value in _r3_source_binding(source).items()
@@ -4068,6 +4292,10 @@ def _validate_r3_progress_lineage(
         ]
         if row.get("source_claude_r2_context_digest") != stable_digest(source):
             mismatches.append("source_claude_r2_context_digest")
+        if row.get("pmc_source_status") == pdf_only_policy.STATUS and (
+                not _PDF_ONLY_R3_POLICY_ENABLED or source.get("eligibility") != "INCLUDE"
+                or source.get("full_text_eligible") is not True):
+            mismatches.append("source_policy_gate")
         if mismatches:
             stale.append(f"{context_id}:{','.join(mismatches)}")
     if stale:
@@ -4083,6 +4311,7 @@ def _revalidate_completed_r3_sources(
     source_manifest: dict[str, dict[str, Any]],
 ) -> None:
     """Re-read every completed raw PMC artifact and reproduce its exact proof."""
+    progress = list(progress)
     identities: dict[str, set[str]] = defaultdict(set)
     for row in progress:
         identities[str(row.get("pmcid") or "")].add(str(row.get("pmid") or ""))
@@ -4092,6 +4321,17 @@ def _revalidate_completed_r3_sources(
                 f"Completed PMCID has ambiguous PMID lineage: {pmcid} -> {sorted(pmids)}"
             )
         expected_pmid = next(iter(pmids))
+        if source_manifest.get(pmcid, {}).get("status") == pdf_only_policy.STATUS:
+            if not _PDF_ONLY_R3_POLICY_ENABLED:
+                raise OperationalProblem("PDF-only comparison source policy is not enabled")
+            receipt = pdf_only_policy.load_pdf_only_source(
+                output_dir / "verified_pmc_sources" / pmcid,
+                pmcid=pmcid, pmid=expected_pmid,
+                identity=_source_identity(output_dir, expected_pmid))
+            if receipt is None or source_manifest[pmcid] != _policy_source_manifest_entry(
+                    pmcid, expected_pmid, receipt):
+                raise OperationalProblem("Completed PDF-only policy source proof changed: " + pmcid)
+            continue
         with _source_lock(_normalise_pmcid(pmcid)):
             loaded = _load_cached_verified_source(
                 output_dir, _normalise_pmcid(pmcid), _normalise_pmid(expected_pmid)
@@ -4108,6 +4348,10 @@ def _revalidate_completed_r3_sources(
             raise OperationalProblem(
                 f"Completed R3 source proof no longer matches raw artifacts for {pmcid}/{expected_pmid}"
             )
+    replay_dir = output_dir / "gemini_response_replay"
+    if any(row.get("gemini_cached_response_replay") for row in progress) or any(replay_dir.glob("*.json")):
+        from scripts.ibd_gemini_cache_replay import revalidate_replay_proofs
+        revalidate_replay_proofs(output_dir, sys.modules[__name__], progress, source_manifest)
 
 
 def _exact_pmc_get(
@@ -4310,15 +4554,24 @@ def _verified_pmc_text_unlocked(
             receipt=receipt,
         )
     cached = _load_cached_verified_source(output_dir, pmcid, expected_pmid)
-    if cached is not None:
+    if cached is not None and (not _PDF_ONLY_R3_POLICY_ENABLED
+                               or cached[1].get("source_format") != "pmc_pdf"):
         return cached
+    if _PDF_ONLY_R3_POLICY_ENABLED:
+        policy_receipt = pdf_only_policy.load_pdf_only_source(
+            source_dir, pmcid=pmcid, pmid=expected_pmid,
+            identity=_source_identity(output_dir, expected_pmid))
+        if policy_receipt is not None:
+            return "", policy_receipt
     source_dir.mkdir(parents=True, exist_ok=True)
     failures: list[str] = []
     request_count = 0
+    jats_raw: bytes | None = None
 
     try:
         with _configured_local_entrez():
             raw, requests = monthly_evidence_update.fetch_pmc_full_text(pmcid)
+        jats_raw = raw
         request_count += int(requests)
         text, embedded = screening_contract.validate_and_extract_jats(
             raw,
@@ -4375,6 +4628,16 @@ def _verified_pmc_text_unlocked(
         )
     except Exception as exc:
         failures.append("html=" + safe_error(exc))
+
+    if _PDF_ONLY_R3_POLICY_ENABLED:
+        identity = _source_identity(output_dir, expected_pmid)
+        for material, source_format in ((jats_raw, "xml"), (html_raw, "html")):
+            if material is not None:
+                policy_receipt = pdf_only_policy.persist_pdf_only_source(
+                    source_dir, material, source_format, pmcid=pmcid,
+                    pmid=expected_pmid, identity=identity)
+                if policy_receipt is not None:
+                    return "", policy_receipt
 
     try:
         identity = _source_identity(output_dir, expected_pmid)
@@ -4533,7 +4796,8 @@ def _normalise_r3_payload(
             )
             extraction, estimate_source = screening_contract.merge_r3_estimate_bundle(
                 base.get("extraction") or {},
-                raw.get("extraction"),
+                (monthly_evidence_update.normalize_effective_extraction(raw.get("extraction"), raw)
+                 if _GEMINI_CACHE_REPLAY_ENABLED and not reaffirmed else raw.get("extraction")),
                 reaffirms_r2_estimate=reaffirmed,
                 claimed_r2_identity_digest=raw.get("r2_estimate_identity_digest"),
             )
@@ -4643,8 +4907,9 @@ def run_r3(
     source_loader: Callable[[Path, str, str], tuple[str, dict[str, Any]]] = _verified_pmc_text,
 ) -> dict[str, Any]:
     _assert_no_live_gateway_writer(output_dir)
-    migrate_source_verification_failures(output_dir)
     r2, routed_r2 = _sealed_complete_r2_for_r3(output_dir)
+    _initialize_first_r3_problem_ledger(output_dir, r2)
+    migrate_source_verification_failures(output_dir)
     _assert_no_live_gateway_writer(output_dir)
     _reconcile_all_gateway_cache_receipts(output_dir)
     audit_model_cache_acceptance(output_dir)
@@ -4688,11 +4953,11 @@ def run_r3(
     total_pending_units = len(units)
     if max_units > 0:
         units = units[:max_units]
-    gateway = client or (_configure_client() if units else None)
+    gateway = client or (_configure_client() if units and not _PDF_ONLY_R3_POLICY_ENABLED else None)
+    gateway_lock = threading.Lock()
 
     def process(unit: dict[str, Any]) -> tuple[str, list[dict[str, Any]]]:
-        if gateway is None:  # pragma: no cover - guarded by non-empty units
-            raise AssertionError("Gemini gateway was not configured")
+        nonlocal gateway
         pmcid = str(unit["pmcid"])
         context_ids = list(unit["context_ids"])
         expected = {context_id: gated[context_id] for context_id in context_ids}
@@ -4706,6 +4971,15 @@ def run_r3(
             raise
         except Exception as exc:
             raise SourceVerificationProblem(str(exc)) from exc
+        if canonical_source.get("status") == pdf_only_policy.STATUS:
+            results = [_policy_r3_result(context, canonical_source) for context in expected.values()]
+            _validate_r3_source_proofs(results, {pmcid: canonical_source}, exact_coverage=True)
+            _update_pmc_receipt_index(output_dir)
+            return _work_unit_key("gemini_r3", context_ids), results
+        if gateway is None:
+            with gateway_lock:
+                if gateway is None:
+                    gateway = _configure_client()
         source_sha256 = str(canonical_source["sha256"])
 
         def validate_and_bind(payload: dict[str, Any]) -> list[dict[str, Any]]:
@@ -4851,15 +5125,17 @@ def _update_pmc_receipt_index(output_dir: Path) -> None:
         for path in sorted((output_dir / "verified_pmc_sources").glob("*/receipt.json"))
     ]
     receipts = [item for item in receipts if isinstance(item, dict) and item.get("pmcid")]
-    save_json(
-        output_dir / "pmc_source_receipts.json",
-        {
+    packet = {
             "schema_version": 1,
             "updated_at": now(),
             "verified_sources": len(receipts),
             "sources": receipts,
-        },
-    )
+        }
+    if _PDF_ONLY_R3_POLICY_ENABLED:
+        policy_receipts = [load_json(path, {}) for path in sorted(
+            (output_dir / "verified_pmc_sources").glob("*/PMC*.pdf_only_policy.json"))]
+        packet.update(source_policy_exclusions=len(policy_receipts), policy_sources=policy_receipts)
+    save_json(output_dir / "pmc_source_receipts.json", packet)
 
 
 def _allocated_tokens(total: int, weights: dict[str, int]) -> dict[str, int]:
@@ -5270,10 +5546,13 @@ def write_outputs_and_state(output_dir: Path, *, stopped_reason: str) -> dict[st
             "pmid": item.get("pmid"),
             "exposure": item.get("exposure"),
             "cancer": item.get("cancer"),
-            "stage": "gemini_r3",
-            "model": GEMINI_R3_MODEL,
+            "stage": ("r3_source_format_policy" if item.get("pmc_source_status") == pdf_only_policy.STATUS
+                      else "gemini_r3"),
+            "model": (None if item.get("pmc_source_status") == pdf_only_policy.STATUS else GEMINI_R3_MODEL),
             "exclusion_code": item.get("exclusion_code"),
             "reason": item.get("reason"),
+            **({"decision_origin": "user_source_format_policy", "model_calls": 0, "model_cost_usd": 0}
+               if item.get("pmc_source_status") == pdf_only_policy.STATUS else {}),
         }
         for item in r3_results
         if item.get("full_text_status") == "EXCLUDE"

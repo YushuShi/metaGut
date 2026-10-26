@@ -6,7 +6,10 @@ from scripts import web_lfs
 web_lfs.hydrate(Path(__file__).resolve().parent)
 
 import meta_analysis
-from nonmalignant_disease_config import canonical_disease, is_nonmalignant_disease, ui_scope_records
+from nonmalignant_disease_config import (
+    IBD_DISEASES, canonical_disease, flat_ui_scope_records,
+    is_nonmalignant_disease, ui_scope_records,
+)
 from scripts.ui_exposure_catalog import (
     build_ui_exposure_catalog,
     build_ui_synonym_catalog,
@@ -392,6 +395,7 @@ def model_cache_priority(requested_model):
 from scripts import provisional_ui_runtime
 PROVISIONAL_UI_DIR = os.path.join(BASE_DIR, 'combined', 'provisional_ui')
 NONMALIGNANT_RESULTS_DIR = os.path.join(BASE_DIR, 'combined', 'nonmalignant_extension_2026-09-10')
+IBD_RESULTS_DIR = os.path.join(BASE_DIR, 'combined', 'ibd_extension_2026-10-24')
 CACHE_DIR = PROVISIONAL_UI_DIR
 PLOT_DIR = os.path.join(PROVISIONAL_UI_DIR, 'subexposure_views', 'yes', 'Plot')
 SUBEXPOSURE_ROOT = os.path.join(PROVISIONAL_UI_DIR, 'subexposure_views')
@@ -405,26 +409,119 @@ class InvalidInterimView(ValueError):
     pass
 
 
-def active_nonmalignant_view():
+def nonmalignant_campaign(disease=None):
+    if canonical_disease(disease) in IBD_DISEASES:
+        return 'ibd_extension_2026-10-24', IBD_RESULTS_DIR
+    return 'nonmalignant_extension_2026-09-10', NONMALIGNANT_RESULTS_DIR
+
+
+def _policy_view(campaign, campaign_root, pointer_path):
+    """Verify a completed additive policy generation without reading screening packets."""
+    if os.path.islink(pointer_path):
+        raise ValueError('Policy pointer must be a regular release file')
+    with open(pointer_path, encoding='utf-8') as handle:
+        pointer = json.load(handle)
+    if not isinstance(pointer, dict):
+        raise ValueError('Invalid policy pointer shape')
+    relative = pointer['view_path']
+    if (campaign != 'ibd_extension_2026-10-24' or pointer.get('schema_version') != 1
+            or pointer.get('campaign') != campaign or not isinstance(relative, str)
+            or not re.fullmatch(r'policy_views/[A-Za-z0-9][A-Za-z0-9._-]*', relative)):
+        raise ValueError('Invalid policy view selection')
+    root = os.path.realpath(os.path.join(campaign_root, relative))
+    base = os.path.realpath(campaign_root)
+    if os.path.commonpath((base, root)) != base or root != os.path.join(base, relative):
+        raise ValueError('Policy view escapes its campaign')
+    manifest_path = os.path.join(root, 'policy_manifest.json')
+    if os.path.islink(manifest_path):
+        raise ValueError('Policy manifest must be a regular release file')
+    with open(manifest_path, 'rb') as handle:
+        manifest_bytes = handle.read()
+    if hashlib.sha256(manifest_bytes).hexdigest() != pointer['manifest_sha256']:
+        raise ValueError('Policy manifest hash mismatch')
+    manifest = json.loads(manifest_bytes)
+    if (not isinstance(manifest, dict) or manifest.get('schema_version') != 1
+            or manifest.get('campaign') != campaign or manifest.get('view_path') != relative
+            or manifest.get('publication_status') != 'complete'
+            or manifest.get('policy_id') != 'full-text-unavailable-skip-2026-10-25-v1'
+            or not re.fullmatch(r'[0-9a-f]{64}', str(manifest.get('source_packet_sha256') or ''))):
+        raise ValueError('Invalid completed policy manifest')
+    pmids, files = manifest.get('excluded_pmids'), manifest.get('files')
+    if (not isinstance(pmids, list) or len(pmids) != 13 or len(set(pmids)) != 13
+            or any(not isinstance(pmid, str) or not re.fullmatch(r'[1-9][0-9]*', pmid) for pmid in pmids)
+            or not isinstance(files, dict)
+            or not {'review/discrepancies.csv', 'review/skipped_articles.csv'}.issubset(files)):
+        raise ValueError('Invalid policy audit inventory')
+    for relative_file, checksum in files.items():
+        if (not isinstance(relative_file, str) or not relative_file or '\\' in relative_file
+                or os.path.isabs(relative_file) or os.path.normpath(relative_file) != relative_file
+                or '..' in Path(relative_file).parts or relative_file == '.'
+                or not re.fullmatch(r'[0-9a-f]{64}', str(checksum or ''))):
+            raise ValueError('Invalid policy artifact inventory')
+    return {'root': root, 'screening_coverage': None, 'kind': 'policy',
+            'manifest': manifest, 'manifest_path': manifest_path}
+
+
+def _verified_policy_artifact(view, relative, *, required=False):
+    """Verify just the selected release file against its pinned manifest."""
+    path = os.path.join(view['root'], relative)
+    if view.get('kind') != 'policy':
+        return path
+    declared = view['manifest']['files'].get(relative)
+    if not declared and not required and not os.path.lexists(path):
+        return path  # An omitted scope stays absent in this generation.
+    try:
+        actual = os.path.realpath(path)
+        inside_view = os.path.commonpath((view['root'], actual)) == view['root']
+        # Review lists were relocated without changing the sealed logical paths.
+        # Permit only their exact corresponding manualReview file, still SHA-bound.
+        repo_root = os.path.realpath(BASE_DIR)
+        logical_path = os.path.abspath(path)
+        relocated_review = (
+            relative in {'review/discrepancies.csv', 'review/skipped_articles.csv'}
+            and os.path.commonpath((repo_root, logical_path)) == repo_root
+            and actual == os.path.join(repo_root, 'manualReview', os.path.relpath(logical_path, repo_root))
+        )
+        if (not declared or not (inside_view or relocated_review)
+                or not os.path.isfile(actual)):
+            raise ValueError('Policy artifact is missing or undeclared')
+        with open(actual, 'rb') as handle:
+            checksum = hashlib.file_digest(handle, 'sha256').hexdigest()
+        if checksum != declared:
+            raise ValueError('Policy artifact hash mismatch')
+    except (OSError, ValueError, TypeError) as error:
+        raise InvalidInterimView('The policy results could not be verified.') from error
+    return path
+
+
+def active_nonmalignant_view(disease=None):
     """Pin one verified atomic view selection for the duration of a request."""
-    if has_request_context() and hasattr(g, 'nonmalignant_view'):
-        return g.nonmalignant_view
-    pointer_path = os.path.join(NONMALIGNANT_RESULTS_DIR, 'active_interim_view.json')
+    campaign, campaign_root = nonmalignant_campaign(disease)
+    if has_request_context() and campaign in getattr(g, 'nonmalignant_views', {}):
+        return g.nonmalignant_views[campaign]
+    policy_pointer = os.path.join(campaign_root, 'active_policy_view.json')
+    pointer_path = os.path.join(campaign_root, 'active_interim_view.json')
     view = None
-    if os.path.lexists(pointer_path):
+    if os.path.lexists(policy_pointer):
+        try:
+            view = _policy_view(campaign, campaign_root, policy_pointer)
+            for filename in ('review/discrepancies.csv', 'review/skipped_articles.csv'):
+                _verified_policy_artifact(view, filename, required=True)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            raise InvalidInterimView('The policy results could not be verified.') from error
+    elif os.path.lexists(pointer_path):
         try:
             with open(pointer_path, encoding='utf-8') as handle:
                 pointer = json.load(handle)
             if not isinstance(pointer, dict):
                 raise ValueError('Invalid pointer shape')
             relative = pointer['view_path']
-            campaign = 'nonmalignant_extension_2026-09-10'
             if (pointer.get('schema_version') != 1 or pointer.get('campaign') != campaign
                     or not isinstance(relative, str)
                     or not re.fullmatch(r'interim_views/[A-Za-z0-9][A-Za-z0-9._-]*', relative)):
                 raise ValueError('Invalid view selection')
-            root = os.path.realpath(os.path.join(NONMALIGNANT_RESULTS_DIR, relative))
-            base = os.path.realpath(NONMALIGNANT_RESULTS_DIR)
+            root = os.path.realpath(os.path.join(campaign_root, relative))
+            base = os.path.realpath(campaign_root)
             if os.path.commonpath((base, root)) != base:
                 raise ValueError('View path escapes its campaign')
             with open(os.path.join(root, 'interim_manifest.json'), 'rb') as handle:
@@ -445,29 +542,32 @@ def active_nonmalignant_view():
             if (any(type(value) is not int or value < 0 for value in counts)
                     or counts[0] != counts[1] + counts[2] or counts[2] == 0):
                 raise ValueError('Inconsistent coverage counts')
-            view = {'root': root, 'screening_coverage': coverage}
+            view = {'root': root, 'screening_coverage': coverage, 'kind': 'interim',
+                    'manifest_path': os.path.join(root, 'interim_manifest.json')}
         except (OSError, ValueError, KeyError, TypeError) as error:
             raise InvalidInterimView('The interim results could not be verified.') from error
     if has_request_context():
-        g.nonmalignant_view = view
+        if not hasattr(g, 'nonmalignant_views'):
+            g.nonmalignant_views = {}
+        g.nonmalignant_views[campaign] = view
     return view
 
 
-def nonmalignant_result_root():
-    view = active_nonmalignant_view()
-    return view['root'] if view else NONMALIGNANT_RESULTS_DIR
+def nonmalignant_result_root(disease=None):
+    view = active_nonmalignant_view(disease)
+    return view['root'] if view else nonmalignant_campaign(disease)[1]
 
 
 def nonmalignant_screening_coverage(disease):
     if not is_nonmalignant_disease(disease):
         return None
-    view = active_nonmalignant_view()
+    view = active_nonmalignant_view(disease)
     return view['screening_coverage'] if view else None
 
 
 @app.errorhandler(InvalidInterimView)
 def unavailable_interim_view(error):
-    return jsonify({'error': 'Interim results are temporarily unavailable while their saved files are verified.'}), 503
+    return jsonify({'error': 'Saved results are temporarily unavailable while their files are verified.'}), 503
 
 
 @app.before_request
@@ -475,7 +575,7 @@ def verify_requested_interim_view():
     if request.path in {'/analyze', '/reanalyze'}:
         data = request.get_json(silent=True) or {}
         if is_nonmalignant_disease(data.get('disease')):
-            active_nonmalignant_view()
+            active_nonmalignant_view(data.get('disease'))
 
 
 @app.after_request
@@ -538,6 +638,11 @@ def provisional_assets(mode, filename):
 def nonmalignant_assets(filename):
     return send_from_directory(os.path.join(NONMALIGNANT_RESULTS_DIR, 'static'), filename)
 
+
+@app.route('/ibd-assets/<path:filename>')
+def ibd_assets(filename):
+    return send_from_directory(os.path.join(IBD_RESULTS_DIR, 'static'), filename)
+
 def requested_subexposures():
     if not has_request_context():
         return True
@@ -583,13 +688,17 @@ def get_cache_path(disease, exposure, outcome, exclude_meta, use_downstream=Fals
     if new_disease is not None:
         # A new-scope cache can never resolve to a historical scientific file.
         slug = lambda value: re.sub(r'[^a-z0-9]+', '_', str(value).lower()).strip('_')
-        result_root = nonmalignant_result_root()
+        view = active_nonmalignant_view(new_disease)
+        result_root = view['root'] if view else nonmalignant_campaign(new_disease)[1]
         mode_root = os.path.join(result_root, 'subexposure_views',
                                  'yes' if requested_subexposures() else 'no', 'Cached_results')
-        cache_root = mode_root if os.path.isdir(mode_root) else os.path.join(result_root, 'Cached_results')
+        cache_root = (mode_root if (view and view.get('kind') == 'policy') or os.path.isdir(mode_root)
+                      else os.path.join(result_root, 'Cached_results'))
         suffix = 'all' if use_downstream else 'core'
         filename = f'{slug(new_disease)}_{slug(outcome)}_true_{suffix}.json'
-        return os.path.join(cache_root, slug(canonical_exposure), filename)
+        path = os.path.join(cache_root, slug(canonical_exposure), filename)
+        return (_verified_policy_artifact(view, os.path.relpath(path, result_root))
+                if view and view.get('kind') == 'policy' else path)
     safe_exposure = safe_path_component(canonical_exposure)
     
     downstream_tag = "all" if use_downstream else "core"
@@ -622,11 +731,25 @@ def summary_scope_key(disease):
 
 
 def summary_plot_root(scope_key):
-    new_keys = {summary_scope_key(scope['value']) for scope in ui_scope_records()}
-    if scope_key in new_keys:
-        return os.path.join(nonmalignant_result_root(), 'subexposure_views',
-                            'yes' if requested_subexposures() else 'no', 'Plot')
+    scopes_by_key = {summary_scope_key(scope['value']): scope['value']
+                     for scope in flat_ui_scope_records()}
+    if scope_key in scopes_by_key:
+        disease = scopes_by_key[scope_key]
+        view = active_nonmalignant_view(disease)
+        root = view['root'] if view else nonmalignant_campaign(disease)[1]
+        relative = os.path.join('subexposure_views', 'yes' if requested_subexposures() else 'no', 'Plot')
+        if view and view.get('kind') == 'policy':
+            _verified_policy_artifact(view, os.path.join(relative, 'summary_manifest.json'))
+        return os.path.join(root, relative)
     return current_ui_plot_root()
+
+
+def _verify_policy_summary_file(scope_key, path):
+    diseases = {summary_scope_key(scope['value']): scope['value'] for scope in flat_ui_scope_records()}
+    if scope_key in diseases:
+        view = active_nonmalignant_view(diseases[scope_key])
+        if view and view.get('kind') == 'policy':
+            _verified_policy_artifact(view, os.path.relpath(path, view['root']), required=True)
 
 
 def load_summary_manifest():
@@ -634,17 +757,22 @@ def load_summary_manifest():
     manifest = load_json(os.path.join(current_ui_plot_root(), 'summary_manifest.json'), {})
     if not isinstance(manifest.get('scopes'), dict):
         manifest = {'scopes': {}}
-    new_keys = {summary_scope_key(scope['value']) for scope in ui_scope_records()}
-    try:
-        new_root = summary_plot_root(next(iter(new_keys)))
-        additions = load_json(os.path.join(new_root, 'summary_manifest.json'), {})
-    except InvalidInterimView:
-        # A damaged additive view must not disable historical summaries.
-        additions = {}
-    new_scopes = additions.get('scopes', {})
-    if isinstance(new_scopes, dict):
-        manifest['scopes'].update({key: value for key, value in new_scopes.items()
-                                   if key in new_keys})
+    campaign_scopes = {}
+    for scope in flat_ui_scope_records():
+        campaign = nonmalignant_campaign(scope['value'])[0]
+        campaign_scopes.setdefault(campaign, []).append(scope['value'])
+    for diseases in campaign_scopes.values():
+        allowed_keys = {summary_scope_key(disease) for disease in diseases}
+        try:
+            new_root = summary_plot_root(summary_scope_key(diseases[0]))
+            additions = load_json(os.path.join(new_root, 'summary_manifest.json'), {})
+        except InvalidInterimView:
+            # A damaged additive view must not disable other saved campaigns.
+            continue
+        new_scopes = additions.get('scopes', {})
+        if isinstance(new_scopes, dict):
+            manifest['scopes'].update({key: value for key, value in new_scopes.items()
+                                      if key in allowed_keys})
     return manifest
 
 def save_json(filepath, data):
@@ -780,6 +908,7 @@ def summary_plot(scope_key, plot_name):
         if localized_is_declared and os.path.isfile(os.path.join(plot_root, localized_filename))
         else english_filename
     )
+    _verify_policy_summary_file(scope_key, os.path.join(plot_root, filename))
     if not os.path.isfile(os.path.join(plot_root, filename)):
         return jsonify({"error": "Summary plot is not available yet."}), 404
     response = send_from_directory(plot_root, filename, mimetype='application/pdf')
@@ -797,7 +926,10 @@ def summary_workbook(scope_key, dataset):
     scope = load_summary_manifest().get('scopes', {}).get(scope_key, {})
     workbook = (scope.get('workbooks') or {}).get(dataset, {})
     filename = os.path.basename(str(workbook.get('filename') or ''))
-    if not workbook.get('available') or not filename or not os.path.isfile(os.path.join(plot_root, filename)):
+    if not workbook.get('available') or not filename:
+        return jsonify({"error": "Summary workbook is not available yet."}), 404
+    _verify_policy_summary_file(scope_key, os.path.join(plot_root, filename))
+    if not os.path.isfile(os.path.join(plot_root, filename)):
         return jsonify({"error": "Summary workbook is not available yet."}), 404
     return send_from_directory(
         plot_root,
@@ -1308,8 +1440,9 @@ def reanalyze():
     plot_root = os.path.join(subexposure_view_root(), 'static', 'reanalysis', request_digest)
     plot_prefix = 'subexposure-assets/' + ('yes' if requested_subexposures() else 'no') + '/reanalysis/' + request_digest
     if is_nonmalignant_disease(disease):
-        plot_root = os.path.join(NONMALIGNANT_RESULTS_DIR, 'static', 'reanalysis', request_digest)
-        plot_prefix = 'nonmalignant-assets/reanalysis/' + request_digest
+        plot_root = os.path.join(nonmalignant_campaign(disease)[1], 'static', 'reanalysis', request_digest)
+        asset_route = 'ibd-assets' if canonical_disease(disease) in IBD_DISEASES else 'nonmalignant-assets'
+        plot_prefix = asset_route + '/reanalysis/' + request_digest
     result = meta_analysis.perform_meta_analysis(
         df,
         disease,
@@ -1407,22 +1540,34 @@ def get_config():
         if os.path.isdir(root):
             exposures.extend(name for name in os.listdir(root) if os.path.isdir(os.path.join(root, name)))
     last_updated = get_last_updated_time()
-    try:
-        interim = active_nonmalignant_view()
-    except InvalidInterimView:
-        interim = None  # Existing cancer scopes remain available independently.
-    if interim:
+    campaign_statuses = {}
+    for disease in (None, IBD_DISEASES[0]):
+        try:
+            interim = active_nonmalignant_view(disease)
+        except InvalidInterimView:
+            continue  # Other saved disease campaigns remain available independently.
+        result_root = interim['root'] if interim else nonmalignant_campaign(disease)[1]
         for mode in ('yes', 'no'):
-            root = os.path.join(interim['root'], 'subexposure_views', mode, 'Cached_results')
+            root = os.path.join(result_root, 'subexposure_views', mode, 'Cached_results')
             if os.path.isdir(root):
                 exposures.extend(name for name in os.listdir(root) if os.path.isdir(os.path.join(root, name)))
-        manifest_updated = os.path.getmtime(os.path.join(interim['root'], 'interim_manifest.json'))
-        last_updated = max(last_updated or 0, manifest_updated)
+        campaign = nonmalignant_campaign(disease)[0]
+        if interim:
+            campaign_statuses[campaign] = {'publication_status': (
+                interim['manifest']['publication_status'] if interim.get('kind') == 'policy'
+                else 'interim_screening_incomplete')}
+            if interim.get('kind') == 'policy':
+                campaign_statuses[campaign]['policy_id'] = interim['manifest']['policy_id']
+        manifest_path = (interim['manifest_path'] if interim else
+                         os.path.join(BASE_DIR, 'data', 'monthly_updates', campaign, 'publication_report.json'))
+        if os.path.isfile(manifest_path):
+            last_updated = max(last_updated or 0, os.path.getmtime(manifest_path))
     exposures = sorted(set(exposures))
     return jsonify({
         "read_only": True,
         "cached_exposures": exposures,
-        "last_updated": last_updated
+        "last_updated": last_updated,
+        "campaign_statuses": campaign_statuses,
     })
 
 @app.route('/api/disease-scopes')
@@ -1543,6 +1688,11 @@ def subexposure_assets(mode, filename):
     if mode not in {'yes', 'no'}:
         return jsonify({'error': 'Unknown subexposure mode.'}), 404
     return send_from_directory(os.path.join(SUBEXPOSURE_ROOT, mode, 'static'), filename)
+
+
+# Completed IBD policies use a separate seal for additive latest-cohort summaries.
+from ibd_cohort_summary import install_ibd_summary_adapter
+install_ibd_summary_adapter(globals())
 
 
 if __name__ == '__main__':
