@@ -1188,3 +1188,68 @@ button.tab-btn.active {
     .evidence-filters input[type="number"] { width: 100%; }
     .evidence-filter-actions { justify-content: flex-start; }
 }
+
+/* Disease scope and cohort policy share a desktop row; narrow screens wrap. */
+.summary-selector-row,
+.summary-scope-form.summary-selection-form.summary-selector-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin: 1.5rem 0 2rem;
+    text-align: left;
+}
+.summary-selector-row > .summary-row-disease,
+.summary-selector-row > .summary-row-cohort {
+    box-sizing: border-box;
+    flex: 1 1 21rem;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    min-width: 0;
+    max-width: 36rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+.summary-selector-row > .summary-row-cohort { max-width: 28rem; }
+.summary-selector-row label {
+    display: block;
+    margin: 0 0 .5rem;
+    font-size: .9rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+.summary-selector-row select {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: .55rem 2.2rem .55rem .75rem;
+    font: inherit;
+    font-size: .9rem;
+    line-height: 1.4;
+}
+.summary-selector-row .summary-scope-field { display: flex; flex-direction: column; gap: 0; min-width: 0; }
+.summary-selector-row .disease-picker-controls { flex-wrap: wrap; }
+.summary-selector-row .disease-picker-controls select { flex: 1 1 16rem; }
+.summary-selector-row > .summary-row-disease > button { align-self: flex-start; margin-top: .5rem; }
+.summary-selector-row--populations > .summary-row-disease {
+    flex-basis: 32rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: 52rem;
+}
+@media (max-width: 650px) {
+    .summary-selector-row,
+    .summary-scope-form.summary-selection-form.summary-selector-row { gap: 1rem; }
+    .summary-selector-row > .summary-row-disease,
+    .summary-selector-row > .summary-row-cohort { flex-basis: 100%; max-width: 100%; }
+    .summary-selector-row--populations > .summary-row-disease { grid-template-columns: 1fr; }
+}
