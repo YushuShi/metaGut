@@ -84,9 +84,9 @@ def test_summary_cohort_and_disease_share_a_row_and_keep_get_state():
             assert any(control.get('name')=='latest_cohort' and control.get('value')==mode for control in disease_form['controls'])
 
 
-def test_summary_include_all_records_remains_the_default():
+def test_summary_latest_poolable_records_are_the_default():
     response=app.app.test_client().get('/summary',follow_redirects=True)
     assert response.status_code==200
     controls=Controls(response.get_data(as_text=True));key='summary-latest-cohort'
-    assert [option['value'] for option in controls.options[key] if 'selected' in option]==['no']
+    assert [option['value'] for option in controls.options[key] if 'selected' in option]==['yes']
     assert controls.option_text[key][0].strip()=='Include all records'

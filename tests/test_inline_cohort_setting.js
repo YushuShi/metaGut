@@ -24,9 +24,9 @@ async function runtime(savedValue,inline=true){
 }
 (async()=>{
     const fresh=await runtime();
-    assert.equal(fresh.settings.get().keep_latest_cohort,false);
-    assert.equal(fresh.nodes['settings-keep-latest-cohort'].value,'false');
-    assert.equal(fresh.nodes['evidence-keep-latest-cohort'].value,'false');
+    assert.equal(fresh.settings.get().keep_latest_cohort,true);
+    assert.equal(fresh.nodes['settings-keep-latest-cohort'].value,'true');
+    assert.equal(fresh.nodes['evidence-keep-latest-cohort'].value,'true');
     assert.equal(fresh.events.filter(e=>e.type==='analysissettingschange').length,0);
     fresh.nodes['evidence-keep-latest-cohort'].change('true');fresh.flush();
     assert.equal(fresh.settings.get().keep_latest_cohort,true);
@@ -42,6 +42,8 @@ async function runtime(savedValue,inline=true){
     assert.equal(fresh.nodes['evidence-keep-latest-cohort'].value,'true');
     assert.equal(fresh.nodes['settings-keep-latest-cohort'].value,'true');
     assert.equal(JSON.parse(fresh.storage.get('analysis-settings-v1:'+repository)).keep_latest_cohort,true);
+    const allRecords=await runtime(false);
+    assert.equal(allRecords.settings.get().keep_latest_cohort,false);
     const restored=await runtime(true);
     assert.equal(restored.nodes['evidence-keep-latest-cohort'].value,'true');
     assert.equal(restored.nodes['settings-keep-latest-cohort'].value,'true');

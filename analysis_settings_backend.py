@@ -116,7 +116,7 @@ def normalize_settings(values, catalog):
         'sex': defaults.get('sex', 'both'), 'race': defaults.get('race', 'all_races_ethnicities'),
         'manual_risk_percent': None, 'effect_measure': 'RR', 'forest_scale': 'both',
         'study_design': 'prospective', 'exposure_rate': 0.5, 'controls_per_case': 1.0,
-        'keep_latest_cohort': False, 'include_preprints': False,
+        'keep_latest_cohort': True, 'include_preprints': False,
     }
     result.update({k: v for k, v in values.items() if k in result})
     if not isinstance(result['keep_latest_cohort'], bool):
