@@ -1264,3 +1264,22 @@ button.tab-btn.active {
 tr.preprint-derived { border-left: 3px solid #000080; }
 .preprint-evidence-details, .preprint-evidence-details a { color: #000080; }
 .preprint-evidence-badge { color: #000080; border: 1px solid #000080; border-radius: .2rem; padding: .05rem .25rem; font-size: .8em; }
+
+/* Use the available screen width for page layouts, including named page wrappers. */
+@media screen {
+    body > main,
+    body > main[class] {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        padding-inline: clamp(.75rem, 2vw, 2rem);
+    }
+    body .about-container,
+    body > main.about-container {
+        box-sizing: border-box;
+        width: auto;
+        max-width: none;
+        margin-inline: clamp(.75rem, 2vw, 2rem);
+    }
+}

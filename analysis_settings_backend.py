@@ -420,7 +420,7 @@ def forest_annotation_rows(studies, canonical, context):
 
 
 def _forest_plots(studies, canonical, context):
-    """One logarithmic forest, with compact four-significant-digit CI columns."""
+    """One logarithmic forest, with three-decimal effect and CI annotations."""
     from matplotlib.figure import Figure
     from matplotlib.ticker import FuncFormatter, LogLocator, NullFormatter
     import textwrap
@@ -452,7 +452,7 @@ def _forest_plots(studies, canonical, context):
     lower, upper = axis.get_xlim()
     close_range = math.log10(upper / lower) <= 2
     axis.xaxis.set_major_locator(LogLocator(base=10, subs=(1, 2, 5) if close_range else (1,), numticks=7))
-    axis.xaxis.set_major_formatter(FuncFormatter(lambda value, position: f'{value:.3g}'))
+    axis.xaxis.set_major_formatter(FuncFormatter(lambda value, position: f'{value:.3f}'))
     axis.xaxis.set_minor_formatter(NullFormatter())
     axis.tick_params(axis='x', labelsize=8)
     axis.axvline(1, color='#777777', linestyle='--', linewidth=1)
@@ -464,9 +464,7 @@ def _forest_plots(studies, canonical, context):
         for y, row in enumerate(rows):
             prefix = 'log_' if scale == 'log' else ''
             values = [row[prefix + key] for key in ('estimate', 'ci_low', 'ci_upp')]
-            formatted = [(f'{v:.3e}'.replace('e-0', 'e-').replace('e+0', 'e+')
-                          if v and (abs(v) < 0.01 or abs(v) >= 10000) else f'{v:.4g}')
-                         for v in values]
+            formatted = [f'{v:.3f}' for v in values]
             column.text(0.03, y, f'{formatted[0]} ({formatted[1]}, {formatted[2]})', va='center',
                         fontsize=8, weight='bold' if row['study'] == 'Pooled result' else 'normal')
     figure.suptitle(f'{context["disease"]} — {target}', fontsize=12)
@@ -503,10 +501,10 @@ def _diagnostic_plots(context, canonical):
         axis.plot([center - 1.96 * maximum, center, center + 1.96 * maximum],
                   [maximum, 0, maximum], linestyle='--', color='#777777')
         axis.axvline(center, color='#dc2626', linestyle='--', linewidth=1.5,
-                     label=f'Pooled RR = {pooled:.4g}')
+                     label=f'Pooled RR = {pooled:.3f}')
         axis.legend(loc='best', fontsize=8, frameon=False)
     axis.invert_yaxis()
-    axis.set(xlabel='Canonical log(RR)', ylabel='Standard error of log(RR)',
+    axis.set(xlabel='ln(RR)', ylabel='Standard error of ln(RR)',
              title=f'Funnel Plot: {context.get("disease", "")} vs {context.get("exposure", "")}')
     plots = {'funnel': encode(figure)}
     if len(rows) >= 3:
