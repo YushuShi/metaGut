@@ -1,10 +1,16 @@
 # Monthly evidence update
 
-The `Monthly evidence update` GitHub Actions workflow runs on the 28th day of
-each month and screens PubMed records published during the previous calendar
-month. It uses `gpt-5.6-luna` for the sensitive title/abstract/MeSH screen,
-`gpt-5.6-sol` for detailed eligibility and abstract extraction, and
-`gpt-5.6-luna` for eligible PMCID full-text fallbacks. It preserves candidate
+The monthly workflow runs on the 28th and searches PubMed from the last
+completed publication cutoff, resuming any unfinished interval first.
+
+R1 screens titles, abstracts and MeSH terms with `gpt-6-luna` at `xhigh`.
+For records that pass R1, `gpt-6.1-sol` and `claude-opus-5-5` independently
+assess eligibility and extract estimates at `xhigh`. When a track requires
+full text and a usable source is available, its R3 reviewer is `gpt-6-luna`
+at `xhigh` for the Sol track or `gemini-3.8-flash` at `high` for the Opus
+track. These settings also apply to extraction from the full text.
+
+It preserves candidate
 and exclusion audit records, updates only Moderate-or-Good/poolable conventional studies,
 excludes Mendelian-randomization and other genetic-focus evidence, and
 regenerates the affected workbook and paper plots. The complete criteria are in
@@ -30,39 +36,13 @@ For a bounded manual run, repeat `--exposure` with canonical names from
 (Capsicum)" --exposure "Ketogenic diet"`. Exposure matching is
 case-insensitive; an unknown name fails before any NCBI request is made.
 
-## Required GitHub Secrets
+## Running the scheduled workflow
 
-Add these under **Repository Settings → Secrets and variables → Actions**:
+GitHub Actions checks out the default branch and uses `NCBI_EMAIL`,
+`CORNELL_API_KEY` and either `CORNELL_API_BASE_URL` or `API_BASE_URI`.
+A valid `NCBI_API_KEY` increases retrieval throughput. If NCBI rejects the
+key, discovery can continue at the public rate.
 
-- `NCBI_API_KEY`
-- `NCBI_EMAIL`
-- `CORNELL_API_KEY`
-- `CORNELL_API_BASE_URL`
-- `SMTP_HOST`
-- `SMTP_PORT`
-- `SMTP_USERNAME`
-- `SMTP_PASSWORD`
-- `SMTP_FROM`
-- `SMTP_USE_SSL` (`true` or `false`)
-- `SMTP_USE_TLS` (`true` or `false`)
-
-Do not commit `mykey.env`, an NCBI key, a Cornell key, or an SMTP password. The
-workflow treats a missing or rejected NCBI key as a failure instead of silently
-using the public endpoint.
-
-Failure alerts are sent to `margauxdelporte@gmail.com` and
-`shiyushu2006@gmail.com`. The message includes the GitHub Actions run link and
-the end of the diagnostic log.
-
-## Scheduling requirement
-
-GitHub runs scheduled workflows only when the workflow file exists on the
-repository's default branch. The repository default is currently `main`, while
-the evidence updates target `YSClose2Submission`. Therefore this workflow file
-must also be merged or copied to `main`; it deliberately checks out, commits,
-and pushes the resulting evidence changes to `YSClose2Submission`.
-
-Use **Actions → Monthly evidence update → Run workflow** for a manual test after
-the secrets are configured. The workflow has write permission for repository
-contents; branch protection must allow `github-actions[bot]` to push to
-`YSClose2Submission`.
+Under **Actions → Monthly evidence update**, choose **preflight** to check
+configuration and model availability. A completed **update** publishes the
+validated results, reports and successful search cutoff together on `main`.

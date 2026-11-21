@@ -37,11 +37,14 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from automation import monthly_profile
 from digestive_cancer_config import (
     digestive_cancer_fetch_manifest,
     digestive_cancer_queries,
 )
 from scripts.screening_usage import (
+    MODEL_PRICING_USD_PER_MILLION,
+    canonical_pricing_model,
     add_usage,
     calculated_cost_usd,
     effective_cost,
@@ -148,6 +151,14 @@ def screening_request_parameters(stage: str) -> dict[str, Any]:
     profile = _SCREENING_PROFILE.get(stage)
     return ({"reasoning_effort": profile["reasoning_effort"], "drop_params": False}
             if profile else {})
+
+
+if monthly_profile.enabled():
+    _monthly_stages = {"first": "r1", "second": "sol", "full_text": "luna"}
+    configure_screening_profile(
+        models={stage: monthly_profile.MODELS[role] for stage, role in _monthly_stages.items()},
+        efforts={stage: monthly_profile.EFFORT[role] for stage, role in _monthly_stages.items()},
+    )
 
 
 def empty_stage_usage(stage: str) -> dict[str, Any]:
@@ -11252,6 +11263,11 @@ def write_run_cost_report(
         ("PMC full-text extraction/JBI", full_text_usage, full_text_source),
     ]
 
+    priced_models = {
+        canonical_pricing_model(usage["model"])
+        for _, usage, _ in usages if usage and usage.get("model")
+    }
+
     def family_for_model(model: str) -> str:
         normalized = str(model or "").casefold()
         if "luna" in normalized:
@@ -11411,11 +11427,13 @@ def write_run_cost_report(
             f"Total recorded NCBI requests: {discovery_requests + pmc_requests}",
             "Cost: $0.00 (NCBI does not charge a per-request fee)",
             "",
-            "Published fallback rates verified 2026-08-16: gpt-5.6-luna "
-            "$0.20/M input, $0.02/M cached input, $1.20/M output; "
-            "gpt-5.6-sol $5.00/M input, $0.50/M cached input, $30.00/M output.",
-            "Rate sources: https://developers.openai.com/api/docs/models/gpt-5.6-luna ; "
-            "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+            "Fallback prices in USD per million tokens (gateway billing takes precedence)",
+            *[
+                f"{model}: {rates['input']:.2f} input, {rates['cached_input']:.2f} cached input, "
+                f"{rates['output']:.2f} output"
+                for model, rates in MODEL_PRICING_USD_PER_MILLION.items()
+                if model in priced_models
+            ],
             "No API keys or secret values are written to this file.",
         ]
     )

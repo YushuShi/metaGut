@@ -15,6 +15,7 @@ if str(REPO_ROOT) not in sys.path:
 from scripts import monthly_evidence_update as native
 from automation import monthly_pipeline as pipeline
 from automation import monthly_adjudication as review
+from automation import monthly_profile, monthly_parallel
 
 
 class ArtifactValidationError(ValueError):
@@ -119,6 +120,10 @@ def validate_application(root, run, final):
     pipeline.verify_packets(run, hashes)
     independent = manifest.get("independent_review", {})
     require(independent.get("complete") is True and bool(independent.get("artifact_sha256")), "Independent review incomplete")
+    if monthly_profile.enabled():
+        require(independent.get("models") == monthly_parallel.reviewer_models() and all(
+            independent.get(k) == v for k, v in monthly_parallel.reviewer_policy().items()
+        ), "Independent review has a different screening profile")
     for relative, checksum in independent["artifact_sha256"].items():
         hash_bound(root, run / relative, checksum)
     gate = read(run / pipeline.GATE_FILENAME)
@@ -136,7 +141,7 @@ def validate_application(root, run, final):
     records = adjudication.get("results")
     require(isinstance(records, list) and len(records) == len(disputes), "Adjudication receipt inventory changed")
     for record, dispute in zip(records, disputes):
-        request = {"version": review.VERSION, "model": review.MODEL, "instructions": review.INSTRUCTIONS, "response_schema": review.RESULT_SCHEMA, "input": dispute}
+        request = review.adjudication_request(dispute, with_effort=bool(manifest.get("screening_profile")))
         digest = review._digest(request)
         require(record.get("status") == "complete" and record.get("request") == request and record.get("request_digest") == digest, "Adjudication request changed")
         response_hash = record.get("response_digest")

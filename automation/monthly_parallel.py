@@ -14,7 +14,24 @@ import sys
 from pathlib import Path
 
 VERSION = "monthly-parallel-v1"
-MODELS = {"r2": "claude-opus-5", "r3": "gemini-3.7-flash"}
+from automation import monthly_profile
+
+def reviewer_models():
+    if monthly_profile.enabled():
+        return {"r2": monthly_profile.MODELS["opus"], "r3": monthly_profile.MODELS["gemini"]}
+    return {"r2": "claude-opus-5", "r3": "gemini-3.7-flash"}
+
+
+# Compatibility for callers that import the active model list at process startup.
+MODELS = reviewer_models()
+
+
+def reviewer_policy():
+    if not monthly_profile.enabled():
+        return {}
+    return {"screening_profile": monthly_profile.PROFILE,
+            "reasoning_effort": {"r2": monthly_profile.EFFORT["opus"], "r3": monthly_profile.EFFORT["gemini"]}}
+
 COMPARISON = "monthly_parallel_comparison.json"
 
 
@@ -111,9 +128,9 @@ def seed_current_run(run_dir, *, neuro=False):
     if neuro:
         source_hashes["native/discovery.json"] = hashlib.sha256(native_path.read_bytes()).hexdigest()
     packet = {**candidates, "articles": selected_articles, "candidate_contexts": len(passed), "candidate_pmids": len(selected_articles), "generation": VERSION}
-    source_digest = digest({"source_sha256": source_hashes, "candidates": packet, "decisions": first})
+    source_digest = digest({**reviewer_policy(), "source_sha256": source_hashes, "candidates": packet, "decisions": first})
     output = run_dir / "monthly_parallel"
-    save(output / "source_receipt.json", {"version": VERSION, "source_sha256": source_hashes, "models": MODELS, "input_digest": source_digest, "shared_stage": "primary R1", "independent_stages": ["Claude R2", "source-gated Gemini R3"]}, immutable=True)
+    save(output / "source_receipt.json", {"version": VERSION, "source_sha256": source_hashes, "models": reviewer_models(), **reviewer_policy(), "input_digest": source_digest, "shared_stage": "primary R1", "independent_stages": ["Claude R2", "source-gated Gemini R3"]}, immutable=True)
     save(output / "r1_pass_candidates.json", packet, immutable=True)
     save(output / "r1_pass_packet.json", {**first, "input_digest": source_digest, "pass": len(passed), "fail": len(decisions)-len(passed), "results": passed}, immutable=True)
     save(output / "r1_selected_decisions.json", {"results": list(decisions.values())}, immutable=True)
@@ -154,7 +171,7 @@ def client_from_environment():
         raise RuntimeError("Independent monthly review requires Cornell gateway credentials")
     client = OpenAI(api_key=key, base_url=base, timeout=180, max_retries=0)
     available = {item.id for item in client.models.list()}
-    if set(MODELS.values()) - available:
+    if set(reviewer_models().values()) - available:
         raise RuntimeError("Cornell gateway lacks a required independent-review model")
     return client
 
@@ -218,7 +235,7 @@ def compare_current(run_dir, contexts, r2, r3, complete):
         primary_stage = "R3" if reviewed else "R2"
         validation_stage = "R3" if cid in r3 else "R2"
         primary = claim(p, (primary3 if reviewed else primary2).get("model"), primary_stage)
-        validation = claim(v, MODELS["r3" if cid in r3 else "r2"], validation_stage)
+        validation = claim(v, reviewer_models()["r3" if cid in r3 else "r2"], validation_stage)
         fields = differences(primary, validation)
         # Agreement cannot silently clear an explicit native manual-review flag.
         for reviewed_row in (p, v, final.get(cid, {})):
@@ -287,7 +304,7 @@ def run_parallel(root, run_dir, *, adapter=None, driver=None, client=None):
         os.environ["MONTHLY_AUTOMATION_REQUIRE_GATE"] = "true"
         try:
             driver = driver or load_driver(root)
-            if getattr(driver, "CLAUDE_R2_MODEL", getattr(driver, "CLAUDE_MODEL", None)) != MODELS["r2"] or getattr(driver, "GEMINI_R3_MODEL", getattr(driver, "GEMINI_MODEL", None)) != MODELS["r3"]:
+            if getattr(driver, "CLAUDE_R2_MODEL", getattr(driver, "CLAUDE_MODEL", None)) != reviewer_models()["r2"] or getattr(driver, "GEMINI_R3_MODEL", getattr(driver, "GEMINI_MODEL", None)) != reviewer_models()["r3"]:
                 raise RuntimeError("Independent reviewer model contract changed")
             # Keep current costs local; no historical all-history packet is touched.
             gateway = client if client is not None else client_from_environment()
@@ -324,7 +341,7 @@ def run_parallel(root, run_dir, *, adapter=None, driver=None, client=None):
     for name, checksum in source_hashes.items():
         if hashlib.sha256((run_dir / name).read_bytes()).hexdigest() != checksum:
             raise RuntimeError("Primary monthly source changed during independent review")
-    result = {"version": VERSION, "complete": complete, "models": MODELS, "shared_stage": "primary R1", "expected_r2": len(expected), "completed_r2": len(r2), "required_r3": len(required_r3), "completed_r3": len(r3), "operational_error_type": error_type, "comparison_path": str(run_dir / COMPARISON), "missing_context_ids": sorted((expected-set(r2)) | (required_r3-set(r3))), "source_sha256": source_hashes}
+    result = {"version": VERSION, "complete": complete, "models": reviewer_models(), **reviewer_policy(), "shared_stage": "primary R1", "expected_r2": len(expected), "completed_r2": len(r2), "required_r3": len(required_r3), "completed_r3": len(r3), "operational_error_type": error_type, "comparison_path": str(run_dir / COMPARISON), "missing_context_ids": sorted((expected-set(r2)) | (required_r3-set(r3))), "source_sha256": source_hashes}
     save(output / "monthly_status.json", result)
     result["artifact_sha256"] = {str(path.relative_to(run_dir)): hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(output.rglob("*")) if path.is_file() and not path.is_symlink() and path.suffix in {".json", ".jsonl", ".csv", ".txt", ".xml", ".html", ".htm", ".pdf"}}
     return result

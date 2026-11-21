@@ -83,7 +83,7 @@ jobs:
       - name: Install pinned PDF tools
         run: bash automation/install_poppler.sh "$RUNNER_TEMP/poppler-26.07.0"
       - name: Validate automation and scientific release gates
-        run: python -m pytest tests/test_monthly_pipeline.py tests/test_monthly_adjudication.py tests/test_monthly_ui.py tests/test_monthly_release.py tests/test_web_lfs.py tests/test_wait_until.py tests/test_monthly_workflow_configuration.py tests/test_monthly_optional_ncbi.py tests/test_ncbi_throttle.py tests/test_monthly_parallel.py tests/test_validate_monthly_artifacts.py tests/test_poppler_runtime.py -q
+        run: python -m pytest tests/test_monthly_scheduled_profile.py tests/test_monthly_native_model_routing.py tests/test_monthly_pipeline.py tests/test_monthly_adjudication.py tests/test_monthly_ui.py tests/test_monthly_release.py tests/test_web_lfs.py tests/test_wait_until.py tests/test_monthly_workflow_configuration.py tests/test_monthly_optional_ncbi.py tests/test_ncbi_throttle.py tests/test_monthly_parallel.py tests/test_validate_monthly_artifacts.py tests/test_poppler_runtime.py -q
       - name: Check configuration and gateway availability
         run: |
           python -m automation.monthly_pipeline --repo-root . --config automation/monthly_config.json --preflight

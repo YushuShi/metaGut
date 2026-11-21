@@ -61,6 +61,8 @@ OUTPUT_DIR = DATA_DIR / "claude_gemini_screening" / "all_history_through_2026-08
 COST_PATH = REPO_ROOT / "ClaudeGeminiCost.txt"
 AUTHORIZED_CREDENTIAL_FILE = REPO_ROOT / "mykey.env"
 
+from automation import monthly_profile
+
 CLAUDE_R2_MODEL = "claude-opus-5"
 GEMINI_R3_MODEL = "gemini-3.7-flash"
 _DEFAULT_REVIEW_MODELS = {"claude_r2": CLAUDE_R2_MODEL, "gemini_r3": GEMINI_R3_MODEL}
@@ -94,6 +96,8 @@ def configure_screening_profile(*, models, efforts) -> None:
         "claude_r2": {"claude-opus-5", "claude-opus-5-5"},
         "gemini_r3": {"gemini-3.7-flash", "gemini-3.8-flash", "claude-haiku-5-5"},
     }
+    if monthly_profile.enabled():
+        supported["gemini_r3"].add(monthly_profile.MODELS["gemini"])
     profile = {}
     for stage in supported:
         model, effort = str(models[stage]), str(efforts[stage])
@@ -141,6 +145,13 @@ def gateway_model_matches(stage: str, requested: str, reported: str) -> bool:
     # https://ai.google.dev/gemini-api/docs/deprecations
     return bool(stage in _SCREENING_PROFILE and requested == "gemini-3.7-flash"
                 and reported == "gemini-3.8-flash")
+
+
+if monthly_profile.enabled():
+    configure_screening_profile(
+        models={"claude_r2": monthly_profile.MODELS["opus"], "gemini_r3": monthly_profile.MODELS["gemini"]},
+        efforts={"claude_r2": monthly_profile.EFFORT["opus"], "gemini_r3": monthly_profile.EFFORT["gemini"]},
+    )
 
 
 PROTOCOL_VERSION = "metagut-claude-gemini-parallel-v1"
