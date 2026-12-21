@@ -440,14 +440,18 @@ def _policy_view(campaign, campaign_root, pointer_path):
     if hashlib.sha256(manifest_bytes).hexdigest() != pointer['manifest_sha256']:
         raise ValueError('Policy manifest hash mismatch')
     manifest = json.loads(manifest_bytes)
+    r3 = relative == 'policy_views/r3_2026-12-21'
+    policy_id = ('full-text-unavailable-skip-2026-12-21-v2' if r3 else
+                 'full-text-unavailable-skip-2026-10-25-v1')
     if (not isinstance(manifest, dict) or manifest.get('schema_version') != 1
             or manifest.get('campaign') != campaign or manifest.get('view_path') != relative
             or manifest.get('publication_status') != 'complete'
-            or manifest.get('policy_id') != 'full-text-unavailable-skip-2026-10-25-v1'
+            or manifest.get('policy_id') != policy_id
             or not re.fullmatch(r'[0-9a-f]{64}', str(manifest.get('source_packet_sha256') or ''))):
         raise ValueError('Invalid completed policy manifest')
     pmids, files = manifest.get('excluded_pmids'), manifest.get('files')
-    if (not isinstance(pmids, list) or len(pmids) != 13 or len(set(pmids)) != 13
+    if (not isinstance(pmids, list)
+            or (pmids != ['37160856'] if r3 else len(pmids) != 13 or len(set(pmids)) != 13)
             or any(not isinstance(pmid, str) or not re.fullmatch(r'[1-9][0-9]*', pmid) for pmid in pmids)
             or not isinstance(files, dict)
             or not {'review/discrepancies.csv', 'review/skipped_articles.csv'}.issubset(files)):

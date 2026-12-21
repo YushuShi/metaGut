@@ -122,12 +122,19 @@ and Fair (<51%). Unreported checklist facts are Unclear, never assumed Yes.
 
 A conventional study is poolable when it has a coherent RR, IRR, OR, or HR
 with both 95% confidence limits and its JBI grade is Moderate or Good. Fair
-studies remain eligible but are not pooled. Quantitative or endpoint problems
-remain non-poolable regardless of JBI grade.
+studies remain eligible and are excluded from the default analysis. Quantitative
+or endpoint problems remain non-poolable regardless of JBI grade.
+
+For a usable reported ratio interval, the study may contribute even if the
+analytic sample size (N) and case count are unknown. If the ratio itself is
+absent, the pipeline can use the geometric midpoint of the interval under the
+log-symmetry assumption and flags that derivation. Extract N whenever reported.
+Never substitute an overall cohort size for an unknown analysis-specific N.
 
 When both confidence limits are unreported but a positive ratio effect and an
 invertible two-sided p-value are available, the pipeline derives a 95% Wald
-interval on the log scale and records the method. A reported upper bound such
+interval on the log scale and records the method. Pooling this p-derived
+interval still requires a positive analytic sample size. A reported upper bound such
 as `p<0.01`, a lower bound, p=0/1, or an effect exactly equal to 1 is not
 uniquely invertible and remains unfilled.
 
@@ -135,10 +142,10 @@ uniquely invertible and remains unfilled.
 
 Model: `gpt-5.6-luna`
 
-An included context is sent to full text only when a PMCID is available and an
-important field remains missing (including effect/type, confidence limits,
-sample size, cases, comparison, or design), the preliminary JBI grade is Fair,
-or the abstract is otherwise insufficient for responsible pooling. The PMC JATS
+An included context with an available PMCID is sent to full text when
+quantitative evidence remains insufficient after completion or the preliminary
+JBI grade is Fair. Missing N alone does not trigger full-text review when the
+ratio has a usable reported confidence interval. The PMC JATS
 article is then re-extracted and the JBI checklist is reappraised. No value may
 be inferred or invented.
 

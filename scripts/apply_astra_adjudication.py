@@ -19,6 +19,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from scripts import reconcile_screening_tracks as reconcile
 from scripts import key_comparison_policy as policy
+from scripts.poolability_policy import sample_size_allows_pooling
 
 VERSION='astra-title-abstract-adjudication-2026-09-07-v1'
 GATES=('jbi','manual_poolable','policy_poolable','included_in_parent_meta_analysis',
@@ -50,10 +51,11 @@ def validated(decision):
         and bool(str(decision.get('evidence_quote') or '').strip()))
 
 def coherent(extraction):
-    n,e,lo,hi=[policy.number(extraction.get(key)) for key in policy.KEY_FIELDS]
-    if n is None or n<=0 or n!=int(n) or any(v is None for v in (e,lo,hi)) or not lo<hi or not lo<=e<=hi:return False
+    e,lo,hi=[policy.number(extraction.get(key)) for key in ('effect_size','ci_lower','ci_upper')]
+    if any(v is None for v in (e,lo,hi)) or not lo<hi or not lo<=e<=hi:return False
     scale=policy.wald_scale(extraction)
-    return scale is not None and (scale!='log_ratio' or lo>0)
+    return (scale is not None and (scale!='log_ratio' or lo>0)
+            and sample_size_allows_pooling(extraction, extraction.get('total_n'), ratio=scale=='log_ratio'))
 
 def valid_partial(extraction):
     values={key:policy.number(extraction.get(key)) for key in policy.KEY_FIELDS}

@@ -21,8 +21,8 @@
   "outcome": "Incidence",
   "studies": [
     {
-      "Record ID": "combined:45785c1c4ffb7b780422",
-      "Effect ID": "combined:45785c1c4ffb7b780422",
+      "Record ID": "combined:210b1ae2bf772422db20",
+      "Effect ID": "combined:210b1ae2bf772422db20",
       "context_id": "24036055|BCAAs|Liver and intrahepatic bile duct cancer",
       "PMID": "24036055",
       "PMCID": "",
@@ -51,9 +51,13 @@
       "Cases": 52,
       "SE": 0.33145583142824037,
       "Quality Score": "Good",
-      "Quality %": 81.8,
+      "Quality %": 81.82,
       "JBI": {
-        "q1": "Yes",
+        "q1": "No",
+        "q10": "No",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
         "q2": "Yes",
         "q3": "Yes",
         "q4": "Yes",
@@ -61,19 +65,17 @@
         "q6": "Yes",
         "q7": "Yes",
         "q8": "Yes",
-        "q9": "Unclear",
-        "q10": "Unclear",
-        "q11": "Yes"
+        "q9": "Yes"
       },
-      "Design": "prospective cohort",
-      "Timing": "exposure before cancer onset (cirrhosis patients followed for HCC)",
+      "Design": "Prospective multicenter cohort study",
+      "Timing": "Enrolled in 2009 and followed through 2011; median observation 728 days; supplementation for >2 years",
       "Continent": "Asia",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "supplemented vs non-supplemented",
+      "comparison_type": "BCAA supplementation versus no BCAA supplementation",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -83,164 +85,82 @@
       "Primary Estimate": true,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "r3_astra63",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            },
-            {
-              "field": "ci_level",
-              "method": "unreported_confidence_level_assumed_95",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": 0.015992252246911223,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": 0.019,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
+        "adjusted_model": "Fine and Gray competing-risk regression, adjusted for other covariates",
+        "cases": 52.0,
+        "ci_lower": 0.24,
+        "ci_provenance": {
+          "kind": "confidence interval",
+          "level": 95,
+          "method": null,
+          "same_estimate": true,
+          "same_model": true,
+          "same_stratum": true,
+          "two_sided": null
+        },
+        "ci_upper": 0.88,
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "BCAA supplementation (5.5–12.0 g/day for >2 years; n=85)",
+        "comparison_type": "BCAA supplementation versus no BCAA supplementation",
+        "continent": "Asia",
+        "design": "Prospective multicenter cohort study",
         "effect_size": 0.45,
         "effect_type": "RR",
-        "ci_lower": 0.24,
-        "ci_upper": 0.88,
-        "p_value": 0.019,
-        "total_n": 267.0,
-        "cases": 52.0,
-        "p_value_provenance": {
-          "exact": true,
-          "two_sided": false,
-          "same_estimate": true,
-          "same_model": true,
-          "same_stratum": true,
-          "kind": "association_p",
-          "supporting_text": "relative risk for BCAAs, 0.45; 95% confidence interval, 0.24-0.88; P = .019",
-          "test": null
-        },
-        "ci_provenance": {
-          "level": 95,
-          "two_sided": false,
-          "same_estimate": true,
-          "same_model": true,
-          "same_stratum": true,
-          "kind": "confidence_interval",
-          "supporting_text": "relative risk for BCAAs, 0.45; 95% confidence interval, 0.24-0.88",
-          "method": null
-        },
-        "comparison_type": "supplemented vs non-supplemented",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "BCAA supplementation 5.5-12.0 g/day for >2 years (n=85)",
-        "reference_group": "no BCAA supplementation (controls, n=182)",
-        "unit": "g/day",
-        "scale": "ratio",
-        "adjusted_model": "Cox and Fine and Gray competing risk regression including α-fetoprotein and BCAA:tyrosine ratio",
-        "subgroup": "patients with cirrhosis",
-        "stratum": null,
-        "design": "prospective cohort",
-        "timing": "exposure before cancer onset (cirrhosis patients followed for HCC)",
-        "continent": "Asia",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "During the study period, 41 of 182 controls and 11 of 85 patients given BCAAs developed HCC... BCAA supplementation were associated with development of HCC (relative risk for BCAAs, 0.45; 95% confidence interval, 0.24-0.88; P = .019).",
-        "standard_error": null,
+        "p_value": 0.019,
+        "p_value_provenance": {
+          "exact": true,
+          "kind": "reported target-estimate p-value",
+          "same_estimate": true,
+          "same_model": true,
+          "same_stratum": true,
+          "test": "Fine and Gray competing-risk regression",
+          "two_sided": null
+        },
+        "reference_group": "Non-BCAA group (n=182)",
+        "scale": "Binary supplementation versus no supplementation",
+        "stratum": "overall cohort n=267",
+        "subgroup": "none (overall cirrhotic cohort)",
+        "timing": "Enrolled in 2009 and followed through 2011; median observation 728 days; supplementation for >2 years",
+        "total_n": 267.0,
+        "unit": null,
+        "source_location": "24036055.pdf, Table 3, p. 1016; HCC incidence counts in Table 2, p. 1015.",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
         "subgroup_or_stratum": null,
-        "reference_category": "Lower/smaller exposure",
+        "reference_category": "No/absent exposure",
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
         "ci_level": 95.0,
-        "comparison_direction_imputed": true,
-        "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          },
-          {
-            "field": "ci_level",
-            "method": "unreported_confidence_level_assumed_95",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          }
-        ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": 0.015992252246911223,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": 0.019,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "fa71f6c2db98cbf3e86a694b8760c518cf5a9d0853979a32775e009aedb5b787",
-          "estimate_bundle_digest": "080631a39a26c0231007eeed034f810eaf590fbbd44d02fbca54f22dc9859a83",
-          "numeric_fields": {
-            "total_n": 267.0,
-            "effect_type": "RR",
-            "effect_size": 0.45,
-            "ci_lower": 0.24,
-            "ci_upper": 0.88,
-            "p_value": 0.019,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "patients with cirrhosis",
-            "comparison_type": "supplemented vs non-supplemented",
-            "adjusted_model": "Cox and Fine and Gray competing risk regression including α-fetoprotein and BCAA:tyrosine ratio"
-          }
-        },
-        "combined_derived_estimate": true
+        "policy_poolable": true,
+        "effect_is_adjusted": true
       },
       "final_status": "INCLUDE_META",
+      "effect_is_adjusted": true,
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "BCAA supplementation 5.5-12.0 g/day for >2 years (n=85)",
-      "reference_group": "no BCAA supplementation (controls, n=182)",
-      "unit": "g/day",
-      "scale": "ratio",
-      "adjusted_model": "Cox and Fine and Gray competing risk regression including α-fetoprotein and BCAA:tyrosine ratio",
-      "subgroup": "patients with cirrhosis",
-      "stratum": null,
-      "inherited_exposure_memberships": [],
-      "direction_imputed": true,
-      "comparison_direction_imputed": true,
+      "comparison_group": "BCAA supplementation (5.5–12.0 g/day for >2 years; n=85)",
+      "reference_group": "Non-BCAA group (n=182)",
+      "unit": null,
+      "scale": "Binary supplementation versus no supplementation",
+      "adjusted_model": "Fine and Gray competing-risk regression, adjusted for other covariates",
+      "subgroup": "none (overall cirrhotic cohort)",
+      "stratum": "overall cohort n=267",
+      "decision_origin": "r3_2026-12-21",
+      "r3_chatgpt_fallback": [],
+      "r3_source_location": "24036055.pdf, Table 3, p. 1016; HCC incidence counts in Table 2, p. 1015.",
+      "r3_additional_estimate_count": 1,
       "Estimated Cases": null,
       "subexposure_source": "BCAAs",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "f29e1b7e192ed1ba1de2a5b833854f3f874e89c29688b48c891cca8d23ba7640",
+      "subexposure_projection_id": "5cd92438a143606b6761fb5a1dbb2f310eeaf86691fb66f16ed294f170ddd4ad",
       "subexposure_pooling_selected": true
     }
   ],
@@ -259,5 +179,6 @@
   "human_endpoint_decision_version": "human-incidence-endpoint-decisions-2026-09-19-v1",
   "endpoint_excluded_contexts": [
     "28614215|BCAAs|Liver and intrahepatic bile duct cancer"
-  ]
+  ],
+  "r3_revision": "r3_2026-12-21"
 }

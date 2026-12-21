@@ -525,9 +525,9 @@ not shrink the denominator. Good >80%; Moderate
 Always return q1-q13; mark questions beyond the selected checklist NA.
 
 needs_full_text must be true for an INCLUDE context when any important field
-(effect estimate/type, confidence interval, total sample size, case count,
-comparison, or design) is missing, the preliminary JBI grade is Fair, or the
-abstract is otherwise insufficient for responsible pooling. PMCID availability
+needed for quantitative pooling remains missing after deterministic completion,
+or the preliminary JBI grade is Fair. Missing sample size alone does not trigger
+review for a usable reported ratio CI. PMCID availability
 does not change eligibility; it only determines whether full text can be fetched.
 
 Return exactly:
@@ -756,6 +756,14 @@ def stage_input_digest(
     ).hexdigest()
 
 
+# Frozen pre-2026-12-21 prompt digests for validation of sealed reviews only.
+# Keep their original missing-N decisions without modifying source receipts.
+_REQUIRED_N_CONTRACTS = {
+    "second": "f33850d12a23e947ac11f68a7cba7592aef3141a1898000140c4cc7fefa16092",
+    "full_text": "e4fa050918428587a2ba0327558391722f07ca2a4c76eff2506f4f3ac3ca404d",
+}
+
+
 def prompt_contract_digest(stage: str) -> str:
     """Bind a screening generation to the exact instructions and policies."""
     prompts = {
@@ -929,7 +937,7 @@ def _validate_second_result(
     item: Mapping[str, Any],
     expected: Mapping[str, Any],
     first_item: Mapping[str, Any],
-    *, use_legacy_policy: bool | None = None,
+    *, use_legacy_policy: bool | None = None, sealed_required_n: bool = False,
 ) -> None:
     if use_legacy_policy is True:
         from scripts import monthly_evidence_update_pre_policy_20260905 as legacy
@@ -993,16 +1001,10 @@ def _validate_second_result(
     if use_legacy_policy is None and not (item.get("extraction") or {}).get("poolability_policy_version"):
         from scripts import monthly_evidence_update_pre_policy_20260905 as legacy
         return legacy._validate_second_result(item, expected, first_item)
-    missing = important_missing_fields(item.get("extraction"))
+    missing = important_missing_fields(item.get("extraction"), sealed_required_n=sealed_required_n)
     if item.get("missing_quantitative_fields") != missing:
         raise RuntimeError("Second-screen missing-field list is stale")
-    expected_gate = requires_full_text(
-        "INCLUDE",
-        item.get("extraction"),
-        item.get("jbi"),
-        bool(item.get("abstract_sufficient_for_meta")),
-        bool(item.get("exposure_classification_ambiguous")),
-    )
+    expected_gate = bool(missing or item["jbi"].get("grade") == "Fair")
     if item.get("needs_full_text") is not expected_gate:
         raise RuntimeError("Second-screen full-text gate is stale")
 
@@ -1151,7 +1153,10 @@ def _validate_packet_seal(
         raise RuntimeError(f"{stage} packet schema is stale")
     if packet.get("semantic_contract_version") != SEMANTIC_CONTRACT_VERSION:
         raise RuntimeError(f"{stage} packet semantic contract is stale")
-    if packet.get("prompt_contract_digest") != prompt_contract_digest(stage):
+    if packet.get("prompt_contract_digest") != prompt_contract_digest(stage) and not (
+        stage in _REQUIRED_N_CONTRACTS
+        and packet.get("prompt_contract_digest") == _REQUIRED_N_CONTRACTS[stage]
+    ):
         raise RuntimeError(f"{stage} prompt contract is stale")
     if stage == "second" and (
         packet.get("stage_protocol_version")
@@ -1297,7 +1302,7 @@ def validate_second_screen_packet(
     results = _stage_results(packet, progress=progress)
     from scripts import monthly_evidence_update_pre_policy_20260905 as legacy
     contract = packet.get("prompt_contract_digest")
-    if contract == prompt_contract_digest("second"):
+    if contract in (prompt_contract_digest("second"), _REQUIRED_N_CONTRACTS["second"]):
         use_legacy_policy = False
     elif contract == legacy.prompt_contract_digest("second"):
         use_legacy_policy = True
@@ -1309,7 +1314,8 @@ def validate_second_screen_packet(
         if cid in by_context or cid not in expected_ids:
             raise RuntimeError("Second-screen packet has duplicate/unknown contexts")
         _validate_second_result(
-            item, candidate_map[cid], first_by_context[cid], use_legacy_policy=use_legacy_policy
+            item, candidate_map[cid], first_by_context[cid], use_legacy_policy=use_legacy_policy,
+            sealed_required_n=contract == _REQUIRED_N_CONTRACTS["second"],
         )
         by_context[cid] = item
     _validate_packet_seal(
@@ -1515,13 +1521,13 @@ def normalize_effective_extraction(extraction: Any, context=None) -> dict[str, A
     return values
 
 
-def important_missing_fields(extraction: Any) -> list[str]:
-    """Current effective gate: N, ratio estimate and one usable uncertainty path."""
+def important_missing_fields(extraction: Any, *, sealed_required_n: bool = False) -> list[str]:
+    """Require a coherent ratio with reported CI, or exact target p and total N."""
     try:
         values = normalize_effective_extraction(extraction)
     except (ValueError, OverflowError):
         return ["invalid_quantitative_bundle"]
-    return poolability_policy.issues(values)
+    return poolability_policy.issues(values, sealed_required_n=sealed_required_n)
 
 
 def requires_full_text(
@@ -5728,7 +5734,7 @@ def discard_unsafe_quantitative_bundle(extraction: Any) -> dict[str, Any]:
 
 
 def has_poolable_effect_and_uncertainty(extraction: Any) -> bool:
-    """Require sample size and a coherent ratio/Wald interval after completion."""
+    """Require a coherent ratio interval and total N for p-derived uncertainty."""
     return not important_missing_fields(extraction)
 
 
@@ -5885,9 +5891,13 @@ def validate_full_text_screen_packet(
             _canonicalize_include_extraction(mutable, "full_text")
             if item.get("jbi") != normalise_jbi(item.get("jbi")):
                 raise RuntimeError("Full-text JBI is not canonical")
+            missing = important_missing_fields(
+                item.get("extraction"),
+                sealed_required_n=packet.get("prompt_contract_digest") == _REQUIRED_N_CONTRACTS["full_text"],
+            )
             expected_status = (
                 "INCLUDE_META"
-                if is_poolable(item.get("extraction"), item.get("jbi"))
+                if not missing and item["jbi"].get("grade") in POOLABLE_JBI_GRADES
                 else "ELIGIBLE_NOT_POOLABLE"
             )
             if status != expected_status:

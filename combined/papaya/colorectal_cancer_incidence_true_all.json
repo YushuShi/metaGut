@@ -16,8 +16,8 @@
   "screening_stats": null,
   "studies": [
     {
-      "Record ID": "combined:3325de5e81639709b446",
-      "Effect ID": "combined:3325de5e81639709b446",
+      "Record ID": "combined:16d13e1bca75dd3a22cd",
+      "Effect ID": "combined:16d13e1bca75dd3a22cd",
       "context_id": "9037809|Papaya|Colorectal cancer",
       "PMID": "9037809",
       "PMCID": "",
@@ -46,9 +46,13 @@
       "Cases": 279,
       "SE": 0.18927320873793713,
       "Quality Score": "Moderate",
-      "Quality %": 80.0,
+      "Quality %": 70.0,
       "JBI": {
         "q1": "Yes",
+        "q10": "No",
+        "q11": "NA",
+        "q12": "NA",
+        "q13": "NA",
         "q2": "Yes",
         "q3": "Yes",
         "q4": "Unclear",
@@ -56,18 +60,17 @@
         "q6": "Yes",
         "q7": "Yes",
         "q8": "Yes",
-        "q9": "Unclear",
-        "q10": "Yes"
+        "q9": "Unclear"
       },
-      "Design": "case-control",
-      "Timing": null,
+      "Design": "Hospital-based matched case-control study",
+      "Timing": "Dietary consumption frequency per month before onset of the present disease",
       "Continent": "Asia",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "higher versus lower papaya consumption",
+      "comparison_type": "Categorical exposed versus non-exposed",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -77,73 +80,44 @@
       "Primary Estimate": true,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "r3_astra63",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": 0.004002126415297907,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": 0.004002126415297907,
-        "combined_p_value_relation": "derived_exact",
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
-        "effect_size": 0.58,
-        "effect_type": "OR",
-        "ci_lower": 0.4,
-        "ci_upper": 0.84,
-        "p_value": 0.004002126415297907,
-        "total_n": 558.0,
+        "adjusted_model": "Univariate unmatched OR; one risk factor at a time",
         "cases": 279.0,
-        "p_value_provenance": null,
+        "ci_lower": 0.4,
         "ci_provenance": {
+          "kind": "confidence interval",
           "level": 95,
-          "two_sided": false,
+          "method": "Not reported",
           "same_estimate": true,
           "same_model": true,
           "same_stratum": true,
-          "kind": null,
-          "supporting_text": "papaya (OR = 0.58, 95%CI = 0.40-0.84)",
-          "method": null
+          "two_sided": null
         },
-        "comparison_type": "higher versus lower papaya consumption",
+        "ci_upper": 0.84,
         "comparison_direction": "higher_vs_lower",
-        "comparison_group": "higher papaya consumption",
-        "reference_group": "lower papaya consumption",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup": null,
-        "stratum": null,
-        "design": "case-control",
-        "timing": null,
+        "comparison_group": "Moderate (6–10) or often (>10) times/month",
+        "comparison_type": "Categorical exposed versus non-exposed",
         "continent": "Asia",
+        "design": "Hospital-based matched case-control study",
+        "effect_size": 0.58,
+        "effect_type": "OR",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "There was a protective effect provided by banana (OR = 0.54, 95%CI = 0.37-0.79) and papaya (OR = 0.58, 95%CI = 0.40-0.84) for colorectal cancer.",
-        "standard_error": null,
+        "p_value": 0.004002126415297907,
+        "p_value_provenance": null,
+        "reference_group": "Never or not often (<5 times/month)",
+        "scale": "Categorical frequency",
+        "stratum": null,
+        "subgroup": null,
+        "timing": "Dietary consumption frequency per month before onset of the present disease",
+        "total_n": 558.0,
+        "unit": "times/month",
+        "source_location": "lohsoonthorn-danvivat-1995-colorectal-cancer-risk-factors-a-case-control-study-in-bangkok.pdf, Table 3, PDF p. 3 (journal p. 120); dietary-frequency methods, PDF p. 2 (journal p. 119)",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -166,59 +140,22 @@
             }
           }
         ],
-        "exposure_measurement_original_fields": {
-          "exposure_measurement_type": "dietary_intake"
-        },
-        "exposure_measurement_type_original": "dietary_intake",
-        "exposure_measurement_overridden": true,
-        "exposure_measurement_policy": {
-          "id": "dietary-only-exposures-2026-09-05",
-          "version": 1,
-          "source": "user_confirmed_project_classification",
-          "exposure": "Papaya",
-          "label": "Dietary intake only",
-          "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": 0.004002126415297907,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": 0.004002126415297907,
-          "combined_p_value_relation": "derived_exact",
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "ba0af164b41486b28b121e0427c6bf99c480aa8000a326bfce33c8d9fef6f0fc",
-          "estimate_bundle_digest": "299eb445bd08c691ecbcb27bcddf5bf26f6584454ac73405cb0e9836ddae397b",
-          "numeric_fields": {
-            "total_n": 558.0,
-            "effect_type": "OR",
-            "effect_size": 0.58,
-            "ci_lower": 0.4,
-            "ci_upper": 0.84,
-            "p_value": 0.004002126415297907,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "higher versus lower papaya consumption",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        "policy_poolable": true
       },
       "final_status": "INCLUDE_META",
-      "exposure_measurement_type_original": "dietary_intake",
+      "comparison_direction": "higher_vs_lower",
+      "comparison_group": "Moderate (6–10) or often (>10) times/month",
+      "reference_group": "Never or not often (<5 times/month)",
+      "unit": "times/month",
+      "scale": "Categorical frequency",
+      "adjusted_model": "Univariate unmatched OR; one risk factor at a time",
+      "subgroup": null,
+      "stratum": null,
+      "decision_origin": "r3_2026-12-21",
       "exposure_measurement_original_fields": {
         "exposure_measurement_type": "dietary_intake"
       },
+      "exposure_measurement_type_original": "dietary_intake",
       "exposure_measurement_overridden": true,
       "exposure_measurement_policy": {
         "id": "dietary-only-exposures-2026-09-05",
@@ -228,23 +165,15 @@
         "label": "Dietary intake only",
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
-      "comparison_direction": "higher_vs_lower",
-      "comparison_group": "higher papaya consumption",
-      "reference_group": "lower papaya consumption",
-      "unit": null,
-      "scale": null,
-      "adjusted_model": null,
-      "subgroup": null,
-      "stratum": null,
-      "inherited_exposure_memberships": [],
+      "r3_chatgpt_fallback": [],
+      "r3_source_location": "lohsoonthorn-danvivat-1995-colorectal-cancer-risk-factors-a-case-control-study-in-bangkok.pdf, Table 3, PDF p. 3 (journal p. 120); dietary-frequency methods, PDF p. 2 (journal p. 119)",
+      "r3_additional_estimate_count": 0,
       "Estimated Cases": null,
       "subexposure_source": "Papaya",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "32765bedd927da7bed6b46b29b7b0c53e51e8d8e7409213263a426570d6f00f7",
-      "subexposure_pooling_selected": true,
-      "direction_imputed": true,
-      "comparison_direction_imputed": true
+      "subexposure_projection_id": "110096245337741e81eb0205db40f08fa0674bcf21ef4879c4af77ebc6f7c37a",
+      "subexposure_pooling_selected": true
     }
   ],
   "exposure": "Papaya",
@@ -260,5 +189,6 @@
   "combined_reconciliation": {
     "source": "outputs/track_comparison_2026-09-07/discrepancies.json",
     "original_screening_tracks_unchanged": true
-  }
+  },
+  "r3_revision": "r3_2026-12-21"
 }

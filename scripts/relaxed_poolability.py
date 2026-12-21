@@ -13,8 +13,10 @@ from scripts import p_value_guard
 VERSION = 'relaxed-poolability-2026-09-05-v2'
 Z95 = NormalDist().inv_cdf(.975)
 POLICY_INSTRUCTIONS = '''
-QUANTITATIVE POOLABILITY POLICY (2026-09-05, takes precedence over older field requirements):
-Total sample size is required; exact cases are optional and must not be invented.
+QUANTITATIVE POOLABILITY POLICY (2026-12-21, takes precedence over older field requirements):
+A reported ratio CI permits missing total sample size even if the point is
+derived from its bounds. A p-only estimate still requires total sample size.
+Leave unknown sample sizes and case counts null.
 Exposure unit and scale, adjustment model, subgroup/stratum and direct exposure
 measurement may be null/NA. Missing optional fields never alone require R3.
 For RR/OR/HR/IRR, a CI OR an exact two-sided p-value for the selected estimate

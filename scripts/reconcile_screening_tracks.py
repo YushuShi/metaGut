@@ -8,6 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from scripts import key_comparison_policy as policy
 from scripts import dietary_only_policy as dietary
+from scripts import poolability_policy
 
 AUDIT=ROOT/'outputs/track_comparison_2026-09-07'
 COMBINED=ROOT/'combined'
@@ -212,10 +213,12 @@ def app_row(item):
     exposure,disease,endpoint=scope(record)
     n,effect,lower,upper=(number(e.get(key)) for key in ['total_n','effect_size','ci_lower','ci_upper'])
     original_effect,original_lower,original_upper=effect,lower,upper
-    typ=e.get('effect_type');ratio=re.sub('[^a-z]','',str(typ).lower()) in ['rr','hr','or','arr','ahr','aor']
+    typ=e.get('effect_type');ratio=poolability_policy.effect_family(typ)[0] is not None
     inverted=bool(ratio and e.get('needs_inversion') is True and e.get('inversion_applied') is not True and e.get('combined_source_inversion_applied') is not True and all(value is not None and value>0 for value in [effect,lower,upper]))
     if inverted:effect,lower,upper=1/effect,1/upper,1/lower
-    valid=n is not None and n>0 and n.is_integer() and all(x is not None for x in [effect,lower,upper]) and lower<upper and (not ratio or lower>0)
+    valid=(poolability_policy.sample_size_allows_pooling(e, e.get('total_n'), ratio=ratio)
+           and all(x is not None for x in [effect,lower,upper])
+           and lower < upper and lower <= effect <= upper and (not ratio or lower > 0))
     poolable=bool(valid and record.get('final_status')=='INCLUDE_META' and str(jbi.get('grade')).casefold() in ['good','moderate'] and not item['requires_key_review'])
     for flag in ['manual_poolable','policy_poolable','included_in_parent_meta_analysis','scientific_pooling_eligible']:
         if record.get(flag) is False or e.get(flag) is False:poolable=False

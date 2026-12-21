@@ -221,10 +221,11 @@ class GeminiCachedReplayTests(unittest.TestCase):
         raw = copy.deepcopy(self.raw_rows)
         raw[0]['extraction']['total_n'] = None
         self.build_caches(first=raw, second=raw)
-        before = self.snapshot()
-        with self.assertRaisesRegex(RuntimeError, 'No independently valid whole'):
-            self.plan(apply=True)
-        self.assertEqual(before, self.snapshot())
+        self.plan(apply=True)
+        current = review.load_json(self.output / 'gemini_r3_progress.json', {})
+        row = next(r for r in current['results'] if r['context_id'] == raw[0]['context_id'])
+        self.assertIsNone(row['extraction']['total_n'])
+        self.assertEqual(row['final_status'], 'INCLUDE_META')
 
     def test_changed_effort_financial_receipt_or_request_id_is_rejected(self):
         ledger_path = self.output / 'gateway_receipts.json'
@@ -245,8 +246,8 @@ class GeminiCachedReplayTests(unittest.TestCase):
 
     def test_no_context_splicing_between_incomplete_responses(self):
         first, second = copy.deepcopy(self.raw_rows), copy.deepcopy(self.raw_rows)
-        first[0]['extraction']['total_n'] = None
-        second[1]['extraction']['total_n'] = None
+        first[0]['extraction']['effect_type'] = None
+        second[1]['extraction']['effect_type'] = None
         self.build_caches(first=first, second=second)
         with self.assertRaisesRegex(RuntimeError, 'No independently valid whole'):
             self.plan()

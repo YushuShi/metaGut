@@ -8,6 +8,12 @@ unavailable baseline leaves the estimate unknown; a cutoff of 0 still passes the
 case-count filter. Other study eligibility rules continue to apply. Visitor
 estimates do not overwrite reported counts or saved evidence caches.
 
+An eligible ratio estimate can contribute to the pooled effect when a usable
+confidence interval is reported, even if the study sample size is unknown.
+If only a ratio and exact coefficient p-value are available, pooling still
+requires the study sample size. The sample size calculator separately estimates
+the participants needed for a future study.
+
 **Meta-Analysis Tool for Digestive System Cancers & Nutrition**
 
 MetaGut synthesizes evidence about nutritional exposures and primary digestive system cancers. The digestive-cancer evidence library starts without saved article-level results or generated plots.

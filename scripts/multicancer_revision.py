@@ -5,6 +5,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+from scripts.poolability_policy import sample_size_allows_pooling
 
 VERSION = 'multicancer-fulltext-2026-09-29-v1'
 CHECKPOINT = 'multicancer_review/current_records.json'
@@ -35,10 +36,11 @@ def _packet(path, mtime, size):
             if not estimate or estimate.get('manual_poolable') is False:
                 continue
             vals = [estimate.get(k) for k in ('total_n','effect_size','ci_lower','ci_upper')]
-            if any(isinstance(x,bool) or not isinstance(x,(int,float)) or not math.isfinite(x) for x in vals):
+            if any(isinstance(x,bool) or not isinstance(x,(int,float)) or not math.isfinite(x) for x in vals[1:]):
                 raise ValueError('Poolable revision has incomplete numbers')
             n,e,lo,hi=vals
-            if n<=0 or int(n)!=n or not 0<lo<=e<=hi or lo>=hi:
+            ratio = str(estimate.get('effect_type') or '').upper() in {'RR','OR','HR','IRR'}
+            if not sample_size_allows_pooling(estimate, n, ratio=ratio) or not 0<lo<=e<=hi or lo>=hi:
                 raise ValueError('Poolable revision has incoherent numbers')
             if str((record.get('jbi') or {}).get('grade')).lower() not in {'good','moderate'}:
                 raise ValueError('Revision cannot override the quality gate')

@@ -987,8 +987,13 @@ def perform_meta_analysis(
     from scripts.trend_ci_policy import guard_frame, AUDIT_FIELDS as TREND_AUDIT_FIELDS
     df_all = guard_frame(df_clean if df_all is None else df_all)
     df_clean = guard_frame(df_clean)
+    # Study counts are display metadata, including when every paper omits them.
     if df_all is None:
         df_all = df_clean
+    for frame in (df_clean, df_all):
+        for column in ('Sample Size', 'Cases'):
+            if column not in frame:
+                frame[column] = None
 
     if is_nonmalignant_disease(disease):
         df_all = filter_nonmalignant_evidence(df_all)
@@ -1001,6 +1006,12 @@ def perform_meta_analysis(
                     continue
                 kinds = current.get('Effect Type', pd.Series('', index=current.index)).map(normalize_effect_type)
                 blocked = ~kinds.isin({'RR', 'IRR'})
+                if not blocked.any():
+                    continue
+                # Sparse legacy flags can arrive as all-NaN float columns.
+                for field in ('ui_display_only', 'poolability_reason'):
+                    if field in current:
+                        current[field] = current[field].astype(object)
                 current.loc[blocked, 'ui_display_only'] = True
                 current.loc[blocked, 'poolability_reason'] = 'No reference risk is available for the existing effect-size conversion.'
             if 'ui_display_only' in df_clean:
@@ -1123,7 +1134,7 @@ def perform_meta_analysis(
                 'Effect': [pooled_es],
                 '95% CI lower': [pooled_lower],
                 '95% CI upper': [pooled_upper]
-            }, index=['Pooled Result (Single Study)'])
+            }, index=['Pooled Result (Single Study)']).fillna('-')
             summary = summary_df.to_html(classes='table table-striped', header=True)
 
             # Interpretation logic
@@ -1392,7 +1403,7 @@ def perform_meta_analysis(
             elif num_studies < 60: font_size = 6
             else: font_size = 5 # Smallest tier for extreme density
             
-            if not fp_df.empty:
+            if generate_plots and not fp_df.empty:
                 fp_df = fp_df.rename(columns={'Study': 'group', 'log_ES': 'est'})
                 fp_df['lb'] = fp_df['est'] - 1.96 * fp_df['log_SE']
                 fp_df['ub'] = fp_df['est'] + 1.96 * fp_df['log_SE']
@@ -1471,7 +1482,7 @@ def perform_meta_analysis(
 
         # Funnel Plot
         try:
-            if not df_clean.empty and 'pooled_es' in locals() and pooled_es > 0:
+            if generate_plots and not df_clean.empty and 'pooled_es' in locals() and pooled_es > 0:
                 with matplotlib.rc_context({
                     "font.family": plot_font,
                     "axes.unicode_minus": False,

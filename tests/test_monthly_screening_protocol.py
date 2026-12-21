@@ -171,10 +171,10 @@ class ScreeningCriteriaTests(unittest.TestCase):
             with self.subTest(title=title):
                 self.assertFalse(monthly.is_benign_digestive_adenoma_title(title))
 
-    def test_missing_sample_size_triggers_full_text(self):
+    def test_missing_sample_size_with_reported_ci_does_not_trigger_full_text(self):
         extraction = {**self.complete_extraction, "total_n": None}
-        self.assertIn("total_n", monthly.important_missing_fields(extraction))
-        self.assertTrue(
+        self.assertNotIn("total_n", monthly.important_missing_fields(extraction))
+        self.assertFalse(
             monthly.requires_full_text("INCLUDE", extraction, {"grade": "Good"}, True)
         )
 

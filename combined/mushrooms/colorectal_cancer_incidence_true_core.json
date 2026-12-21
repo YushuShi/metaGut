@@ -1,11 +1,23 @@
 {
-  "headline": null,
-  "summary_html": null,
+  "headline": {
+    "canonical_rr": {
+      "pooled_es": 1.387528968357451,
+      "ci_low": 0.609632188579557,
+      "ci_upp": 3.017089196711465,
+      "pi_low": null,
+      "pi_upp": null
+    },
+    "pooled_es": 1.39,
+    "ci_low": 0.61,
+    "ci_upp": 3.02,
+    "interpretation": "not statistically significant"
+  },
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n      <th>Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Pooled Result (Single Study)</th>\n      <td>115</td>\n      <td>345</td>\n      <td>1.387529</td>\n      <td>0.609632</td>\n      <td>3.017089</td>\n    </tr>\n  </tbody>\n</table>",
   "screening_stats": null,
   "studies": [
     {
-      "Record ID": "combined:8ab2f8825495ea659d5f",
-      "Effect ID": "combined:8ab2f8825495ea659d5f",
+      "Record ID": "combined:3ac97cac12442d33ab41",
+      "Effect ID": "combined:3ac97cac12442d33ab41",
       "context_id": "14690789|Mushrooms|Colorectal cancer",
       "PMID": "14690789",
       "PMCID": "",
@@ -19,86 +31,93 @@
       "Direct Exposure": "Mushrooms",
       "direct_exposure": "Mushrooms",
       "Displayed Exposure": "Mushrooms",
-      "Effect Type": null,
-      "Effect Size": null,
-      "Lower CI": null,
-      "Upper CI": null,
-      "Original Effect Size": null,
-      "Original Lower CI": null,
-      "Original Upper CI": null,
-      "Original Effect Type": null,
+      "Effect Type": "OR",
+      "Effect Size": 1.41,
+      "Lower CI": 0.6,
+      "Upper CI": 3.29,
+      "Original Effect Size": 1.41,
+      "Original Lower CI": 0.6,
+      "Original Upper CI": 3.29,
+      "Original Effect Type": "OR",
       "effect_inverted": false,
       "combined_direction_harmonization": null,
-      "P Value": null,
+      "P Value": 0.42867253363149577,
       "Sample Size": 345,
-      "Cases": 115.0,
-      "SE": null,
+      "Cases": 115,
+      "SE": 0.43411848431046896,
       "Quality Score": "Moderate",
-      "Quality %": 60.0,
+      "Quality %": 80.0,
       "JBI": {
         "q1": "Yes",
+        "q10": "Yes",
+        "q11": "NA",
+        "q12": "NA",
+        "q13": "NA",
         "q2": "Yes",
-        "q3": "Unclear",
+        "q3": "Yes",
         "q4": "Unclear",
-        "q5": "Unclear",
+        "q5": "Yes",
         "q6": "Yes",
         "q7": "Yes",
         "q8": "Yes",
-        "q9": "Unclear",
-        "q10": "Yes"
+        "q9": "Unclear"
       },
-      "Design": "case_control",
-      "Timing": "retrospective dietary assessment",
+      "Design": "matched multicenter hospital-based case-control study",
+      "Timing": "Habitual intake during the year before survey; pre-symptom intake elicited when symptoms were present",
       "Continent": "Asia",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "highest vs lowest consumption category",
+      "comparison_type": "highest versus lowest tertile",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
       "extraction_supporting_text": {},
       "exposure_measurement_supporting_text": null,
-      "policy_poolable": false,
-      "Primary Estimate": false,
+      "policy_poolable": true,
+      "Primary Estimate": true,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "r3_astra63",
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
-        "effect_size": null,
-        "effect_type": null,
-        "ci_lower": null,
-        "ci_upper": null,
-        "p_value": null,
-        "total_n": 345.0,
+        "adjusted_model": "OR2; adjusted for smoking status, alcohol intake, family history of colorectal cancer, total energy intake, and Japan Agricultural Cooperatives membership",
         "cases": 115.0,
-        "p_value_provenance": null,
-        "ci_provenance": null,
-        "comparison_type": "highest vs lowest consumption category",
+        "ci_lower": 0.6,
+        "ci_provenance": {
+          "kind": "reported confidence interval",
+          "level": "95%",
+          "method": null,
+          "same_estimate": true,
+          "same_model": true,
+          "same_stratum": true,
+          "two_sided": null
+        },
+        "ci_upper": 3.29,
         "comparison_direction": "higher_vs_lower",
-        "comparison_group": "highest mushroom consumption",
-        "reference_group": "lowest mushroom consumption",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup": null,
-        "stratum": null,
-        "design": "case_control",
-        "timing": "retrospective dietary assessment",
+        "comparison_group": "Tertile 3, median 29 g/1000 kcal",
+        "comparison_type": "highest versus lowest tertile",
         "continent": "Asia",
+        "design": "matched multicenter hospital-based case-control study",
+        "effect_size": 1.41,
+        "effect_type": "OR",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "We assessed the possible association of gastrointestinal cancers with cruciferous vegetables and mushrooms ... 115 cases and 230 controls for colorectal cancer were matched by age, sex, and residential area.",
-        "standard_error": null,
-        "inversion_applied": false,
-        "estimate_identity_digest": "43ad3cc4416122dc181afeed862ebcbe95e7d65cfc1b077868dd01a0587e157b",
-        "estimate_bundle_digest": "a275260fd1adbe3c12789b60c238edb1ac3ab614cde0984190ed7de194e0d1ae",
+        "p_value": 0.42867253363149577,
+        "p_value_provenance": null,
+        "reference_group": "Tertile 1, median 4 g/1000 kcal",
+        "scale": "energy-adjusted intake tertiles",
+        "stratum": "colorectal cancer set",
+        "subgroup": "all colorectal cancer (colon+rectum)",
+        "timing": "Habitual intake during the year before survey; pre-symptom intake elicited when symptoms were present",
+        "total_n": 345.0,
+        "unit": "g/1000 kcal",
+        "source_location": "14690789.pdf, PDF p. 6, Table 3",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -106,25 +125,45 @@
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "exposure_measurement_original_fields": {
-          "exposure_measurement_type": "dietary_intake"
-        },
-        "exposure_measurement_type_original": "dietary_intake",
-        "exposure_measurement_overridden": true,
-        "exposure_measurement_policy": {
-          "id": "dietary-only-exposures-2026-09-05",
-          "version": 1,
-          "source": "user_confirmed_project_classification",
-          "exposure": "Mushrooms",
-          "label": "Dietary intake only",
-          "reason": "User-approved classification for this exposure; original source classification is retained."
-        }
+        "ci_level_imputed": true,
+        "policy_derivations": [
+          {
+            "field": "ci_level",
+            "method": "unreported_confidence_level_assumed_95",
+            "policy_version": "manual-poolability-2026-09-05-v1"
+          },
+          {
+            "field": "p_value",
+            "method": "two_sided_log_wald_from_ci",
+            "policy_version": "manual-poolability-2026-09-05-v1",
+            "source": {
+              "effect_size": 1.41,
+              "lower": 0.6,
+              "upper": 3.29
+            }
+          }
+        ],
+        "ci_level": 95,
+        "p_value_relation": "derived_exact",
+        "p_value_method": "two-sided log-Wald p from CI (user assumption)",
+        "policy_poolable": true,
+        "effect_is_adjusted": true
       },
-      "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "exposure_measurement_type_original": "dietary_intake",
+      "final_status": "INCLUDE_META",
+      "effect_is_adjusted": true,
+      "comparison_direction": "higher_vs_lower",
+      "comparison_group": "Tertile 3, median 29 g/1000 kcal",
+      "reference_group": "Tertile 1, median 4 g/1000 kcal",
+      "unit": "g/1000 kcal",
+      "scale": "energy-adjusted intake tertiles",
+      "adjusted_model": "OR2; adjusted for smoking status, alcohol intake, family history of colorectal cancer, total energy intake, and Japan Agricultural Cooperatives membership",
+      "subgroup": "all colorectal cancer (colon+rectum)",
+      "stratum": "colorectal cancer set",
+      "decision_origin": "r3_2026-12-21",
       "exposure_measurement_original_fields": {
         "exposure_measurement_type": "dietary_intake"
       },
+      "exposure_measurement_type_original": "dietary_intake",
       "exposure_measurement_overridden": true,
       "exposure_measurement_policy": {
         "id": "dietary-only-exposures-2026-09-05",
@@ -134,76 +173,15 @@
         "label": "Dietary intake only",
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
-      "comparison_direction": "higher_vs_lower",
-      "comparison_group": "highest mushroom consumption",
-      "reference_group": "lowest mushroom consumption",
-      "unit": null,
-      "scale": null,
-      "adjusted_model": null,
-      "subgroup": null,
-      "stratum": null,
-      "scientific_pooling_eligible": false,
-      "nonpoolable_status_resolution": {
-        "retained_track": "claude_gemini",
-        "final_status": "ELIGIBLE_NOT_POOLABLE",
-        "resolution_kind": "both_eligible_not_poolable",
-        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
-        "information_profiles": {
-          "chatgpt": {
-            "score": 12,
-            "extraction_fields": [
-              [
-                "cases",
-                "comparison_type",
-                "continent",
-                "design",
-                "exposure_category",
-                "exposure_measurement_type",
-                "reference_category",
-                "total_n"
-              ]
-            ],
-            "study_fields": [
-              "title",
-              "authors",
-              "year",
-              "journal"
-            ]
-          },
-          "claude_gemini": {
-            "score": 13,
-            "extraction_fields": [
-              [
-                "cases",
-                "comparison_type",
-                "continent",
-                "design",
-                "exposure_category",
-                "exposure_measurement_type",
-                "reference_category",
-                "timing",
-                "total_n"
-              ]
-            ],
-            "study_fields": [
-              "title",
-              "authors",
-              "year",
-              "journal"
-            ]
-          }
-        },
-        "equal_information": false
-      },
-      "inherited_exposure_memberships": [],
-      "subexposure_pooling_selected": false,
-      "display_only": true,
-      "manual_review_pending": false,
-      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
+      "r3_chatgpt_fallback": [],
+      "r3_source_location": "14690789.pdf, PDF p. 6, Table 3",
+      "r3_additional_estimate_count": 19,
+      "Estimated Cases": null,
       "subexposure_source": "Mushrooms",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "f357d2fe40c387b4ff93bc5b31a74ae6a73485dad67c58485b2df1a1149f6b4b"
+      "subexposure_projection_id": "da1fcbcc9926685cde60ccdd709bf0e52311a3545587e8f9301b19662a9f42f2",
+      "subexposure_pooling_selected": true
     }
   ],
   "exposure": "Mushrooms",
@@ -220,5 +198,6 @@
     "source": "outputs/track_comparison_2026-09-07/discrepancies.json",
     "original_screening_tracks_unchanged": true
   },
-  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1",
+  "r3_revision": "r3_2026-12-21"
 }

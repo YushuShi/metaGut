@@ -15,6 +15,7 @@ from functools import lru_cache
 from pathlib import Path
 from statistics import NormalDist
 from scripts import key_comparison_policy as policy
+from scripts.poolability_policy import sample_size_allows_pooling
 from scripts import relaxed_poolability as relaxed
 
 VERSION = 'astra-pmc-fulltext-2026-09-07-v1'
@@ -92,8 +93,12 @@ def valid_partial(extraction):
 
 
 def coherent(extraction):
-    return bool(extraction and valid_partial(extraction) and all(policy.number(extraction.get(key)) is not None for key in policy.KEY_FIELDS)
-                and policy.wald_scale(extraction) is not None)
+    if not extraction or not valid_partial(extraction):
+        return False
+    scale = policy.wald_scale(extraction)
+    return (scale is not None
+            and sample_size_allows_pooling(extraction, extraction.get('total_n'), ratio=scale=='log_ratio')
+            and all(policy.number(extraction.get(key)) is not None for key in ('effect_size','ci_lower','ci_upper')))
 
 
 def preserve_scientific_gates(extraction,originals):

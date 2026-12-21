@@ -230,8 +230,8 @@ def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool, keep
     # the preliminary quality/effect filters above but must not inflate totals.
     pooled = pd.DataFrame(result["pooling_rows"])
     precise = headline.get("canonical_rr") or headline
-    sample_sizes = _numeric(pooled, "Sample Size").fillna(0)
-    case_counts = analysis_cases(pooled, disease).fillna(0)
+    sample_sizes = _numeric(pooled, "Sample Size")
+    case_counts = analysis_cases(pooled, disease)
     return {
         "Exposure": exposure,
         "cohort_selection": cohort_context.get('audit', {'enabled':False}),
@@ -243,8 +243,8 @@ def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool, keep
         "upper PI RR": precise.get("pi_upp"),
         "I^2 (%)": round(float(headline.get("i2") or 0), 1),
         "eggers p-value": headline.get("eggers_p"),
-        "total N": int(sample_sizes.sum()),
-        "total Cases": int(case_counts.sum()),
+        "total N": None if sample_sizes.isna().any() else int(sample_sizes.sum()),
+        "total Cases": None if case_counts.isna().any() else int(case_counts.sum()),
         "category": exposure_category(exposure),
     }
 
@@ -555,8 +555,8 @@ def forest_plot(
                 va="center",
             )
             table_ax.text(0.49, y, f'{row["number studies"]:,}', ha="center", va="center", fontsize=8.0, color=color)
-            table_ax.text(0.62, y, f'{row["total N"]:,}', ha="center", va="center", fontsize=8.0, color=color)
-            table_ax.text(0.75, y, f'{row["total Cases"]:,}', ha="center", va="center", fontsize=8.0, color=color)
+            table_ax.text(0.62, y, ("—" if pd.isna(row["total N"]) else f'{row["total N"]:,}'), ha="center", va="center", fontsize=8.0, color=color)
+            table_ax.text(0.75, y, ("—" if pd.isna(row["total Cases"]) else f'{row["total Cases"]:,}'), ha="center", va="center", fontsize=8.0, color=color)
             table_ax.text(0.98, y, f'{row["Pooled RR"]:.2f} ({row["lower CI RR"]:.2f}-{row["upper CI RR"]:.2f})', ha="right", va="center", fontsize=8.0, color=color, fontstyle="italic")
             interval_truncated = _draw_prediction_interval(
                 forest_ax, row, y, x_min, x_max, color=color,

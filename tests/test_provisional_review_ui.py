@@ -49,7 +49,7 @@ class ProvisionalReviewTests(unittest.TestCase):
         self.assertTrue(row['policy_poolable'])
 
     def test_temporary_source_choice_does_not_modify_applied_astra_partial(self):
-        entry = self.entry(); entry['adjudication']['extraction']['total_n'] = None
+        entry = self.entry(); entry['adjudication']['extraction'].update(total_n=None, ci_upper=None)
         prior, _, _ = fulltext.apply_context(self.current(), self.tracks, [entry])
         snapshot = copy.deepcopy(prior)
         result, items, _ = provisional_ui.apply_context(prior, self.tracks, [self.pending(applied=True)])
@@ -60,9 +60,10 @@ class ProvisionalReviewTests(unittest.TestCase):
         self.assertTrue(items[0]['provisional_ui_selection']['overrides_pending_astra_partial'])
 
     def test_automated_partial_does_not_keep_neither_poolable_pair_in_review(self):
-        entry = self.entry(); entry['adjudication']['extraction']['total_n'] = None
+        entry = self.entry(); entry['adjudication']['extraction'].update(total_n=None, ci_upper=None)
         prior, _, _ = fulltext.apply_context(self.current(), self.tracks, [entry])
-        self.a['extraction']['total_n'] = self.b['extraction']['total_n'] = None
+        for record in (self.a, self.b):
+            record['extraction'].update(total_n=None, ci_upper=None)
         result, items, audit = provisional_ui.apply_context(prior, self.tracks, [self.pending(applied=True)])
         self.assertEqual(items[0]['source'], 'chatgpt')
         self.assertEqual(items[0]['extraction']['effect_size'], self.a['extraction']['effect_size'])

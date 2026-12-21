@@ -21,8 +21,8 @@
   "outcome": "Incidence",
   "studies": [
     {
-      "Record ID": "combined:feef00892bbd254e07d0",
-      "Effect ID": "combined:feef00892bbd254e07d0",
+      "Record ID": "combined:8cd1ed3e307dd43a80bd",
+      "Effect ID": "combined:8cd1ed3e307dd43a80bd",
       "context_id": "16210722|Conjugated linoleic acid|Colorectal cancer",
       "PMID": "16210722",
       "PMCID": "",
@@ -46,14 +46,18 @@
       "Original Effect Type": "RR",
       "effect_inverted": false,
       "combined_direction_harmonization": null,
-      "P Value": 0.004,
+      "P Value": 0.007669796922330672,
       "Sample Size": 60708,
       "Cases": 798,
       "SE": 0.12845295251752853,
       "Quality Score": "Good",
-      "Quality %": 81.8,
+      "Quality %": 100.0,
       "JBI": {
         "q1": "Yes",
+        "q10": "Yes",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
         "q2": "Yes",
         "q3": "Yes",
         "q4": "Yes",
@@ -61,19 +65,17 @@
         "q6": "Yes",
         "q7": "Yes",
         "q8": "Yes",
-        "q9": "Unclear",
-        "q10": "Unclear",
-        "q11": "Yes"
+        "q9": "Yes"
       },
-      "Design": "prospective cohort",
-      "Timing": "prediagnostic dietary assessment, average 14.8 y follow-up",
+      "Design": "Prospective cohort",
+      "Timing": "Baseline dietary assessment; incident cancers ascertained through June 2004, mean follow-up 14.8 years",
       "Continent": "Europe",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "highest vs lowest quartile of intake",
+      "comparison_type": "Highest versus lowest quartile",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -83,93 +85,44 @@
       "Primary Estimate": true,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "r3_astra63",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "policy_derivations",
-          "value": [
-            {
-              "field": "comparison_direction",
-              "method": "default_higher_or_yes_versus_lower_or_no",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            },
-            {
-              "field": "ci_level",
-              "method": "unreported_confidence_level_assumed_95",
-              "policy_version": "manual-poolability-2026-09-05-v1"
-            }
-          ]
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": 0.007669796922330672,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": 0.004,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
-        "effect_size": 0.71,
-        "effect_type": "RR",
-        "ci_lower": 0.55,
-        "ci_upper": 0.91,
-        "p_value": 0.004,
-        "total_n": 60708.0,
+        "adjusted_model": "Multivariate: age, BMI, education, total energy, folate, vitamin B-6, vitamin D, calcium, cereal fiber, and red meat",
         "cases": 798.0,
-        "p_value_provenance": {
-          "exact": true,
-          "two_sided": false,
-          "same_estimate": false,
-          "same_model": true,
-          "same_stratum": true,
-          "kind": "trend",
-          "supporting_text": "multivariate rate ratio of colorectal cancer in a comparison of the 2 extreme quartiles of intake was 0.71 (95% CI: 0.55, 0.91; P for trend = 0.004)",
-          "test": "test for trend across quartiles"
-        },
+        "ci_lower": 0.55,
         "ci_provenance": {
-          "level": 95,
-          "two_sided": null,
+          "kind": "reported confidence interval",
+          "level": "95%",
+          "method": "Cox proportional hazards; CI calculation method not reported",
           "same_estimate": true,
           "same_model": true,
           "same_stratum": true,
-          "kind": "reported",
-          "supporting_text": "0.71 (95% CI: 0.55, 0.91)",
-          "method": null
+          "two_sided": null
         },
-        "comparison_type": "highest vs lowest quartile of intake",
+        "ci_upper": 0.91,
         "comparison_direction": "higher_vs_lower",
-        "comparison_group": "highest quartile of conjugated linoleic acid intake",
-        "reference_group": "lowest quartile of conjugated linoleic acid intake",
-        "unit": null,
-        "scale": "ratio",
-        "adjusted_model": "multivariate model adjusted for age and other potential confounders",
-        "subgroup": null,
-        "stratum": "women",
-        "design": "prospective cohort",
-        "timing": "prediagnostic dietary assessment, average 14.8 y follow-up",
+        "comparison_group": "Highest quartile (≥149.3 mg/d)",
+        "comparison_type": "Highest versus lowest quartile",
         "continent": "Europe",
+        "design": "Prospective cohort",
+        "effect_size": 0.71,
+        "effect_type": "RR",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "For CLA, the multivariate rate ratio of colorectal cancer in a comparison of the 2 extreme quartiles of intake was 0.71 (95% CI: 0.55, 0.91; P for trend = 0.004).",
-        "standard_error": null,
+        "p_value": 0.007669796922330672,
+        "p_value_provenance": null,
+        "reference_group": "Lowest quartile (<73.4 mg/d)",
+        "scale": "Quartiles",
+        "stratum": null,
+        "subgroup": "Overall colorectal cancer",
+        "timing": "Baseline dietary assessment; incident cancers ascertained through June 2004, mean follow-up 14.8 years",
+        "total_n": 60708.0,
+        "unit": "mg/d",
+        "source_location": "16210722.pdf, Table 4, printed p. 898 (PDF p. 5)",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -177,71 +130,50 @@
         "reference_category": "Lower/smaller exposure",
         "reference_category_imputed": true,
         "comparison_imputation_method": "default_higher_or_yes_versus_lower_or_no",
-        "ci_level": 95.0,
-        "comparison_direction_imputed": true,
+        "ci_level_imputed": true,
         "policy_derivations": [
-          {
-            "field": "comparison_direction",
-            "method": "default_higher_or_yes_versus_lower_or_no",
-            "policy_version": "manual-poolability-2026-09-05-v1"
-          },
           {
             "field": "ci_level",
             "method": "unreported_confidence_level_assumed_95",
             "policy_version": "manual-poolability-2026-09-05-v1"
+          },
+          {
+            "field": "p_value",
+            "method": "two_sided_log_wald_from_ci",
+            "policy_version": "manual-poolability-2026-09-05-v1",
+            "source": {
+              "effect_size": 0.71,
+              "lower": 0.55,
+              "upper": 0.91
+            }
           }
         ],
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": 0.007669796922330672,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": 0.004,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "411c571eb88617b2187639957855bc3086590d7fd59cbca9f1d5a59bf83ab279",
-          "estimate_bundle_digest": "c8755d0988f2249220b828313fb820bfb6b80fe7871e8f743c26fcf87a063395",
-          "numeric_fields": {
-            "total_n": 60708.0,
-            "effect_type": "RR",
-            "effect_size": 0.71,
-            "ci_lower": 0.55,
-            "ci_upper": 0.91,
-            "p_value": 0.004,
-            "gender": null,
-            "stratum": "women",
-            "subgroup": null,
-            "comparison_type": "highest vs lowest quartile of intake",
-            "adjusted_model": "multivariate model adjusted for age and other potential confounders"
-          }
-        },
-        "combined_derived_estimate": true
+        "ci_level": 95,
+        "p_value_relation": "derived_exact",
+        "p_value_method": "two-sided log-Wald p from CI (user assumption)",
+        "policy_poolable": true,
+        "effect_is_adjusted": true
       },
       "final_status": "INCLUDE_META",
+      "effect_is_adjusted": true,
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "highest quartile of conjugated linoleic acid intake",
-      "reference_group": "lowest quartile of conjugated linoleic acid intake",
-      "unit": null,
-      "scale": "ratio",
-      "adjusted_model": "multivariate model adjusted for age and other potential confounders",
-      "subgroup": null,
-      "stratum": "women",
-      "inherited_exposure_memberships": [],
+      "comparison_group": "Highest quartile (≥149.3 mg/d)",
+      "reference_group": "Lowest quartile (<73.4 mg/d)",
+      "unit": "mg/d",
+      "scale": "Quartiles",
+      "adjusted_model": "Multivariate: age, BMI, education, total energy, folate, vitamin B-6, vitamin D, calcium, cereal fiber, and red meat",
+      "subgroup": "Overall colorectal cancer",
+      "stratum": null,
+      "decision_origin": "r3_2026-12-21",
+      "r3_chatgpt_fallback": [],
+      "r3_source_location": "16210722.pdf, Table 4, printed p. 898 (PDF p. 5)",
+      "r3_additional_estimate_count": 24,
       "Estimated Cases": null,
       "subexposure_source": "Conjugated linoleic acid",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "472dd0ad54d823903e856aee22928ff54eb505d066fe5bb655cffa72cf7f866a",
-      "subexposure_pooling_selected": true,
-      "direction_imputed": true,
-      "comparison_direction_imputed": true
+      "subexposure_projection_id": "20a07a1ec4dbf78ea6e31c89df60a8ffe9f3a04d4e3800275e18e7a55ce507f6",
+      "subexposure_pooling_selected": true
     }
   ],
   "canonical_track": "combined",
@@ -255,5 +187,6 @@
     "mode": "no",
     "table_rows": 1,
     "pooling_rows": 1
-  }
+  },
+  "r3_revision": "r3_2026-12-21"
 }

@@ -21,8 +21,8 @@
   "outcome": "Incidence",
   "studies": [
     {
-      "Record ID": "combined:fb15962d68650e2afe61",
-      "Effect ID": "combined:fb15962d68650e2afe61",
+      "Record ID": "combined:90e969f0bd3282c1757e",
+      "Effect ID": "combined:90e969f0bd3282c1757e",
       "context_id": "25236393|Tea|Stomach adenocarcinoma",
       "PMID": "25236393",
       "PMCID": "",
@@ -51,9 +51,13 @@
       "Cases": 683,
       "SE": 0.15658717281671572,
       "Quality Score": "Good",
-      "Quality %": 81.8,
+      "Quality %": 81.82,
       "JBI": {
         "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
         "q2": "Yes",
         "q3": "Yes",
         "q4": "Yes",
@@ -61,19 +65,17 @@
         "q6": "Yes",
         "q7": "Yes",
         "q8": "Yes",
-        "q9": "Unclear",
-        "q10": "Unclear",
-        "q11": "Yes"
+        "q9": "Unclear"
       },
-      "Design": "prospective cohort",
-      "Timing": "baseline dietary questionnaire, 11.6 years follow-up",
+      "Design": "Prospective cohort study",
+      "Timing": "Tea assessed at baseline; median follow-up 11.6 years",
       "Continent": "Europe",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "quartile",
+      "comparison_type": "Highest quartile versus nonconsumers/quartile 1",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -83,69 +85,44 @@
       "Primary Estimate": true,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "r3_astra63",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": 0.17839583967048422,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": 0.17839583967048422,
-        "combined_p_value_relation": "derived_exact",
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
-        "effect_size": 0.81,
-        "effect_type": "HR",
-        "ci_lower": 0.59,
-        "ci_upper": 1.09,
-        "p_value": 0.17839583967048422,
-        "total_n": 477312.0,
+        "adjusted_model": "Model 2: stratified by age, sex, and center; adjusted for smoking, BMI, physical activity, education, diabetes, alcohol, energy, fiber, vegetables, fruit, fish, red meat, and processed meat",
         "cases": 683.0,
-        "p_value_provenance": null,
+        "ci_lower": 0.59,
         "ci_provenance": {
+          "kind": "confidence interval",
           "level": 95,
-          "two_sided": true,
+          "method": null,
           "same_estimate": true,
           "same_model": true,
           "same_stratum": true,
-          "kind": "reported",
-          "supporting_text": "tea (HR 0.81, 95%-CI: 0.59-1.09; quartile 4 vs. non/quartile 1)",
-          "method": "unclear"
+          "two_sided": null
         },
-        "comparison_type": "quartile",
+        "ci_upper": 1.09,
         "comparison_direction": "higher_vs_lower",
-        "comparison_group": "quartile 4 of tea consumption",
-        "reference_group": "non-consumers/quartile 1",
-        "unit": null,
-        "scale": "ratio",
-        "adjusted_model": "Cox regression, adjusted (multivariable HRs)",
-        "subgroup": "overall gastric adenocarcinoma",
-        "stratum": null,
-        "design": "prospective cohort",
-        "timing": "baseline dietary questionnaire, 11.6 years follow-up",
+        "comparison_group": "Quartile 4 (475–5,938 mL/day)",
+        "comparison_type": "Highest quartile versus nonconsumers/quartile 1",
         "continent": "Europe",
+        "design": "Prospective cohort study",
+        "effect_size": 0.81,
+        "effect_type": "HR",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "We found no significant association between overall gastric cancer risk and consumption of ... tea (HR 0.81, 95%-CI: 0.59-1.09; quartile 4 vs. non/quartile 1). During 11.6 years of follow up, 683 gastric adenocarcinoma cases were identified among 477,312 participants.",
-        "standard_error": null,
+        "p_value": 0.17839583967048422,
+        "p_value_provenance": null,
+        "reference_group": "Nonconsumers/quartile 1",
+        "scale": "Quartiles",
+        "stratum": "Overall incident gastric adenocarcinoma, men and women combined, participants in the nine countries with tea data.",
+        "subgroup": null,
+        "timing": "Tea assessed at baseline; median follow-up 11.6 years",
+        "total_n": 477312.0,
+        "unit": "mL/day",
+        "source_location": "25236393.pdf, p. 6, Table 2; abstract p. 2",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -168,58 +145,24 @@
             }
           }
         ],
-        "exposure_measurement_original_fields": {
-          "exposure_measurement_type": "dietary_intake"
-        },
-        "exposure_measurement_type_original": "dietary_intake",
-        "exposure_measurement_overridden": true,
-        "exposure_measurement_policy": {
-          "id": "dietary-only-exposures-2026-09-05",
-          "version": 1,
-          "source": "user_confirmed_project_classification",
-          "exposure": "Tea",
-          "label": "Dietary intake only",
-          "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": 0.17839583967048422,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": 0.17839583967048422,
-          "combined_p_value_relation": "derived_exact",
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "8f3c0487cd99294efd8b201e5b0e45e81198add44f55977df2258d29e405fa52",
-          "estimate_bundle_digest": "32596e486be88e099e3a74c557b4f6d7a1c57cf6fccc1d34dda592f726c49958",
-          "numeric_fields": {
-            "total_n": 477312.0,
-            "effect_type": "HR",
-            "effect_size": 0.81,
-            "ci_lower": 0.59,
-            "ci_upper": 1.09,
-            "p_value": 0.17839583967048422,
-            "gender": null,
-            "stratum": null,
-            "subgroup": "overall gastric adenocarcinoma",
-            "comparison_type": "quartile",
-            "adjusted_model": "Cox regression, adjusted (multivariable HRs)"
-          }
-        },
-        "combined_derived_estimate": true
+        "policy_poolable": true,
+        "effect_is_adjusted": true
       },
       "final_status": "INCLUDE_META",
-      "exposure_measurement_type_original": "dietary_intake",
+      "effect_is_adjusted": true,
+      "comparison_direction": "higher_vs_lower",
+      "comparison_group": "Quartile 4 (475–5,938 mL/day)",
+      "reference_group": "Nonconsumers/quartile 1",
+      "unit": "mL/day",
+      "scale": "Quartiles",
+      "adjusted_model": "Model 2: stratified by age, sex, and center; adjusted for smoking, BMI, physical activity, education, diabetes, alcohol, energy, fiber, vegetables, fruit, fish, red meat, and processed meat",
+      "subgroup": null,
+      "stratum": "Overall incident gastric adenocarcinoma, men and women combined, participants in the nine countries with tea data.",
+      "decision_origin": "r3_2026-12-21",
       "exposure_measurement_original_fields": {
         "exposure_measurement_type": "dietary_intake"
       },
+      "exposure_measurement_type_original": "dietary_intake",
       "exposure_measurement_overridden": true,
       "exposure_measurement_policy": {
         "id": "dietary-only-exposures-2026-09-05",
@@ -229,23 +172,15 @@
         "label": "Dietary intake only",
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
-      "comparison_direction": "higher_vs_lower",
-      "comparison_group": "quartile 4 of tea consumption",
-      "reference_group": "non-consumers/quartile 1",
-      "unit": null,
-      "scale": "ratio",
-      "adjusted_model": "Cox regression, adjusted (multivariable HRs)",
-      "subgroup": "overall gastric adenocarcinoma",
-      "stratum": null,
-      "inherited_exposure_memberships": [],
+      "r3_chatgpt_fallback": [],
+      "r3_source_location": "25236393.pdf, p. 6, Table 2; abstract p. 2",
+      "r3_additional_estimate_count": 10,
       "Estimated Cases": null,
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "938babd8fb9f3bf5369a55348087363dcbc2a861f100d15dc047b49b0088b349",
-      "subexposure_pooling_selected": true,
-      "direction_imputed": true,
-      "comparison_direction_imputed": true
+      "subexposure_projection_id": "62eb8db01b19b0166d1214dde40cc4f2b8f49bd85e34b273c50ffe5ada2b15f5",
+      "subexposure_pooling_selected": true
     }
   ],
   "canonical_track": "combined",
@@ -259,5 +194,6 @@
     "mode": "yes",
     "table_rows": 1,
     "pooling_rows": 1
-  }
+  },
+  "r3_revision": "r3_2026-12-21"
 }

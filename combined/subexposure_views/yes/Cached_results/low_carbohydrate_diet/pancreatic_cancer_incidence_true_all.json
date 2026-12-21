@@ -12,7 +12,7 @@
     "ci_upp": 0.82,
     "interpretation": "statistically significant (decreased risk/odds)"
   },
-  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n      <th>Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Pooled Result (Single Study)</th>\n      <td>351</td>\n      <td>95962</td>\n      <td>0.612038</td>\n      <td>0.452122</td>\n      <td>0.821263</td>\n    </tr>\n  </tbody>\n</table>",
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n      <th>Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Pooled Result (Single Study)</th>\n      <td>351</td>\n      <td>98800</td>\n      <td>0.612038</td>\n      <td>0.452122</td>\n      <td>0.821263</td>\n    </tr>\n  </tbody>\n</table>",
   "screening_stats": null,
   "exposure": "Low-carbohydrate diet",
   "disease": "Pancreatic cancer",
@@ -21,8 +21,8 @@
   "outcome": "Incidence",
   "studies": [
     {
-      "Record ID": "combined:6a2dc09f36216a9fab3f",
-      "Effect ID": "combined:6a2dc09f36216a9fab3f",
+      "Record ID": "combined:f3761645d2775a4f0ba1",
+      "Effect ID": "combined:f3761645d2775a4f0ba1",
       "context_id": "33480980|Low-carbohydrate diet|Pancreatic cancer",
       "PMID": "33480980",
       "PMCID": "",
@@ -47,13 +47,17 @@
       "effect_inverted": false,
       "combined_direction_harmonization": null,
       "P Value": 0.00124207458387759,
-      "Sample Size": 95962,
+      "Sample Size": 98800,
       "Cases": 351,
       "SE": 0.15307851629598923,
       "Quality Score": "Good",
-      "Quality %": 81.8,
+      "Quality %": 90.91,
       "JBI": {
         "q1": "Yes",
+        "q10": "Yes",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
         "q2": "Yes",
         "q3": "Yes",
         "q4": "Yes",
@@ -61,19 +65,17 @@
         "q6": "Yes",
         "q7": "Yes",
         "q8": "Yes",
-        "q9": "Unclear",
-        "q10": "Unclear",
-        "q11": "Yes"
+        "q9": "Unclear"
       },
-      "Design": "prospective cohort",
-      "Timing": "baseline diet, mean follow-up 8.87 years",
+      "Design": "Prospective cohort analysis of PLCO Cancer Screening Trial participants",
+      "Timing": "Mean follow-up 8.87 years",
       "Continent": "North America",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "quartile 4 vs quartile 1 of overall low-carbohydrate-diet score",
+      "comparison_type": "quartile contrast",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -83,63 +85,44 @@
       "Primary Estimate": true,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "r3_astra63",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_direction_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_type_imputed",
-          "value": true
-        },
-        {
-          "field": "comparison_group_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group_imputed",
-          "value": true
-        }
-      ],
+      "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
-        "effect_size": 0.61,
-        "effect_type": "HR",
-        "ci_lower": 0.45,
-        "ci_upper": 0.82,
-        "p_value": 0.00124207458387759,
-        "total_n": 95962.0,
+        "adjusted_model": "Model 2: age, sex, race, education, smoking, alcohol, physical activity, BMI, aspirin use, multivitamin use, diabetes, family history of pancreatic cancer, and dietary energy intake",
         "cases": 351.0,
-        "p_value_provenance": null,
+        "ci_lower": 0.45,
         "ci_provenance": {
+          "kind": "reported confidence interval",
           "level": 95,
-          "two_sided": true,
+          "method": null,
           "same_estimate": true,
           "same_model": true,
           "same_stratum": true,
-          "kind": "Wald",
-          "supporting_text": "hazard ratioquartile 4 versus 1: 0.61; 95% confidence interval: 0.45, 0.82",
-          "method": "unclear"
+          "two_sided": null
         },
-        "comparison_type": "quartile 4 vs quartile 1 of overall low-carbohydrate-diet score",
+        "ci_upper": 0.82,
         "comparison_direction": "higher_vs_lower",
-        "comparison_group": "highest quartile of low-carbohydrate-diet score",
-        "reference_group": "lowest quartile of low-carbohydrate-diet score",
-        "unit": null,
-        "scale": "quartiles",
-        "adjusted_model": "fully adjusted model",
-        "subgroup": null,
-        "stratum": null,
-        "design": "prospective cohort",
-        "timing": "baseline diet, mean follow-up 8.87 years",
+        "comparison_group": "Quartile 4 (≥20 points)",
+        "comparison_type": "quartile contrast",
         "continent": "North America",
+        "design": "Prospective cohort analysis of PLCO Cancer Screening Trial participants",
+        "effect_size": 0.61,
+        "effect_type": "HR",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "In the fully adjusted model, the highest versus the lowest quartiles of the overall low-carbohydrate-diet score were found to be associated with a reduced risk of pancreatic cancer (hazard ratioquartile 4 versus 1: 0.61; 95% confidence interval: 0.45, 0.82; Ptrend < 0.001).",
-        "standard_error": null,
+        "p_value": 0.00124207458387759,
+        "p_value_provenance": null,
+        "reference_group": "Quartile 1 (≤9 points)",
+        "scale": "Overall low-carbohydrate-diet score (0–30 points; quartiles)",
+        "stratum": null,
+        "subgroup": null,
+        "timing": "Mean follow-up 8.87 years",
+        "total_n": 98800.0,
+        "unit": "score points",
+        "source_location": "33480980.pdf, Table 2, PDF p. 5 (journal p. 728)",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -162,48 +145,22 @@
             }
           }
         ],
-        "exposure_measurement_original_fields": {
-          "exposure_measurement_type": "dietary_intake"
-        },
-        "exposure_measurement_type_original": "dietary_intake",
-        "exposure_measurement_overridden": true,
-        "exposure_measurement_policy": {
-          "id": "dietary-only-exposures-2026-09-05",
-          "version": 1,
-          "source": "user_confirmed_project_classification",
-          "exposure": "Low-carbohydrate diet",
-          "label": "Dietary intake only",
-          "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_direction_imputed": true,
-        "comparison_type_imputed": true,
-        "comparison_group_imputed": true,
-        "reference_group_imputed": true,
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "34df29799fcd2c51fcc4629dd7d0f762f74bf8908d59f5686273e1c00ce05373",
-          "estimate_bundle_digest": "b6aa6b9e4b069ed4fd0088b93e8573ef6a6ef6f525e14e851e6a2a4a608fc564",
-          "numeric_fields": {
-            "total_n": 95962.0,
-            "effect_type": "HR",
-            "effect_size": 0.61,
-            "ci_lower": 0.45,
-            "ci_upper": 0.82,
-            "p_value": 0.00124207458387759,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "quartile 4 vs quartile 1 of overall low-carbohydrate-diet score",
-            "adjusted_model": "fully adjusted model"
-          }
-        },
-        "combined_derived_estimate": true
+        "policy_poolable": true
       },
       "final_status": "INCLUDE_META",
-      "exposure_measurement_type_original": "dietary_intake",
+      "comparison_direction": "higher_vs_lower",
+      "comparison_group": "Quartile 4 (≥20 points)",
+      "reference_group": "Quartile 1 (≤9 points)",
+      "unit": "score points",
+      "scale": "Overall low-carbohydrate-diet score (0–30 points; quartiles)",
+      "adjusted_model": "Model 2: age, sex, race, education, smoking, alcohol, physical activity, BMI, aspirin use, multivitamin use, diabetes, family history of pancreatic cancer, and dietary energy intake",
+      "subgroup": null,
+      "stratum": null,
+      "decision_origin": "r3_2026-12-21",
       "exposure_measurement_original_fields": {
         "exposure_measurement_type": "dietary_intake"
       },
+      "exposure_measurement_type_original": "dietary_intake",
       "exposure_measurement_overridden": true,
       "exposure_measurement_policy": {
         "id": "dietary-only-exposures-2026-09-05",
@@ -213,23 +170,15 @@
         "label": "Dietary intake only",
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
-      "comparison_direction": "higher_vs_lower",
-      "comparison_group": "highest quartile of low-carbohydrate-diet score",
-      "reference_group": "lowest quartile of low-carbohydrate-diet score",
-      "unit": null,
-      "scale": "quartiles",
-      "adjusted_model": "fully adjusted model",
-      "subgroup": null,
-      "stratum": null,
-      "inherited_exposure_memberships": [],
+      "r3_chatgpt_fallback": [],
+      "r3_source_location": "33480980.pdf, Table 2, PDF p. 5 (journal p. 728)",
+      "r3_additional_estimate_count": 28,
       "Estimated Cases": null,
       "subexposure_source": "Low-carbohydrate diet",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "01bcea09a53636c9ee0a11828048f426494f0b2b74844de9830fb4ddbcfbd964",
-      "subexposure_pooling_selected": true,
-      "direction_imputed": true,
-      "comparison_direction_imputed": true
+      "subexposure_projection_id": "1b713a0f91725b6f7015712f760e7ef59a1842d78656c0897fe632979a7b9ed7",
+      "subexposure_pooling_selected": true
     }
   ],
   "canonical_track": "combined",
@@ -243,5 +192,6 @@
     "mode": "yes",
     "table_rows": 1,
     "pooling_rows": 1
-  }
+  },
+  "r3_revision": "r3_2026-12-21"
 }

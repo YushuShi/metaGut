@@ -16,7 +16,7 @@
     "i2": 81.69,
     "tau2": 0.03,
     "eggers_p": 0.0016161140256859133,
-    "funnel_interpretation": "The significant funnel plot asymmetry (egger's p=0.0016) indicates substantial publication bias in this meta-analysis on dash diet and colorectal cancer. This specific pattern suggests that smaller studies with smaller or null effects may be underrepresented, compromising the reliability of the pooled estimate and potentially leading to an overestimation of the true association.",
+    "funnel_interpretation": "Egger’s test indicates significant funnel plot asymmetry (p=0.0016) for the meta-analysis of DASH diet and Colorectal cancer. This finding suggests the presence of small-study effects, which may arise from publication bias or other sources of heterogeneity related to study size. The pooled estimate should therefore be interpreted with appropriate caution.",
     "loo_results": [
       {
         "omitted": "Jafari Nasab S et al. (2021) [PMID: 34560845] — estimate 1",
@@ -2482,8 +2482,8 @@
       "subexposure_pooling_selected": true
     },
     {
-      "Record ID": "combined:8d19cb23ef5dffa1f166",
-      "Effect ID": "combined:8d19cb23ef5dffa1f166",
+      "Record ID": "combined:6d85310cb3e0441bfe48",
+      "Effect ID": "combined:6d85310cb3e0441bfe48",
       "context_id": "38479910|DASH diet|Colorectal cancer",
       "PMID": "38479910",
       "PMCID": "",
@@ -2511,29 +2511,32 @@
       "Sample Size": 213,
       "Cases": 71,
       "SE": 0.5605267736212621,
-      "Quality Score": "Moderate",
-      "Quality %": 70.0,
+      "Quality Score": "Good",
+      "Quality %": 90.0,
       "JBI": {
-        "q1": "Unclear",
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "NA",
+        "q12": "NA",
+        "q13": "NA",
         "q2": "Yes",
-        "q3": "Unclear",
+        "q3": "Yes",
         "q4": "Yes",
         "q5": "Yes",
         "q6": "Yes",
         "q7": "Yes",
         "q8": "Yes",
-        "q9": "Unclear",
-        "q10": "Yes"
+        "q9": "Unclear"
       },
-      "Design": "case_control",
-      "Timing": "dietary intake assessed by semi-quantitative FFQ interview",
+      "Design": "hospital-based matched case-control study",
+      "Timing": "FFQ at interview; dietary reference period not specified",
       "Continent": "Asia",
       "Population": null,
       "Gender": null,
       "Ethnicity": null,
       "Smoking Status": null,
       "Stage": null,
-      "comparison_type": "tertile of DASH diet score",
+      "comparison_type": "tertile comparison",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": null,
       "extraction_evidence": {},
@@ -2543,65 +2546,44 @@
       "Primary Estimate": true,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "r3_astra63",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "unit",
-          "value": "tertile"
-        },
-        {
-          "field": "stratum",
-          "value": "overall"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": 1.740158965901729e-05,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": 1.740158965901729e-05,
-        "combined_p_value_relation": "derived_exact",
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
-        "effect_size": 0.09,
-        "effect_type": "OR",
-        "ci_lower": 0.03,
-        "ci_upper": 0.27,
-        "p_value": 1.740158965901729e-05,
-        "total_n": 213.0,
+        "adjusted_model": "Adjusted model: education, income, fiber intake, smoking, vegetable-use methods, family history of CRC in first and second degree, ibuprofen, aspirin, acetaminophen, and mineral supplements",
         "cases": 71.0,
-        "p_value_provenance": null,
+        "ci_lower": 0.03,
         "ci_provenance": {
+          "kind": "confidence interval",
           "level": 95,
-          "two_sided": false,
+          "method": null,
           "same_estimate": true,
           "same_model": true,
           "same_stratum": true,
-          "kind": null,
-          "supporting_text": "T3: OR = 0.09; 95% CI: 0.03-0.27",
-          "method": null
+          "two_sided": null
         },
-        "comparison_type": "tertile of DASH diet score",
+        "ci_upper": 0.27,
         "comparison_direction": "higher_vs_lower",
-        "comparison_group": "highest tertile of DASH diet score (T3)",
-        "reference_group": "lowest tertile of DASH diet score (T1)",
-        "unit": "tertile",
-        "scale": "odds ratio",
-        "adjusted_model": "adjusted for confounding factors (logistic regression)",
-        "subgroup": null,
-        "stratum": "overall",
-        "design": "case_control",
-        "timing": "dietary intake assessed by semi-quantitative FFQ interview",
+        "comparison_group": "DASH diet score T3 (≥30)",
+        "comparison_type": "tertile comparison",
         "continent": "Asia",
+        "design": "hospital-based matched case-control study",
+        "effect_size": 0.09,
+        "effect_type": "OR",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
-        "supporting_text": "After adjusting for confounding factors, a negative association between DASH diet adherence and CRC risk was observed in the second and last tertile compared to the first tertile (T2: OR = 0.33; 95% CI: 0.14-0.77 - T3: OR = 0.09; 95% CI: 0.03-0.27)",
-        "standard_error": null,
+        "p_value": 1.740158965901729e-05,
+        "p_value_provenance": null,
+        "reference_group": "DASH diet score T1 (≤26)",
+        "scale": "DASH diet score (8–40; adherence)",
+        "stratum": "overall",
+        "subgroup": null,
+        "timing": "FFQ at interview; dietary reference period not specified",
+        "total_n": 213.0,
+        "unit": "tertile",
+        "source_location": "38479910.pdf, Table 2, p. 200 (PDF page 6)",
         "poolability_policy_version": "manual-poolability-2026-09-05-v1",
         "exposure_unit": null,
         "exposure_scale": null,
@@ -2624,55 +2606,24 @@
             }
           }
         ],
-        "exposure_measurement_original_fields": {
-          "exposure_measurement_type": "dietary_intake"
-        },
-        "exposure_measurement_type_original": "dietary_intake",
-        "exposure_measurement_overridden": true,
-        "exposure_measurement_policy": {
-          "id": "dietary-only-exposures-2026-09-05",
-          "version": 1,
-          "source": "user_confirmed_project_classification",
-          "exposure": "DASH diet",
-          "label": "Dietary intake only",
-          "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": 1.740158965901729e-05,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": 1.740158965901729e-05,
-          "combined_p_value_relation": "derived_exact",
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "inversion_applied": false,
-          "estimate_identity_digest": "e0118857d0820a7f16d6fbf934b8289915368db4772d928a34abf167435209b8",
-          "estimate_bundle_digest": "47c86454ab7f809367b26fd21ffef12d0de979f1dff8e0827758debcedb85a74",
-          "numeric_fields": {
-            "total_n": 213.0,
-            "effect_type": "OR",
-            "effect_size": 0.09,
-            "ci_lower": 0.03,
-            "ci_upper": 0.27,
-            "p_value": 1.740158965901729e-05,
-            "gender": null,
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "tertile of DASH diet score",
-            "adjusted_model": "adjusted for confounding factors (logistic regression)"
-          }
-        },
-        "combined_derived_estimate": true
+        "policy_poolable": true,
+        "effect_is_adjusted": true
       },
       "final_status": "INCLUDE_META",
-      "exposure_measurement_type_original": "dietary_intake",
+      "effect_is_adjusted": true,
+      "comparison_direction": "higher_vs_lower",
+      "comparison_group": "DASH diet score T3 (≥30)",
+      "reference_group": "DASH diet score T1 (≤26)",
+      "unit": "tertile",
+      "scale": "DASH diet score (8–40; adherence)",
+      "adjusted_model": "Adjusted model: education, income, fiber intake, smoking, vegetable-use methods, family history of CRC in first and second degree, ibuprofen, aspirin, acetaminophen, and mineral supplements",
+      "subgroup": null,
+      "stratum": "overall",
+      "decision_origin": "r3_2026-12-21",
       "exposure_measurement_original_fields": {
         "exposure_measurement_type": "dietary_intake"
       },
+      "exposure_measurement_type_original": "dietary_intake",
       "exposure_measurement_overridden": true,
       "exposure_measurement_policy": {
         "id": "dietary-only-exposures-2026-09-05",
@@ -2682,20 +2633,14 @@
         "label": "Dietary intake only",
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
-      "comparison_direction": "higher_vs_lower",
-      "comparison_group": "highest tertile of DASH diet score (T3)",
-      "reference_group": "lowest tertile of DASH diet score (T1)",
-      "unit": "tertile",
-      "scale": "odds ratio",
-      "adjusted_model": "adjusted for confounding factors (logistic regression)",
-      "subgroup": null,
-      "stratum": "overall",
-      "inherited_exposure_memberships": [],
+      "r3_chatgpt_fallback": [],
+      "r3_source_location": "38479910.pdf, Table 2, p. 200 (PDF page 6)",
+      "r3_additional_estimate_count": 3,
       "Estimated Cases": null,
       "subexposure_source": "DASH diet",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "b4fb9bd137df5bc7b11899d7b090db58544a55bab84b8396bb78a991393dff91",
+      "subexposure_projection_id": "963db9e514b43791f41ffcae31217415142eca2c1f916b11ceb51439d36665c6",
       "subexposure_pooling_selected": true
     }
   ],
@@ -2712,5 +2657,6 @@
   "combined_reconciliation": {
     "source": "outputs/track_comparison_2026-09-07/discrepancies.json",
     "original_screening_tracks_unchanged": true
-  }
+  },
+  "r3_revision": "r3_2026-12-21"
 }

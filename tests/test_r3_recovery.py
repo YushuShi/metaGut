@@ -30,7 +30,7 @@ class EffectiveRecoveryPolicyTests(unittest.TestCase):
         self.assertEqual(row, before)
 
     def test_fair_missing_quantitative_data_and_conflicts_stay_pending(self):
-        row = self.source(); row['extraction']['total_n'] = None
+        row = self.source(); row['extraction']['ci_upper'] = None
         self.assertTrue(self.project(row)['effective_r3_required'])
         conflict = self.project(self.source(), [{'error': 'R3 changed an estimate it claimed to reaffirm'}])
         self.assertTrue(conflict['effective_r3_required'])
@@ -66,8 +66,8 @@ class EffectiveRecoveryPolicyTests(unittest.TestCase):
 
     def test_explicit_incomplete_r3_is_completed_without_inventing_n(self):
         base = self.source()
-        raw = {'context_id': base['context_id'], 'status': 'ELIGIBLE_NOT_POOLABLE', 'reason': 'No total sample size reported.',
-               'extraction': {**base['extraction'], 'total_n': None}, 'jbi': {'grade': 'Fair'}}
+        raw = {'context_id': base['context_id'], 'status': 'ELIGIBLE_NOT_POOLABLE', 'reason': 'No confidence interval or total sample size reported.',
+               'extraction': {**base['extraction'], 'total_n': None, 'ci_lower': None, 'ci_upper': None}, 'jbi': {'grade': 'Fair'}}
         with patch.object(parallel, '_normalise_r3_payload', side_effect=ValueError('new R3 estimate lacks atomic identity fields: total_n')):
             with patch.object(recovery.monthly, 'normalise_jbi', return_value={'grade': 'Fair'}):
                 result = recovery.normalize_recovery_payload({'results': [raw]}, {base['context_id']: base},

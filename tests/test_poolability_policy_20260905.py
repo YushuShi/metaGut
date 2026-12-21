@@ -18,7 +18,7 @@ class ApprovedPoolabilityPolicyTests(unittest.TestCase):
         self.assertIsNone(row["cases"])
         self.assertTrue(row["comparison_direction_imputed"])
         self.assertTrue(row["ci_level_imputed"])
-        self.assertFalse(self.poolable({**row, "total_n": None}))
+        self.assertTrue(self.poolable({**row, "total_n": None}))
         self.assertFalse(self.poolable(row, "Fair"))
 
     def test_ci_only_ratio_midpoint(self):
@@ -77,6 +77,8 @@ class ApprovedPoolabilityPolicyTests(unittest.TestCase):
         sources = []
         for cid in ("accepted", "solved", "still_missing", "conflict"):
             ext = {"effect_type": "RR", "effect_size": 1.4, "ci_lower": 1.1, "ci_upper": 1.8, "total_n": None if cid == "still_missing" else 500}
+            if cid == "still_missing":
+                ext["ci_upper"] = None
             sources.append({"context_id": cid, "pmid": "1", "pmcid": "PMC1", "exposure": "Coffee", "cancer": "Colorectal cancer", "outcome": "Incidence", "eligibility": "INCLUDE", "full_text_eligible": True, "extraction": ext, "jbi": {"grade": "Good"}})
         r2 = {"results": sources}
         saved = {**sources[0], "source_claude_r2_context_digest": review.stable_digest(sources[0])}

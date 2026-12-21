@@ -17,7 +17,8 @@ def sha(value):
 
 
 @pytest.fixture
-def policy_release(tmp_path, monkeypatch):
+def policy_release(tmp_path, monkeypatch, request):
+    r3 = getattr(request, "param", False)
     root, old, historical = (tmp_path / name for name in ('ibd', 'old', 'historical'))
     root.mkdir(); old.mkdir(); historical.mkdir()
     monkeypatch.setattr(web, 'IBD_RESULTS_DIR', str(root))
@@ -27,7 +28,7 @@ def policy_release(tmp_path, monkeypatch):
     monkeypatch.setattr(web, 'SUBEXPOSURE_ROOT', str(tmp_path / 'subexposure'))
     monkeypatch.setattr(web, 'LOG_FILE', str(tmp_path / 'runtime.log'))
     monkeypatch.setattr(web.meta_analysis, 'get_canonical_name', lambda exposure: 'Coffee')
-    relative = 'policy_views/source_skips_2026-10-25'
+    relative = 'policy_views/r3_2026-12-21' if r3 else 'policy_views/source_skips_2026-10-25'
     view = root / relative
     (view / 'review').mkdir(parents=True)
     csv = b'context_id,resolution,human_review_required\r\n123|Coffee|CD,user_source_policy,false\r\n'
@@ -52,6 +53,8 @@ def policy_release(tmp_path, monkeypatch):
                 'source_packet_sha256': 'a' * 64, 'excluded_pmids': [str(i) for i in range(1, 14)],
                 'files': {str(path.relative_to(view)): sha(path.read_bytes())
                           for path in view.rglob('*') if path.is_file()}}
+    if r3:
+        manifest.update(policy_id='full-text-unavailable-skip-2026-12-21-v2', excluded_pmids=['37160856'])
     pointer = {key: manifest[key] for key in ('schema_version', 'campaign', 'view_path')}
 
     def seal():
@@ -216,7 +219,7 @@ def test_policy_summary_downloads_verify_declared_artifact(policy_release, kind,
     if damage == 'missing': artifact.unlink()
     if damage == 'tampered': artifact.write_bytes(b'altered summary bytes')
     route = f'/summary/plots/{key}/forest-protective' if kind == 'plot' else f'/summary/workbooks/{key}/combined'
-    response = web.app.test_client().get(route)
+    response = web.app.test_client().get(route + '?latest_cohort=no&include_subexposures=yes')
     assert response.status_code == (200 if damage == 'none' else 503)
     if damage == 'none': assert response.data == b'declared summary bytes'
     response.close()
@@ -248,3 +251,14 @@ def test_summary_does_not_read_reconciliation_and_preserves_all_release_bytes(po
     assert b'/summary/review-discrepancies/' not in response.data
     response.close()
     assert before == {path: sha(path.read_bytes()) for path in before}
+
+
+@pytest.mark.parametrize('policy_release', [True], indirect=True)
+def test_december_policy_pins_skipped_pmid(policy_release):
+    _, _, view, manifest, _, seal, _ = policy_release
+    with web.app.test_request_context('/summary'):
+        assert web.nonmalignant_result_root(IBD_DISEASES[0]) == str(view)
+    manifest['excluded_pmids'] = ['7977277']
+    seal()
+    with web.app.test_request_context('/summary'), pytest.raises(web.InvalidInterimView):
+        web.nonmalignant_result_root(IBD_DISEASES[0])

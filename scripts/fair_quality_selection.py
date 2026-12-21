@@ -11,6 +11,7 @@ import re
 import json
 from functools import lru_cache
 from pathlib import Path
+from scripts.poolability_policy import sample_size_allows_pooling
 
 SOURCE_REASON = 'saved reconciliation source confirms fair is the only default pooling restriction.'
 THYROID_SOURCE_REASON = 'saved thyroid source confirms fair is the only default pooling restriction.'
@@ -105,14 +106,15 @@ def _complete(row):
     if not ratio and kind not in {'beta', 'mean_difference'}:
         return False
     values = [_number(_get(row, *fields)) for fields in (
-        ('Sample Size', 'sample_size', 'total_n'),
         ('Effect Size', 'effect_size', 'rr'),
         ('Lower CI', 'ci_lower', 'ci_low', 'lower_ci'),
         ('Upper CI', 'ci_upper', 'ci_high', 'ci_upp', 'upper_ci'))]
     if any(value is None for value in values):
         return False
-    n, effect, low, high = values
-    return n > 0 and n == int(n) and low <= effect <= high and low < high and (not ratio or low > 0)
+    effect, low, high = values
+    size = _get(row, 'Sample Size', 'sample_size', 'total_n')
+    return (sample_size_allows_pooling(row, size, ratio=ratio)
+            and low <= effect <= high and low < high and (not ratio or low > 0))
 
 
 def is_fair_opt_in(data):

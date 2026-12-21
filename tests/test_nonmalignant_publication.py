@@ -81,19 +81,19 @@ def publication(tmp_path, monkeypatch):
 def test_nonpoolable_visible_excluded_hidden_and_astra_include_enters_numerical_rows(publication):
     root, run, calls, write_packet, cache = publication
     rows = [record('1'), record('2', status='eligible but not poolable'), record('3', status='exclude')]
-    invalid = record('4')
-    invalid['extraction']['total_n'] = None
-    rows.append(invalid)
+    without_n = record('4')
+    without_n['extraction']['total_n'] = None
+    rows.append(without_n)
     packet = write_packet(rows)
     before = copy.deepcopy(packet)
     report = campaign.publish(run, engine)
     assert packet == before
     assert report['displayed_rows'] == 3
-    assert report['pooling_rows'] == 1
+    assert report['pooling_rows'] == 2
     assert report['scopes'][0]['displayed_pmids'] == 3
-    assert report['scopes'][0]['pooling_pmids'] == 1
-    assert len(calls) == 2  # yes/no projections, same one valid direct record
-    assert all({row['PMID'] for row in call['rows']} == {'1'} for call in calls)
+    assert report['scopes'][0]['pooling_pmids'] == 2
+    assert len(calls) == 2
+    assert all({row['PMID'] for row in call['rows']} == {'1', '4'} for call in calls)
     saved = cache()
     assert {row['PMID'] for row in saved['studies']} == {'1', '2', '4'}
     nonpoolable = next(row for row in saved['studies'] if row['PMID'] == '2')
@@ -102,7 +102,7 @@ def test_nonpoolable_visible_excluded_hidden_and_astra_include_enters_numerical_
     assert nonpoolable['final_classification'] == 'eligible but not poolable'
     assert nonpoolable['subexposure_pooling_selected'] is False
     assert saved['studies'][0]['final_decision_source'] == 'astra_abstract'
-    assert len(pooling_rows(saved['studies'])) == 1
+    assert len(pooling_rows(saved['studies'])) == 2
     for view in ('yes', 'no'):
         plotted = cache(view=view)
         for field, filename in (('plot_url', 'forest'), ('funnel_plot_url', 'funnel'), ('baujat_plot_url', 'baujat')):

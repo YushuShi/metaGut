@@ -18,8 +18,11 @@ RATIOS = {"OR", "RR", "HR", "IRR"}
 Z95 = NormalDist().inv_cdf(.975)
 OPTIONAL_FIELDS = ("cases", "exposure_unit", "exposure_scale", "unit", "scale", "adjusted_model", "subgroup_or_stratum", "subgroup", "stratum", "exposure_measurement_type")
 PROMPT = """
-USER-APPROVED QUANTITATIVE POLICY (2026-09-05; supersedes older numerical completeness instructions):
-Require total sample size. Exact case count, exposure unit/scale, adjustment-model
+USER-APPROVED QUANTITATIVE POLICY (2026-12-21; supersedes older numerical completeness instructions):
+A usable reported ratio CI allows pooling without total sample size, including
+when code derives the point from the CI. Leave unreported total_n null. A CI
+reconstructed from a p value still requires total sample size.
+Exact case count, exposure unit/scale, adjustment-model
 label, subgroup/stratum label, and direct exposure measurement are optional (NA).
 Prefer the adjusted RR/OR/HR to its unadjusted version only for the same population,
 outcome, exposure contrast and time point. aRR/ARR, aOR/AOR, aHR/AHR mean adjusted
@@ -111,6 +114,9 @@ def normalize(raw: Any) -> dict:
             ext.setdefault("reported_effect_type", ext.get("effect_type"))
             ext["effect_adjusted"] = True
         ext["effect_type"] = family
+    # Do not turn a malformed reported count into an optional missing value.
+    if not missing(ext.get("total_n")) and number(ext["total_n"]) is None:
+        ext["invalid_reported_total_n"] = True
     for key in ("effect_size", "ci_lower", "ci_upper", "total_n", "cases"):
         ext[key] = number(ext.get(key))
     if ext.get("cases") is not None and (ext["cases"] <= 0 or (ext.get("total_n") is not None and ext["cases"] > ext["total_n"])):
@@ -203,15 +209,47 @@ def normalize(raw: Any) -> dict:
     return ext
 
 
-def issues(raw: Any) -> list[str]:
+def sample_size_allows_pooling(study: dict, size: Any, *, ratio: bool) -> bool:
+    """Call alongside an independent effect and interval validity check.
+
+    Only a reported ratio interval supports absent N. Recheck provenance after
+    normalization, because a p-derived interval also has two numeric limits.
+    """
+    if not missing(size) and not (isinstance(size, float) and math.isnan(size)):
+        n = number(size)
+        return n is not None and n > 0 and n.is_integer()
+    if not ratio or study.get("invalid_reported_total_n"):
+        return False
+    for source in (study, study.get("combined_source_extraction"), study.get("extraction")):
+        if not isinstance(source, dict):
+            continue
+        # A heterogeneous DataFrame may fill missing list columns with NaN.
+        if isinstance(source.get("policy_derivations"), float):
+            source = dict(source, policy_derivations=[])
+        if p_value_guard.ci_is_p_derived(source):
+            return False
+    return True
+
+
+def issues(raw: Any, *, sealed_required_n: bool = False) -> list[str]:
     ext = normalize(raw)
     result = []
     if ext.get("effect_type") not in RATIOS:
         result.append("effect_type")
-    for field in ("effect_size", "total_n"):
-        if ext.get(field) is None or ext[field] <= 0:
-            result.append(field)
     lo, hi, effect = (ext.get(k) for k in ("ci_lower", "ci_upper", "effect_size"))
-    if lo is None or hi is None or effect is None or not 0 < lo < hi or not lo <= effect <= hi:
+    if effect is None or effect <= 0:
+        result.append("effect_size")
+    valid_ci = (lo is not None and hi is not None and effect is not None
+                and 0 < lo < hi and lo <= effect <= hi)
+    if sealed_required_n:
+        # Replay only. Earlier sealed packets always required a positive N.
+        size_ok = ext.get("total_n") is not None and ext["total_n"] > 0
+    else:
+        size_ok = sample_size_allows_pooling(
+            ext, ext.get("total_n"), ratio=valid_ci and ext.get("effect_type") in RATIOS
+        )
+    if not size_ok:
+        result.append("total_n")
+    if not valid_ci:
         result.append("confidence_interval_or_exact_target_p_value")
     return result

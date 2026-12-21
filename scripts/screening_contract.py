@@ -478,8 +478,12 @@ def merge_r3_estimate_bundle(
         raise ValueError("a new R3 estimate must state needs_inversion explicitly")
     r3 = normalize_and_apply_inversion(raw_r3)
     required_identity = [
-        "effect_type", "effect_size", "comparison_type", "comparison_direction", "total_n",
+        "effect_type", "effect_size", "comparison_type", "comparison_direction",
     ]
+    # N remains part of estimate identity, including explicit nulls. Only
+    # reported, coherent ratio intervals waive the standalone N requirement.
+    if "total_n" in policy.issues(r3):
+        required_identity.append("total_n")
     # A continuous per-unit coefficient has no categorical reference group.
     # It is already direction-validated above; requiring group labels here
     # wrongly rejects a complete estimate under the relaxed metadata policy.

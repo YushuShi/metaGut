@@ -5,6 +5,7 @@ import json
 import math
 import re
 from collections import defaultdict
+from scripts.poolability_policy import sample_size_allows_pooling
 
 
 def key(value):
@@ -58,9 +59,11 @@ def eligible_for_selection(row):
     if str(row.get('Quality Score') or '').strip().casefold() not in {'good','moderate'}:return False
     if row.get('display_only') is True:return False
     try:
-        n,e,lo,hi=(float(str(row.get(k)).replace(',','')) for k in ['Sample Size','Effect Size','Lower CI','Upper CI'])
-        if not all(math.isfinite(x) for x in [n,e,lo,hi]) or n<=0 or n!=int(n) or not lo<=e<=hi or lo>=hi:return False
-        if str(row.get('Effect Type') or '').upper() in {'RR','IRR','OR','HR'} and lo<=0:return False
+        e,lo,hi=(float(str(row.get(k)).replace(',','')) for k in ['Effect Size','Lower CI','Upper CI'])
+        if not all(math.isfinite(x) for x in [e,lo,hi]) or not lo<=e<=hi or lo>=hi:return False
+        ratio=str(row.get('Effect Type') or '').upper() in {'RR','IRR','OR','HR'}
+        if ratio and lo<=0:return False
+        if not sample_size_allows_pooling(row, row.get('Sample Size'), ratio=ratio):return False
     except (TypeError,ValueError):return False
     if any(row.get(k) is False for k in ['policy_poolable','manual_poolable','manual_pooling_eligible','Primary Estimate']):return False
     if row.get('final_status') in {'EXCLUDE','ELIGIBLE_NOT_POOLABLE','ELIGIBLE_SUBTYPE_REVIEW'}:return False
