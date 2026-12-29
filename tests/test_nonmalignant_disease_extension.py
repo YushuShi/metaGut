@@ -80,7 +80,10 @@ class NewDiseasePoolingTests(unittest.TestCase):
         self.assertAlmostEqual(result['headline']['pooled_es'], .8)
         self.assertEqual([row['PMID'] for row in result['studies']], ['1', '2'])
         self.assertEqual(result['studies'][1]['final_status'], 'eligible but not poolable')
-        self.assertIsNone(result['effect_size_conversion']['baseline_lifetime_risk'])
+        conversion = result['effect_size_conversion']
+        self.assertIsNone(conversion['baseline_risk'])
+        self.assertIsNone(conversion['baseline_risk_percent'])
+        self.assertEqual(conversion['baseline_source'], 'No supplied reference risk')
         self.assertEqual(rows, original)
 
     def test_entirely_nonpoolable_evidence_still_displays(self):

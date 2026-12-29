@@ -47,7 +47,7 @@
                 {% for key, value in request.args.items() if key not in ['latest_cohort', 'keep_latest_cohort', 'include_preprints'] %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
                 <label for="summary-latest-cohort">Records from the same cohort</label>
                 <select id="summary-latest-cohort" name="latest_cohort" onchange="this.form.submit()">
-                    <option value="no" {% if not latest_cohort %}selected{% endif %}>Include all records</option>
+                    <option value="no" {% if not latest_cohort %}selected{% endif %}>Archived results with all records</option>
                     <option value="yes" {% if latest_cohort %}selected{% endif %}>Latest eligible publication only</option>
                 </select>
                 <noscript><button type="submit">View summary</button></noscript>
@@ -56,13 +56,16 @@
 
         {% if selected_scope and summary_scope %}
         <div class="summary-results" aria-live="polite">
+            {% if not summary_scope.estimate_selection_sha256 %}
+            <p>This saved summary predates the current study selection rules. The saved dietary subset may omit supplement and total intake estimates. Use <a href="{{ url_for('index') }}">Analyze Evidence</a> to recalculate an exposure with the current rules.</p>
+            {% endif %}
             <div class="summary-results-heading">
                 <div>
                     <h2>{{ selected_scope_label }}</h2>
                 </div>
                 <div class="summary-counts">
                     <span>{{ summary_scope.workbooks.combined.exposure_count }} combined exposure estimates</span>
-                    <span>{{ summary_scope.workbooks.dietary.exposure_count }} dietary-only estimates</span>
+                    <span>{{ summary_scope.workbooks.dietary.exposure_count }} dietary or supplement estimates</span>
                 </div>
             </div>
 
@@ -109,7 +112,7 @@
             <section class="summary-section" aria-labelledby="dietary-heading">
                 <div class="summary-section-heading">
                     <div>
-                        <h2 id="dietary-heading" data-i18n="summary.dietary_heading">Dietary-intake evidence</h2>
+                        <h2 id="dietary-heading" data-i18n="summary.dietary_heading">Dietary intake or supplement only</h2>
                     </div>
                     {% if summary_scope.workbooks.dietary.available %}
                     <a class="summary-download" href="{{ url_for('summary_workbook', scope_key=selected_scope_key, dataset='dietary') }}" data-i18n="summary.download">Download workbook</a>
@@ -126,13 +129,13 @@
                             data-summary-plot-scope="{{ selected_scope_label }}"
                             data-summary-plot-variant="dietary"
                             data="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name, v=plot_version) }}#view=FitH"
-                            type="application/pdf" aria-label="Dietary {{ plot_title|lower }} for {{ selected_scope_label }}">
+                            type="application/pdf" aria-label="Dietary intake or supplement only · {{ plot_title|lower }} for {{ selected_scope_label }}">
                             <p><span data-summary-pdf-unavailable>PDF preview is unavailable.</span> <a data-localized-plot
                                     data-summary-pdf-open href="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name) }}">Open the plot</a>.</p>
                         </object>
                         <a class="plot-open-link" data-localized-plot href="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name) }}" target="_blank" rel="noopener" data-i18n="summary.open_full">Open full-size plot ↗</a>
                         {% else %}
-                        <p class="summary-plot-unavailable">Insufficient dietary evidence.</p>
+                        <p class="summary-plot-unavailable">Insufficient dietary or supplement evidence.</p>
                         {% endif %}
                     </article>
                     {% endfor %}
@@ -186,7 +189,7 @@
         {% endif %}
     </main>
 
-    <script src="{{ url_for('static', filename='i18n.js') }}?v=20260925-hero"></script>
+    <script src="{{ url_for('static', filename='i18n.js') }}?v=20261228-intake"></script>
 <script src="/static/subexposure-mode.js?v=1" defer></script>
 </body>
 

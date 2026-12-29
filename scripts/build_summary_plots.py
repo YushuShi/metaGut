@@ -34,8 +34,11 @@ from matplotlib.transforms import Bbox  # noqa: E402
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 import meta_analysis  # noqa: E402
+from scripts.subexposure_policy import analysis_candidates
 from analysis_settings_backend import latest_cohort_pooling  # noqa: E402
-from cohort_summary_support import bind_cohort_manifest, cohort_summary_audit  # noqa: E402
+from cohort_summary_support import bind_cohort_manifest, cohort_summary_audit, estimate_selection_sha256  # noqa: E402
+from scripts.dietary_only_policy import website_row as resolve_measurement  # noqa: E402
+from scripts.wald_interval import complete_ratio_row  # noqa: E402
 from scripts.plot_localization import (  # noqa: E402
     category_label,
     disease_label,
@@ -156,15 +159,14 @@ def _numeric(frame: pd.DataFrame, column: str) -> pd.Series:
 
 def analysis_cases(frame: pd.DataFrame, disease: str) -> pd.Series:
     reported = _numeric(frame, "Cases")
-    estimated = _numeric(frame, "Estimated Cases")
     sample_size = _numeric(frame, "Sample Size")
     baseline = meta_analysis.baseline_risk_for_disease(disease)
     derived = (
-        np.floor(sample_size * float(baseline) + 0.5)
+        (sample_size * float(baseline)).round()
         if baseline is not None
         else pd.Series(np.nan, index=frame.index)
     )
-    return reported.fillna(estimated).fillna(derived)
+    return reported.fillna(derived)
 
 
 def eligible_effect_type(value: Any) -> bool:
@@ -176,9 +178,12 @@ def eligible_effect_type(value: Any) -> bool:
     return str(normalized or "").upper() in {"OR", "RR", "IRR", "HR"}
 
 
-def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool, keep_latest_cohort: bool = False) -> dict[str, Any] | None:
+def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool, keep_latest_cohort: bool = True) -> dict[str, Any] | None:
     payload = json.loads(path.read_text(encoding="utf-8"))
-    frame = pd.DataFrame(payload.get("studies", []))
+    rows = analysis_candidates([
+        resolve_measurement(complete_ratio_row(row), exposure) for row in payload.get("studies", [])
+    ])
+    frame = pd.DataFrame(rows)
     if frame.empty:
         return None
     # Parent memberships are display projections, never independent studies.
@@ -196,7 +201,7 @@ def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool, keep
         return None
 
     for column in (
-        "Effect Size", "Lower CI", "Upper CI", "Cases", "Sample Size", "Estimated Cases"
+        "Effect Size", "Lower CI", "Upper CI", "Cases", "Estimated Cases"
     ):
         frame[column] = _numeric(frame, column)
     quality = frame.get("Quality Score", pd.Series("", index=frame.index)).fillna("").astype(str).str.strip().str.lower()
@@ -266,7 +271,7 @@ def workbook(path: Path, rows: list[dict[str, Any]], coverage_note: str = "") ->
     if KEEP_LATEST_COHORT:
         cohort_info = book.create_sheet('Cohort selection')
         cohort_info.append(['Keep latest record from same cohort', 'Yes'])
-        cohort_info.append(['Policy', 'Latest publication when cohorts overlap within each poolable comparison; combined cohort estimates remain whole; numbered cohorts separate; unknown identity/date retained.'])
+        cohort_info.append(['Policy', 'Keep the latest eligible publication per identified cohort. Preserve multi-cohort estimates intact and keep numbered cohorts separate. Unidentified cohorts remain eligible. Flag uncertain publication order.'])
     sheet = book.active
     sheet.freeze_panes = "A2"
     sheet.auto_filter.ref = sheet.dimensions
@@ -555,8 +560,8 @@ def forest_plot(
                 va="center",
             )
             table_ax.text(0.49, y, f'{row["number studies"]:,}', ha="center", va="center", fontsize=8.0, color=color)
-            table_ax.text(0.62, y, ("—" if pd.isna(row["total N"]) else f'{row["total N"]:,}'), ha="center", va="center", fontsize=8.0, color=color)
-            table_ax.text(0.75, y, ("—" if pd.isna(row["total Cases"]) else f'{row["total Cases"]:,}'), ha="center", va="center", fontsize=8.0, color=color)
+            table_ax.text(0.62, y, ("—" if pd.isna(row["total N"]) else f'{row["total N"]:,.0f}'), ha="center", va="center", fontsize=8.0, color=color)
+            table_ax.text(0.75, y, ("—" if pd.isna(row["total Cases"]) else f'{row["total Cases"]:,.0f}'), ha="center", va="center", fontsize=8.0, color=color)
             table_ax.text(0.98, y, f'{row["Pooled RR"]:.2f} ({row["lower CI RR"]:.2f}-{row["upper CI RR"]:.2f})', ha="right", va="center", fontsize=8.0, color=color, fontstyle="italic")
             interval_truncated = _draw_prediction_interval(
                 forest_ax, row, y, x_min, x_max, color=color,
@@ -881,10 +886,10 @@ def build(
     languages: tuple[str, ...] | None = None,
     strict: bool = False,
     screening_coverage: dict | None = None,
-    keep_latest_cohort: bool = False,
+    keep_latest_cohort: bool = True,
 ) -> dict[str, Any]:
     global SUBEXPOSURE_MODE, KEEP_LATEST_COHORT
-    KEEP_LATEST_COHORT = bool(keep_latest_cohort)
+    KEEP_LATEST_COHORT = True  # Legacy argument controls output paths only.
     mode_path = cache_root / '_subexposure_manifest.json'
     SUBEXPOSURE_MODE = json.loads(mode_path.read_text()).get('include_subexposures') if mode_path.exists() else None
     plot_root.mkdir(parents=True, exist_ok=True)
@@ -999,6 +1004,7 @@ def build(
         manifest["scopes"][scope_slug] = {
             "label": disease,
             "cache_count": len(caches),
+            "estimate_selection_sha256": estimate_selection_sha256(REPO_ROOT),
             "cohort_selection": cohort_summary_audit(datasets) if KEEP_LATEST_COHORT else None,
             "workbooks": workbook_entries,
             "plots": plots,

@@ -138,6 +138,9 @@ def _source(namespace, scope, exposure):
 
 def _native_rows(namespace, repo, scope, exposure, path, payload, settings):
     from copy import deepcopy
+    from scripts import dietary_only_policy as dietary
+    from scripts.subexposure_policy import analysis_candidates
+    from scripts.wald_interval import complete_ratio_row
     rows = deepcopy(payload.get('studies') or [])
     if settings.get('include_preprints'):
         from preprint_ui import compose_preprint_view, request_selector, normalize_preprint_frame
@@ -149,14 +152,12 @@ def _native_rows(namespace, repo, scope, exposure, path, payload, settings):
         rows, audit = compose_preprint_view(rows, repo, True, selector, allow_additions=True)
         if rows:
             rows = normalize_preprint_frame(pd.DataFrame(rows), audit.get('introduced_metadata_fields', [])).to_dict(orient='records')
+    rows = analysis_candidates([dietary.website_row(complete_ratio_row(row), exposure) for row in rows])
     data = {'quality_filter': 'Moderate+', 'analysis_settings': settings}
     if namespace.get('quality_request_rows'):
         rows = namespace['quality_request_rows'](rows, data, exposure)
     elif namespace.get('adapt_trusted_source_rows'):
         rows = namespace['adapt_trusted_source_rows'](rows, str(repo), exposure)
-    dietary = namespace.get('dietary')
-    if dietary is not None and hasattr(dietary, 'apply_row'):
-        rows = [dietary.apply_row(row, exposure) for row in rows]
     return rows
 
 

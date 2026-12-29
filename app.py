@@ -19,6 +19,7 @@ import pandas as pd
 import numpy as np
 import json
 from scripts import dietary_only_policy as dietary
+from scripts.wald_interval import complete_ratio_row
 import csv
 import hashlib
 import re
@@ -393,6 +394,7 @@ def model_cache_priority(requested_model):
 
 # Main and summary pages share one saved combined review view.
 from scripts import provisional_ui_runtime
+from scripts.subexposure_policy import analysis_candidates
 PROVISIONAL_UI_DIR = os.path.join(BASE_DIR, 'combined', 'provisional_ui')
 NONMALIGNANT_RESULTS_DIR = os.path.join(BASE_DIR, 'combined', 'nonmalignant_extension_2026-09-10')
 IBD_RESULTS_DIR = os.path.join(BASE_DIR, 'combined', 'ibd_extension_2026-10-24')
@@ -1160,7 +1162,9 @@ def analyze():
     context_key = f"{disease}_{canonical_exp}_{outcome}".lower().replace(" ", "_")
     
     if "studies" in result:
-        result['studies'] = [dietary.apply_row(study, exposure) for study in result['studies']]
+        result['studies'] = analysis_candidates([
+            dietary.website_row(complete_ratio_row(row), exposure) for row in result['studies']
+        ])
         for study in result['studies']:
             if 'exposure_measurement_type' not in study or study['exposure_measurement_type'] in [None, '', '-']:
                 study['exposure_measurement_type'] = 'unclear'
@@ -1414,19 +1418,30 @@ def reanalyze():
     exposure = data.get('exposure', 'Custom Exposure')
     
     saved = load_json(get_cache_path(disease, exposure, data.get('outcome', 'Incidence'), True, False), {})
-    saved['studies'] = adapt_trusted_source_rows(saved.get('studies', []), BASE_DIR, exposure)
+    saved['studies'] = [complete_ratio_row(row) for row in
+                        adapt_trusted_source_rows(saved.get('studies', []), BASE_DIR, exposure)]
     try:
         studies = provisional_ui_runtime.bind_submitted_rows(studies, saved, BASE_DIR, 'yes' if requested_subexposures() else 'no')
     except ValueError as exc:
         return jsonify({'error': str(exc)}), 409
 
     from scripts.subexposure_views import submitted_rows
+    studies = [complete_ratio_row(row) for row in studies]
     # Rerun the existing overlap election for ordinary rows before adding
     # quality-only Fair candidates; the shared helper keeps selected studies first.
     fair_candidates = [row for row in studies if str(row.get('Quality Score') or '').strip().lower() == 'fair']
     ordinary_rows = [row for row in studies if str(row.get('Quality Score') or '').strip().lower() != 'fair']
     studies = submitted_rows(ordinary_rows, exposure, requested_subexposures())
     studies = quality_request_rows(studies + fair_candidates, data, exposure)
+    # Deselecting a stratum does not turn a two-sex report with unmatched
+    # reference groups into a single-sex study. Keep it visible for review.
+    if (data.get('analysis_settings') or {}).get('sex', 'both') == 'both':
+        for row in studies:
+            if row.get('sex_pair_unverified') is True:
+                row.update(ui_display_only=True, ui_display_reason=(
+                    'The sex-specific estimates do not report a comparable contrast.'))
+    # Projection above restores source-level intake subtypes for selection.
+    studies = [dietary.website_row(row, exposure) for row in studies]
 
     if not studies:
         return jsonify({"error": "No studies provided for analysis."})

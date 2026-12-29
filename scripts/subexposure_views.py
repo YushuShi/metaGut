@@ -63,7 +63,7 @@ def submitted_rows(rows, exposure, include):
         source = row.get("subexposure_source") or row.get("Direct Exposure") or row.get("direct_exposure") or exposure
         sources[source].append(row)
     projected = project(sources, exposure, include)
-    return selected_rows(projected)
+    return selected_rows(policy.analysis_candidates(projected))
 
 
 def pooling_identity(rows):
@@ -71,10 +71,12 @@ def pooling_identity(rows):
 
 
 def calculate(rows, disease, exposure, mode, output, generate_plots=False, subtype=None):
-    pooled_rows = selected_rows(rows)
+    pooled_rows = selected_rows(rows if subtype else policy.analysis_candidates(rows))
+    empty = {"success": True, "pooled_study_count": 0, "headline": None, "plot_url": None,
+             "funnel_plot_url": None, "baujat_plot_url": None,
+             "summary_html": "<p>No independent estimates meet the pooling criteria.</p>"}
     if not pooled_rows:
-        return {"success": True, "headline": None, "plot_url": None, "funnel_plot_url": None, "baujat_plot_url": None,
-                "summary_html": "<p>Eligible articles are shown below; no independent estimates meet the pooling criteria.</p>"}
+        return empty
     if subtype:
         import subcategory_analysis as sub
         estimates=[]
@@ -94,12 +96,16 @@ def calculate(rows, disease, exposure, mode, output, generate_plots=False, subty
                 if path.exists():result[{"forest":"plot_url","funnel":"funnel_plot_url","baujat":"baujat_plot_url"}[name]]=f"subexposure-assets/{mode}/subcategories/{subtype['major_site_id']}/{subtype['subcategory_slug']}/{filename}"
         return result
     frame=pd.DataFrame(pooled_rows)
-    for col in ("Effect Size","Lower CI","Upper CI","SE","Cases","Sample Size","Estimated Cases"):
+    for col in ("Effect Size","Lower CI","Upper CI","SE","Cases","Estimated Cases"):
         if col in frame:frame[col]=pd.to_numeric(frame[col],errors="coerce")
     with contextlib.redirect_stdout(io.StringIO()):
         result=meta_analysis.perform_meta_analysis(frame,disease,exposure,exclude_meta=True,df_all=pd.DataFrame(rows),
-                generate_plots=generate_plots,plot_output_root=str(output/"static"),plot_url_prefix=f"subexposure-assets/{mode}")
+                generate_plots=generate_plots,return_pooling_rows=True,
+                plot_output_root=str(output/"static"),plot_url_prefix=f"subexposure-assets/{mode}")
+    if result.get("error") == "No conventional non-genetic evidence was identified.":
+        return empty
     if not result.get("success"):raise RuntimeError(f"{disease}/{exposure}: {result}")
+    result["pooled_study_count"] = len(result.pop("pooling_rows", []))
     return result
 
 
@@ -143,11 +149,15 @@ def build(source_root=None, output_root=None, generate_plots=False):
                 cancer=scope[-1];pool=selected_rows(projected)
                 old_pool=[r for r in (old.get("studies") or []) if eligible(r) and r.get("hierarchy_inherited") is not True and r.get("Hierarchy Inherited") is not True and r.get("Pool in Parent Meta-Analysis") is not False and r.get("pool_in_parent_meta_analysis") is not False]
                 changed=pooling_identity(pool)!=pooling_identity(old_pool)
-                result=calculate(projected,cancer,target,mode,out,generate_plots,subtype) if changed or not old else old
+                # An identical source list can have a different winner or baseline
+                # under today's selection policy. Never reuse an old headline.
+                result=calculate(projected,cancer,target,mode,out,generate_plots,subtype)
+                count=result.get("pooled_study_count", len(pool))
+                changed=changed or count != len(old_pool)
                 result={**old,**result,"studies":projected,"exposure":target,"cancer":cancer,"include_subexposures":mode,
-                        "subexposure_view_version":VERSION,"pooled_study_count":len(pool),"success":True,
+                        "subexposure_view_version":VERSION,"pooled_study_count":count,"success":True,
                         "subexposure_sources":sorted({r['subexposure_source'] for r in projected}),
-                        "subexposure_pooling_policy":"Prefer a coherent parent-direct estimate; otherwise one adjusted child estimate per population. Independent populations require explicit evidence.",
+                        "subexposure_pooling_policy":"Select the target population, highest versus lowest eligible exposure categories and most fully adjusted model. Retain the latest eligible report per identified cohort.",
                         "source_screening_unchanged":True}
                 result.pop("error",None)
                 if subtype:
@@ -164,7 +174,7 @@ def build(source_root=None, output_root=None, generate_plots=False):
                         child_rows=project(sources,child,True,hierarchy)
                         assert {policy.row_identity(r,r['subexposure_source']) for r in child_rows}<=parent_ids,(scope,target,child)
                         max_checks+=1
-                groups.append({"scope":list(scope),"exposure":target,"table_rows":len(projected),"pooled_studies":len(pool),"pooling_changed":changed,
+                groups.append({"scope":list(scope),"exposure":target,"table_rows":len(projected),"pooled_studies":count,"pooling_changed":changed,
                                "inherited_rows":sum(r['subexposure_inherited'] for r in projected)})
         reports[mode]={"version":VERSION,"mode":mode,"groups":groups,"cache_files":len(files),"parent_child_superset_checks":max_checks,
                        "source_sha256":source_hashes,"generated_files":files}

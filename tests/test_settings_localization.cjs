@@ -29,7 +29,7 @@ const document={readyState:'loading',documentElement:{nodeType:9},body:{nodeType
 const window={localStorage:{getItem:()=>null,setItem(){}},navigator:{language:'en'},
   addEventListener:(name,callback)=>{if(!listeners.has(name))listeners.set(name,[]);listeners.get(name).push(callback);},
   dispatchEvent:event=>{for(const fn of listeners.get(event.type)||[])fn(event);}};
-const context=vm.createContext({window,document,localStorage:window.localStorage,location:{pathname:'/'},fixtureCatalog:translations,
+const context=vm.createContext({window,document,URL,localStorage:window.localStorage,location:new URL('https://example.org/'),fixtureCatalog:translations,
   Node:{ELEMENT_NODE:1,TEXT_NODE:3,DOCUMENT_NODE:9},NodeFilter:{SHOW_ELEMENT:1,SHOW_TEXT:4,FILTER_ACCEPT:1,FILTER_REJECT:2},
   CustomEvent:class{constructor(type,options={}){this.type=type;this.detail=options.detail;}},Event:class{constructor(type){this.type=type;}},
   fetch:async url=>({ok:true,json:async()=>url.includes('seer-baseline')?baseline:{}}),console,setTimeout:()=>1,clearTimeout(){}});

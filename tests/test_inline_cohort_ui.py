@@ -38,20 +38,29 @@ def test_extracted_evidence_control_is_inside_the_studies_section():
     response=app.app.test_client().get('/',follow_redirects=True)
     assert response.status_code==200
     html=response.get_data(as_text=True);controls=Controls(html)
-    key='evidence-keep-latest-cohort'
-    assert key in controls.labels
-    assert controls.controls[key]['aria-describedby'] in controls.ids
-    assert [option['value'] for option in controls.options[key]]==['false','true']
-    assert html.index('Extracted Studies') < html.index('id="'+key+'"') < html.index('id="studies-table"')
-    assert html.count('id="'+key+'"')==1
-    for selector in [key,'settings-keep-latest-cohort']:
-        assert all('(default)' not in text.casefold() for text in controls.option_text[selector])
-    assert 'evidence-filters' in controls.containers[key]
+    assert 'evidence-keep-latest-cohort' not in controls.controls
+    assert 'settings-keep-latest-cohort' not in controls.controls
+    assert html.index('Extracted Studies') < html.index('id="evidence-cohort-help"') < html.index('id="studies-table"')
+    assert 'latest eligible publication' in html
     for control in ['filter-timing','filter-min-cases','filter-quality','filter-measure','filter-exposure-type']:
         assert 'evidence-filters' in controls.containers[control]
     for action in ['select-all-btn','deselect-all-btn','update-btn','export-studies-btn']:
         assert 'evidence-filter-actions' in controls.containers[action]
         assert 'evidence-filters' not in controls.containers[action]
+
+
+def test_about_and_settings_describe_the_same_current_evidence_rules():
+    client = app.app.test_client()
+    for route in ('/', '/about'):
+        response = client.get(route, follow_redirects=True)
+        assert response.status_code == 200
+        html = response.get_data(as_text=True)
+        assert 'latest eligible publication' in html
+        assert 'Dietary intake or supplement only' in html
+        assert '10-year SEER risk starting at age 60' in html
+        assert 'exact two-sided Wald p-value for the same estimate, model and stratum' in html
+        assert 'missing sample size alone does not prevent pooling' in html
+        assert 'study sample size is still required' not in html
 
 
 def test_summary_cohort_and_disease_share_a_row_and_keep_get_state():
@@ -89,4 +98,4 @@ def test_summary_latest_poolable_records_are_the_default():
     assert response.status_code==200
     controls=Controls(response.get_data(as_text=True));key='summary-latest-cohort'
     assert [option['value'] for option in controls.options[key] if 'selected' in option]==['yes']
-    assert controls.option_text[key][0].strip()=='Include all records'
+    assert controls.option_text[key][0].strip()=='Archived results with all records'

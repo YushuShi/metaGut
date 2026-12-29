@@ -15,6 +15,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from scripts.screening_contract import digest_json
+from scripts.jbi_review import assessment, crosses_jbi_threshold
 
 POLICY_VERSION = 'full-text-unavailable-skip-2026-10-25-v1'
 POLICY_GENERATION = 'source_skips_2026-10-25'
@@ -347,7 +348,7 @@ def _extract(record):
 
 
 def _jbi(record):
-    return record.get('jbi') or {} if isinstance(record, dict) else {}
+    return assessment(record) if isinstance(record, dict) else {}
 
 
 def _rounds(record, track):
@@ -367,7 +368,7 @@ def _field_differences(left, right, fields):
 
 
 def discrepancy_details(record):
-    """Describe exact saved differences without adjudicating their importance."""
+    """Preserve saved differences, limiting JBI flags to changes in eligibility."""
     pair = record.get('pipeline_records') or {}
     left, right = pair.get('chatgpt') or {}, pair.get('validation') or {}
     p2, p3 = _rounds(record, 'chatgpt')
@@ -390,7 +391,7 @@ def discrepancy_details(record):
             av, bv = a.get(key) or _extract(a).get(key) or [], b.get(key) or _extract(b).get(key) or []
             if av != bv:
                 fields[key] = {'chatgpt': copy.deepcopy(av), 'validation': copy.deepcopy(bv)}
-        if _jbi(a) != _jbi(b):
+        if crosses_jbi_threshold(a, b):
             fields['jbi'] = {'chatgpt': copy.deepcopy(_jbi(a)), 'validation': copy.deepcopy(_jbi(b))}
         if fields:
             details[stage] = fields

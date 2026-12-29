@@ -9,7 +9,7 @@
     const ready = new Promise(resolve => {readyResolve = resolve;});
     const normalize = value => String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
     const number = value => value === null || value === undefined || String(value).trim() === '' ? NaN : Number(value);
-    const fields = {baseline_source:'settings-baseline-source',age:'settings-age',years:'settings-years',sex:'settings-sex',race:'settings-race',manual_risk_percent:'settings-manual-risk',effect_measure:'settings-effect-measure',forest_scale:'settings-forest-scale',study_design:'settings-study-design',exposure_rate:'settings-exposure-rate',controls_per_case:'power-controls-per-case',keep_latest_cohort:'settings-keep-latest-cohort',include_preprints:'settings-include-preprints'};
+    const fields = {baseline_source:'settings-baseline-source',age:'settings-age',years:'settings-years',sex:'settings-sex',race:'settings-race',manual_risk_percent:'settings-manual-risk',effect_measure:'settings-effect-measure',forest_scale:'settings-forest-scale',study_design:'settings-study-design',exposure_rate:'settings-exposure-rate',controls_per_case:'power-controls-per-case',include_preprints:'settings-include-preprints'};
 
     // Settings paragraphs are composed from exact messages. Unknown source
     // text remains coherent English instead of matching a generic UI template.
@@ -67,7 +67,8 @@
     function storageKey() {return `analysis-settings-v1:${$('analysis-settings-dialog')?.dataset.repository || catalog?.repository || location.pathname}`;}
     function save() {try {localStorage.setItem(storageKey(),JSON.stringify(state));} catch (_) { /* Settings still work when browser storage is unavailable. */ }}
     function setField(key,value) {
-        state[key] = ['keep_latest_cohort','include_preprints'].includes(key) ? (value===true || value==='true') : ['age','years','manual_risk_percent','exposure_rate','controls_per_case'].includes(key) ? (value === '' ? null : Number(value)) : value;
+        if (key === 'keep_latest_cohort') return;
+        state[key] = key === 'include_preprints' ? (value===true || value==='true') : ['age','years','manual_risk_percent','exposure_rate','controls_per_case'].includes(key) ? (value === '' ? null : Number(value)) : value;
         if (state.age + state.years > 90) state.years = Math.max(...(catalog?.years || [5,10,15,20,25,30,35,40,45,50]).filter(y => state.age + y <= 90));
         save();sync();
         if(key==='include_preprints' && ($('summary-disease') || $('summary-scope'))) {const url=new URL(location.href);url.searchParams.set('include_preprints',state.include_preprints ? 'yes' : 'no');location.assign(url.href);return;}
@@ -87,7 +88,6 @@
     }
     function sync() {
         for (const [key,id] of Object.entries(fields)) if ($(id)) $(id).value = key==='exposure_rate' ? (state[key]===null ? '' : state[key]*100) : state[key] ?? '';
-        if ($('evidence-keep-latest-cohort')) $('evidence-keep-latest-cohort').value=state.keep_latest_cohort ? 'true' : 'false';
         if ($('power-study-design')) $('power-study-design').value=state.study_design;
         if ($('power-exposure-percentage')) $('power-exposure-percentage').value=state.exposure_rate===null ? '' : state.exposure_rate*100;
         for (const link of (document.querySelectorAll?.('a[href]') || [])) {
@@ -284,7 +284,6 @@
         $('power-study-design')?.addEventListener('change',event=>setField('study_design',event.target.value));
         $('power-exposure-percentage')?.addEventListener('change',event=>setField('exposure_rate',event.target.value==='' ? '' : Number(event.target.value)/100));
         $('display-measure')?.addEventListener('change',event=>setField('effect_measure',event.target.value));
-        $('evidence-keep-latest-cohort')?.addEventListener('change',event=>setField('keep_latest_cohort',event.target.value));
         diseaseInput()?.addEventListener('change',()=>{sync();});
         $('settings-hierarchy-search')?.addEventListener('input',event=>{
             const term=event.target.value.trim().toLowerCase();
@@ -302,6 +301,7 @@
         } else {loadError='The published SEER catalog could not be loaded. A manual reference risk can still be entered.';fillOptions(fields.age,[30,35,40,45,50,55,60,65,70,75,80]);fillOptions(fields.years,[5,10,15,20,25,30,35,40,45,50]);}
         if(results[1].status==='fulfilled')renderHierarchy(results[1].value);
         else if($('settings-exposure-hierarchy'))$('settings-exposure-hierarchy').textContent='The exposure hierarchy could not be loaded.';
+        state.keep_latest_cohort = true;
         const preprintParam=new URL(location.href).searchParams.get('include_preprints');
         state.include_preprints=preprintParam===null ? state.include_preprints===true : ['true','yes','1'].includes(preprintParam.toLowerCase());
         if(preprintParam===null && state.include_preprints && ($('summary-disease') || $('summary-scope'))) {const url=new URL(location.href);url.searchParams.set('include_preprints','yes');location.replace(url.href);}

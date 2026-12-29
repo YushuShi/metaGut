@@ -5,7 +5,7 @@ never modify saved studies, canonical caches, or published source records.
 """
 from contextlib import contextmanager
 from contextvars import ContextVar
-from functools import wraps
+from functools import lru_cache, wraps
 from pathlib import Path
 from statistics import NormalDist
 import base64
@@ -46,25 +46,39 @@ def _study_key(row):
 def _cohort_record_key(row):
     # Preserve request identity through legacy display projections that fill or
     # convert fields used by the persisted scientific-record fingerprint.
+    if isinstance(row.get('Cache Row ID'), str) and row['Cache Row ID']:
+        return row['Cache Row ID']
     identity = row.get('cohort_selection_record_id')
     if isinstance(identity, str) and identity.strip():
         return identity
     from cohort_identity import record_metadata_key
-    return json.dumps([record_metadata_key(row), _study_key(row)[-1]], separators=(',', ':'))
+    from estimate_selection import estimate_sex
+    return json.dumps([record_metadata_key(row), _study_key(row), estimate_sex(row),
+                       str(row.get('subexposure_projection_id') or '')], separators=(',', ':'))
+
+
+def _source_keys(records):
+    """Map one standardized estimate back to both of its editable source rows."""
+    for row in records:
+        combined = row.get('sex_combination')
+        if isinstance(combined, dict) and combined.get('source_records'):
+            yield from map(_cohort_record_key, combined['source_records'])
+        else:
+            yield _cohort_record_key(row)
 
 
 def capture_pooling_rows(frame):
     """Record the actual rows retained by each repository's existing policies."""
     active = _ACTIVE.get()
     if active is not None:
-        active['pooled_study_keys'] = {_study_key(row) for row in frame.to_dict(orient='records')}
         active['pooled_plot_rows'] = frame.to_dict(orient='records')
+        active['pooled_study_keys'] = set(_source_keys(active['pooled_plot_rows']))
 
 
 @contextmanager
 def latest_cohort_pooling(enabled=True):
     """Offline summary selection using the same final pooling gate as the UI."""
-    context = {'enabled': bool(enabled)}
+    context = {'enabled': True}  # Earlier API accepted an opt-out.
     token = _COHORT_CONTEXT.set(context)
     try:
         yield context
@@ -72,24 +86,34 @@ def latest_cohort_pooling(enabled=True):
         _COHORT_CONTEXT.reset(token)
 
 
-def select_cohort_pooling_frame(frame):
-    """Select latest publications only after existing pooling eligibility checks."""
+def select_cohort_pooling_frame(frame, disease=None):
+    """Choose estimates and then one report per cohort among eligible rows."""
+    from estimate_selection import select_estimates, filter_latest_cohort_frame
     active, offline = _ACTIVE.get(), _COHORT_CONTEXT.get()
-    enabled = bool(active and active['settings'].get('keep_latest_cohort')) or bool(offline and offline['enabled'])
-    if not enabled:
-        if offline is not None:
-            offline['rows'] = frame.to_dict(orient='records')
-        return frame
-    from cohort_identity import filter_latest_cohort_frame
+    sex = active['settings'].get('sex', 'both') if active else 'both'
+    candidates = frame.to_dict(orient='records')
+    baselines = None
+    if sex == 'both' and disease and len(candidates) > 1:
+        catalog = seer_catalog(Path(__file__).resolve().parent)
+        settings = active['settings'] if active else normalize_settings({}, catalog)
+        # A manually supplied population-wide risk is not a pair of sex-specific risks.
+        baselines = {label: resolve_baseline(catalog, disease, (active or {}).get('subcategory'),
+                     {**settings, 'baseline_source': 'seer', 'sex': label})['p0']
+                     for label in ('male', 'female')}
+    frame = select_estimates(frame, sex=sex, baselines=baselines)
+    if active is not None:
+        active['incompatible_sex_keys'] = {_cohort_record_key(candidates[i])
+            for i in frame.attrs.get('incompatible_sex_pair_indices', [])}
+        evaluated = set(_source_keys(frame.to_dict(orient='records')))
+        active['estimate_excluded_keys'] = set(map(_cohort_record_key, candidates)) - evaluated
     selected = filter_latest_cohort_frame(frame, repo_root=Path(__file__).resolve().parent, group_fields=[])
     audit = selected.attrs.get('cohort_selection_audit', {})
     if offline is not None:
         offline.update(rows=selected.to_dict(orient='records'), audit=audit)
     if active is not None:
         active['cohort_selection_audit'] = audit
-        active['cohort_evaluated_record_keys'] = {_cohort_record_key(row) for row in frame.to_dict(orient='records')}
-        active['cohort_excluded_record_keys'] = active['cohort_evaluated_record_keys'].difference(
-            _cohort_record_key(row) for row in selected.to_dict(orient='records'))
+        active['cohort_evaluated_record_keys'] = evaluated
+        active['cohort_excluded_record_keys'] = evaluated.difference(_source_keys(selected.to_dict(orient='records')))
     return selected
 
 
@@ -121,6 +145,8 @@ def normalize_settings(values, catalog):
     result.update({k: v for k, v in values.items() if k in result})
     if not isinstance(result['keep_latest_cohort'], bool):
         raise ValueError('keep_latest_cohort must be true or false.')
+    # Old clients and previously stored preferences can still send false.
+    result['keep_latest_cohort'] = True
     if not isinstance(result['include_preprints'], bool):
         raise ValueError('include_preprints must be true or false.')
     choices = {
@@ -219,6 +245,26 @@ def resolve_baseline(catalog, disease, subcategory, settings):
                     source_details=catalog.get('source'), identity_approximation=False,
                     reason='Exact directly published SEER finite-interval risk.')
     return baseline
+
+
+@lru_cache(maxsize=2)
+def _read_catalog(path, mtime_ns):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+def seer_catalog(repo):
+    path = Path(repo) / 'static' / 'seer-baseline.json'
+    try:
+        return _read_catalog(path, path.stat().st_mtime_ns)
+    except (OSError, ValueError):
+        return {}
+
+
+@lru_cache(maxsize=128)
+def default_seer_baseline(disease):
+    """Use the same exact disease and interval as a new website visit."""
+    catalog = seer_catalog(Path(__file__).resolve().parent)
+    return resolve_baseline(catalog, disease, None, normalize_settings({}, catalog))
 
 
 def ratio_to_rr(value, effect_type, p0):
@@ -561,33 +607,67 @@ def _project(result, context):
     result['studies'] = [_study_conversion(row, baseline['p0'], settings['effect_measure'],
                         context.get('normalizer'), context.get('converter')) for row in result.get('studies', [])]
     result['studies'] = [project_cases(row, {**baseline, 'p0': row['Conversion Baseline Risk']}) for row in result['studies']]
-    from cohort_identity import annotate_latest_cohort_rows, enrich_cohort_records
+    from cohort_identity import annotate_latest_cohort_rows, enrich_cohort_records, load_registry
     result['studies'] = enrich_cohort_records(result['studies'], repo_root=Path(__file__).resolve().parent)
     result['studies'] = annotate_latest_cohort_rows(result['studies'], repo_root=Path(__file__).resolve().parent)
+    pooled_rows = context.get('pooled_plot_rows', [])
+    result['pooled_study_count'] = len(pooled_rows)
+    result['sex_combinations'] = []
+    by_source = {}
+    for estimate in pooled_rows:
+        combination = estimate.get('sex_combination')
+        if not isinstance(combination, dict):
+            continue
+        details = dict(combination, combined_rr=estimate['Effect Size'],
+                       ci_lower=estimate['Lower CI'], ci_upper=estimate['Upper CI'])
+        result['sex_combinations'].append(details)
+        for key in _source_keys([estimate]):
+            by_source[key] = {k: v for k, v in details.items() if k != 'source_records'}
+    from estimate_selection import abstract_cohort, estimate_sex
+    registry = load_registry()
     for row in result['studies']:
-        evaluated = not settings.get('keep_latest_cohort') or _cohort_record_key(row) in context.get('cohort_evaluated_record_keys', set())
+        if not row.get('Cohort Name') and (name := abstract_cohort(row, registry)):
+            row['Cohort Name'] = name
+            row['cohort_ids'] = [name.lower().replace('-', ' ')]
+            row['cohort_provenance'].update(identity_source='published_abstract',
+                source_url=f"https://pubmed.ncbi.nlm.nih.gov/{row['PMID']}/")
+        row['sex_combination'] = by_source.get(_cohort_record_key(row))
+        row['estimate_sex'] = estimate_sex(row)
+        row['sex_ineligible'] = (settings['sex'], row['estimate_sex']) in {('male', 'female'), ('female', 'male')}
+        evaluated = _cohort_record_key(row) in context.get('cohort_evaluated_record_keys', set())
+        row['estimate_selection_excluded'] = row['sex_ineligible'] or _cohort_record_key(row) in context.get('estimate_excluded_keys', set())
+        if row['estimate_selection_excluded']:
+            row['estimate_selection_reason'] = ('The estimate applies only to the other sex.' if row['sex_ineligible']
+                                               else 'A preferred estimate from this publication was selected.')
+            if _cohort_record_key(row) in context.get('incompatible_sex_keys', set()):
+                row['estimate_selection_reason'] = 'The sex-specific estimates do not report a comparable contrast.'
+            if row.get('subexposure_alternative') is True:
+                row['subexposure_pooling_selected'] = False
         excluded = _cohort_record_key(row) in context.get('cohort_excluded_record_keys', set())
         row['cohort_selection_evaluated'] = evaluated
         row['cohort_latest_excluded'] = excluded if evaluated else None
         row.pop('cohort_selection_reason', None)
         if excluded:
-            row['cohort_selection_reason'] = 'A later publication from the same cohort was retained for this poolable comparison.'
+            row['cohort_selection_reason'] = 'Another eligible publication from this cohort was retained under the latest-publication rule.'
     if 'pooled_study_keys' in context:
         for row in result['studies']:
-            row['Settings Pooling Selected'] = _study_key(row) in context['pooled_study_keys']
+            row['Settings Pooling Selected'] = not row['estimate_selection_excluded'] and _cohort_record_key(row) in context['pooled_study_keys']
             excluded = _cohort_record_key(row) in context.get('cohort_excluded_record_keys', set())
             row['Cohort Pooling Selected'] = (not excluded) if row['cohort_selection_evaluated'] else None
             if excluded:
                 row['Settings Pooling Selected'] = False
-                row['Cohort Selection Reason'] = 'A later publication from the same cohort was retained for this poolable comparison.'
+                row['Cohort Selection Reason'] = row['cohort_selection_reason']
     result['all_studies'] = copy.deepcopy(result['studies'])
     result['planning_or'] = {key: rr_to_display(value, 'OR', baseline['p0']) for key, value in canonical.items()}
     result['sample_size'] = sample_size_for_rr(canonical['pooled_es'], baseline['p0'], settings['study_design'], settings['exposure_rate'], settings.get('controls_per_case', 1.0))
     result['sample_size']['effect_estimate'] = result['planning_or'] if settings['study_design'] == 'retrospective' else canonical
-    result['forest_annotations'] = forest_annotation_rows(result['studies'], canonical, context)
+    plot_rows = [dict(_study_conversion(row, baseline['p0'], settings['effect_measure'],
+                      context.get('normalizer'), context.get('converter')),
+                      **{'Settings Pooling Selected': True}) for row in pooled_rows]
+    result['forest_annotations'] = forest_annotation_rows(plot_rows, canonical, context)
     result['forest_axis_scale'] = 'log'
     result['forest_label_scale'] = settings['forest_scale']
-    plots = _forest_plots(result['studies'], canonical, context)
+    plots = _forest_plots(plot_rows, canonical, context)
     result['forest_plots'] = plots
     result['plot_url'] = plots.get('log') or plots.get('original')
     diagnostics = _diagnostic_plots(context, canonical)
@@ -640,6 +720,9 @@ def configure_meta_analysis(namespace):
         active['pooled_plot_rows'] = []
         active['cohort_excluded_record_keys'] = set()
         active['cohort_evaluated_record_keys'] = set()
+        active['estimate_excluded_keys'] = set()
+        active['incompatible_sex_keys'] = set()
+        active['cohort_selection_audit'] = {'enabled': True, 'retained_rows': 0, 'excluded_rows': 0}
         active['normalizer'] = namespace.get('normalize_effect_type')
         if 'convert_ratio_to_rr' in namespace:
             active['converter'] = lambda value, kind: namespace['convert_ratio_to_rr'](value, kind, active['baseline']['p0'])
@@ -647,11 +730,9 @@ def configure_meta_analysis(namespace):
             active['converter'] = lambda value, kind: namespace['convert_effect_to_rr'](value, kind, disease)
         all_frame = kwargs.get('df_all')
         all_frame = frame.copy(deep=True) if all_frame is None else all_frame.copy(deep=True)
-        # Tag only the optional selection path; default pooling inputs are untouched.
-        if active['settings'].get('keep_latest_cohort'):
-            for current in (frame, all_frame):
-                if not current.empty:
-                    current['cohort_selection_record_id'] = current.apply(_cohort_record_key, axis=1)
+        for current in (frame, all_frame):
+            if not current.empty:
+                current['cohort_selection_record_id'] = current.apply(_cohort_record_key, axis=1)
         # Refresh request-local estimates before the user's optional cutoff.
         case_baseline = active['baseline']
         frame = project_frame(frame, case_baseline)
@@ -660,12 +741,13 @@ def configure_meta_analysis(namespace):
             if 'Settings Pooling Selected' not in current.columns:
                 current['Settings Pooling Selected'] = True
         frame = filter_frame(frame, active.get('min_cases', 0))
-        if active['quality_filter'] == 'Moderate+':
+        if active['quality_filter'] in {'Moderate+', 'Good'}:
+            grades = {'good'} if active['quality_filter'] == 'Good' else {'moderate', 'good'}
             quality = frame.get('Quality Score')
-            mask = quality.astype(str).str.strip().str.casefold().isin({'moderate', 'good'}) if quality is not None else frame.index.to_series().map(lambda _: False)
+            mask = quality.astype(str).str.strip().str.casefold().isin(grades) if quality is not None else frame.index.to_series().map(lambda _: False)
             frame = frame.loc[mask].copy()
             if 'Quality Score' in all_frame.columns:
-                all_frame['Settings Pooling Selected'] = all_frame['Quality Score'].astype(str).str.strip().str.casefold().isin({'moderate', 'good'})
+                all_frame['Settings Pooling Selected'] = all_frame['Quality Score'].astype(str).str.strip().str.casefold().isin(grades)
         kwargs['df_all'] = all_frame
         kwargs['generate_plots'] = False
         result = original(frame, disease, exposure, *args, **kwargs)
@@ -675,11 +757,11 @@ def configure_meta_analysis(namespace):
         # Preserve source/audit columns omitted by legacy response projections.
         originals = {}
         for row in all_frame.to_dict(orient='records'):
-            key = _study_key(row)
+            key = _cohort_record_key(row)
             originals.setdefault(key, []).append(row)
         if isinstance(result, dict):
             for row in result.get('studies', []):
-                key = _study_key(row)
+                key = _cohort_record_key(row)
                 matches = originals.get(key, [])
                 if matches:
                     source = matches.pop(0)
@@ -699,10 +781,8 @@ def install_app(app, meta_analysis, app_file):
         if request.path not in {'/analyze', '/reanalyze', '/chatgpt/analyze', '/chatgpt/reanalyze'} or request.method != 'POST':
             return None
         data = request.get_json(silent=True) or {}
-        catalog_path = repo / 'static' / 'seer-baseline.json'
-        try:
-            catalog = json.loads(catalog_path.read_text(encoding='utf-8'))
-        except (OSError, ValueError):
+        catalog = seer_catalog(repo)
+        if not catalog:
             catalog = {'defaults': {'sex': 'male' if repo.name == 'MetaVir' else 'female' if repo.name == 'metaFemina' else 'both'}}
         try:
             settings = normalize_settings(data.get('analysis_settings'), catalog)
@@ -711,7 +791,8 @@ def install_app(app, meta_analysis, app_file):
             return jsonify({'error': str(exc)}), 400
         disease = data.get('disease', '')
         context = {'settings': settings, 'baseline': resolve_baseline(catalog, disease, data.get('subcategory'), settings),
-                   'disease': disease, 'exposure': data.get('exposure', ''), 'repository': repo.name,
+                   'disease': disease, 'subcategory': data.get('subcategory'),
+                   'exposure': data.get('exposure', ''), 'repository': repo.name,
                    'quality_filter': data.get('quality_filter', 'Moderate+'), 'min_cases': min_cases}
         g.seer_settings_token = _ACTIVE.set(context)
         g.seer_settings_context = context
@@ -730,6 +811,10 @@ def install_app(app, meta_analysis, app_file):
             rows = payload.get('studies') or []
             if rows:
                 import pandas as pd
+                if all(row.get('preprint_derived') for row in rows):
+                    from scripts.dietary_only_policy import website_row
+                    from scripts.wald_interval import complete_ratio_row
+                    rows = [website_row(complete_ratio_row(row), data.get('exposure')) for row in rows]
                 frame = pd.DataFrame(copy.deepcopy(rows))
                 for column in ('Effect Size', 'Lower CI', 'Upper CI', 'SE'):
                     if column in frame:

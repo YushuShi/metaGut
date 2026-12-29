@@ -1,5 +1,5 @@
 <link rel="stylesheet" href="/static/settings.css?v=2">
-<script src="/static/settings.js?v=cohort-latest-20261025" defer></script>
+<script src="/static/settings.js?v=selection-20261228" defer></script>
 <button type="button" id="open-analysis-settings" class="analysis-settings-button" aria-haspopup="dialog" aria-controls="analysis-settings-dialog">Settings</button>
 <dialog id="analysis-settings-dialog" class="analysis-settings-dialog" data-repository="metaGut" aria-labelledby="analysis-settings-title">
     <div class="settings-dialog-header">
@@ -30,10 +30,7 @@
         </section>
         <section class="settings-section">
             <h3>Cohort records</h3>
-            <label class="settings-field" for="settings-keep-latest-cohort">Keep the latest record from the same cohort
-                <select id="settings-keep-latest-cohort"><option value="false">No — include all eligible records</option><option value="true">Yes — use the latest publication</option></select>
-            </label>
-            <p>For each poolable comparison, keep the latest publication when named cohorts overlap. Estimates combining several cohorts stay together. NHS, NHS II and NHS III remain separate. Records without a known cohort or publication date remain included. All records remain available in the study details.</p>
+            <p>Each analysis uses the latest eligible publication from each known cohort. A report that combines several cohorts stays intact. NHS, NHS II and NHS III count as separate cohorts. If dates tie, a stable publication identifier breaks the tie. Studies with no identifiable cohort stay eligible.</p>
         </section>
         <section class="settings-section">
             <h3>Baseline incidence</h3>
@@ -46,9 +43,11 @@
                 <label class="settings-field" for="settings-race">Race / ethnicity<select id="settings-race"><option value="all_races_ethnicities">Mixed / all races and ethnicities</option></select></label>
                 <label id="settings-manual-field" class="settings-field settings-hidden" for="settings-manual-risk">Manual cumulative risk (%)<input id="settings-manual-risk" type="number" min="0.000001" max="99.999999" step="any" placeholder="e.g. 3.5"></label>
             </div>
+            <p>Male and Female analyses prefer a matching estimate, then a combined estimate, then one with sex unspecified. Single-sex studies also qualify when you select Both sexes.</p>
             <div class="settings-risk-preview"><output id="settings-risk-value">Loading…</output><p id="settings-risk-context"></p></div>
-            <p id="settings-published-reference-note">SEER population risk serves as the reference-risk proxy.</p>
-            <p>Sex and ethnicity apply to the reference risk.</p>
+            <p id="settings-published-reference-note">When available, the default reference is the 10-year SEER risk starting at age 60.</p>
+            <p>When you select Both sexes, we use the reported overall estimate when available. Otherwise, comparable male and female estimates count once for a 50/50 population. We use the article’s two baseline risks, then matching SEER risks, then the arithmetic mean of the risk ratios if either risk is unavailable.</p>
+            <p>We prefer the highest versus lowest eligible exposure categories and the most fully adjusted model. A missing sample size alone does not prevent pooling. A missing 95% interval can be derived from an exact two-sided Wald p-value for the same estimate, model and stratum.</p>
             <p id="settings-summary-note" hidden>Summary downloads use the saved analysis settings. Baseline and display changes apply to interactive analysis on the main page.</p>
             <p id="settings-baseline-note" role="status" aria-live="polite"></p>
         </section>

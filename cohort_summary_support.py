@@ -14,6 +14,11 @@ def cohort_policy_sha256(repo_root):
     return hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
 
 
+def estimate_selection_sha256(repo_root):
+    path = Path(repo_root) / 'estimate_selection.py'
+    return hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
+
+
 def cohort_registry_sha256(repo_root):
     path = Path(repo_root) / 'data/cohort_registry.json'
     return hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
@@ -36,7 +41,10 @@ def bind_cohort_manifest(manifest, repo_root, enabled=True):
         manifest['cohort_registry_sha256'] = cohort_registry_sha256(repo_root)
         manifest['cohort_record_metadata_sha256'] = cohort_record_metadata_sha256(repo_root)
         manifest['cohort_policy_sha256'] = cohort_policy_sha256(repo_root)
-        manifest['cohort_policy'] = 'newest definitely dated publication within each poolable comparison; older publications sharing any named cohort with a retained newer publication excluded; multi-cohort estimates kept whole; numbered cohorts separate; unknowns and ties retained; all source evidence preserved'
+        manifest['estimate_selection_sha256'] = estimate_selection_sha256(repo_root)
+        manifest['cohort_policy'] = ('One publication per overlapping known cohort after eligibility and '
+                                      'estimate selection. Date ties use online dates and stable publication IDs. '
+                                      'Unidentified cohorts remain eligible.')
     return manifest
 
 
@@ -46,6 +54,8 @@ def cohort_manifest_current(manifest, repo_root):
             and manifest['cohort_registry_sha256'] == cohort_registry_sha256(repo_root)
             and 'cohort_record_metadata_sha256' in manifest
             and manifest['cohort_record_metadata_sha256'] == cohort_record_metadata_sha256(repo_root)
+            and ('estimate_selection_sha256' not in manifest  # Historical release.
+                 or manifest['estimate_selection_sha256'] == estimate_selection_sha256(repo_root))
             and 'cohort_policy_sha256' in manifest
             and manifest['cohort_policy_sha256'] == cohort_policy_sha256(repo_root))
 

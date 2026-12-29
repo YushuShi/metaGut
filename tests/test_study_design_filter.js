@@ -8,7 +8,12 @@ const source = fs.readFileSync(path.join(root, 'static/script.js'), 'utf8');
 const start = source.indexOf('    function applyFilters() {');
 const end = source.indexOf('\n    function ', start + 10);
 assert.ok(start >= 0 && end > start, 'real filter function is available');
-const implementation = source.slice(start, end);
+const resetStart = source.indexOf('    function resetCohortSelectionForFilters()');
+const groupStart = source.indexOf('    function exposureMeasurementGroup(');
+const measurementFunctions = source.slice(groupStart, source.indexOf('    function localizedStudyValue(', groupStart));
+const implementation = measurementFunctions
+    + source.slice(resetStart, source.indexOf('\n    function ', resetStart + 10))
+    + source.slice(start, end);
 
 const records = [
     ['19066370', 'Randomized, double-blind, placebo-controlled, four-arm trial', 'Median follow-up 5.46 years'],
@@ -58,7 +63,43 @@ assert.deepEqual(filtered('All'), records.map(study => study.PMID));
 assert.deepEqual(filtered('Clinical Trials', [
     {...records[0], exposure_measurement_type: 'dietary_intake'},
     {...records[1], exposure_measurement_type: 'human_biospecimen'},
-], {filterExposureType: {value: 'Dietary intake only'}}), ['19066370']);
+], {filterExposureType: {value: 'Dietary intake or supplement only'}}), ['19066370']);
+const intakeTypes = ['food', 'beverage', 'dietary_intake', 'supplement', 'supplement intake', 'total_intake'];
+const measurements = [...intakeTypes, 'human_biospecimen', 'unclear'].map(
+    code => ({PMID: code, exposure_measurement_type: code}));
+function filteredByMethod(value) {
+    return filtered('All', measurements, {filterExposureType: {value}});
+}
+assert.deepEqual(filteredByMethod('Dietary intake or supplement only'), intakeTypes);
+assert.deepEqual(filteredByMethod('Human biospecimen only'), ['human_biospecimen']);
+assert.deepEqual(filteredByMethod('Unclear only'), ['unclear']);
+for (const code of intakeTypes) {
+    assert.equal(vm.runInNewContext(measurementFunctions + '\nlocalizedExposureMeasurementValue(code);',
+        {code, uiText: label => label}), 'Dietary intake or supplement only');
+}
+
+// A sex change can promote a source row previously filtered out of the pool.
+// Request the complete saved article set rather than resubmitting checked rows.
+const handlers = {};
+let settings = {sex:'both',include_preprints:false}, fullRequests = 0, updates = 0;
+const populationContext = {
+    window: {
+        AnalysisSettings: {get: () => ({...settings})},
+        addEventListener: (name, callback) => {handlers[name] = callback;},
+    },
+    elements: {updateBtn: {click: () => {updates++;}}},
+    allStudies: records, currentStudies: records.slice(0,1), analysisSequence: 0,
+    runAnalysis: () => {fullRequests++;}, updateBaselineIncidence() {}, refreshCaseSelection() {},
+};
+vm.runInNewContext(source.slice(source.indexOf('    let previousSettings ='), source.indexOf('    function hasSelectedStudyRows')), populationContext);
+settings.sex = 'female';
+handlers.analysissettingschange();
+assert.equal(fullRequests, 1);
+assert.equal(updates, 0);
+settings.effect_measure = 'OR';
+handlers.analysissettingschange();
+assert.equal(fullRequests, 1);
+assert.equal(updates, 1);
 
 // The original failing selenium records must pass with their unmodified saved metadata.
 const selenium = path.join(root, 'Cached_results/selenium/prostate_cancer_incidence_true_core.json');

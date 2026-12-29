@@ -8,7 +8,8 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from scripts import key_comparison_policy as policy
 from scripts import dietary_only_policy as dietary
-from scripts import poolability_policy
+from scripts import poolability_policy, p_value_guard
+from scripts.wald_interval import verified_interval
 
 AUDIT=ROOT/'outputs/track_comparison_2026-09-07'
 COMBINED=ROOT/'combined'
@@ -75,7 +76,8 @@ def numeric_snapshot(extraction):
 def apply_p_resolution(extraction,resolution):
     """Populate from the shared policy's explicit resolution contract."""
     result=copy.deepcopy(extraction)
-    if resolution.get('resolution')=='computed_two_sided_wald':
+    if (resolution.get('resolution')=='computed_two_sided_wald'
+            and not p_value_guard.ci_is_p_derived(result)):
         result['combined_original_p_value']=copy.deepcopy(result.get('p_value'))
         result['p_value']=resolution['combined_p_value']
         result['p_value_relation']=resolution.get('combined_p_value_relation')
@@ -217,6 +219,7 @@ def app_row(item):
     inverted=bool(ratio and e.get('needs_inversion') is True and e.get('inversion_applied') is not True and e.get('combined_source_inversion_applied') is not True and all(value is not None and value>0 for value in [effect,lower,upper]))
     if inverted:effect,lower,upper=1/effect,1/upper,1/lower
     valid=(poolability_policy.sample_size_allows_pooling(e, e.get('total_n'), ratio=ratio)
+           and verified_interval(e)
            and all(x is not None for x in [effect,lower,upper])
            and lower < upper and lower <= effect <= upper and (not ratio or lower > 0))
     poolable=bool(valid and record.get('final_status')=='INCLUDE_META' and str(jbi.get('grade')).casefold() in ['good','moderate'] and not item['requires_key_review'])
@@ -239,6 +242,7 @@ def app_row(item):
     row={'Record ID':'combined:'+digest,'Effect ID':'combined:'+digest,'context_id':record.get('context_id'),
         'PMID':str(record.get('pmid')),'PMCID':record.get('pmcid'),'Study':study_label,
         'Reference':record.get('title'),'Title':record.get('title'),'Authors':', '.join(authors),'Journal':record.get('journal'),
+        'publication_date':record.get('published_date'), 'cohort_name':e.get('cohort_name') or record.get('cohort_name'),
         'Year':year.group() if year else None,'Link':record.get('pubmed_url') or 'https://pubmed.ncbi.nlm.nih.gov/'+str(record.get('pmid'))+'/',
         'Direct Exposure':record.get('direct_exposure') or exposure,'direct_exposure':record.get('direct_exposure') or exposure,'Displayed Exposure':exposure,
         'Effect Type':typ,'Effect Size':effect,'Lower CI':lower,'Upper CI':upper,
@@ -254,7 +258,7 @@ def app_row(item):
         'requires_key_review':item['requires_key_review'],'key_differences':item['key_differences'],'combined_nonkey_fills':item['nonkey_fills'],
         'combined_p_value_resolution':item['p_resolution'],'combined_source_extraction':copy.deepcopy(e),
         'final_status':'INCLUDE_META' if poolable else 'ELIGIBLE_NOT_POOLABLE'}
-    for key in [*dietary.AUDIT_FIELDS,'direction_imputed','ci_level_assumed','effect_size_imputed','effect_is_adjusted','comparison_direction','comparison_group','reference_group','unit','scale','adjusted_model','subgroup','stratum','independent_population_id','Independent Population ID']:
+    for key in [*dietary.AUDIT_FIELDS,'invalid_reported_total_n','p_value_provenance','ci_method','ci_source_p_value','ci_imputed','direction_imputed','ci_level_assumed','effect_size_imputed','effect_is_adjusted','comparison_direction','comparison_group','reference_group','unit','scale','adjusted_model','subgroup','stratum','independent_population_id','Independent Population ID']:
         if key in e:row[key]=copy.deepcopy(e[key])
     for key in ['scientific_pooling_eligible','nonpoolable_status_resolution','manual_review','manual_poolable','decision_origin','shared_outcome_estimate_id','broader_outcome_projection','hierarchy_inherited','inherited_exposure_memberships']:
         if key in record:row[key]=copy.deepcopy(record[key])
@@ -280,13 +284,12 @@ def cache_paths(exposure, disease, endpoint):
 
 
 def effective_for_combined(source):
-    from scripts import poolability_policy as current_policy
     result=copy.deepcopy(source)
     # Combined is allowed to retain validated partial bundles. The strict R3
     # atomic contract is inappropriate here; display rows apply saved reverse
     # contrast flags once, while this policy derives only missing uncertainty.
-    result['extraction']=current_policy.normalize(source.get('extraction'))
-    issues=current_policy.issues(result['extraction'])
+    result['extraction']=poolability_policy.normalize(source.get('extraction'))
+    issues=poolability_policy.issues(result['extraction'])
     result['missing_key_fields']=issues
     result['invalid_key_fields']=[]
     result['needs_full_text']=bool(issues)
@@ -303,17 +306,17 @@ def effective_for_combined(source):
 def materialize(groups):
     import pandas as pd
     import meta_analysis
-    from scripts.subexposure_policy import project_rows, pooling_rows
+    from scripts.subexposure_policy import project_rows, pooling_rows, analysis_candidates
     count=displayed=pooled=0;errors=[]
     for (exposure,disease,endpoint),items in sorted(groups.items()):
         rows=[meta_analysis.add_estimated_cases_to_row(app_row(item),disease) for item in items]
         if not rows:continue
         rows.sort(key=lambda row:row['combined_source_estimate_index'])
         rows=project_rows({exposure:rows},exposure,{},include=False)
-        pool=pooling_rows(rows);result={}
+        pool=pooling_rows(analysis_candidates(rows));result={}
         if pool:
             try:
-                result=meta_analysis.perform_meta_analysis(pd.DataFrame(pool),disease,exposure,outcome=endpoint,exclude_meta=True,df_all=pd.DataFrame(rows),generate_plots=False)
+                result=meta_analysis.perform_meta_analysis(pd.DataFrame(pool),disease,exposure,outcome=endpoint,exclude_meta=True,df_all=pd.DataFrame(rows),generate_plots=False,return_pooling_rows=True)
             except (ValueError,TypeError,KeyError,RuntimeError) as exc:
                 errors.append({'scope':[exposure,disease,endpoint],'error':str(exc)})
             if result.get('error'):errors.append({'scope':[exposure,disease,endpoint],'error':result['error']})
@@ -324,7 +327,7 @@ def materialize(groups):
             combined_reconciliation={'source':'outputs/track_comparison_2026-09-07/discrepancies.json','original_screening_tracks_unchanged':True})
         for original in cache_paths(exposure,disease,endpoint):
             write(COMBINED/original.relative_to(ROOT/'Cached_results'),packet);count+=1
-        displayed+=len(rows);pooled+=len(pool)
+        displayed+=len(rows);pooled+=len(result.get('pooling_rows') or [])
     return {'cache_files':count,'displayed_rows':displayed,'pooling_rows':pooled,'errors':errors}
 
 

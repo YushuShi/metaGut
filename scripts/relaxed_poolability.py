@@ -9,18 +9,21 @@ import math
 import re
 from statistics import NormalDist
 from scripts import p_value_guard
+from scripts.wald_interval import METHOD, exact_target_p, ratio_interval
 
 VERSION = 'relaxed-poolability-2026-09-05-v2'
 Z95 = NormalDist().inv_cdf(.975)
 POLICY_INSTRUCTIONS = '''
-QUANTITATIVE POOLABILITY POLICY (2026-12-21, takes precedence over older field requirements):
-A reported ratio CI permits missing total sample size even if the point is
-derived from its bounds. A p-only estimate still requires total sample size.
+QUANTITATIVE POOLABILITY POLICY (2026-12-28, takes precedence over older field requirements):
+A usable ratio with valid uncertainty does not require total sample size.
+Within each population, prefer the highest versus lowest eligible categories
+and then the most fully adjusted model. Never rank estimates by significance
+or effect magnitude. Record which sex each estimate represents.
 Leave unknown sample sizes and case counts null.
 Exposure unit and scale, adjustment model, subgroup/stratum and direct exposure
 measurement may be null/NA. Missing optional fields never alone require R3.
-For RR/OR/HR/IRR, a CI OR an exact two-sided p-value for the selected estimate
-suffices. Preserve inequalities; never turn a bound, trend, interaction or
+For RR/OR/HR/IRR, a CI OR an exact two-sided Wald p-value for the same estimate,
+model and stratum suffices. Document those attributes in p_value_provenance. Preserve inequalities; never turn a bound, trend, interaction or
 one-sided p into an exact coefficient p. Code completes Wald uncertainty.
 Assume an unstated CI level is 95%. When only CI bounds are available code uses
 the geometric midpoint on the ratio scale. For a CI reported on the log-ratio
@@ -57,25 +60,66 @@ def is_adjusted(record):
 
 
 def prefer_adjusted(records):
-    """Choose adjusted only within identical available non-model identities."""
-    if len(records)<2: return records
-    fields=('pmid','cancer','endpoint','outcome','reported_outcome','exposure','comparison_type','comparison_direction','comparison_group','reference_group','unit','scale','timing','follow_up','gender','smoking_status','stratum','subgroup','exposure_subtype','exposure_measurement_type','exposure_quantification','total_n')
-    buckets={}
-    for i,r in enumerate(records):
-        key=tuple(str(r.get(k) or '').strip().casefold() for k in fields)
-        buckets.setdefault(key,[]).append(i)
-    selected=[]
-    for indices in buckets.values():
-        adjusted=[i for i in indices if is_adjusted(records[i])]
-        chosen=adjusted[0] if adjusted else indices[0]
-        for i in indices:
-            r=records[i]
-            if adjusted and not is_adjusted(r):
-                r['superseded_by_adjusted']=True
-                r['adjusted_preference_reason']='Adjusted estimate is available for the same recorded exposure/outcome/contrast/time/stratum.'
+    """Rank contrasts, suppressing weaker models only within a matching contrast.
+
+    Keep alternatives for the final eligibility and sex-specific election.
+    Adjustments can change the analytic N without changing the population.
+    """
+    from estimate_selection import estimate_preference, estimate_sex
+
+    if len(records) < 2:
+        return records
+    fields = ('cancer', 'disease', 'endpoint', 'outcome', 'reported_outcome', 'exposure',
+              'direct_exposure', 'exposure_subtype', 'exposure_measurement_type',
+              'exposure_quantification', 'timing', 'follow_up', 'smoking_status', 'stratum',
+              'subgroup', 'independent_population_id', 'Independent Population ID',
+              'population_id', 'population', 'cohort_id', 'cohort_name')
+    contrast = ('comparison_type', 'comparison_direction', 'comparison_group', 'reference_group',
+                'unit', 'scale')
+    groups = {}
+    for i, row in enumerate(records):
+        pmid = str(row.get('pmid') or row.get('PMID') or '').strip().removesuffix('.0')
+        if pmid.casefold() in {'', '-', 'na', 'n/a', 'none', 'nan', 'unknown'}:
+            pmid = ('unknown', i)
+        identity = tuple(str(row.get(k) or '').strip().casefold() for k in fields)
+        key = (pmid, identity, estimate_sex(row))
+        groups.setdefault(key, []).append(row)
+
+    def priority(row):
+        if is_adjusted(row):
+            row = dict(row, effect_is_adjusted=True)
+        return estimate_preference(row)
+
+    selected = []
+    for group in groups.values():
+        winners = {}
+        ranked = [(priority(row), row) for row in group]
+        for rank, row in sorted(ranked, key=lambda item: item[0], reverse=True):
+            # A held candidate must not displace a usable alternative.
+            if (any(row.get(field) is False for field in ('policy_poolable', 'manual_poolable',
+                                                           'scientific_pooling_eligible', 'pool'))
+                    or any(row.get(field) is True for field in ('display_only', 'ui_display_only',
+                                                               'manual_review_hold'))):
+                selected.append(row)
+                continue
+            labels = tuple(str(row.get(k) or '').strip().casefold() for k in contrast)
+            family = canonical_ratio(row.get('effect_type')) or str(row.get('effect_type'))
+            # Keep interval-bearing alternatives when the preferred model still
+            # needs uncertainty review. Do not borrow bounds between models.
+            low, point, high = (number(row.get(k)) for k in ('ci_lower', 'effect_size', 'ci_upper'))
+            complete = (None not in (low, point, high) and 0 < low <= point <= high and low < high)
+            key = (family, labels, complete)
+            _, adjustment, _ = rank
+            winner = winners.get(key)
+            if winner is not None and winner > adjustment:
+                row['superseded_by_adjusted'] = True
+                row['adjusted_preference_reason'] = (
+                    'A more fully adjusted model represents the same exposure, outcome, contrast and population.')
             else:
-                selected.append((i,r))
-    return [r for _,r in sorted(selected)]
+                if is_adjusted(row) or row.get('effect_adjusted') is True or row.get('fully_adjusted') is True:
+                    winners.setdefault(key, adjustment)
+                selected.append(row)
+    return selected
 
 
 def complete(extraction, *, direction=True):
@@ -112,20 +156,17 @@ def complete(extraction, *, direction=True):
         effect=math.exp((math.log(lo)+math.log(hi))/2)
         e['effect_size']=effect;e['effect_size_imputed']=True
         e['effect_size_imputation_method']='exp((ln(CI lower) + ln(CI upper))/2), assuming log symmetry'
-    p=number(e.get('p_value'))
-    pe=((e.get('evidence') or {}).get('p_value') or {})
-    ptext=' '.join(str(v or '') for v in (e.get('p_value'),e.get('p_value_relation'),e.get('p_value_reported_as'),pe.get('excerpt')))
-    exact=bool(p is not None and 0<p<1 and not re.search(r'[<>≤≥]|\b(?:trend|interaction|heterogeneity|global|one[- ](?:sided|tailed))\b',ptext,re.I) and e.get('p_value_is_exact') is not False and e.get('p_value_targets_selected_estimate') is not False and e.get('wald_inputs_same_estimate') is not False)
-    exact = exact and not p_value_guard.trend_evidence(e)
     coherent=e.get('wald_inputs_same_estimate') is not False and e.get('ci_targets_selected_estimate') is not False
-    if not frozen and not valid_ci and e.get('ci_lower') is None and e.get('ci_upper') is None and effect is not None and effect>0 and effect!=1 and exact:
-        z=-NormalDist().inv_cdf(p/2)
-        se=abs(math.log(effect))/z
-        try: lower,upper=math.exp(math.log(effect)-Z95*se),math.exp(math.log(effect)+Z95*se)
-        except OverflowError: lower=upper=None
-        if lower and upper and math.isfinite(upper):
-            e.update(ci_lower=lower,ci_upper=upper,ci_confidence_level=95.,standard_error=se,ci_method='95% Wald CI from effect and two-sided p value on the log scale',ci_source_p_value=p,ci_source_p_value_role='exact_two_sided_target_effect',ci_imputed=True)
-            lo,hi,level,valid_ci=lower,upper,95.,True
+    if not frozen and e.get('ci_lower') is None and e.get('ci_upper') is None:
+        p = exact_target_p(e)
+        limits = ratio_interval(effect, p)
+        if limits:
+            lo, hi = limits
+            se = (math.log(hi) - math.log(lo)) / (2 * Z95)
+            e.update(ci_lower=lo, ci_upper=hi, ci_confidence_level=95., standard_error=se,
+                     ci_method=METHOD, ci_source_p_value=p, ci_source_p_value_role='exact_two_sided_target_effect',
+                     ci_imputed=True)
+            level, valid_ci = 95., True
     if valid_ci and level and 0<level<100 and effect is not None and lo<=effect<=hi and coherent:
         z=NormalDist().inv_cdf((1+level/100)/2)
         se=(math.log(hi)-math.log(lo))/(2*z)

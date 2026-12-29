@@ -6,7 +6,7 @@
     <title>Sample size summary | {{ sample_size_title }}</title>
     {% for href in sample_size_styles %}<link rel="stylesheet" href="{{ href }}">{% endfor %}
     <link rel="stylesheet" href="/static/sample-size-summary.css?v=20261114-triangle-max-size">
-    <script src="/static/sample-size-summary.js?v=20261120-first-paint" defer></script>
+    <script src="/static/sample-size-summary.js?v=20261228-intake" defer></script>
     {% if sample_size_title == 'MetaNeuro' %}
     <script src="/static/subexposures.js" defer></script>
     <script src="/static/settings.js" defer></script>
@@ -58,6 +58,6 @@
         <p class="sample-rct-note"><sup>*</sup> All eligible randomized-trial estimates share the pooled effect’s direction. <sup>#</sup> At least one does not, including an exactly null estimate. Markers use the selected evidence in each panel; direction is based on point estimates, not statistical significance. Exposures without trials remain included and unmarked.</p>
     </main>
     {% if sample_initial %}<script id="sample-summary-initial" type="application/json">{{ sample_initial.bootstrap|tojson }}</script>{% endif %}
-    {% if sample_size_title not in ['MetaOnco', 'MetaUro'] %}<script src="/static/i18n.js" defer></script>{% endif %}
+    {% if sample_size_title not in ['MetaOnco', 'MetaUro'] %}<script src="/static/i18n.js?v=20261228-intake" defer></script>{% endif %}
 </body>
 </html>

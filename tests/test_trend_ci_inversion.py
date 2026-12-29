@@ -9,6 +9,8 @@ class TrendCIInversionTests(unittest.TestCase):
         return {
             "effect_type": "RR", "effect_size": 1.2,
             "ci_lower": None, "ci_upper": None, "p_value": .04,
+            "p_value_provenance": dict(test="Wald", exact=True, two_sided=True,
+                                       same_estimate=True, same_model=True, same_stratum=True),
             "total_n": 1000, "cases": 100,
             "comparison_type": "lowest versus highest exposure",
             "comparison_direction": "lower_vs_higher",

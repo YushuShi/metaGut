@@ -131,10 +131,20 @@ def _quality_releases(row):
     return set().union(*(QUALITY_RELEASES[reason] for reason in reasons))
 
 
+def _pending_incidence_review(row):
+    # The December 28 Ultra review confirmed Fair but also retained a separate
+    # histology and timing hold on the December 21 smoked-meat estimate.
+    return (row.get('decision_origin') == 'r3_2026-12-21'
+            and '31806' in (row.get('r3_chatgpt_fallback') or [])
+            and row.get('context_id') == '36327927|Processed meat intake|Esophagus squamous cell carcinoma')
+
+
 def eligible_for_user_selection(row, target_exposure=None):
     """Recognize only complete Fair rows with a known quality-only restriction."""
     row = _normalized(row)
     if not isinstance(row, dict) or _grade(row) != 'fair' or not _complete(row):
+        return False
+    if _pending_incidence_review(row):
         return False
     releases = _quality_releases(row)
     if not releases:
@@ -225,22 +235,28 @@ def prepare_quality_opt_in_rows(trusted_rows, quality_filter='Moderate+', *,
                                 allow_fair_quality=False, target_exposure=None):
     """Lift quality defaults only for explicitly submitted, safe Fair estimates.
 
-    Existing eligible Good/Moderate selections retain precedence. At most one new
-    Fair estimate per PMID is added; smoking, sex, and intensity labels cannot
-    establish independent participants. Original grade/status and numeric data
-    are preserved, and no source cache is mutated.
+    Existing eligible Good/Moderate selections retain precedence within a
+    population and sex. Keep the other sex strata available for the final
+    request-specific election. Preserve the original grade and numerical data.
     """
+    from estimate_selection import estimate_preference, estimate_sex
+
     result = [_without_request_flags(row) for row in trusted_rows]
     if not is_fair_opt_in({'quality_filter': quality_filter, 'allow_fair_quality': allow_fair_quality}):
         return result
-    occupied = {_population(row, index) for index, row in enumerate(result) if _selected_nonfair(row)}
+
+    def stratum(row, index):
+        if _text(_get(row, 'PMID', 'pmid')) in {'', 'unknown'}:
+            return ('unidentified', index)
+        population_id = _text(_get(row, 'independent_population_id', 'Independent Population ID'))
+        return _population(row, index), population_id, estimate_sex(row)
+
+    occupied = {stratum(row, index) for index, row in enumerate(result) if _selected_nonfair(row)}
     candidates = [(index, row) for index, row in enumerate(result)
                   if eligible_for_user_selection(row, target_exposure)]
-    candidates.sort(key=lambda item: (
-        not any(item[1].get(field) is True for field in ('effect_is_adjusted', 'effect_adjusted', 'Effect Is Adjusted')),
-        item[0]))
+    candidates.sort(key=lambda item: estimate_preference(item[1]), reverse=True)
     for index, row in candidates:
-        population = _population(row, index)
+        population = stratum(row, index)
         if population in occupied:
             row['fair_quality_opt_in_reason'] = 'Another selected estimate already represents this study population.'
             continue
@@ -392,6 +408,10 @@ def adapt_trusted_source_rows(rows, repo_root, target_exposure=None):
     except (OSError, ValueError, TypeError):
         return result
     for row in result:
+        if _pending_incidence_review(row):
+            row.update(scientific_hold=True, provisional_review_id='R31806',
+                       display_only_reason='Squamous histology and dietary recall before diagnosis are unverified.')
+            continue
         if _grade(row) != 'fair' or not _complete(row):
             continue
         context = row.get('context_id')

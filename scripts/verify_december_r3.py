@@ -12,6 +12,7 @@ sys.path.insert(0,str(ROOT))
 from scripts.r3_december.materialize import BASES, DEST, PREPRINT, VERSION, checkpoint, policy, read, sha, write
 from scripts import provisional_ui_runtime, web_lfs
 from scripts.poolability_policy import issues
+from scripts.wald_interval import complete_ratio_row
 
 
 def rows_in(cache, ids):
@@ -65,7 +66,6 @@ def verify(csv_path=None):
             continue
         for cid,r in recs.items():
             row = direct.get(cid,{})
-            selected = bool(policy.pooling_rows([row]))
             if cid in deferred:
                 protected.append(cid)
                 outcome = 'Prior manual decision retained'
@@ -80,8 +80,20 @@ def verify(csv_path=None):
                                 ('Original Lower CI','ci_lower'),('Original Upper CI','ci_upper')]:
                     assert row.get(k)==ex.get(field), (cid,k,row.get(k),ex.get(field))
                 assert r['jbi']['grade']==row['Quality Score']
-                if selected:
-                    assert not issues(ex) and ex['policy_poolable']
+                # Reconcile the December 21 counts against the sealed screen.
+                # Check the current projection independently of those counts.
+                selected = bool(policy.pooling_rows([row]))
+                wald_hold = (r['final_status']=='INCLUDE_META' and
+                             issues(ex) == ['confidence_interval_or_exact_target_p_value'])
+                if wald_hold:
+                    checked = complete_ratio_row(row)
+                    assert checked.get('ci_verification_failed') and not policy.pooling_rows([checked]), cid
+                    if not selected:
+                        assert row.get('ci_verification_failed') and row['ui_display_only']
+                        assert not row['policy_poolable'] and not row['subexposure_pooling_selected']
+                if selected or wald_hold:
+                    assert not issues(ex,sealed_p_required_n=True) and ex['policy_poolable']
+                    assert wald_hold or not issues(ex), cid
                     assert row['Quality Score'] in ('Moderate','Good')
                     assert 0 < row['Lower CI'] <= row['Effect Size'] <= row['Upper CI']
                     assert row['Lower CI']<row['Upper CI']

@@ -30,7 +30,18 @@ PROTECTED = set(KEY_FIELDS) | {alias for field in KEY_FIELDS for alias in ALIASE
     'confidence_level', 'confidence_interval_level', 'imputation_flags',
     'effect_size_imputed', 'p_value_imputed', 'p_value_method', 'p_value_is_bound',
     'direction_imputed', 'effect_direction_imputed', 'effect_direction_imputation_reason',
+    # A donor's test, covariates or stratum cannot certify this numeric bundle.
+    'model', 'adjusted_model', 'adjustment', 'adjustment_model', 'covariates',
+    'effect_adjusted', 'effect_is_adjusted', 'is_adjusted', 'adjusted_for',
+    'stratum', 'subgroup', 'subgroup_or_stratum', 'sex', 'gender', 'population',
+    'p', 'pvalue', 'policy_derivations', 'derivations', 'imputation_notes',
+    'estimate_identity_digest', 'estimate_bundle_digest', 'inversion_provenance',
 }
+_PROTECTED_PREFIXES = (
+    'raw_', 'source_', 'original_', 'reported_', 'ci_', 'confidence_interval_',
+    'p_source_', 'p_value_', 'pvalue_', 'imputed_', 'wald_', 'calculated_',
+    'model_', 'adjusted_model_', 'adjustment_model_', 'combined_p_value_',
+)
 
 
 def missing(value):
@@ -128,11 +139,27 @@ def canonical_effect_type(value):
     return aliases.get(label, label)
 
 
-def key_differences(a, b):
+def sample_sizes_agree_for_review(a, b):
+    """Omitted N is not a conflicting count for a ratio. Never copy a donor's N."""
+    left, right = a.get('total_n'), b.get('total_n')
+    if numeric_equal(left, right, 'count'):
+        return True
+    if missing(left) == missing(right):
+        return False
+    count = number(right if missing(left) else left)
+    return (count is not None and count > 0 and count == count.to_integral_value()
+            and all(wald_scale(row) == 'log_ratio' and not row.get('invalid_reported_total_n')
+                    for row in (a, b)))
+
+
+def key_differences(a, b, *, for_review=False):
+    """Keep identity and adjudication receipt matching exact even when N is optional."""
     if a is None and b is None: return []
     if a is None or b is None: return ['total_n', 'effect_type', 'effect_size', 'ci']
     result = []
-    if not numeric_equal(a.get('total_n'), b.get('total_n'), 'count'): result.append('total_n')
+    same_n = (sample_sizes_agree_for_review(a, b) if for_review else
+              numeric_equal(a.get('total_n'), b.get('total_n'), 'count'))
+    if not same_n: result.append('total_n')
     if canonical_effect_type(a.get('effect_type')) != canonical_effect_type(b.get('effect_type')): result.append('effect_type')
     if not numeric_equal(a.get('effect_size'), b.get('effect_size')): result.append('effect_size')
     if any(not numeric_equal(a.get(k), b.get(k)) for k in ('ci_lower', 'ci_upper')): result.append('ci')
@@ -217,15 +244,23 @@ def resolve_p_value(chatgpt, claude_gemini, agreed_estimate=None):
 def merge_missing_fields(preferred, other, protected_fields=()):
     """Fill missing non-key values; preserve complete atomic key and p bundles."""
     result = copy.deepcopy(preferred or {}); fills = []
-    protected = PROTECTED | set(protected_fields)
+    def canonical(key):
+        return re.sub(r'[-\s]+', '_', key.casefold())
+    protected = {canonical(key) for key in PROTECTED | set(protected_fields)}
     def visit(target, donor, prefix=''):
         for key, value in (donor or {}).items():
-            if key in protected or key.startswith(('raw_', 'source_', 'original_', 'reported_', 'ci_', 'p_source_', 'imputed_', 'wald_', 'calculated_')): continue
+            name = canonical(key)
+            if name in protected or name.startswith(_PROTECTED_PREFIXES): continue
             path = f'{prefix}.{key}' if prefix else key
             current = target.get(key)
-            if missing(current) and not missing(value):
+            # An absent evidence container must not bypass the field protections.
+            if isinstance(value, dict) and (missing(current) or isinstance(current, dict)):
+                nested = current if isinstance(current, dict) else {}
+                visit(nested, value, path)
+                if nested:
+                    target[key] = nested
+            elif missing(current) and not missing(value):
                 target[key] = copy.deepcopy(value); fills.append({'field':path,'value':copy.deepcopy(value)})
-            elif isinstance(current,dict) and isinstance(value,dict): visit(current,value,path)
     visit(result, other)
     return result, fills
 
@@ -282,7 +317,7 @@ def compare_context(chatgpt, claude_gemini):
         for x in a:
             row=[]
             for y in b:
-                difference=key_differences(x,y)
+                difference=key_differences(x,y,for_review=True)
                 proximity=0.0
                 for key in KEY_FIELDS:
                     xv,yv=number(x.get(key)),number(y.get(key))
@@ -307,7 +342,7 @@ def compare_context(chatgpt, claude_gemini):
     pairs=[]
     for i,j in matched:
         left=a[i] if i is not None else None;right=b[j] if j is not None else None
-        diff=key_differences(left,right)
+        diff=key_differences(left,right,for_review=True)
         if pooling_status_disagreement:
             diff.append('poolability_status')
         pairs.append({'chatgpt':left,'claude_gemini':right,'chatgpt_index':i,'claude_gemini_index':j,

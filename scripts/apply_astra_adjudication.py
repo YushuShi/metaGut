@@ -20,6 +20,7 @@ sys.path.insert(0,str(ROOT))
 from scripts import reconcile_screening_tracks as reconcile
 from scripts import key_comparison_policy as policy
 from scripts.poolability_policy import sample_size_allows_pooling
+from scripts.wald_interval import verified_interval
 
 VERSION='astra-title-abstract-adjudication-2026-09-07-v1'
 GATES=('jbi','manual_poolable','policy_poolable','included_in_parent_meta_analysis',
@@ -51,6 +52,7 @@ def validated(decision):
         and bool(str(decision.get('evidence_quote') or '').strip()))
 
 def coherent(extraction):
+    if not extraction or not verified_interval(extraction):return False
     e,lo,hi=[policy.number(extraction.get(key)) for key in ('effect_size','ci_lower','ci_upper')]
     if any(v is None for v in (e,lo,hi)) or not lo<hi or not lo<=e<=hi:return False
     scale=policy.wald_scale(extraction)

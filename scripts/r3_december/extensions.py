@@ -122,7 +122,8 @@ def prepare(source):
 
 
 def fix_cache(base, mode):
-    """Restore extension-specific status fields and English static plot URLs."""
+    """Refresh derived results without rewriting study decisions or selections."""
+    from scripts.install_multicancer_revision import calculate, write as write_cache
     from scripts.subexposure_policy import pooling_rows
     import pandas as pd
     import meta_analysis as engine
@@ -136,17 +137,25 @@ def fix_cache(base, mode):
     output = assets(base) / mode
     urls = ("plot_url", "funnel_plot_url", "baujat_plot_url")
     inventory = set()
+    # A reprojected ancestor can have a new projection hash even though the
+    # original direct studies, contrasts and pooling flags are identical.
+    def source_rows(rows):
+        return [{k: v for k, v in row.items() if k != "subexposure_projection_id"} for row in rows]
+
     for path in sorted(cache.glob("*/*_incidence_true_all.json")):
         packet = read(path)
-        if packet.get("r3_revision") == NAME and packet["headline"]:
-            rows = packet["studies"]
-            numeric = pd.DataFrame(pooling_rows(rows))
+        rows = packet["studies"]
+        # Cohort selection applies to older packets too. Compare against a
+        # fresh calculation before deciding whether a figure can be reused.
+        calculated = calculate(packet, rows)
+        changed = calculated["headline"] != packet.get("headline")
+        if calculated["headline"] and (changed or not packet.get("plot_url")):
             result = engine.perform_meta_analysis(
-                numeric, packet["cancer"], packet["exposure"], outcome="Incidence",
+                pd.DataFrame(pooling_rows(rows)), packet["cancer"], packet["exposure"], outcome="Incidence",
                 exclude_meta=True, df_all=pd.DataFrame(rows), generate_plots=True,
                 plot_output_root=str(output), plot_url_prefix=str(output))
-            if not result.get("plot_url") or result.get("headline") != packet["headline"]:
-                raise ValueError(f"Plot analysis does not match saved headline for {path}")
+            if not result.get("plot_url") or result.get("headline") != calculated["headline"]:
+                raise ValueError(f"Plot analysis does not match the recalculated headline for {path}")
             for field in urls:
                 url = result.get(field)
                 if url:
@@ -154,6 +163,8 @@ def fix_cache(base, mode):
                     packet[field] = f"{asset}?t={digest(asset)[:12]}"
                 else:
                     packet[field] = None
+        elif not calculated["headline"]:
+            packet.update(dict.fromkeys(urls))
         for field in urls:
             if packet.get(field):
                 asset = Path(packet[field].partition("?")[0])
@@ -164,8 +175,10 @@ def fix_cache(base, mode):
             stem = path.name.removesuffix("true_all.json")
             for p in (folder / path.parent.name).glob(stem + "*.json"):
                 data = read(p)
-                if data.get("headline") != packet.get("headline"):
+                if data.get("headline") != packet.get("headline") or source_rows(data["studies"]) != source_rows(rows):
                     raise ValueError(f"Variant mismatch: {p}")
+                if changed:
+                    data.update(headline=calculated["headline"], summary_html=calculated["summary_html"])
                 data.update({k: packet.get(k) for k in urls})
                 if ibd:
                     data["publication_metadata"] = manifest["publication_totals"]["publication_metadata"]
@@ -184,7 +197,7 @@ def fix_cache(base, mode):
                         displayed_results_scope="fully reviewed subset",
                         operational_deferrals_are_scientific_exclusions=False)
                 if data != read(p):
-                    write(p, data)
+                    write_cache(p, data)
     # Drop stale copies only within this new namespace when no longer cited.
     if base not in (NM.with_name(NAME), IBD.with_name(NAME)):
         raise ValueError(base)
@@ -199,7 +212,11 @@ def inventory(folder, prefix=Path("."), skip=()):
 
 
 def provenance(manifest):
-    recipe = [Path("meta_analysis.py"), Path("scripts/r3_rebuild_summaries.py"),
+    recipe = [Path("meta_analysis.py"), Path("estimate_selection.py"), Path("analysis_settings_backend.py"),
+              Path("scripts/wald_interval.py"), Path("scripts/chatgpt_review.py"),
+              Path("scripts/astra_review_priority.py"),
+              Path("combined/chatgpt_review_2026-12-28/choices.json"),
+              Path("scripts/install_multicancer_revision.py"), Path("scripts/r3_rebuild_summaries.py"),
               Path("scripts/build_summary_plots.py"), Path("scripts/subexposure_policy.py"),
               Path("scripts/poolability_policy.py"), *sorted(Path("scripts/r3_december").glob("*.py"))]
     manifest.update(generated_at=datetime.now(timezone.utc).isoformat(),

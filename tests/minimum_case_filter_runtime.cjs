@@ -20,14 +20,19 @@ for (const risk of [null, .1]) for (const minimum of ['0', null, '50']) {
         'Sample Size':1000,'Effect Type':'RR','Effect Size':1.2,
         'Lower CI':1.1,'Upper CI':1.4,'Quality Score':'Moderate','Estimated Cases':999
     }));
-    studies.push({...studies[6],'Quality Score':'Fair'}, {...studies[6],subexposure_pooling_selected:false});
+    studies.push({...studies[6],'Quality Score':'Fair'}, {...studies[6],subexposure_pooling_selected:false},
+        {...studies[6],sex_ineligible:true},
+        {...studies[6],estimate_selection_excluded:true,estimate_selection_reason:'Lower-ranked model'},
+        {...studies[6],cohort_latest_excluded:true,cohort_selection_reason:'Later article available'},
+        {...studies[6],subexposure_alternative:true,subexposure_pooling_selected:false,'Settings Pooling Selected':false});
     const control = minimum === null ? null : {value:minimum};
     const baseline = () => ({p0:risk,age:60,years:10,sex:'female',race:'all'});
     const context = {
         currentStudies:studies,
         elements:{studiesTbody:{innerHTML:'',appendChild:row=>rendered.push(row)},
             filterMinCases:control,disease:{value:'Example disease',dataset:{}}},
-        document:{createElement:()=>({style:{},querySelector:selector=>selector==='[data-pooling-selection-notice]'?{}:null}),getElementById:()=>null},
+        document:{createElement:()=>({style:{},setAttribute(){},append(){},appendChild(){},
+            querySelector:selector=>selector==='[data-pooling-selection-notice]'?{}:null}),getElementById:()=>null},
         window:{CaseCounts,AnalysisSettings:{measure:value=>value}},
         selectedCaseBaseline:baseline,
         qualitySelectionRow:row=>row,
@@ -60,8 +65,44 @@ for (const risk of [null, .1]) for (const minimum of ['0', null, '50']) {
         const counts=CaseCounts.refresh({...studies[index]},baseline());
         const expected=index<caseValues.length && CaseCounts.meetsMinimum(counts.value,minimum);
         assert.equal(/\bchecked\b/.test(checkbox)&&! /\bdisabled\b/.test(checkbox),expected,`${path.basename(root)}: minimum=${minimum}, risk=${risk}, row=${index}`);
+        if (!expected) assert.match(checkbox, /\bdisabled\b/, 'Select All cannot revive an exclusion');
         assert.equal(studies[index].Cases,index<caseValues.length?caseValues[index]:51);
         assert.equal(studies[index]['Estimated Cases'],studies[index].Cases==null&&risk!==null?100:null);
+    }
+    if (minimum === '0' && risk === null) {
+        // Restoring candidates for a new filter must keep permanent gates,
+        // then carry the server's winning estimate back by immutable row ID.
+        function implementation(name) {
+            const first = source.indexOf('    function ' + name + '(');
+            return source.slice(first, source.indexOf('\n    function ', first + 10));
+        }
+        context.allStudies = studies;
+        context.window.CaseCounts = {...CaseCounts, rememberSelection(){}, restoreSelection(){}};
+        const alternative = studies.at(-1);
+        alternative['Cache Row ID'] = 'alternate';
+        studies[6]['Cache Row ID'] = 'main';
+        vm.runInContext(implementation('resetCohortSelectionForFilters') + implementation('mergeCohortSelectionUpdates'), context);
+        rendered.length = 0;
+        context.resetCohortSelectionForFilters();
+        context.renderStudiesTable();
+        const checkbox = index => rendered.at(index).innerHTML.match(/<input[^>]+type="checkbox"[^>]*>/)[0];
+        assert.match(checkbox(-2), /\bchecked\b/);
+        assert.match(checkbox(-8), /\bdisabled\b/, 'opposite sex remains excluded');
+        assert.match(checkbox(-10), /\bdisabled\b/, 'permanent screening hold remains excluded');
+        rendered.length = 0;
+        context.mergeCohortSelectionUpdates({studies:[
+            {'Cache Row ID':'alternate','Settings Pooling Selected':true,subexposure_pooling_selected:true},
+            {'Cache Row ID':'main','Settings Pooling Selected':false,estimate_selection_excluded:true},
+        ]});
+        assert.match(checkbox(-2), /\bchecked\b/);
+        assert.match(checkbox(12), /\bdisabled\b/);
+        rendered.length = 0;
+        context.mergeCohortSelectionUpdates({studies:[
+            {'Cache Row ID':'main','Settings Pooling Selected':true,estimate_selection_excluded:false},
+            {'Cache Row ID':'alternate','Settings Pooling Selected':true,estimate_selection_excluded:false},
+        ]});
+        assert.match(checkbox(-2), /\bchecked\b/);
+        assert.match(checkbox(12), /\bchecked\b/, 'both source rows of a synthesized estimate are selected');
     }
 }
 console.log(path.basename(root)+': actual renderer passed default zero, inclusive cutoff, changing estimates, reported zero, and existing exclusions.');

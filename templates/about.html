@@ -124,12 +124,9 @@
             studies. By pooling data from various sources, we can get a more precise estimate of an effect than any
             single study can provide.
         </p>
-        <p>
-            A study can contribute to the pooled effect even when its sample size is unknown.
-            MetaGut uses the reported confidence interval to estimate the precision of the effect.
-            If the interval must be reconstructed from a p-value, the study sample size is still required.
-            The sample size calculator estimates how many participants a future study would need.
-        </p>
+        <p>MetaGut uses the latest eligible publication from each known cohort. For each sex, it gives priority to estimates for that sex. For both sexes, it uses an overall estimate when available and retains single-sex studies.</p>
+        <p>We prefer the highest versus lowest eligible exposure categories and the most fully adjusted model. A missing sample size alone does not prevent pooling. A missing 95% interval can be derived from an exact two-sided Wald p-value for the same estimate, model and stratum.</p>
+        <p>When available, the default reference is the 10-year SEER risk starting at age 60. The sample size calculator estimates how many participants a future study would need.</p>
         
         <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem; margin-top: 1.5rem; color: var(--text-primary);">Interpreting Heterogeneity (I²)</h3>
         <p>
@@ -147,17 +144,17 @@
 
         <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem; margin-top: 1.5rem; color: var(--text-primary);">Exposure Quantification</h3>
         <p>
-            To facilitate accurate comparison of findings, MetaGut categorizes how exposure to food supplements or nutritional factors was measured in each study:
+            MetaGut uses the measurement reported for each estimate. A study that reports both intake and blood levels can contribute different estimates to the two categories.
         </p>
         <ul style="margin-bottom: 16px; padding-left: 20px;">
             <li style="margin-bottom: 8px;">
-                <strong>Dietary Intake:</strong> The exposure is measured based on self-reported or observed consumption of foods, beverages, or supplements. Common assessment methods include food frequency questionnaires (FFQs), 24-hour dietary recalls, and diet diaries.
+                <strong>Dietary intake or supplement only</strong> includes food, beverage, supplement and total intake. Measures may come from food frequency questionnaires, dietary recalls or diaries.
             </li>
             <li style="margin-bottom: 8px;">
                 <strong>Human Biospecimen:</strong> The exposure is quantified objectively using biological samples collected from study participants. This involves measuring levels of the nutrient, compound, or its metabolites in biospecimens like blood (serum/plasma), urine, adipose tissue, or other body fluids.
             </li>
             <li style="margin-bottom: 8px;">
-                <strong>Unclear:</strong> If the study abstract does not specify how the exposure was measured or if there is insufficient detail to categorize it, the exposure quantification type is marked as unclear.
+                <strong>Unclear:</strong> If the article does not specify the method, MetaGut flags any intake inferred from the exposure list. Measurements that remain unresolved are marked unclear.
             </li>
         </ul>
 
@@ -306,7 +303,7 @@
                 activeTab.style.color = 'var(--primary)';
             }
         </script>
-        <script src="{{ url_for('static', filename='i18n.js') }}?v=20260925-hero"></script>
+        <script src="{{ url_for('static', filename='i18n.js') }}?v=20261228-intake"></script>
     </div>
 <script src="/static/subexposure-mode.js?v=1" defer></script>
 </body>

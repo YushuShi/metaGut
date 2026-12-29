@@ -123,7 +123,8 @@ def ci_is_p_derived(study):
         ci_evidence = evidence.get("confidence_interval") if isinstance(evidence, dict) else None
         texts += list(_strings(ci_evidence, "confidence_interval"))
     texts += list(_strings(study.get("imputation_notes"), "imputation_notes"))
-    for derivation in study.get("policy_derivations") or []:
+    derivations = study.get("policy_derivations")
+    for derivation in derivations if isinstance(derivations, (tuple, list)) else ():
         if isinstance(derivation, dict) and derivation.get("field") in ("confidence_interval", "ci_lower", "ci_upper"):
             method = str(derivation.get("method") or "").replace("_", " ")
             if _DERIVED.search(method) and _PVALUE.search(method):

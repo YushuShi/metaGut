@@ -13,16 +13,39 @@ import forestplot
 from openai import OpenAI
 import json
 from scripts import dietary_only_policy as dietary
+from scripts.poolability_policy import sample_size_allows_pooling
+from scripts.wald_interval import complete_ratio_row
 from google import genai
 from functools import lru_cache, partial
 from matplotlib import font_manager
 from matplotlib.text import Text
 from digestive_cancer_config import (
     DIGESTIVE_AND_OTHER_CANCER_TERMS,
-    baseline_risk_for_disease,
+    baseline_risk_for_disease as lifetime_risk_for_disease,
     get_disease_alias as get_digestive_disease_alias,
 )
 from nonmalignant_disease_config import is_nonmalignant_disease
+from analysis_settings_backend import default_seer_baseline
+
+
+def baseline_risk_for_disease(disease):
+    """Offline default. Retain the exact-scope CSV fallback for unsupported subtypes."""
+    seer = default_seer_baseline(disease)
+    return seer['p0'] if seer['available'] else lifetime_risk_for_disease(disease)
+
+
+def baseline_metadata(disease, p0):
+    seer = default_seer_baseline(disease)
+    metadata = {'baseline_risk': p0, 'baseline_risk_percent': p0 * 100 if p0 is not None else None}
+    if settings_active():
+        return dict(metadata, baseline_source='Analysis settings reference risk')
+    if seer['available']:
+        return dict(metadata, baseline_source=seer['source'], baseline_age=seer['age'],
+                    baseline_years=seer['years'], baseline_sex=seer['sex'])
+    if p0 is None:
+        return dict(metadata, baseline_source='No supplied reference risk')
+    return dict(metadata, baseline_source='digestive_cancer_types.csv: 50:50 lifetime risk (%)',
+                baseline_lifetime_risk=p0, baseline_lifetime_risk_percent=100 * p0)
 
 _original_print = print
 def safe_print(*args, **kwargs):
@@ -259,8 +282,8 @@ def normalize_effect_type(effect_type):
 def convert_effect_to_rr(effect_size, effect_type, disease):
     """Convert one positive ratio estimate to RR for an exact digestive scope.
 
-    OR and HR conversions use the selected scope's CSV-backed 50:50 lifetime
-    risk. RR and incidence-rate ratios are already relative risks for pooling
+    OR and HR conversions use the selected scope's reference risk.
+    RR and incidence-rate ratios are already relative risks for pooling
     and therefore pass through unchanged. Unsupported scopes raise instead of
     falling back to a generic cancer incidence.
     """
@@ -1037,7 +1060,27 @@ def perform_meta_analysis(
     if 'hierarchy_inherited' in df_clean.columns:
         selected_child = df_clean.get('subexposure_pooling_selected', pd.Series(False, index=df_clean.index)).eq(True) & df_clean.get('include_subexposures', pd.Series('no', index=df_clean.index)).eq('yes')
         df_clean = df_clean.loc[~df_clean['hierarchy_inherited'].fillna(False).astype(bool) | selected_child].copy()
-    df_clean = select_cohort_pooling_frame(df_clean)
+    # Select only after checking quantitative eligibility. A newer incomplete
+    # report must never displace a usable older report from the same cohort.
+    if not df_clean.empty:
+        for field in ('Effect Size', 'Lower CI', 'Upper CI'):
+            df_clean[field] = pd.to_numeric(df_clean.get(field), errors='coerce')
+        effect, lower, upper = (df_clean[k] for k in ('Effect Size', 'Lower CI', 'Upper CI'))
+        valid = (lower.gt(0) & lower.lt(upper) & np.isfinite(upper)
+                 & effect.between(lower, upper)
+                 & df_clean.get('Effect Type', pd.Series('', index=df_clean.index)).map(
+                     normalize_effect_type).isin(RATIO_EFFECT_TYPES))
+        valid &= df_clean['Sample Size'].map(lambda size: sample_size_allows_pooling({}, size, ratio=True))
+        if 'invalid_reported_total_n' in df_clean:
+            valid &= ~df_clean['invalid_reported_total_n'].eq(True)
+        for field in ('manual_poolable', 'manual_pooling_eligible', 'scientific_pooling_eligible', 'policy_poolable', 'pool'):
+            if field in df_clean:
+                valid &= ~df_clean[field].eq(False)
+        for field in ('display_only', 'manual_review_hold', 'full_text_pooling_block'):
+            if field in df_clean:
+                valid &= ~df_clean[field].eq(True)
+        df_clean = df_clean.loc[valid].copy()
+    df_clean = select_cohort_pooling_frame(df_clean, disease)
 
     if df_clean.empty:
         return {"error": "No conventional non-genetic evidence was identified."}
@@ -1196,8 +1239,8 @@ def perform_meta_analysis(
             summary_df['Sample Size'] = analysis_df['Sample Size']
             
             # Fill NaN for the pooled rows (since they aren't in analysis_df)
-            summary_df['Cases'] = summary_df['Cases'].fillna('-')
-            summary_df['Sample Size'] = summary_df['Sample Size'].fillna('-')
+            summary_df['Cases'] = summary_df['Cases'].astype(object).fillna('-')
+            summary_df['Sample Size'] = summary_df['Sample Size'].astype(object).fillna('-')
             
             # Rename columns
             summary_df = summary_df.rename(columns={
@@ -1545,6 +1588,13 @@ def perform_meta_analysis(
         
         provenance_fields = ['include_subexposures', 'subexposure_source', 'subexposure_inherited', 'subexposure_projection_id', 'subexposure_pooling_selected', 'subexposure_pooling_reason', 'ui_display_only', 'ui_projection_version', 'ui_display_reason', 'screening_status', 'context_id', 'hierarchy_inherited', 'effect_record_id', 'direct_exposure', 'inherited_exposure_memberships', 'comparison_direction', 'comparison_direction_imputed', 'comparison_type_imputed', 'reference_category_imputed', 'comparison_imputation_method', 'ci_level_imputed', 'effect_size_imputed', 'effect_adjusted', 'poolability_policy_version', 'policy_derivations', 'Estimated Cases Method']
         provenance_fields.extend(dietary.AUDIT_FIELDS)
+        provenance_fields.extend(field for field in (
+            'Cache Row ID', 'cohort_selection_record_id', 'Gender', 'Sex', 'gender', 'sex',
+            'stratum', 'subgroup', 'independent_population_id', 'adjusted_model', 'comparison_group',
+            'reference_group', 'ci_method', 'ci_source_p_value', 'ci_imputed', 'P Value',
+            'cohort_name', 'publication_date', 'adjustment', 'invalid_reported_total_n', 'baseline_risk',
+            'p_value_provenance', 'ci_verification_failed', 'ui_display_reason', 'display_only_reason',
+        ) if field in df_all and field not in provenance_fields)
         provenance_fields.extend(field for field in TREND_AUDIT_FIELDS if field in df_all)
         if is_nonmalignant_disease(disease):
             provenance_fields.extend(field for field in (
@@ -1581,10 +1631,7 @@ def perform_meta_analysis(
             "effect_size_conversion": {
                 "target_measure": "RR",
                 "disease_scope": disease,
-                "baseline_lifetime_risk": float(p0) if p0 is not None else None,
-                "baseline_lifetime_risk_percent": float(p0 * 100) if p0 is not None else None,
-                "baseline_source": (("Analysis settings reference risk" if p0 is not None else "No supplied nonmalignant reference risk") if is_nonmalignant_disease(disease)
-                                    else "digestive_cancer_types.csv: 50:50 lifetime risk (%)"),
+                **baseline_metadata(disease, p0),
                 **({'baseline_available': p0 is not None,
                     'unavailable_baseline_method': 'Native RR/IRR unchanged; OR/HR retained for display pending a reference risk.'}
                    if is_nonmalignant_disease(disease) and p0 is None else {}),
@@ -3064,7 +3111,11 @@ def extract_data_llm(articles, exclude_meta=False, exposure_keyword=None, diseas
                  raw_upper  = extracted.get('ci_upper')
                  needs_inversion = extracted.get('needs_inversion', False)
 
-                 if needs_inversion and raw_es and raw_lower and raw_upper:
+                 if needs_inversion and raw_es and raw_lower is None and raw_upper is None:
+                     # The orientation changes before the table's CI is reconstructed.
+                     raw_es = 1.0 / float(raw_es)
+                     comparison_type += ' [inverted to high vs low]'
+                 elif needs_inversion and raw_es and raw_lower and raw_upper:
                      try:
                          raw_es    = round(1.0 / raw_es,    4)
                          new_lower = round(1.0 / raw_upper, 4)
@@ -3080,7 +3131,13 @@ def extract_data_llm(articles, exclude_meta=False, exposure_keyword=None, diseas
                      "Effect Size": raw_es,
                      "Effect Type": extracted.get('effect_type'),
                      "comparison_type": comparison_type,
-                     "Sample Size": extracted.get('total_n') or extracted.get('Participants'),
+                     "Gender": extracted.get('gender'),
+                     "cohort_name": extracted.get('cohort_name'),
+                     "adjusted_model": extracted.get('adjusted_model'),
+                     "baseline_risk": extracted.get('baseline_risk'),
+                     "P Value": extracted.get('p_value'),
+                     "p_value_provenance": extracted.get('p_value_provenance'),
+                     "Sample Size": extracted.get('total_n') if extracted.get('total_n') is not None else extracted.get('Participants'),
                      "Cases": extracted.get('cases'),
                      "Lower CI": raw_lower,
                      "Upper CI": raw_upper,
@@ -3113,7 +3170,7 @@ def extract_data_llm(articles, exclude_meta=False, exposure_keyword=None, diseas
                       },
                  }
                  
-                 row = add_estimated_cases_to_row(row, disease_keyword)
+                 row = add_estimated_cases_to_row(complete_ratio_row(row), disease_keyword)
                  row["SE"] = calculate_se(row)
                  with data_lock:
                      data.append(row)
@@ -3144,6 +3201,8 @@ def extract_info_gemini(client, model_name, abstract, title, disease, exposure, 
     IMPORTANT: 
     - Some abstracts report results for MULTIPLE exposures, digestive cancer sites, or histologic subtypes.
     - You MUST only extract the result that corresponds to the REQUESTED exposure and REQUESTED disease.
+    - Prefer a reported overall estimate for the target population. Within that population choose the highest versus lowest eligible exposure categories, then the most fully adjusted model. Never rank by effect magnitude, direction or significance.
+    - Classify the exposure by what the article actually measured for that estimate. Distinguish reported intake from assays in a human biospecimen.
     - PRIMARY DIGESTIVE CANCER RULE:
         * The requested disease must be a primary cancer arising at the requested digestive site/subtype. Do not include a primary cancer from another organ that metastasizes to the requested digestive organ, a secondary deposit, or a result that combines the requested disease with non-requested cancers without a separable estimate.
         * Do not treat a related benign or precursor-only endpoint (for example colorectal polyps/adenomas, Barrett's esophagus without esophageal cancer, cirrhosis without liver cancer, or pancreatitis without pancreatic cancer) as the requested cancer.
@@ -3160,7 +3219,6 @@ def extract_info_gemini(client, model_name, abstract, title, disease, exposure, 
     - MENDELIAN RANDOMIZATION / GENETIC PROXY RULE:
         * DO NOT include Mendelian-randomization, genetically predicted exposure, genetic-risk-score, instrumental-variable, or GWAS-proxy estimates in the conventional meta-analysis. Return null for effect_size and set relevance_check.verdict to "Not Relevant" unless the same article also reports a separable conventional population-wide exposure estimate.
     - If the abstract DOES NOT MENTION the exposure '{exposure}' or a very direct synonym, return NULL for effect_size. DO NOT guess or use unrelated numbers like MRI AUCs, p-values, or other coefficients.
-    - If there are multiple estimates (e.g., age-adjusted and multivariable adjusted), PRIORITIZE THE MULTIVARIABLE ADJUSTED estimate.
     Synonyms and Matches:
     - If the abstract mentions an exposure like "Vitamin D supplementation" or "25(OH)D levels", and the user asked for "Vitamin D", consider these a MATCH.
     - If the user asked for "folic acid" and the study mentions "folate" or "dietary folate" or "folate intake", consider these a MATCH.
@@ -3172,7 +3230,14 @@ def extract_info_gemini(client, model_name, abstract, title, disease, exposure, 
     - comparison_type: (string) Context of the comparison (e.g., "per SD increase", "Q1 vs Q4", "Q1 vs Q5", "Highest vs Lowest", "Continuous", "Yes vs No", or the specific interaction/stratification context).
     - ci_lower: (float/number) Lower 95% Confidence Interval.
     - ci_upper: (float/number) Upper 95% Confidence Interval.
-    - total_n: (string/int) Total number of participants in the study (Sample Size).
+    - gender: male, female, both, or null for the specific estimate. Use null if unspecified.
+    - baseline_risk: explicitly reported reference group incidence risk for this stratum as a fraction, or null. Never substitute the exposed risk or cases divided by total sample size.
+    - p_value: the exact p-value for the selected coefficient, or null.
+    - p_value_provenance: object with test, kind, supporting_text and the booleans exact, two_sided, same_estimate, same_model, same_stratum. Only mark a fact true if explicitly supported. Never assume a test was Wald or two-sided.
+    - Return null for a missing CI limit. Never use a trend, interaction or threshold p-value to supply it.
+    - adjusted_model: reported covariates or adjustment level for this estimate, or null.
+    - cohort_name: explicitly named study cohort, or null.
+    - total_n: (string/int) Total number of participants in the study (Sample Size). Use null when unreported.
     - cases: (string/int) Number of { "events" if outcome == "Survival" else "cancer cases" } in the study.
     - design: (string) Study design (e.g., Cohort, Case-Control).
     - timing: (string) Prospective or Retrospective.
@@ -3320,6 +3385,8 @@ def extract_info_llm(client, abstract, title, disease, exposure, outcome, model_
     IMPORTANT: 
     - Some abstracts report results for MULTIPLE exposures, digestive cancer sites, or histologic subtypes.
     - You MUST only extract the result that corresponds to the REQUESTED exposure and REQUESTED disease.
+    - Prefer a reported overall estimate for the target population. Within that population choose the highest versus lowest eligible exposure categories, then the most fully adjusted model. Never rank by effect magnitude, direction or significance.
+    - Classify the exposure by what the article actually measured for that estimate. Distinguish reported intake from assays in a human biospecimen.
     - PRIMARY DIGESTIVE CANCER RULE:
         * The requested disease must be a primary cancer arising at the requested digestive site/subtype. Do not include a primary cancer from another organ that metastasizes to the requested digestive organ, a secondary deposit, or a result that combines the requested disease with non-requested cancers without a separable estimate.
         * Do not treat a related benign or precursor-only endpoint (for example colorectal polyps/adenomas, Barrett's esophagus without esophageal cancer, cirrhosis without liver cancer, or pancreatitis without pancreatic cancer) as the requested cancer.
@@ -3347,7 +3414,14 @@ def extract_info_llm(client, abstract, title, disease, exposure, outcome, model_
     - comparison_type: (string) Context of the comparison (e.g., "per SD increase", "Q1 vs Q4", "Q1 vs Q5", "Highest vs Lowest", "Continuous", "Yes vs No", or the specific interaction/stratification context).
     - ci_lower: (float/number) Lower 95% Confidence Interval.
     - ci_upper: (float/number) Upper 95% Confidence Interval.
-    - total_n: (string/int) Total number of participants in the study (Sample Size).
+    - gender: male, female, both, or null for the specific estimate. Use null if unspecified.
+    - baseline_risk: explicitly reported reference group incidence risk for this stratum as a fraction, or null. Never substitute the exposed risk or cases divided by total sample size.
+    - p_value: the exact p-value for the selected coefficient, or null.
+    - p_value_provenance: object with test, kind, supporting_text and the booleans exact, two_sided, same_estimate, same_model, same_stratum. Only mark a fact true if explicitly supported. Never assume a test was Wald or two-sided.
+    - Return null for a missing CI limit. Never use a trend, interaction or threshold p-value to supply it.
+    - adjusted_model: reported covariates or adjustment level for this estimate, or null.
+    - cohort_name: explicitly named study cohort, or null.
+    - total_n: (string/int) Total number of participants in the study (Sample Size). Use null when unreported.
     - cases: (string/int) Number of { "events" if outcome == "Survival" else "cancer cases" } in the study.
     - design: (string) Study design (e.g., Cohort, Case-Control).
     - timing: (string) Prospective or Retrospective.

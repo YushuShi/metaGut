@@ -122,22 +122,29 @@ document.addEventListener('DOMContentLoaded', async () => {
         pooledPi: document.getElementById('pooled-pi'),
         pooledPowerPerGroup: document.getElementById('pooled-power-per-group')
     };
-    let lastKeepLatestCohort = window.AnalysisSettings?.get().keep_latest_cohort || false;
-    let lastIncludePreprints = window.AnalysisSettings?.get().include_preprints || false;
-    window.addEventListener('analysissettingsready', () => {lastKeepLatestCohort=window.AnalysisSettings.get().keep_latest_cohort;lastIncludePreprints=window.AnalysisSettings.get().include_preprints;updateBaselineIncidence();});
+    let previousSettings = window.AnalysisSettings?.get() || {};
+    window.addEventListener('analysissettingsready', () => {
+        previousSettings = window.AnalysisSettings.get();
+        updateBaselineIncidence();
+    });
     window.addEventListener('analysissettingschange', () => {
         analysisSequence += 1; // Discard responses generated using earlier settings.
-        const keepLatest = window.AnalysisSettings.get().keep_latest_cohort;
-        const includePreprints = window.AnalysisSettings.get().include_preprints;
-        const preprintSourceChanged=includePreprints!==lastIncludePreprints;
-        if (keepLatest !== lastKeepLatestCohort || includePreprints !== lastIncludePreprints) {
-            lastKeepLatestCohort = keepLatest;
-            lastIncludePreprints = includePreprints;
-            if ((preprintSourceChanged && selectedDiseaseValue() && selectedExposureValue()) || allStudies.length || (elements.loading && !elements.loading.classList.contains('hidden'))) {runAnalysis();return;}
+        const settings = window.AnalysisSettings.get();
+        const preprintSourceChanged = settings.include_preprints !== previousSettings.include_preprints;
+        const populationChanged = settings.sex !== previousSettings.sex;
+        const baselineChanged = ['age', 'years', 'race', 'baseline_source', 'manual_risk_percent']
+            .some(field => settings[field] !== previousSettings[field]);
+        previousSettings = settings;
+        // A sex change can require estimates excluded by the previous analysis.
+        if ((populationChanged || preprintSourceChanged) && (allStudies.length
+                || (preprintSourceChanged && selectedDiseaseValue() && selectedExposureValue())
+                || (elements.loading && !elements.loading.classList.contains('hidden')))) {
+            runAnalysis();
+            return;
         }
         updateBaselineIncidence();
         if (currentStudies.length) {
-            refreshCaseSelection();
+            refreshCaseSelection(baselineChanged && Number(elements.filterMinCases?.value) > 0);
             if (elements.updateBtn) {elements.updateBtn.disabled = false;elements.updateBtn.click();}
         } else if (elements.loading && !elements.loading.classList.contains('hidden')) runAnalysis();
     });
@@ -335,16 +342,25 @@ document.addEventListener('DOMContentLoaded', async () => {
         return groups.length ? localizedList(groups) : uiText('Other / unspecified ethnicity');
     }
 
+    function exposureMeasurementGroup(value) {
+        // Also accept subtype codes from previously saved responses.
+        const code = String(value || 'unclear').trim().toLowerCase().replace(/[ _-]+/g, '_');
+        if (['dietary_intake', 'dietary', 'food', 'food_intake', 'beverage', 'beverage_intake',
+             'supplement', 'supplements', 'supplement_intake', 'supplementation', 'total_intake'].includes(code)) return 'dietary_intake';
+        if (['human_biospecimen', 'biospecimen', 'biomarker', 'serum', 'plasma', 'blood', 'urine', 'tissue'].includes(code)) return 'human_biospecimen';
+        return 'unclear';
+    }
+
     function localizedExposureMeasurementValue(raw) {
-        const normalized = raw.toLowerCase().replace(/[ _-]+/g, ' ').trim();
-        if (/\b(?:dietary|diet|food|beverage|supplement intake)\b/.test(normalized)) return uiText('Dietary intake');
-        if (/\b(?:biospecimen|biomarker|serum|plasma|blood|urine|tissue)\b/.test(normalized)) return uiText('Human biospecimen');
-        if (/\b(?:unclear|unknown|not reported|not specified)\b/.test(normalized)) return uiText('Unclear');
-        return uiText('Other exposure measurement');
+        const group = exposureMeasurementGroup(raw);
+        if (group === 'dietary_intake') return uiText('Dietary intake or supplement only');
+        if (group === 'human_biospecimen') return uiText('Human biospecimen');
+        return uiText('Unclear');
     }
 
     function localizedStudyValue(value, field = '') {
         const raw = String(value === undefined || value === null ? '-' : value).trim() || '-';
+        if (field === 'exposure_measurement_type') return localizedExposureMeasurementValue(raw);
         if (raw === '-' || uiLocale() === 'en') return raw;
         const exact = uiText(raw);
         if (exact !== raw) return exact;
@@ -355,7 +371,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (normalizedField === 'timing') return localizedTimingValue(raw);
         if (normalizedField === 'continent' || normalizedField === 'location') return localizedContinentValue(raw);
         if (normalizedField === 'ethnicity') return localizedEthnicityValue(raw);
-        if (normalizedField === 'exposure_measurement_type') return localizedExposureMeasurementValue(raw);
         return uiText('Not reported');
     }
 
@@ -924,9 +939,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.addEventListener('change', (e) => {
         if (e.target && e.target.classList.contains('study-checkbox')) {
             if (elements.selectAllCheckbox) {
-                const checkboxes = document.querySelectorAll('.study-checkbox');
-                const checkedCount = Array.from(checkboxes).filter(cb => cb.checked && !cb.disabled).length;
-                elements.selectAllCheckbox.checked = checkedCount === checkboxes.length;
+                const checkboxes = document.querySelectorAll('.study-checkbox:not(:disabled)');
+                const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
+                elements.selectAllCheckbox.checked = checkedCount > 0 && checkedCount === checkboxes.length;
                 elements.selectAllCheckbox.indeterminate = checkedCount > 0 && checkedCount < checkboxes.length;
             }
             if (!hasSelectedStudyRows()) {
@@ -990,7 +1005,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             'Row', 'Include subexposures', 'Source Exposure', 'Selected', 'Study', 'PMID', 'PMCID', 'Effect Type', 'Effect Size',
             'Lower CI', 'Upper CI', 'Sample Size', 'Cases', 'Estimated Cases', 'Estimated Cases Method', 'Case Estimation Baseline', 'Minimum Cases',
             'Quality Score', 'VERIFY', 'Exclusion Flags', 'Article', 'Comparison',
-            'Design', 'Timing', 'Continent', 'Ethnicity', 'Exposure Measurement', 'Journal', 'Year', 'Link',
+            'Design', 'Timing', 'Continent', 'Ethnicity', 'Exposure Measurement', 'Source measurement', 'Journal', 'Year', 'Link',
+            'Estimate sex', 'CI method', 'CI source p-value', '50/50 population RR', '50/50 lower CI', '50/50 upper CI', '50/50 baseline source',
             ...(hasPreprints ? ['Preprint-derived evidence','Preprint source ID','Preprint version','Preprint posted date','Preprint source SHA-256','Journal PMID anchor','Journal publication date anchor'] : [])
         ].map(column => uiText(column));
         const rows = currentStudies.map((study, index) => {
@@ -1022,10 +1038,14 @@ document.addEventListener('DOMContentLoaded', async () => {
                 localizedStudyValue(study.Timing, 'timing'),
                 localizedStudyValue(study.Continent, 'continent'),
                 localizedStudyValue(study.Ethnicity || study.ethnicity || 'Not reported', 'ethnicity'),
-                study.exposure_measurement_overridden ? uiText('Dietary intake only') : localizedStudyValue(study.exposure_measurement_type || 'unclear', 'exposure_measurement_type'),
+                localizedStudyValue(study.exposure_measurement_type || 'unclear', 'exposure_measurement_type'),
+                study.exposure_measurement_type_original ?? (study.exposure_measurement_overridden ? '' : study.exposure_measurement_type),
                 study.Journal,
                 study.Year,
                 study.Link,
+                study.estimate_sex, study.ci_verification_failed ? 'Unverified p-derived interval excluded' : study.ci_method,
+                study.ci_source_p_value, study.sex_combination?.combined_rr, study.sex_combination?.ci_lower,
+                study.sex_combination?.ci_upper, study.sex_combination?.baseline_source,
                 ...(hasPreprints ? [study.preprint_derived===true ? 'Yes' : 'No',study.preprint_source?.id || '',study.preprint_source?.version || '',study.preprint_source?.posted_date || '',study.preprint_source?.source_sha256 || '',study.preprint_publication_anchor?.pmid || '',study.preprint_publication_anchor?.journal_publication_date || ''] : [])
             ];
         });
@@ -1054,7 +1074,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const checkboxes = document.querySelectorAll('.study-checkbox');
             checkboxes.forEach(cb => cb.checked = !cb.disabled);
             if (elements.selectAllCheckbox) {
-                elements.selectAllCheckbox.checked = true;
+                elements.selectAllCheckbox.checked = hasSelectedStudyRows();
                 elements.selectAllCheckbox.indeterminate = false;
             }
         });
@@ -1085,6 +1105,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         elements.filterExposureType.addEventListener('change', () => {
             applyFilters();
             if (elements.updateBtn) {
+                elements.updateBtn.disabled = false;
                 elements.updateBtn.click();
             }
         });
@@ -1152,12 +1173,12 @@ document.addEventListener('DOMContentLoaded', async () => {
             // Quality affects selection, not whether an extracted row is visible.
             if (measure !== 'All' && (study['Effect Type'] || '').toUpperCase() !== measure) return false;
             
-            const studyExpType = study.exposure_measurement_type || 'unclear';
-            if (exposureType === 'Dietary intake only') {
+            const studyExpType = exposureMeasurementGroup(study.exposure_measurement_type);
+            if (exposureType === 'Dietary intake or supplement only') {
                 if (studyExpType !== 'dietary_intake') return false;
             } else if (exposureType === 'Human biospecimen only') {
                 if (studyExpType !== 'human_biospecimen') return false;
-            }
+            } else if (exposureType === 'Unclear only' && studyExpType !== 'unclear') return false;
             return true;
         });
 
@@ -1380,6 +1401,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         const requestMode = window.includeSubexposures();
 
         elements.loading.classList.remove('hidden');
+        if (elements.updateBtn) {
+            elements.updateBtn.disabled = false;
+            elements.updateBtn.textContent = uiText('Update Analysis');
+        }
         elements.results.classList.add('hidden');
         elements.errorMsg.classList.add('hidden');
 
@@ -1427,10 +1452,19 @@ document.addEventListener('DOMContentLoaded', async () => {
                 allStudies = data.studies;
                 lastAnalysisContext = { disease, exposure };
 
+                if (elements.studiesTbody) elements.studiesTbody.innerHTML = '';
                 currentStudies = [...data.studies];
                 sortCurrentStudies();
                 updateResultsUI(data, { disease, exposure }, currentStudies.length, analysisLocale);
-                renderStudiesTable();
+                // Reapply active filters when a sex change reloads all source rows.
+                if ([elements.filterStage, elements.filterMeasure, elements.filterTiming]
+                        .some(control => control && control.value !== 'All')
+                        || (elements.filterExposureType && elements.filterExposureType.value !== 'Anything')
+                        || fairQualityRequested()) {
+                    applyFilters();
+                } else {
+                    renderStudiesTable();
+                }
                 elements.results.classList.remove('hidden');
 
                 // Auto-trigger Update Analysis so only selected studies are included
@@ -1456,6 +1490,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Update (Re-analyze) Logic
     if (elements.updateBtn) {
         elements.updateBtn.addEventListener('click', async () => {
+            const requestSequence = ++analysisSequence;
             const checkboxes = document.querySelectorAll('.study-checkbox');
             const selectedStudies = [];
 
@@ -1475,7 +1510,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             elements.updateBtn.textContent = uiText('Updating...');
             elements.updateBtn.disabled = true;
             const requestLocale = uiLocale();
-            const requestSequence = analysisSequence;
             const requestMode = window.includeSubexposures();
 
             try {
@@ -1518,6 +1552,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 console.error("Update error:", e);
                 alert(uiText('Failed to update analysis.'));
             } finally {
+                if (requestSequence !== analysisSequence) return;
                 elements.updateBtn.textContent = uiText('Update Analysis');
                 elements.updateBtn.disabled = false;
                 const shouldRefreshLocalePlots = pendingLocalePlotRefresh || requestLocale !== uiLocale();
@@ -1536,8 +1571,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         return baseline;
     }
 
-    function refreshCaseSelection() {
-        resetCohortSelectionForFilters();
+    function refreshCaseSelection(resetRanking = true) {
+        if (resetRanking) resetCohortSelectionForFilters();
         window.CaseCounts.rememberSelection(currentStudies);
         renderStudiesTable();
         window.CaseCounts.restoreSelection(currentStudies);
@@ -1551,10 +1586,16 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Render Table
     function resetCohortSelectionForFilters() {
-        if (!window.AnalysisSettings.get().keep_latest_cohort) return;
-        for (const row of [...allStudies, ...currentStudies]) {
+        // Removing an estimate can change the preferred contrast or latest
+        // eligible publication. The server ranks the filtered candidates again.
+        for (const row of allStudies) {
+            if (row.sex_ineligible === true) continue;
             row.cohort_latest_excluded = false;
             delete row.cohort_selection_reason;
+            row.estimate_selection_excluded = false;
+            row.sex_combination = null;
+            delete row.estimate_selection_reason;
+            delete row['Settings Pooling Selected'];
         }
     }
 
@@ -1563,6 +1604,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         elements.studiesTbody.innerHTML = '';
 
         currentStudies.forEach((study, index) => {
+            const wasSelected = !(selectedStudySnapshot instanceof Set) || selectedStudySnapshot.has(study);
             const sourceStudy = study;
             study = qualitySelectionRow(study);
             const tr = document.createElement('tr');
@@ -1581,19 +1623,22 @@ document.addEventListener('DOMContentLoaded', async () => {
             const newDisease = elements.disease?.dataset.nonmalignant === 'true';
             const nonpoolable = newDisease && (status === 'eligible_not_poolable' || status === 'eligible_but_not_poolable');
             const nonmalignantPoolingBlock = newDisease && (study.pool === false || study.policy_poolable === false || study.scientific_pooling_eligible === false);
-            const displayOnly = nonpoolable || nonmalignantPoolingBlock || study.subexposure_pooling_selected === false || study.ui_display_only === true || (String(study['Quality Score'] || '').toLowerCase() === 'fair' && !study.fair_quality_opted_in);
+            const savedHold = study.subexposure_pooling_selected === false && study.subexposure_alternative !== true;
+            const displayOnly = nonpoolable || nonmalignantPoolingBlock || savedHold || study.ui_display_only === true || (String(study['Quality Score'] || '').toLowerCase() === 'fair' && !study.fair_quality_opted_in);
+            const excluded = study.cohort_latest_excluded === true || study.sex_ineligible === true
+                || study.estimate_selection_excluded === true
+                || (study['Settings Pooling Selected'] === false && !study.fair_quality_opted_in);
             const eligibleQuality = matchesQualitySelection(study);
             const isARR = false;
             const minCases = elements.filterMinCases ? (parseInt(elements.filterMinCases.value) || 0) : 0;
-            const eligibleByDefault = study.cohort_latest_excluded !== true && !displayOnly && eligibleQuality && passesMinimum;
-            const isChecked = selectedStudySnapshot instanceof Set
-                ? (eligibleByDefault && selectedStudySnapshot.has(sourceStudy) ? 'checked' : '')
-                : (eligibleByDefault ? 'checked' : '');
+            const eligibleByDefault = !excluded && !displayOnly && eligibleQuality && passesMinimum;
+            const isChecked = eligibleByDefault && wasSelected ? 'checked' : '';
 
             // Build Exclusion Reason Title
             let unselectedReason = "";
             if (!isChecked) {
                 if (study.cohort_latest_excluded === true) unselectedReason = study.cohort_selection_reason;
+                else if (study.estimate_selection_reason) unselectedReason = study.estimate_selection_reason;
                 else if (displayOnly) {
                     unselectedReason = study.poolability_reason || study.display_only_reason || study.subexposure_pooling_reason || study.ui_display_reason
                         || (nonpoolable ? 'Eligible but not poolable' : (nonmalignantPoolingBlock ? 'Not pooled' : 'Eligible; JBI Fair — shown for review, not pooled'));
@@ -1610,8 +1655,9 @@ document.addEventListener('DOMContentLoaded', async () => {
                 }
             }
 
+            unselectedReason = escapeHtml(unselectedReason || '');
             // Build Quality Hover Details
-            let qualityDetails = uiText(study['Quality Score'] || 'Fair');
+            let qualityDetails = uiText(study['Quality Score'] || 'Not assessed');
             if (study.JBI && typeof study.JBI === 'object') {
                 const answers = Object.entries(study.JBI)
                     .sort(([a], [b]) => {
@@ -1632,14 +1678,22 @@ document.addEventListener('DOMContentLoaded', async () => {
                 tr.style.backgroundColor = 'rgba(200, 200, 200, 0.15)';
             }
 
+            // A pending eligibility or model check is different from duplicate exposure rows.
+            const review = study.provisional_review_id;
+            const reported90 = study.combined_source_extraction?.reported_interval_90;
+            const reviewSex = ['Male', 'Female'].includes(study.Gender) ? uiText(study.Gender) : '';
+            const reviewNote = review
+                ? [uiText('Provisional'), reviewSex, study.scientific_hold ? uiText('Not pooled') : ''].filter(Boolean).join(' · ')
+                : '';
             tr.innerHTML = `
                 <td style="text-align: center; padding: 0.75rem; vertical-align: middle;">
                     <button class="expand-btn" data-index="${index}" style="background: none; border: none; color: var(--primary); padding: 0; cursor: pointer; font-size: 1.1rem; width: 100%; display: flex; align-items: center; justify-content: center; transition: transform 0.2s;" onclick="window.toggleStudyDetails(${index}, this)">▶</button>
                 </td>
-                <td><input type="checkbox" class="study-checkbox" data-index="${index}" ${passesMinimum && study.cohort_latest_excluded !== true ? '' : 'disabled'} ${isChecked} ${displayOnly ? 'disabled' : ''} title="${unselectedReason}"></td>
+                <td><input type="checkbox" class="study-checkbox" data-index="${index}" ${isChecked} ${eligibleByDefault ? '' : 'disabled'} title="${unselectedReason}"></td>
                 <td>${index + 1}</td>
                 <td title="${unselectedReason}">
-                    ${nonmalignantPoolingBlock ? `<small style="display:block">${uiText('Not pooled')}</small>` : nonpoolable ? '<small style="display:block">Eligible but not poolable</small>' : (displayOnly ? (String(study['Quality Score'] || '').toLowerCase() === 'fair' ? '<small style="display:block">Eligible · JBI Fair · not pooled</small>' : '<small style="display:block">Overlapping estimate · not pooled</small>') : '')}
+                    ${reviewNote ? `<small style="display:block">${escapeHtml(reviewNote)}</small>` : nonmalignantPoolingBlock ? `<small style="display:block">${uiText('Not pooled')}</small>` : nonpoolable ? '<small style="display:block">Eligible but not poolable</small>' : (displayOnly ? (String(study['Quality Score'] || '').toLowerCase() === 'fair' ? '<small style="display:block">Eligible · JBI Fair · not pooled</small>' : '<small style="display:block">Overlapping estimate · not pooled</small>') : '')}
+                    ${excluded && !displayOnly && unselectedReason ? `<small style="display:block">${unselectedReason}</small>` : ''}
                     ${study.subexposure_inherited ? `<small style="display:block">Subexposure: ${study.subexposure_source}</small>` : ''}
                     <a href="${study.Link}" target="_blank" class="notranslate" translate="no" style="color: var(--primary); text-decoration: none; font-weight: 800;">
                         ${(() => {
@@ -1686,6 +1740,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                     </div>
                 </td>
                 <td>
+                    ${review && Array.isArray(reported90) && reported90.length === 2 && reported90.every(Number.isFinite)
+                        ? `<small style="display:block">${uiText('90% CI')} ${reported90.join('–')}</small>` : ''}
                     <div style="display: flex; gap: 2px;">
                         <input type="number" step="0.001" value="${numericInputValue(study['Lower CI'])}" placeholder="NA" style="width: 50px; font-size: 0.8em;" onchange="currentStudies[${index}]['Lower CI'] = parseFloat(this.value)">
                         <input type="number" step="0.001" value="${numericInputValue(study['Upper CI'])}" placeholder="NA" style="width: 50px; font-size: 0.8em;" onchange="currentStudies[${index}]['Upper CI'] = parseFloat(this.value)">
@@ -1710,10 +1766,10 @@ document.addEventListener('DOMContentLoaded', async () => {
                     </div>
                 </td>
                 <td>
-                    <div class="quality-badge quality-${(study['Quality Score'] || 'fair').toLowerCase()}" 
+                    <div class="quality-badge quality-${(study['Quality Score'] || 'unknown').toLowerCase()}"
                          title="${qualityDetails}"
-                         style="font-size: 0.7rem; padding: 2px 6px; border-radius: 12px; color: white; cursor: help;">
-                         ${uiText(study['Quality Score'] || 'Fair')}
+                         style="font-size: 0.7rem; padding: 2px 6px; border-radius: 12px; color: white; cursor: help;${study['Quality Score'] ? '' : 'background-color:#536275;'}">
+                         ${uiText(study['Quality Score'] || 'Not assessed')}
                     </div>
                 </td>
                 <td>
@@ -1731,12 +1787,21 @@ document.addEventListener('DOMContentLoaded', async () => {
                     <b>${uiText('Context:')}</b> ${localizedStudyValue(study.comparison_type, 'comparison_type')}<br>
                     ${(study.direction_imputed || study.effect_direction_imputed || study.comparison_direction_imputed || study.comparison_type_imputed || study.reference_category_imputed) ? '<span title="Default higher/yes versus lower/no direction assumed under the review protocol" style="font-size:.75em;color:#805300">Direction imputed</span><br>' : ''}
                     ${study.effect_size_imputed ? '<span style="font-size:.75em">Estimate imputed from CI</span><br>' : ''}
+                    ${study.ci_verification_failed ? '<span>Unverified p-derived interval excluded</span><br>' :
+                        (study.ci_imputed && study.ci_source_p_value != null ? `<span>95% CI derived from two-sided Wald p = ${Number(study.ci_source_p_value)}</span><br>` : '')}
+                    ${study.sex_combination ? `<span>50/50 population RR ${Number(study.sex_combination.combined_rr).toFixed(3)}
+                        (${study.sex_combination.baseline_source === 'article' ? 'article risks' : study.sex_combination.baseline_source === 'seer' ? 'SEER risks' : 'arithmetic mean'})</span><br>` : ''}
                     <b>${uiText('Design:')}</b> ${localizedStudyValue(study.Design, 'design')}<br>
                     <b>${uiText('Timing:')}</b> ${localizedStudyValue(study.Timing, 'timing')}<br>
                     <b>${uiText('Location:')}</b> ${localizedStudyValue(study.Continent, 'continent')}<br>
                     <b>${uiText('Ethnicity:')}</b> ${localizedStudyValue(study.Ethnicity || study.ethnicity || 'Not reported', 'ethnicity')}<br>
                     <b>${uiText('Exposure quantification:')}</b><br>
-                    <select ${study.exposure_measurement_overridden ? 'disabled title="User-approved exposure classification; original source method is retained in the evidence record."' : ''} onchange="currentStudies[${index}]['exposure_measurement_type'] = this.value; (function(selectEl) {
+                    <select ${study.exposure_measurement_overridden ? 'disabled title="Intake inferred from the exposure list because the report does not specify the method."' : ''} onchange="
+                        if (!('exposure_measurement_type_original' in currentStudies[${index}])) {
+                            currentStudies[${index}].exposure_measurement_type_original = currentStudies[${index}].exposure_measurement_type;
+                        }
+                        currentStudies[${index}].exposure_measurement_type = this.value;
+                        (function(selectEl) {
                         const val = selectEl.value;
                         if (val === 'dietary_intake') selectEl.style.color = '#2e7d32';
                         else if (val === 'human_biospecimen') selectEl.style.color = 'var(--primary)';
@@ -1750,10 +1815,10 @@ document.addEventListener('DOMContentLoaded', async () => {
                         })()
                     }">
                         <option value="unclear" ${(!study.exposure_measurement_type || study.exposure_measurement_type === 'unclear') ? 'selected' : ''}>${uiText('Unclear')}</option>
-                        <option value="dietary_intake" ${study.exposure_measurement_type === 'dietary_intake' ? 'selected' : ''}>${uiText(study.exposure_measurement_overridden ? 'Dietary intake only' : 'Dietary')}</option>
+                        <option value="dietary_intake" ${study.exposure_measurement_type === 'dietary_intake' ? 'selected' : ''}>${uiText('Dietary intake or supplement only')}</option>
                         <option value="human_biospecimen" ${study.exposure_measurement_type === 'human_biospecimen' ? 'selected' : ''}>${uiText('Biospecimen')}</option>
                     </select>
-                    ${study.exposure_measurement_overridden ? `<br><small title="Original source classification retained">Project classification · source: ${escapeHtml(String(study.exposure_measurement_type_original || 'not specified'))}</small>` : ''}
+                    ${study.exposure_measurement_overridden ? `<br><small>${uiText('Inferred from exposure name')}</small>` : ''}
                 </td>
                 <td class="notranslate" translate="no" style="font-size: 0.75em;" title="${unselectedReason}">${study.Journal || '-'}</td>
                 <td class="notranslate" translate="no" style="font-size: 0.75em;" title="${unselectedReason}">${study.Year || '-'}</td>
@@ -1786,6 +1851,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     <div class="snippets-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; border-left: 4px solid var(--primary); padding-left: 1.25rem; margin-left: 0.5rem;">
                         <div class="snippet-item" style="display: flex; flex-direction: column; gap: 0.25rem;">
                             <span style="font-weight: 700; color: #555; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em;">${uiText('Exposure Measurement Explanation')}</span>
+                            ${study.exposure_measurement_type_original ? `<small>${uiText('Source measurement')} · <span translate="no">${escapeHtml(study.exposure_measurement_type_original)}</span></small>` : ''}
                             <span style="font-size: 0.88rem; font-style: italic; color: #111; line-height: 1.45;">${snippetValue(study.exposure_measurement_supporting_text)}</span>
                         </div>
                         <div class="snippet-item" style="display: flex; flex-direction: column; gap: 0.25rem;">
@@ -1832,7 +1898,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const cohortDate = document.createElement('div');
             cohortDate.textContent = 'Publication date: ' + (study['Cohort Publication Date'] || 'Not reported');
             const cohortSource = document.createElement('div');
-            cohortSource.textContent = 'Name source: ' + ({saved_row:'Saved study record',registry_exact_record:'Saved cohort registry for this estimate',registry_publication:'Saved cohort registry for this publication',registry_exact_record_unresolved:'Unresolved for this estimate',unresolved:'Not reported'}[study.cohort_provenance?.identity_source] || 'Not reported');
+            cohortSource.textContent = 'Name source: ' + ({published_abstract:'Published abstract',saved_row:'Saved study record',registry_exact_record:'Saved cohort registry for this estimate',registry_publication:'Saved cohort registry for this publication',registry_exact_record_unresolved:'Unresolved for this estimate',unresolved:'Not reported'}[study.cohort_provenance?.identity_source] || 'Not reported');
             cohortDetails.append(cohortHeading, cohortValue, cohortDate, cohortSource);
             if (study.preprint_derived === true) {
                 const sourceNotice=document.createElement('div');sourceNotice.className='preprint-evidence-details preprint-derived';
@@ -1996,26 +2062,28 @@ document.addEventListener('DOMContentLoaded', async () => {
         elements.lastUpdated.textContent = date.toLocaleString(window.MetaGutI18n?.getLanguage() || 'en');
     }
     function mergeCohortSelectionUpdates(data) {
-        if (window.AnalysisSettings.get().keep_latest_cohort && Array.isArray(data.studies)) {
-            const cohortRowKey = row => row.cohort_selection_record_id || row.cohort_record_metadata_id || JSON.stringify(['PMID','Study','Effect Size','Lower CI','Upper CI'].map(key=>String(row[key] ?? '')));
-            const selection = new Map(data.studies.map(row=>[cohortRowKey(row),row]));
-            for (const row of [...allStudies, ...currentStudies]) {
-                const update = selection.get(cohortRowKey(row));
-                if (update) {
-                    for (const field of ['Cohort Name','Cohort Publication Date','cohort_provenance','cohort_ids','cohort_selection_record_id','cohort_record_metadata_id','cohort_record_metadata','cohort_record_metadata_source']) {
-                        if (field in update) row[field] = update[field];
-                    }
-                    if (update.cohort_selection_evaluated === true) {
-                        row.cohort_latest_excluded = update.cohort_latest_excluded === true;
-                        row.cohort_selection_reason = update.cohort_selection_reason;
-                        row.cohort_selection_evaluated = true;
-                    }
-                }
+        if (!Array.isArray(data.studies)) return;
+        // A PMID can identify multiple sex strata and contrasts. Match only
+        // immutable source rows, even when the reported ratio has been edited.
+        const selection = new Map(data.studies.filter(row => row['Cache Row ID'])
+            .map(row => [row['Cache Row ID'], row]));
+        if (!selection.size) return;
+        for (const row of allStudies) {
+            const update = selection.get(row['Cache Row ID']);
+            if (!update) continue;
+            for (const field of ['Cohort Name', 'Cohort Publication Date', 'cohort_provenance', 'cohort_ids',
+                'cohort_selection_record_id', 'cohort_record_metadata_id', 'cohort_record_metadata',
+                'cohort_record_metadata_source', 'cohort_latest_excluded', 'cohort_selection_reason',
+                'cohort_selection_evaluated', 'estimate_selection_excluded', 'estimate_selection_reason',
+                'sex_ineligible', 'subexposure_alternative', 'subexposure_pooling_selected',
+                'sex_combination', 'ci_verification_failed', 'ci_imputed', 'ci_source_p_value',
+                'Settings Pooling Selected']) {
+                if (field in update) row[field] = update[field];
             }
-            window.CaseCounts.rememberSelection(currentStudies);
-            renderStudiesTable();
-            window.CaseCounts.restoreSelection(currentStudies);
         }
+        window.CaseCounts.rememberSelection(currentStudies);
+        renderStudiesTable();
+        window.CaseCounts.restoreSelection(currentStudies);
     }
 
     function updateResultsUI(data, analysisContext = null, studyCount = null, plotLocale = null) {

@@ -490,9 +490,15 @@ only when the supplied metadata establishes this.
 
 CRITICAL: Do not exclude an otherwise relevant study merely because the abstract
 does not state an effect size, p-value, confidence interval, sample size, or case
-count. Mark missing fields and request full text. A null association is relevant.
+count. Mark missing fields and apply the full-text gate below. A null association is relevant.
 Mixed animal-human work is eligible when human results are separable. Multiple
 cancers are eligible only when the requested primary site/subtype is separable.
+
+Use the article's measurement for the specific estimate to distinguish dietary
+intake from a human biospecimen assay. Record the applicable sex in stratum when
+reported. Prefer the overall estimate for the target population, then its
+highest versus lowest eligible exposure categories and most fully adjusted
+model. Never select by effect magnitude, sign or significance.
 
 For each INCLUDE context, extract only explicitly supported abstract data:
 effect_size, effect_type (RR/IRR/OR/HR), ci_lower, ci_upper, p_value, total_n, cases,
@@ -527,7 +533,7 @@ Always return q1-q13; mark questions beyond the selected checklist NA.
 needs_full_text must be true for an INCLUDE context when any important field
 needed for quantitative pooling remains missing after deterministic completion,
 or the preliminary JBI grade is Fair. Missing sample size alone does not trigger
-review for a usable reported ratio CI. PMCID availability
+review for a usable ratio with uncertainty. PMCID availability
 does not change eligibility; it only determines whether full text can be fetched.
 
 Return exactly:
@@ -577,7 +583,10 @@ Return one of:
 - EXCLUDE: full text establishes one of the approved S2 exclusion codes.
 
 Use the same S2 exclusion codes and interpretations supplied in the second-screen
-protocol. Prefer the most fully adjusted target-context estimate. Standardize to
+protocol. Use the actual measurement for the estimate and record the applicable
+sex in stratum when reported. Prefer the overall estimate for the target
+population, then its highest versus lowest eligible categories and most fully
+adjusted model. Never rank by effect size or significance. Standardize to
 higher versus lower exposure and flag needs_inversion when the published contrast
 is lower versus higher. Never invent values.
 
@@ -764,6 +773,12 @@ _REQUIRED_N_CONTRACTS = {
 }
 
 
+_P_REQUIRED_N_CONTRACTS = {
+    "second": "d07667e065154dbc4cda4f4d62cec065229c2416df92e242b1f545ba9e8e9e1d",
+    "full_text": "f43d1d3a3473cfe671fb0ef30c4020cf2167cc832078b62cb7ff24d956428574",
+}
+
+
 def prompt_contract_digest(stage: str) -> str:
     """Bind a screening generation to the exact instructions and policies."""
     prompts = {
@@ -937,7 +952,7 @@ def _validate_second_result(
     item: Mapping[str, Any],
     expected: Mapping[str, Any],
     first_item: Mapping[str, Any],
-    *, use_legacy_policy: bool | None = None, sealed_required_n: bool = False,
+    *, use_legacy_policy: bool | None = None, sealed_required_n: bool = False, sealed_p_required_n: bool = False,
 ) -> None:
     if use_legacy_policy is True:
         from scripts import monthly_evidence_update_pre_policy_20260905 as legacy
@@ -1001,7 +1016,7 @@ def _validate_second_result(
     if use_legacy_policy is None and not (item.get("extraction") or {}).get("poolability_policy_version"):
         from scripts import monthly_evidence_update_pre_policy_20260905 as legacy
         return legacy._validate_second_result(item, expected, first_item)
-    missing = important_missing_fields(item.get("extraction"), sealed_required_n=sealed_required_n)
+    missing = important_missing_fields(item.get("extraction"), sealed_required_n=sealed_required_n, sealed_p_required_n=sealed_p_required_n)
     if item.get("missing_quantitative_fields") != missing:
         raise RuntimeError("Second-screen missing-field list is stale")
     expected_gate = bool(missing or item["jbi"].get("grade") == "Fair")
@@ -1155,7 +1170,7 @@ def _validate_packet_seal(
         raise RuntimeError(f"{stage} packet semantic contract is stale")
     if packet.get("prompt_contract_digest") != prompt_contract_digest(stage) and not (
         stage in _REQUIRED_N_CONTRACTS
-        and packet.get("prompt_contract_digest") == _REQUIRED_N_CONTRACTS[stage]
+        and packet.get("prompt_contract_digest") in (_REQUIRED_N_CONTRACTS[stage], _P_REQUIRED_N_CONTRACTS[stage])
     ):
         raise RuntimeError(f"{stage} prompt contract is stale")
     if stage == "second" and (
@@ -1302,7 +1317,7 @@ def validate_second_screen_packet(
     results = _stage_results(packet, progress=progress)
     from scripts import monthly_evidence_update_pre_policy_20260905 as legacy
     contract = packet.get("prompt_contract_digest")
-    if contract in (prompt_contract_digest("second"), _REQUIRED_N_CONTRACTS["second"]):
+    if contract in (prompt_contract_digest("second"), _REQUIRED_N_CONTRACTS["second"], _P_REQUIRED_N_CONTRACTS["second"]):
         use_legacy_policy = False
     elif contract == legacy.prompt_contract_digest("second"):
         use_legacy_policy = True
@@ -1316,6 +1331,7 @@ def validate_second_screen_packet(
         _validate_second_result(
             item, candidate_map[cid], first_by_context[cid], use_legacy_policy=use_legacy_policy,
             sealed_required_n=contract == _REQUIRED_N_CONTRACTS["second"],
+            sealed_p_required_n=contract == _P_REQUIRED_N_CONTRACTS["second"],
         )
         by_context[cid] = item
     _validate_packet_seal(
@@ -1521,13 +1537,13 @@ def normalize_effective_extraction(extraction: Any, context=None) -> dict[str, A
     return values
 
 
-def important_missing_fields(extraction: Any, *, sealed_required_n: bool = False) -> list[str]:
-    """Require a coherent ratio with reported CI, or exact target p and total N."""
+def important_missing_fields(extraction: Any, *, sealed_required_n: bool = False, sealed_p_required_n: bool = False) -> list[str]:
+    """Require a coherent ratio and valid uncertainty."""
     try:
         values = normalize_effective_extraction(extraction)
     except (ValueError, OverflowError):
         return ["invalid_quantitative_bundle"]
-    return poolability_policy.issues(values, sealed_required_n=sealed_required_n)
+    return poolability_policy.issues(values, sealed_required_n=sealed_required_n, sealed_p_required_n=sealed_p_required_n)
 
 
 def requires_full_text(
@@ -5734,7 +5750,7 @@ def discard_unsafe_quantitative_bundle(extraction: Any) -> dict[str, Any]:
 
 
 def has_poolable_effect_and_uncertainty(extraction: Any) -> bool:
-    """Require a coherent ratio interval and total N for p-derived uncertainty."""
+    """Require a coherent ratio interval after completion."""
     return not important_missing_fields(extraction)
 
 
@@ -5894,6 +5910,7 @@ def validate_full_text_screen_packet(
             missing = important_missing_fields(
                 item.get("extraction"),
                 sealed_required_n=packet.get("prompt_contract_digest") == _REQUIRED_N_CONTRACTS["full_text"],
+                sealed_p_required_n=packet.get("prompt_contract_digest") == _P_REQUIRED_N_CONTRACTS["full_text"],
             )
             expected_status = (
                 "INCLUDE_META"
@@ -8170,11 +8187,6 @@ WALD_CONFIDENCE_INTERVAL_METHOD = (
     "95% Wald CI from effect and two-sided p value on the log scale"
 )
 WALD_P_VALUE_METHOD = "two-sided Wald test from effect and 95% CI on the log scale"
-NON_TARGET_P_VALUE_PATTERN = re.compile(
-    r"\b(?:trend|p[- ]?trend|global|overall|interaction|heterogeneity|"
-    r"one[- ]?sided|one[- ]?tailed)\b|[<>≤≥]",
-    re.IGNORECASE,
-)
 NON_WALD_INTERVAL_PATTERN = re.compile(
     r"\b(?:profile(?: likelihood)?|bootstrap|exact|bayes(?:ian)?|credible|"
     r"posterior|likelihood[- ]ratio)\b",
@@ -8192,48 +8204,10 @@ WALD_COMPATIBLE_INTERVAL_METHODS = frozenset(
 )
 
 
-def _wald_p_value_input(value: Any) -> float | None:
-    """Return an exact invertible two-sided p value, never an inequality bound."""
-    if isinstance(value, bool) or value is None:
-        return None
-    if isinstance(value, (int, float)):
-        p_value = float(value)
-    else:
-        text = str(value).strip().lower().replace("−", "-")
-        if NON_TARGET_P_VALUE_PATTERN.search(text):
-            return None
-        match = re.search(r"(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?", text)
-        if not match:
-            return None
-        p_value = float(match.group(0))
-    return p_value if math.isfinite(p_value) and 0 < p_value <= 1 else None
-
-
 def _verified_target_p_value(extraction: dict[str, Any]) -> bool:
-    """Require explicit Sol provenance for the exact target two-sided p value."""
-    from scripts.p_value_guard import trend_evidence
-    if trend_evidence(extraction):
-        return False
-    provenance = extraction.get("p_value_provenance")
-    if not isinstance(provenance, dict):
-        return False
-    descriptive = " ".join(
-        str(value or "")
-        for value in (
-            extraction.get("p_value"),
-            provenance.get("kind"),
-            provenance.get("test"),
-            provenance.get("supporting_text"),
-        )
-    )
-    return bool(
-        provenance.get("exact") is True
-        and provenance.get("two_sided") is True
-        and provenance.get("same_estimate") is True
-        and provenance.get("same_model") is True
-        and provenance.get("same_stratum") is True
-        and not NON_TARGET_P_VALUE_PATTERN.search(descriptive)
-    )
+    """Use the same Wald provenance gate as saved and full-text estimates."""
+    from scripts.wald_interval import exact_target_p
+    return exact_target_p(extraction) is not None
 
 
 def _confidence_level_is_95(value: Any) -> bool:
@@ -8284,30 +8258,8 @@ def wald_ratio_ci_from_effect_p(
     """Derive a 95% Wald CI for a ratio effect from a two-sided p value."""
     if str(effect_type or "").strip().upper() not in WALD_RATIO_EFFECT_TYPES:
         return None
-    try:
-        effect = float(effect_size)
-    except (TypeError, ValueError):
-        return None
-    p_numeric = _wald_p_value_input(p_value)
-    if (
-        p_numeric is None
-        or not math.isfinite(effect)
-        or effect <= 0
-        or math.isclose(effect, 1.0, rel_tol=0.0, abs_tol=1e-15)
-    ):
-        return None
-    upper_probability = 1.0 - p_numeric / 2.0
-    if upper_probability >= 1.0:
-        upper_probability = math.nextafter(1.0, 0.0)
-    z_score = NormalDist().inv_cdf(upper_probability)
-    if not math.isfinite(z_score) or z_score <= 0:
-        return None
-    log_effect = math.log(effect)
-    standard_error = abs(log_effect) / z_score
-    if not math.isfinite(standard_error) or standard_error <= 0:
-        return None
-    margin = WALD_95_Z * standard_error
-    return math.exp(log_effect - margin), math.exp(log_effect + margin)
+    from scripts.wald_interval import ratio_interval
+    return ratio_interval(effect_size, p_value)
 
 
 def add_wald_confidence_interval(item: dict[str, Any]) -> bool:
@@ -8331,6 +8283,7 @@ def add_wald_confidence_interval(item: dict[str, Any]) -> bool:
         return False
     extraction["ci_lower"], extraction["ci_upper"] = interval
     extraction["ci_method"] = WALD_CONFIDENCE_INTERVAL_METHOD
+    extraction["ci_imputed"] = True
     extraction["ci_source_p_value"] = extraction.get("p_value")
     extraction["ci_wald_source_estimate_identity_digest"] = (
         estimate_identity_digest(extraction)
@@ -9610,18 +9563,12 @@ def study_row(item: dict[str, Any]) -> dict[str, Any]:
         if lower is not None and upper is not None
         else ""
     )
-    if extraction.get("ci_method") == WALD_CONFIDENCE_INTERVAL_METHOD:
+    if extraction.get("ci_imputed") is True and extraction.get("ci_source_p_value") is not None:
         ci_support = (
             "Computed from the reported ratio effect and two-sided p value using "
             "a 95% Wald interval on the log scale."
         )
-    raw_measurement = one_line(extraction.get("exposure_measurement_type")).lower()
-    if any(term in raw_measurement for term in ("diet", "questionnaire", "self-report", "recall")):
-        measurement_type = "dietary_intake"
-    elif any(term in raw_measurement for term in ("biospecimen", "blood", "serum", "plasma", "urine")):
-        measurement_type = "human_biospecimen"
-    else:
-        measurement_type = "unclear"
+    measurement = dietary.apply_row(extraction, item.get("direct_exposure") or item.get("exposure"))
     row = {
         "Study": f"{first_author} et al. ({year_match.group(0) if year_match else 'Unknown'}) [PMID: {item.get('pmid')}]",
         "PMID": str(item.get("pmid")),
@@ -9637,6 +9584,24 @@ def study_row(item: dict[str, Any]) -> dict[str, Any]:
         "Effect Type": extraction.get("effect_type"),
         "SE": se,
         "Sample Size": extraction.get("total_n"),
+        "Gender": extraction.get("gender") or extraction.get("sex"),
+        "stratum": extraction.get("stratum"),
+        "subgroup": extraction.get("subgroup"),
+        "adjusted_model": extraction.get("adjusted_model"),
+        "comparison_group": extraction.get("comparison_group"),
+        "reference_group": extraction.get("reference_group"),
+        "cohort_name": extraction.get("cohort_name") or item.get("cohort_name"),
+        "publication_date": item.get("published_date") or item.get("publication_date"),
+        "ci_method": extraction.get("ci_method"),
+        "ci_source_p_value": extraction.get("ci_source_p_value"),
+        "P Value": extraction.get("p_value"),
+        "p_value_relation": extraction.get("p_value_relation"),
+        "independent_population_id": extraction.get("independent_population_id"),
+        "total_n_basis": extraction.get("total_n_basis"),
+        "cases_basis": extraction.get("cases_basis"),
+        "p_value_provenance": extraction.get("p_value_provenance"),
+        "ci_imputed": extraction.get("ci_imputed"),
+        "invalid_reported_total_n": extraction.get("invalid_reported_total_n"),
         "Cases": extraction.get("cases"),
         "Estimated Cases": extraction.get("estimated_cases"),
         "Estimated Cases Method": extraction.get("estimated_cases_method"),
@@ -9658,8 +9623,8 @@ def study_row(item: dict[str, Any]) -> dict[str, Any]:
         "Quality Score": jbi.get("grade"),
         "comparison_type": extraction.get("comparison_type"),
         "JBI": jbi.get("answers") or {},
-        "exposure_measurement_type": measurement_type,
-        "exposure_measurement_supporting_text": supporting,
+        "exposure_measurement_type": measurement.get("exposure_measurement_type", "unclear"),
+        "exposure_measurement_supporting_text": extraction.get("exposure_measurement_supporting_text") or supporting,
         "extraction_supporting_text": {
             "sample_size": supporting,
             "effect_size": supporting,
@@ -9682,8 +9647,14 @@ def study_row(item: dict[str, Any]) -> dict[str, Any]:
         ) or [],
     }
 
-    row.update({field: extraction[field] for field in dietary.AUDIT_FIELDS if field in extraction})
-    return dietary.apply_row(row, item.get("exposure"))
+    # Preserve explicitly reported reference risks, including sex-specific
+    # tables. Never turn the study's fraction of cases into an incidence risk.
+    for field, value in extraction.items():
+        if re.fullmatch(r"(?:(?:men|women|male|female|article)_)?(?:baseline|unexposed|reference(?:_group)?)_"
+                        r"(?:risk|incidence)(?:_(?:by_sex|men|women|male|female|group))?(?:_percent)?|baseline_group", field):
+            row[field] = value
+    row.update({field: measurement[field] for field in dietary.AUDIT_FIELDS if field in measurement})
+    return row
 
 
 def _apply_to_saved_results_nontransactional(output_dir: Path) -> dict[str, Any]:
@@ -10493,18 +10464,13 @@ def _validate_reclassification_final_lineage(
         context = str(item.get("context_id") or "")
         if item.get("eligibility") == "INCLUDE":
             included_contexts.add(context)
-        recomputed_gate = requires_full_text(
-            str(item.get("eligibility") or ""),
-            item.get("extraction"),
-            item.get("jbi"),
-            bool(item.get("abstract_sufficient_for_meta")),
-            bool(item.get("exposure_classification_ambiguous")),
-        )
-        if bool(item.get("needs_full_text")) != recomputed_gate:
+        # validate_abstract_screen_lineage already verified each INCLUDE gate
+        # under the packet's sealed policy, including historical N requirements.
+        if item.get("eligibility") != "INCLUDE" and item.get("needs_full_text"):
             raise RuntimeError(
                 f"Second-screen full-text gate is stale or tampered for {context}"
             )
-        if recomputed_gate and item.get("pmcid"):
+        if item.get("needs_full_text") is True and item.get("pmcid"):
             expected_full_contexts[context] = item
 
     full_path = output_dir / "full_text_review.json"

@@ -414,7 +414,7 @@ class SummaryLocalizationTests(unittest.TestCase):
             "PDF preview is unavailable.",
             "Open the plot",
             "{plot} for {disease}",
-            "Dietary {plot} for {disease}",
+            "Dietary intake or supplement only · {plot} for {disease}",
         )
         for source in sources:
             with self.subTest(source=source):
@@ -444,6 +444,7 @@ class StudyCsvExportTests(unittest.TestCase):
             "PMID",
             "PMCID",
             "Article",
+            "Source measurement",
             "Journal",
             "Year",
             "Link",

@@ -66,7 +66,10 @@ def test_about_page_uses_metafemina_presentation_baseline():
         "for relevant clinical trials and observational studies linking the exposure to the selected digestive system cancer outcome.",
         "Finds Key Studies",
         "on PubMed using natural language processing to extract effect sizes (odds ratios, hazard ratios) and confidence intervals.",
-        "If the study abstract does not specify how the exposure was measured or if there is insufficient detail to categorize it, the exposure quantification type is marked as unclear.",
+        "If the article does not specify the method, MetaGut flags any intake inferred from the exposure list. Measurements that remain unresolved are marked unclear.",
+        "MetaGut uses the measurement reported for each estimate. A study that reports both intake and blood levels can contribute different estimates to the two categories.",
+        "Dietary intake or supplement only",
+        "When available, the default reference is the 10-year SEER risk starting at age 60. The sample size calculator estimates how many participants a future study would need.",
         'Calculated as the percentage of all checklist items rated as "Yes"; "No", "Unclear", and "NA" receive no credit.',
     }
     catalog = json.loads((ROOT / "static" / "i18n-translations.json").read_text())

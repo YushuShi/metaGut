@@ -69,9 +69,11 @@ def effective(selected, r2, stage, source_path, unresolved=None):
             risk = meta_analysis.baseline_risk_for_disease(row.get("cancer"))
             if ext.get("cases") is None and n and n > 0 and risk is not None:
                 ext["estimated_cases"] = round(n * risk)
-                ext["estimated_cases_method"] = "Total N × configured disease-specific lifetime risk; display estimate, not observed study cases"
-                ext["estimated_cases_lifetime_risk"] = risk
-                ext["estimated_cases_risk_source"] = "digestive_cancer_types.csv: 50:50 lifetime risk (%)"
+                metadata = meta_analysis.baseline_metadata(row.get("cancer"), risk)
+                ext["estimated_cases_method"] = "Total N × reference risk (estimated cases)"
+                ext.pop("estimated_cases_lifetime_risk", None)
+                ext["estimated_cases_baseline"] = metadata
+                ext["estimated_cases_risk_source"] = metadata["baseline_source"]
             row["extraction"] = ext
             issues = monthly.important_missing_fields(ext)
             status = "INCLUDE_META" if not issues and (row.get("jbi") or {}).get("grade") in {"Good", "Moderate"} else "ELIGIBLE_NOT_POOLABLE"

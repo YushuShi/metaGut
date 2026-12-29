@@ -26,7 +26,7 @@ def catalog():
 def test_exact_lookup_defaults_and_no_subtype_or_sex_fallback(catalog):
     settings = backend.normalize_settings({}, catalog)
     assert backend.normalize_settings({}, catalog)['keep_latest_cohort'] is True
-    assert backend.normalize_settings({'keep_latest_cohort': False}, catalog)['keep_latest_cohort'] is False
+    assert backend.normalize_settings({'keep_latest_cohort': False}, catalog)['keep_latest_cohort'] is True
     baseline = backend.resolve_baseline(catalog, 'Breast Cancer', None, settings)
     assert baseline['p0'] == pytest.approx(0.035514)
     assert not baseline['identity_approximation']

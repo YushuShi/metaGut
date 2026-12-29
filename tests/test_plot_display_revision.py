@@ -47,7 +47,10 @@ def test_forest_widens_graph_and_preserves_compact_numeric_columns(labels, monke
     assert image['positions'][2] / image['positions'][1] == pytest.approx(1.8 / 5.1)
     assert image['labels'][0][1] == 'Sigurdardottir LG et al. (2015) [PMID: 25107635]'
     if labels != 'log':
-        assert '1.235 (0.9123, 2.346)' in image['labels'][2]
+        assert '1.235 (0.912, 2.346)' in image['labels'][2]
+        assert '1.250 (0.750, 1.900)' in image['labels'][2]
+    if labels != 'original':
+        assert '0.223 (-0.288, 0.642)' in image['labels'][-1]
     for column_index in range(2, len(image['axis_boxes'])):
         for box in image['label_boxes'][column_index]:
             assert box.x1 <= image['axis_boxes'][column_index].x1 + 1
@@ -72,6 +75,8 @@ def test_funnel_pooled_reference_title_and_baujat_labels_are_next_to_every_point
     original_save = Figure.savefig
     def inspect(figure, *args, **kwargs):
         saved.append({'titles': [axis.get_title() for axis in figure.axes],
+                      'xlabels': [axis.get_xlabel() for axis in figure.axes],
+                      'ylabels': [axis.get_ylabel() for axis in figure.axes],
                       'texts': [text.get_text() for axis in figure.axes for text in axis.texts],
                       'lines': [(line.get_color(), line.get_linestyle(), list(line.get_xdata()))
                                 for axis in figure.axes for line in axis.lines],
@@ -87,6 +92,8 @@ def test_funnel_pooled_reference_title_and_baujat_labels_are_next_to_every_point
     plots = backend._diagnostic_plots(context, {'pooled_es': 1.12})
     assert set(plots) == {'funnel', 'baujat'}
     assert saved[0]['titles'] == ['Funnel Plot: Lung and bronchus cancer vs Vitamin A']
+    assert saved[0]['xlabels'] == ['ln(RR)']
+    assert saved[0]['ylabels'] == ['Standard error of ln(RR)']
     red = [line for line in saved[0]['lines'] if line[0] == '#dc2626']
     assert len(red) == 1 and red[0][1] == '--'
     assert red[0][2] == pytest.approx([math.log(1.12)] * 2)

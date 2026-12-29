@@ -57,10 +57,10 @@ def capture_native_pooling(module, mode, source_variant, source_root, staged_roo
     original_capture = meta_analysis.capture_pooling_rows
     current_call, current_cell = [], []
 
-    def selected(frame):
+    def selected(frame, *args, **kwargs):
         if current_call:
             current_call[-1]['evaluated_rows'] = frame.to_dict('records')
-        return original_select(frame)
+        return original_select(frame, *args, **kwargs)
 
     def captured(frame):
         if current_call:

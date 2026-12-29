@@ -34,7 +34,7 @@ def checkpoint():
         return json.load(stream)
 
 
-def website_row(record):
+def website_row(record, index=None):
     """One study per direct context. Retain alternatives in the full evidence."""
     candidates = [record['extraction'] or {}, *record['additional_extractions']]
     def rank(item):
@@ -44,19 +44,36 @@ def website_row(record):
         return (not e.get('policy_poolable'), bool(i),
                 not e.get('effect_is_adjusted'), e.get('effect_size') is None, i)
     idx, ex = min(enumerate(candidates), key=rank)
+    if index is not None:
+        idx, ex = index, candidates[index]
     row = app_row(dict(source_record=record, extraction=ex, pair_index=idx,
-                       source='r3_astra63', source_estimate_index=idx,
+                       source='astra63_ultra' if record.get('provisional_review_id') else 'r3_astra63',
+                       source_estimate_index=idx,
                        requires_key_review=False, key_differences=[], nonkey_fills=[], p_resolution=None))
     row['r3_chatgpt_fallback'] = record['r3_chatgpt_fallback']
     row['r3_source_location'] = ex.get('source_location')
     row['r3_additional_estimate_count'] = len(candidates)-1
+    if record.get('provisional_review_id'):
+        row['provisional_review_id'] = record['provisional_review_id']
+        row['manual_review_pending'] = True
+        if record['provisional_review_id'] == 'C2264':
+            row['sex_pair_unverified'] = True
     if row['Quality Score']=='Fair' and ex.get('policy_poolable'):
         row['display_only_reason'] = 'Eligible study; JBI Fair is below the default pooling threshold.'
     if (engine.is_nonmalignant_disease(record['cancer']) and engine.baseline_risk_for_disease(record['cancer']) is None
             and row['Effect Type'] not in ('RR','IRR')):
         row.update(policy_poolable=False,manual_poolable=False,final_status='ELIGIBLE_NOT_POOLABLE',
                    display_only_reason='No reference risk is available for effect-size conversion.')
+    if record.get('astra_pooling_hold'):
+        row.update(policy_poolable=False,manual_poolable=False,scientific_hold=True,
+                   display_only_reason=record['astra_pooling_hold'],final_status='ELIGIBLE_NOT_POOLABLE')
     return engine.add_estimated_cases_to_row(row,record['cancer'])
+
+
+def website_rows(record):
+    if record.get('provisional_review_id') in ('C2264','C1093'):
+        return [website_row(record, i) for i in (0,1)]
+    return [website_row(record)]
 
 
 def totals(folder):
@@ -67,7 +84,7 @@ def totals(folder):
     return dict(counts)
 
 
-def update_caches(base, records, cancer):
+def update_caches(base, records, cancer, *, revision=None):
     direct = base if cancer else base/'Cached_results'
     exemplar = read(next(direct.glob('*/*_incidence_true_all.json')))
     scopes = defaultdict(set)
@@ -76,7 +93,7 @@ def update_caches(base, records, cancer):
     for r in records.values():
         scopes[r['cancer']].add(r['exposure'])
         if r['final_status'] != 'EXCLUDE':
-            fresh[r['cancer'],r['exposure']].append(website_row(r))
+            fresh[r['cancer'],r['exposure']].extend(website_rows(r))
     suffixes = ('true_all','true_core') if cancer else ('true_all','true_core','false_all','false_core')
     def save_packets(folder, exposure, disease, rows, mode=None):
         directory = folder/policy.key(exposure)
@@ -91,6 +108,8 @@ def update_caches(base, records, cancer):
             packet.update(exposure=exposure, cancer=disease, disease=disease, endpoint='Incidence', outcome='Incidence')
         assert (packet['exposure'],packet['cancer'])==(exposure,disease)
         packet['r3_revision'] = VERSION
+        if revision:
+            packet['provisional_review_revision'] = revision
         if mode:
             packet['include_subexposures'] = mode
         if 'requires_key_review' in packet:
@@ -109,7 +128,7 @@ def update_caches(base, records, cancer):
             write(directory/(prefix+suffix+'.json'), packet)
         if not mode:
             current = [r for r in rows if r.get('context_id') in records]
-            assert len(current)==len({r['context_id'] for r in current})
+            assert len(current)==len({(r['context_id'],r.get('combined_source_estimate_index')) for r in current})
             seen.update(r['context_id'] for r in current)
     for disease, names in sorted(scopes.items()):
         print(base.name, disease,len(names),flush=True)

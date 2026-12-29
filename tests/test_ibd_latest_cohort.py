@@ -1,4 +1,4 @@
-"""IBD and its children use the existing final, opt-in cohort pooling gate."""
+"""IBD and its children use the mandatory final cohort pooling gate."""
 import copy
 import json
 
@@ -47,7 +47,9 @@ def test_latest_ibd_pooling_keeps_rounds_unknowns_and_all_saved_information(
     default = summary.summarize_cache(cache, disease, 'coffee', dietary)
     latest = summary.summarize_cache(cache, disease, 'coffee', dietary,
                                     keep_latest_cohort=True)
-    assert default['number studies'] == 4
+    former_opt_out = summary.summarize_cache(cache, disease, 'coffee', dietary,
+                                            keep_latest_cohort=False)
+    assert default['number studies'] == former_opt_out['number studies'] == 3
     assert latest['number studies'] == 3
     assert latest['total N'] == 3000
     assert latest['total Cases'] == 300
@@ -61,12 +63,13 @@ def test_latest_ibd_pooling_keeps_rounds_unknowns_and_all_saved_information(
 
 
 @pytest.mark.parametrize('disease', IBD_DISEASES)
-def test_tied_latest_publications_are_retained_for_ibd(tmp_path, disease):
+def test_tied_latest_publications_contribute_once_for_ibd(tmp_path, disease):
     rows = records(disease)[:2]
     rows[0]['Year'] = rows[1]['Year'] = 2020
     cache = tmp_path/'cache.json'
     cache.write_text(json.dumps({'studies': rows}))
     latest = summary.summarize_cache(cache, disease, 'coffee', False,
                                     keep_latest_cohort=True)
-    assert latest['number studies'] == 2
-    assert latest['cohort_selection']['excluded_rows'] == 0
+    assert latest['number studies'] == 1
+    assert latest['cohort_selection']['excluded_rows'] == 1
+    assert latest['cohort_selection']['excluded'][0]['date_order_uncertain']

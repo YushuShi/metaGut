@@ -10,6 +10,7 @@ import math
 import re
 from statistics import NormalDist
 from scripts import p_value_guard
+from scripts.wald_interval import exact_target_p, ratio_interval, verified_interval
 from typing import Any
 from scripts.relaxed_poolability import prefer_adjusted
 
@@ -18,17 +19,20 @@ RATIOS = {"OR", "RR", "HR", "IRR"}
 Z95 = NormalDist().inv_cdf(.975)
 OPTIONAL_FIELDS = ("cases", "exposure_unit", "exposure_scale", "unit", "scale", "adjusted_model", "subgroup_or_stratum", "subgroup", "stratum", "exposure_measurement_type")
 PROMPT = """
-USER-APPROVED QUANTITATIVE POLICY (2026-12-21; supersedes older numerical completeness instructions):
-A usable reported ratio CI allows pooling without total sample size, including
-when code derives the point from the CI. Leave unreported total_n null. A CI
-reconstructed from a p value still requires total sample size.
+QUANTITATIVE POLICY (2026-12-28; supersedes older numerical completeness instructions):
+A valid ratio estimate with usable uncertainty permits pooling without sample
+size. Leave unreported total_n null. For each eligible population prefer the
+highest versus lowest eligible exposure categories, then the most fully
+adjusted model. Do not rank by effect magnitude, direction or significance.
+Record the sex of the actual estimate in stratum, including mixed-sex results.
 Exact case count, exposure unit/scale, adjustment-model
 label, subgroup/stratum label, and direct exposure measurement are optional (NA).
 Prefer the adjusted RR/OR/HR to its unadjusted version only for the same population,
 outcome, exposure contrast and time point. aRR/ARR, aOR/AOR, aHR/AHR mean adjusted
 RR, OR, HR. Do not replace one estimand with a different stratum or contrast.
-A CI OR an exact target coefficient p value is sufficient, assuming a two-sided
-Wald test; do not use bounded, trend, interaction, global, or one-sided p values
+A CI OR a verified exact two-sided Wald p value for the same coefficient,
+model and stratum is sufficient. Document the test in p_value_provenance and
+never assume the test type or sidedness. Do not use bounded, trend, interaction, global, or one-sided p values
 as exact target p. Code computes reciprocal uncertainty. Leave unreported
 confidence level null: code assumes 95% and marks it. With CI only, code infers
 the ratio estimate from its log midpoint. Identify explicitly log-scale bounds
@@ -36,7 +40,7 @@ as ci_scale=log; otherwise ratio CI bounds are on original scale. Missing or
 unclear direction receives the visibly imputed higher/yes versus lower/no
 default. Explicit reverse contrasts still require correct reciprocal inversion.
 Return source-reported facts as reported; code marks all assumptions and derives
-estimated cases separately from total N and the configured lifetime risk.
+estimated cases separately from total N and the selected baseline risk.
 Scientific scope, exposure/outcome relevance, design exclusions and JBI quality
 rules remain in force. Quantitative imputation cannot resolve a scientific conflict.
 """
@@ -56,7 +60,10 @@ def number(value: Any) -> float | None:
 
 
 def missing(value: Any) -> bool:
-    return value is None or str(value).strip().casefold() in {"", "na", "n/a", "unknown", "unclear", "not reported", "none", "null", "-"}
+    return value is None or (isinstance(value, float) and math.isnan(value)) or str(value).strip().casefold() in {
+        "", "na", "n/a", "<na>", "nr", "n.r.", "unknown", "unclear", "not reported",
+        "not available", "not stated", "not specified", "unreported", "none", "null", "-",
+    }
 
 
 def effect_family(value: Any) -> tuple[str | None, bool]:
@@ -76,29 +83,6 @@ def _mark(ext: dict, field: str, method: str, source: Any = None) -> None:
         entry["source"] = deepcopy(source)
     if entry not in entries:
         entries.append(entry)
-
-
-def exact_target_p(ext: dict) -> float | None:
-    if p_value_guard.trend_evidence(ext):
-        return None
-    p = number(ext.get("p_value"))
-    if p is None or not 0 < p < 1:
-        return None
-    provenance = ext.get("p_value_provenance") or {}
-    if not isinstance(provenance, dict): provenance = {"supporting_text": str(provenance)}
-    relation = str(ext.get("p_value_relation") or "").casefold()
-    evidence = (ext.get("evidence") or {}).get("p_value") or {}
-    if not isinstance(evidence, dict): evidence = {"excerpt": str(evidence)}
-    desc = " ".join([*(str(provenance.get(k) or "") for k in ("kind", "test", "supporting_text")), str(ext.get("p_value_reported_as") or ""), str(evidence.get("excerpt") or ""), str(ext.get("p_value_evidence") or "")])
-    if relation in {"less_than", "greater_than", "bounded", "<", ">", "<=", ">="} or re.search(r"[<>≤≥]|\b(?:trend|global|interaction|heterogeneity|one[- ]sided|one[- ]tailed)\b", desc, re.I):
-        return None
-    if (provenance.get("kind") or provenance.get("test")) and any(provenance.get(k) is False for k in ("exact", "same_estimate", "same_model", "same_stratum", "two_sided")):
-        return None
-    # False assertion flags in old records usually mean unreported evidence.
-    # An explicitly labelled non-target coefficient remains unusable.
-    if any(provenance.get(k) is False for k in ("same_estimate",)) and str(provenance.get("kind") or "").casefold() in {"non_target", "different_estimate"}:
-        return None
-    return p
 
 
 def normalize(raw: Any) -> dict:
@@ -191,15 +175,13 @@ def normalize(raw: Any) -> dict:
     if effect is not None and effect > 0:
         if lower is None and upper is None:
             p = exact_target_p(ext)
-            if p is not None and effect != 1:
-                se = abs(math.log(effect)) / -NormalDist().inv_cdf(p / 2)
-                try:
-                    lower, upper = math.exp(math.log(effect) - Z95 * se), math.exp(math.log(effect) + Z95 * se)
-                except OverflowError:
-                    lower = upper = None
-                if lower is not None and upper is not None and 0 < lower < upper:
-                    ext.update(ci_lower=lower, ci_upper=upper, ci_level=95, ci_method="two-sided log-Wald CI from exact target p (user assumption)")
-                    _mark(ext, "confidence_interval", "two_sided_log_wald_from_exact_target_p", {"effect_size": effect, "p_value": p})
+            interval = ratio_interval(effect, p)
+            if interval is not None:
+                lower, upper = interval
+                ext.update(ci_lower=lower, ci_upper=upper, ci_level=95, ci_imputed=True,
+                           ci_method="Derived 95% log-Wald CI from exact two-sided target p",
+                           ci_source_p_value=p)
+                _mark(ext, "confidence_interval", "two_sided_log_wald_from_exact_target_p", {"effect_size": effect, "p_value": p})
         if lower is not None and upper is not None and 0 < lower < upper and lower <= effect <= upper and number(ext.get("p_value")) is None and missing(ext.get("p_value")):
             se = (math.log(upper) - math.log(lower)) / (2 * Z95)
             ext["p_value"] = math.erfc(abs(math.log(effect)) / se / math.sqrt(2))
@@ -210,28 +192,26 @@ def normalize(raw: Any) -> dict:
 
 
 def sample_size_allows_pooling(study: dict, size: Any, *, ratio: bool) -> bool:
-    """Call alongside an independent effect and interval validity check.
-
-    Only a reported ratio interval supports absent N. Recheck provenance after
-    normalization, because a p-derived interval also has two numeric limits.
-    """
-    if not missing(size) and not (isinstance(size, float) and math.isnan(size)):
-        n = number(size)
-        return n is not None and n > 0 and n.is_integer()
-    if not ratio or study.get("invalid_reported_total_n"):
+    """Missing N is optional for ratios. Reject a malformed reported count."""
+    if study.get("invalid_reported_total_n") is True:
         return False
+    if missing(size):
+        return ratio
+    n = number(size)
+    return n is not None and n > 0 and n.is_integer()
+
+
+def _historical_ci_from_p(study):
+    """Replay the December 21 screen which required N only for p-derived CIs."""
     for source in (study, study.get("combined_source_extraction"), study.get("extraction")):
         if not isinstance(source, dict):
             continue
-        # A heterogeneous DataFrame may fill missing list columns with NaN.
-        if isinstance(source.get("policy_derivations"), float):
-            source = dict(source, policy_derivations=[])
         if p_value_guard.ci_is_p_derived(source):
-            return False
-    return True
+            return True
+    return False
 
 
-def issues(raw: Any, *, sealed_required_n: bool = False) -> list[str]:
+def issues(raw: Any, *, sealed_required_n: bool = False, sealed_p_required_n: bool = False) -> list[str]:
     ext = normalize(raw)
     result = []
     if ext.get("effect_type") not in RATIOS:
@@ -241,12 +221,14 @@ def issues(raw: Any, *, sealed_required_n: bool = False) -> list[str]:
         result.append("effect_size")
     valid_ci = (lo is not None and hi is not None and effect is not None
                 and 0 < lo < hi and lo <= effect <= hi)
+    if valid_ci and not (sealed_required_n or sealed_p_required_n):
+        valid_ci = verified_interval(ext)
     if sealed_required_n:
         # Replay only. Earlier sealed packets always required a positive N.
         size_ok = ext.get("total_n") is not None and ext["total_n"] > 0
     else:
         size_ok = sample_size_allows_pooling(
-            ext, ext.get("total_n"), ratio=valid_ci and ext.get("effect_type") in RATIOS
+            ext, ext.get("total_n"), ratio=ext.get("effect_type") in RATIOS and (not sealed_p_required_n or (valid_ci and not _historical_ci_from_p(ext)))
         )
     if not size_ok:
         result.append("total_n")

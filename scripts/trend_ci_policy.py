@@ -1,6 +1,7 @@
 """Keep unsupported trend-derived uncertainty out of effective analysis frames."""
 from copy import deepcopy
 from scripts import p_value_guard
+from scripts.wald_interval import complete_ratio_row
 from scripts.trend_ci_projection import retract_projection
 from scripts.trend_ci_review import synchronize_selection
 
@@ -16,7 +17,7 @@ def guard_row(original):
                    display_only_reason=p_value_guard.REASON,
                    ui_display_reason=p_value_guard.REASON)
         return row
-    return row if selection_changed else deepcopy(original)
+    return complete_ratio_row(row if selection_changed else deepcopy(original))
 
 
 def guard_frame(frame):

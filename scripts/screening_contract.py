@@ -480,10 +480,9 @@ def merge_r3_estimate_bundle(
     required_identity = [
         "effect_type", "effect_size", "comparison_type", "comparison_direction",
     ]
-    # N remains part of estimate identity, including explicit nulls. Only
-    # reported, coherent ratio intervals waive the standalone N requirement.
+    # N remains part of identity when supplied, but is optional for pooling.
     if "total_n" in policy.issues(r3):
-        required_identity.append("total_n")
+        raise ValueError("invalid reported total_n")
     # A continuous per-unit coefficient has no categorical reference group.
     # It is already direction-validated above; requiring group labels here
     # wrongly rejects a complete estimate under the relaxed metadata policy.

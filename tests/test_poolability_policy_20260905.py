@@ -36,8 +36,11 @@ class ApprovedPoolabilityPolicyTests(unittest.TestCase):
         self.assertAlmostEqual(row["ci_upper"], 1.8)
         self.assertTrue(self.poolable(row))
 
-    def test_exact_p_only_uses_wald_assumption(self):
-        row = self.norm({"effect_type": "ARR", "effect_size": 1.4, "p_value": .02, "total_n": 500})
+    def test_exact_p_only_requires_verified_wald_provenance(self):
+        raw = {"effect_type": "ARR", "effect_size": 1.4, "p_value": .02, "total_n": 500}
+        self.assertFalse(self.poolable(self.norm(raw)))
+        row = self.norm(dict(raw, p_value_provenance=dict(exact=True, two_sided=True,
+            same_estimate=True, same_model=True, same_stratum=True, test="Wald")))
         self.assertTrue(self.poolable(row))
         self.assertLess(row["ci_lower"], 1.4)
         self.assertGreater(row["ci_upper"], 1.4)

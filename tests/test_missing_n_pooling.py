@@ -14,13 +14,17 @@ from scripts import screening_contract as contract
 from scripts import subexposure_policy as hierarchy
 
 
+VERIFIED = dict(exact=True, two_sided=True, same_estimate=True, same_model=True,
+                same_stratum=True, test="two-sided Wald")
+
+
 class MissingSampleSizeTests(unittest.TestCase):
-    def test_reported_and_derived_uncertainty_follow_distinct_rules(self):
+    def test_usable_uncertainty_does_not_require_sample_size(self):
         for raw, expected in [
             (dict(effect_size=1.2, ci_lower=1.0, ci_upper=1.44), True),
             (dict(ci_lower=1.0, ci_upper=1.44), True),
-            (dict(effect_size=1.2, p_value=.03), False),
-            (dict(effect_size=1.2, p_value=.03, total_n=400), True),
+            (dict(effect_size=1.2, p_value=.03, p_value_provenance=VERIFIED), True),
+            (dict(effect_size=1.2, p_value=.03, p_value_provenance=VERIFIED, total_n=400), True),
             (dict(effect_size=1.2, ci_lower=1.0, ci_upper=1.44, total_n=0), False),
         ]:
             with self.subTest(raw=raw):
@@ -54,10 +58,13 @@ class MissingSampleSizeTests(unittest.TestCase):
         self.assertAlmostEqual(ext['effect_size'], 1.2)
         self.assertEqual(monthly.important_missing_fields(ext), [])
         self.assertEqual(monthly.important_missing_fields(ext, sealed_required_n=True), ['total_n'])
-        with self.assertRaisesRegex(ValueError, 'total_n'):
-            contract.merge_r3_estimate_bundle(
-                previous, dict(effect_type='RR', effect_size=1.2, p_value=.03, needs_inversion=False),
+        completed, _ = contract.merge_r3_estimate_bundle(
+                previous, dict(effect_type='RR', effect_size=1.2, p_value=.03, p_value_provenance=VERIFIED, needs_inversion=False),
                 reaffirms_r2_estimate=False, claimed_r2_identity_digest=None)
+        self.assertIsNone(completed['total_n'])
+        self.assertEqual(monthly.important_missing_fields(completed), [])
+        self.assertEqual(monthly.important_missing_fields(completed, sealed_p_required_n=True), ['total_n'])
+        self.assertEqual(monthly.important_missing_fields(ext, sealed_p_required_n=True), [])
 
     def test_unknown_counts_preserve_inverse_variance_result(self):
         rows = [{'Study': f'Trial {i}', 'PMID': str(i+1), 'Effect Type': 'RR',

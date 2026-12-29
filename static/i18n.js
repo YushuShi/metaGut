@@ -216,7 +216,7 @@
                 plotTitle = plotTitle.charAt(0).toLowerCase() + plotTitle.slice(1);
             }
             const labelTemplate = isDietary
-                ? 'Dietary {plot} for {disease}'
+                ? 'Dietary intake or supplement only · {plot} for {disease}'
                 : '{plot} for {disease}';
             element.setAttribute('aria-label', translate(labelTemplate, { plot: plotTitle, disease: scope }));
         }
@@ -326,7 +326,7 @@
 
     async function initialize() {
         try {
-            const response = await fetch('/static/i18n-translations.json?v=20260925-hero');
+            const response = await fetch('/static/i18n-translations.json?v=20261228-intake');
             if (!response.ok) throw new Error('Translation catalogue could not be loaded.');
             translations = await response.json();
             prepareTranslationTemplates();

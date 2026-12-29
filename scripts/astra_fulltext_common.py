@@ -16,6 +16,7 @@ from pathlib import Path
 from statistics import NormalDist
 from scripts import key_comparison_policy as policy
 from scripts.poolability_policy import sample_size_allows_pooling
+from scripts.wald_interval import verified_interval
 from scripts import relaxed_poolability as relaxed
 
 VERSION = 'astra-pmc-fulltext-2026-09-07-v1'
@@ -25,7 +26,7 @@ CHECKPOINT_NAME = 'astra_fulltext/current_decisions.json'
 NUMERIC_FIELDS = ('total_n', 'effect_size', 'ci_lower', 'ci_upper', 'p_value')
 EXTRACTION_FIELDS = set(NUMERIC_FIELDS) | {
     'effect_type','reported_effect_type','ci_level','ci_confidence_level','ci_scale','effect_scale','cases',
-    'p_value_relation','p_value_is_exact','p_value_targets_selected_estimate','ci_targets_selected_estimate',
+    'p_value_provenance','ci_source_p_value','p_value_relation','p_value_is_exact','p_value_targets_selected_estimate','ci_targets_selected_estimate',
     'wald_inputs_same_estimate','comparison_type','comparison_direction','comparison_group','reference_group',
     'population','stratum','subgroup','gender','effect_is_adjusted','adjusted_model','adjustment_model',
     'exposure_measurement_type','exposure_subtype','unit','scale','timing','follow_up','country','continent',
@@ -79,6 +80,7 @@ def pair_index(entry):
 
 
 def valid_partial(extraction):
+    if extraction.get('invalid_reported_total_n') is True:return False
     values={key:policy.number(extraction.get(key)) for key in NUMERIC_FIELDS}
     if any(not policy.missing(extraction.get(key)) and value is None for key,value in values.items()):return False
     n,e,lo,hi,p=[values[key] for key in NUMERIC_FIELDS]
@@ -93,6 +95,7 @@ def valid_partial(extraction):
 
 
 def coherent(extraction):
+    if not extraction or not verified_interval(extraction):return False
     if not extraction or not valid_partial(extraction):
         return False
     scale = policy.wald_scale(extraction)
@@ -118,6 +121,11 @@ def preserve_scientific_gates(extraction,originals):
 
 def normalize_extraction(extraction):
     result={key:copy.deepcopy(value) for key,value in (extraction or {}).items() if key in EXTRACTION_FIELDS}
+    # Preserve invalid-count evidence through normalization and repeated replay.
+    raw_n = result.get('total_n')
+    if ((extraction or {}).get('invalid_reported_total_n') is True
+            or (not policy.missing(raw_n) and policy.number(raw_n) is None)):
+        result['invalid_reported_total_n'] = True
     for key in NUMERIC_FIELDS:
         value=policy.number(result.get(key))
         result[key]=float(value) if value is not None else None
@@ -328,6 +336,8 @@ def validate_entry(entry,a,b):
     # CI/point/Wald completion, but never an unexplained numerical rewrite.
     if decision.get('reported_extraction'):
         normalized=normalize_extraction(reported)
+        if normalized.get('invalid_reported_total_n'):
+            return None,'The reported sample size is invalid.'
         for key in policy.KEY_FIELDS:
             if not policy.numeric_equal(normalized.get(key),result.get(key),'count' if key=='total_n' else 'ratio'):
                 return None,'Canonical numeric bundle is not reproduced from the reported inputs.'
